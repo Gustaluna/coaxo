@@ -1,0 +1,222 @@
+{
+ "Dendropsophus minutus": {
+  "arq": "16bbdec689abe02af085507ee247d03c",
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/244957324/original.jpg",
+  "lic": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "autor": "Henry Miller Alexandre",
+  "foco": [
+   0.4375,
+   0.4982
+  ],
+  "zoom": 0.9963
+ },
+ "Pithecopus nordestinus": {
+  "arq": "2286d00b4159b3728365e0b69b4ad4e7",
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/595645134/original.jpg",
+  "lic": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "autor": "Kelvin Souto",
+  "foco": [
+   0.4743,
+   0.4545
+  ],
+  "zoom": 0.9485
+ },
+ "Phyllomedusa tarsius": {
+  "arq": "0fffc1b9d1858c5802da5b9d5fa0b83d",
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/594745176/original.jpg",
+  "lic": "http://creativecommons.org/licenses/by/4.0/",
+  "autor": "Reuber Brandão",
+  "foco": [
+   0.4963,
+   0.4982
+  ],
+  "zoom": 0.9963
+ },
+ "Pseudopaludicola boliviana": {
+  "arq": "e1216b9770e4b91747b4e2cfac32bdc6",
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/447433103/original.jpeg",
+  "lic": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "autor": "Felipe Andrade",
+  "foco": [
+   0.4169,
+   0.5
+  ],
+  "zoom": 1.0
+ },
+ "Ischnocnema octavioi": {
+  "arq": "d765ccfc6d80db9dabd79dcf341cd3db",
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/762380298/original.jpg",
+  "lic": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "autor": "henio",
+  "foco": [
+   0.5576,
+   0.6085
+  ],
+  "zoom": 0.6213
+ },
+ "Trachycephalus cunauaru": {
+  "arq": "63dd45fc6021aa038bf962916008b3da",
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/351096554/original.jpeg",
+  "lic": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "autor": "Wildlife Tours Peru, Christoph Meyer",
+  "foco": [
+   0.4132,
+   0.5
+  ],
+  "zoom": 1.0
+ },
+ "Trachycephalus imitatrix": {
+  "arq": "75beb91030bdcfa577a0d1d317c42e8e",
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/575654749/original.jpg",
+  "lic": "http://creativecommons.org/licenses/by-sa/4.0/",
+  "autor": "Mariana Amado Costa",
+  "foco": [
+   0.6029,
+   0.5179
+  ],
+  "zoom": 0.7279
+ },
+ "Edalorhina perezi": {
+  "arq": "1c765285ac428220c08a8f41f867cd12",
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/603624944/original.jpg",
+  "lic": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "autor": "Lucas Botelho",
+  "foco": [
+   0.5799,
+   0.5
+  ],
+  "zoom": 1.0
+ },
+ "Dendropsophus branneri": {
+  "arq": "20df0236fcd0bbcfdcc1e66360bff6db",
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/603463837/original.jpg",
+  "lic": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "autor": "Flávio Mendes",
+  "foco": [
+   0.4251,
+   0.5551
+  ],
+  "zoom": 0.8309
+ },
+ "Boana semilineata": {
+  "arq": "0ceacbc47c577c6a74a5cd7d758a7a02",
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/603473325/original.jpg",
+  "lic": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "autor": "Gabi Astorga",
+  "foco": [
+   0.454,
+   0.5
+  ],
+  "zoom": 1.0
+ },
+ "Leptodactylus luctator": {
+  "arq": "0a5247a8f834a052195232ef4d0faafb",
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/457987916/original.jpg",
+  "lic": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "autor": "Bernardo Bastos",
+  "foco": [
+   0.4628,
+   0.5
+  ],
+  "zoom": 1.0
+ },
+ "Physalaemus moreirae": {
+  "arq": "2359e6b663b5d04a952e0c6fc2dbf3e9",
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/773646656/original.jpg",
+  "lic": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "autor": "Manequinho Correia",
+  "foco": [
+   0.6042,
+   0.6048
+  ],
+  "zoom": 0.7537
+ },
+ "Boana raniceps": {
+  "arq": "0e540a0ae5119dda207d625278a524f7",
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/236428007/original.jpeg",
+  "lic": "http://creativecommons.org/licenses/by/4.0/",
+  "autor": "Carlos Otávio Gussoni",
+  "foco": [
+   0.449,
+   0.5
+  ],
+  "zoom": 1.0
+ },
+ "Pseudis platensis": {
+  "arq": "33ee7561bb9ffd559376e9ae6363d4e7",
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/177234846/original.jpg",
+  "lic": "http://creativecommons.org/licenses/by/4.0/",
+  "autor": "Alessandher Piva",
+  "foco": [
+   0.5683,
+   0.5
+  ],
+  "zoom": 1.0
+ },
+ "Uperoleia martini": {
+  "arq": "232e3a9b211791d42ffebe6601be6b55",
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/336454185/original.jpg",
+  "lic": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "autor": "Nick Volpe",
+  "foco": [
+   0.4893,
+   0.5
+  ],
+  "zoom": 1.0
+ },
+ "Phrynobatrachus plicatus": {
+  "arq": "4f18ce2e28498a3fa46a45ce34963324",
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/773559159/original.jpg",
+  "lic": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "autor": "Jacques Erard",
+  "foco": [
+   0.5,
+   0.5
+  ],
+  "zoom": 1.0
+ },
+ "Ptychadena perreti": {
+  "arq": "4d8552541204b1edcfa5abb8543b49ad",
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/114761525/original.jpg",
+  "lic": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "autor": "Xavier Rufray",
+  "foco": [
+   0.5176,
+   0.5
+  ],
+  "zoom": 1.0
+ },
+ "Chiromantis dudhwaensis": {
+  "arq": "14fa9a9a68332adbbeb8d3178983ebfc",
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/415929820/original.jpeg",
+  "lic": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "autor": "Aditya Satish",
+  "foco": [
+   0.5664,
+   0.5
+  ],
+  "zoom": 1.0
+ },
+ "Hylarana tytleri": {
+  "arq": "21500c83946ce126fb4a59e44a3e6c0c",
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/173014011/original.jpeg",
+  "lic": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "autor": "Hassan Al-Razi",
+  "foco": [
+   0.5439,
+   0.5
+  ],
+  "zoom": 1.0
+ },
+ "Nasikabatrachus sahyadrensis": {
+  "arq": "376af97e87447db54bb1533a4af0aba7",
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/545243126/original.jpg",
+  "lic": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "autor": "Raka Singh",
+  "foco": [
+   0.5633,
+   0.5
+  ],
+  "zoom": 1.0
+ }
+}

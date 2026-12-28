@@ -1,0 +1,260 @@
+{
+ "ordem": [
+  "anuncio",
+  "territorial",
+  "briga",
+  "corte",
+  "soltura",
+  "agonia",
+  "alarme",
+  "chuva"
+ ],
+ "tipos": {
+  "anuncio": {
+   "nome": "Canto de anúncio",
+   "curto": "o mais comum no brejo",
+   "texto": "É o que você mais vai ouvir. O macho repete para chamar as fêmeas e avisar os outros machos de que está ali. Cada espécie tem o seu, e é por ele que o app reconhece.",
+   "fontes": [
+    "kohler",
+    "toledo"
+   ]
+  },
+  "territorial": {
+   "nome": "Canto territorial",
+   "curto": "aviso a outro macho",
+   "texto": "O macho avisa outro que chegou perto demais. Costuma lembrar o canto de anúncio, com outra duração ou outro número de notas. Em algumas espécies, um vai virando o outro aos poucos.",
+   "fontes": [
+    "kohler",
+    "toledo"
+   ]
+  },
+  "briga": {
+   "nome": "Canto de encontro",
+   "curto": "dois machos frente a frente",
+   "texto": "Aparece quando dois machos já estão muito perto ou brigando.",
+   "fontes": [
+    "toledo"
+   ]
+  },
+  "corte": {
+   "nome": "Canto de corte",
+   "curto": "para a fêmea que já está perto",
+   "texto": "O macho muda o canto quando a fêmea chega perto. Muitas vezes é uma versão do canto de anúncio, mais baixa. Em poucas espécies a fêmea responde.",
+   "fontes": [
+    "kohler"
+   ]
+  },
+  "soltura": {
+   "nome": "Canto de soltura",
+   "curto": "quer dizer “me solta”",
+   "texto": "Um macho, ou uma fêmea que não quer acasalar, avisa quem o agarrou por engano. É também o som que muitos sapos fazem quando alguém os segura.",
+   "fontes": [
+    "kohler",
+    "toledo"
+   ]
+  },
+  "agonia": {
+   "nome": "Grito de agonia",
+   "curto": "quando um predador o agarra",
+   "texto": "Um grito alto, muitas vezes de boca aberta, que pode assustar o predador. É parecido em quase todas as espécies: não serve para dizer qual é.",
+   "fontes": [
+    "kohler",
+    "toledo"
+   ]
+  },
+  "alarme": {
+   "nome": "Canto de alarme",
+   "curto": "diante de um perigo",
+   "texto": "Um som curto quando o bicho percebe o perigo ou foge. Pode confundir o predador ou avisar os outros.",
+   "fontes": [
+    "kohler"
+   ]
+  },
+  "chuva": {
+   "nome": "Canto de chuva",
+   "curto": "raro e pouco estudado",
+   "texto": "Aparece fora da época de reprodução, com o ar úmido. A ciência ainda não sabe bem para que serve.",
+   "fontes": [
+    "kohler"
+   ]
+  }
+ },
+ "especies": {
+  "Boana faber": [
+   [
+    "territorial",
+    "Há dois tipos descritos.",
+    "vilela"
+   ],
+   [
+    "soltura",
+    "Notas de 5 a 80 milésimos de segundo, entre 560 e 1.034 Hz.",
+    "vilela"
+   ],
+   [
+    "agonia",
+    "",
+    "vilela"
+   ]
+  ],
+  "Boana raniceps": [
+   [
+    "territorial",
+    "",
+    "raniceps"
+   ],
+   [
+    "briga",
+    "",
+    "raniceps"
+   ],
+   [
+    "soltura",
+    "Uma nota com muitos pulsos, perto de 1.600 Hz.",
+    "scirp"
+   ],
+   [
+    "agonia",
+    "Agudo, perto de 7.300 Hz.",
+    "scirp"
+   ]
+  ],
+  "Boana albopunctata": [
+   [
+    "territorial",
+    "Uma nota só, com muitos pulsos.",
+    "albopunctata"
+   ]
+  ],
+  "Boana albomarginata": [
+   [
+    "soltura",
+    "Nota muito curta, entre 860 e 2.580 Hz.",
+    "vilela"
+   ]
+  ],
+  "Boana semilineata": [
+   [
+    "soltura",
+    "Nota muito curta, entre 520 e 2.240 Hz.",
+    "vilela"
+   ]
+  ],
+  "Dendropsophus minutus": [
+   [
+    "territorial",
+    "Feito com a nota B; as notas A e C chamam a fêmea. O canto de anúncio vai virando o territorial.",
+    "minutus"
+   ]
+  ],
+  "Leptodactylus labyrinthicus": [
+   [
+    "territorial",
+    "Só aparece entre os cantos de anúncio, quando os machos se respondem.",
+    "zina"
+   ],
+   [
+    "corte",
+    "Como o de anúncio, mas mais rápido e com notas mais curtas.",
+    "zina"
+   ]
+  ],
+  "Physalaemus cuvieri": [
+   [
+    "corte",
+    "Diferente do de anúncio em quase tudo, menos na altura.",
+    "gambale"
+   ]
+  ],
+  "Phyllomedusa bahiana": [
+   [
+    "soltura",
+    "Uma nota com vários pulsos, entre 800 e 1.070 Hz.",
+    "mangia"
+   ]
+  ],
+  "Pithecopus nordestinus": [
+   [
+    "territorial",
+    "Há dois tipos descritos.",
+    "brasileiro"
+   ],
+   [
+    "soltura",
+    "Nota muito curta, entre 1.510 e 1.650 Hz.",
+    "mangia"
+   ],
+   [
+    "agonia",
+    "Agudo, com muitos harmônicos.",
+    "pithecopus"
+   ]
+  ],
+  "Pithecopus gonzagai": [
+   [
+    "agonia",
+    "Agudo, de boca aberta.",
+    "pithecopus"
+   ]
+  ]
+ },
+ "fontes": {
+  "kohler": [
+   "Köhler e outros, 2017. The use of bioacoustics in anuran taxonomy. Zootaxa 4251: 1-124",
+   "https://zenodo.org/records/2845812"
+  ],
+  "toledo": [
+   "Toledo e outros, 2015. The anuran calling repertoire in the light of social context. Acta Ethologica 18: 87-99",
+   "https://doi.org/10.1007/s10211-014-0194-4"
+  ],
+  "vilela": [
+   "Vilela e outros, 2026. Lundiana 18(1)",
+   "https://periodicos.ufmg.br/index.php/lundiana/article/download/64545/52161"
+  ],
+  "raniceps": [
+   "Vocalisations, territoriality and aggressive interactions of Boana raniceps",
+   "https://www.researchgate.net/publication/381087579"
+  ],
+  "scirp": [
+   "Canto de soltura e de agonia de Boana raniceps",
+   "https://www.scirp.org/journal/paperinformation?paperid=143973"
+  ],
+  "albopunctata": [
+   "Herpetology Notes, sobre Boana albopunctata",
+   "https://www.biotaxa.org/hn/article/download/34737/33663/0"
+  ],
+  "minutus": [
+   "Chaves e outros, 2024. Papéis Avulsos de Zoologia",
+   "https://www.scielo.br/j/paz/a/yMF96mdSbcq9WBSkdhBZFFd/?lang=en"
+  ],
+  "zina": [
+   "Zina e Haddad, 2005. Biota Neotropica",
+   "http://www.scielo.br/j/bn/a/X9DxYH9kpsVVRVpZ5QYTqbL/?lang=en"
+  ],
+  "gambale": [
+   "Gambale e Bastos, 2014. Herpetological Journal 24(1)",
+   "https://www.thebhs.org/publications/the-herpetological-journal/volume-24-number-1-january-2014/732-06-vocal-repertoire-and-bioacoustic-analyses-in-i-physalaemus-cuvieri-i-anura-leptodactylidae-from-southern-brazil"
+  ],
+  "mangia": [
+   "Mângia e outros, 2019. Herpetozoa 32: 77-81",
+   "https://herpetozoa.pensoft.net/article/35729/"
+  ],
+  "brasileiro": [
+   "Brasileiro e outros, 2020. Acta Ethologica",
+   "https://www.researchgate.net/publication/342535239"
+  ],
+  "pithecopus": [
+   "Distress calls of two species of Pithecopus, 2026. Acta Ethologica",
+   "https://link.springer.com/article/10.1007/s10211-026-00479-1"
+  ]
+ },
+ "exemplos": {
+  "anuncio": "Boana faber",
+  "soltura": "Bufo bufo",
+  "agonia": "Leptodactylus pentadactylus",
+  "briga": "Adenomera nana",
+  "alarme": "Leptodactylus luctator",
+  "chuva": "Dryophytes squirellus",
+  "territorial": "Pseudacris crucifer"
+ }
+}

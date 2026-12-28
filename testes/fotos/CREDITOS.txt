@@ -1,0 +1,5 @@
+Fotos usadas só para testar o app (testes/testar_app.mjs)
+
+boana_boans.jpg  Boana boans, de Reuber Brandão, CC BY 4.0, https://www.inaturalist.org/observations/336696295
+lagarto.jpg      Acanthodactylus boskianus, de Karim Haddad, CC BY 4.0, https://www.inaturalist.org/photos/619887521
+As duas foram diminuídas pelo iNaturalist e não entraram no treino.

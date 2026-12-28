@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+dados/base_anuros/
+dados/baixados/
+dados/minhas_gravacoes/
+dados/para_conferir/
+treino/baixados/
+testes/telas/
+node_modules/
+dados/aprendido/

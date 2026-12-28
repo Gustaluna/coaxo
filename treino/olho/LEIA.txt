@@ -1,0 +1,42 @@
+A identificação por foto: como refazer o treino
+
+O app usa app/modelo/olho.onnx, que já vem pronto. Estes programas são para treinar de novo, com mais fotos.
+Precisa de: pip install torch torchvision timm opencv-python-headless onnx onnxruntime scipy numpy requests
+Tudo o que eles baixam e criam fica em dados/fotos/ (uns 6 GB). Para usar outra pasta: FOTOS=/outra/pasta.
+
+Na ordem:
+
+  1. contar.py                  quantas fotos abertas cada espécie tem no iNaturalist (pelo GBIF)
+  2. escolher.py                escolhe as fotos: licença aberta, pessoas diferentes, primeiro as do Brasil
+     escolher_mais.py           mais fotos de cada uma, e as espécies novas com 12 ou mais fotos abertas
+  3. escolher_outros.py         o que não é anuro adulto: girino, ovos, lagarto, cobra, inseto, planta...
+     escolher_outros_mais.py    mais desses
+     objetos.py                 objetos e cenas do dia a dia
+  4. recortar.py                baixa cada foto grande, acha o bicho com o olho que já está no app e guarda só o quadro dele, nítido
+  5. montar.py                  separa o treino da prova: as fotos de 12% das pessoas nunca entram no treino
+  6. treinar.py                 ajusta a rede. Sem placa de vídeo, cerca de uma hora por volta num computador de dois núcleos.
+                                Se o computador desligar, rode de novo o mesmo comando: ele continua de onde parou
+  7. equilibrar.py olho_c.pth olho.pth            tira a vantagem das espécies com mais fotos: quem diz se uma é comum é o mapa
+  8. exportar.py olho.pth olho.onnx               passa para o formato que o app abre
+  9. encolher.py olho.onnx ../../app/modelo/olho.onnx     pesos em 8 bits: de 46 MB para 12
+ 10. lugar.py e  node situacoes.mjs               o que o mapa espera em cada lugar e época das fotos de prova
+ 11. prova.py olho.pth olho_prova.npz VISTAS      olha as fotos de prova do mesmo jeito que o app: a foto inteira, o quadro do bicho e
+                                                  ele de perto. VISTAS é a lista "vistas" de app/modelo/olho.json, separada por vírgulas
+ 12. medir.py olho_prova.npz gravar               acerta e grava as porcentagens (app/dados/regua.json)
+ 13. escolher_capa.py olho.pth escolha.json       a foto que representa cada espécie
+ 14. fotos_do_app.py escolha.json                 junta essas fotos em app/fotos/
+
+A versão de agora foi treinada em três rodadas, cada uma a partir da anterior:
+  olho_a: 4 voltas, a partir da TinyViT original
+  olho_b: 3 voltas, com mais fotos das espécies do Brasil
+  olho_c: treinar.py '{"epocas":3,"saida":"olho_c","inicio":"olho_b.pth","classes_antes":"conjunto_v8.json"}'
+          com o quadro nítido do bicho, mais fotos e 622 espécies novas (conjunto_v8.json era o conjunto da rodada anterior)
+
+Depois: em app/modelo/olho.json, mude "versao", "tamanho" (bytes do olho.onnx) e "temperatura" (a que medir.py mostrou);
+em app/sw.js, mude o nome do CACHE. E rode testes/testar_app.mjs.
+
+A rede de partida é a TinyViT-11M, da Microsoft, já treinada com o ImageNet-22k (licença MIT):
+  tiny_vit_11m_22k_distill.pth, de github.com/microsoft/Cream/tree/main/TinyViT. Vai em dados/fotos/pesos/. O passo 13 usa também
+  a tiny_vit_11m_22kto1k_distill.pth, do mesmo lugar, para ver se o bicho aparece bem na foto.
+As fotos são do iNaturalist, cada uma com autor e licença; nenhuma é "sem derivados" (ND). As de objetos vêm do Caltech-101 e do COCO.
+O conjunto usado nesta versão, foto por foto, está em fotos_do_treino.csv, dentro de coaxo-base.zip.

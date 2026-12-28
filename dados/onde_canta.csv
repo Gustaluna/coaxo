@@ -1,0 +1,288 @@
+﻿id,especie,duracao_s,comecos_s,observacao
+246784568,Pithecopus rohdei,34.6,,"a série curta de quatro notas é da espécie, mas o som mais forte, um ronco longo, parece ser de outra"
+319766592,Itapotihyla langsdorffii,118.1,28;33.2;38.7;42.8;49;65.6;75.6;96,"do iNaturalist, um coro: as séries de 5 a 10 estalos, um a cada 0,15 segundo; as notas longas e roucas são de Scinax fuscovarius"
+XC1000012,Hylarana spinulosa,103.3,0;10.6;36.4;73;100,"rajadas curtas entre 1,5 e 5 kHz"
+XC1002665,Liuixalus ocellatus,11.9,0.2;5.5;8.5,"canto entre 3,8 e 5,6 kHz"
+XC1002966,Pelobates cultripes,6.5,,"é o som de um animal seguro na mão, e não o canto de anúncio: serve para a página da espécie, não para o treino"
+XC1003089,Odontophrynus americanus,41.1,,"soa como Physalaemus centralis, e não como a outra gravação da espécie"
+XC1006244,Frostius pernambucensis,158.0,6;11.5;16.5;29;32;43.5;47;50;70.5;74.5;89.5;104;114.5;119;123;129;135.5;139;150;154.5,"séries de notas em 2,8 kHz"
+XC1006248,Frostius pernambucensis,13.0,2;5;8,"séries de notas em 2,9 kHz"
+XC1006252,Frostius pernambucensis,106.3,0;3;6;9;19;23;31.5;34.5;38.5;44;62.5;73.5;78.5;86;89;100;103,"séries de notas em 2,9 kHz"
+XC1006258,Frostius pernambucensis,28.1,2;5;8.5;16.5;23.5,"séries de notas em 2,9 kHz"
+XC1007809,Rhinoderma darwinii,54.1,,soa como Eupsophus emiliopugini
+XC1008699,Boana semilineata,14.0,,"da Guiana Francesa: canto diferente do da Mata Atlântica, e quem gravou não viu o animal"
+XC1008741,Boana xerophylla,11.8,0.8;4.9;8.2,"canto entre 0,4 e 3,5 kHz"
+XC1008746,Leptodactylus pentadactylus,25.1,,quem gravou marcou como canto de agonia: não ensina o canto de anúncio
+XC1009432,Babina holsti,79.0,1;15.7;31.5;44.8,a nota grave perto de 1 kHz; os assobios em 6 kHz são de outros
+XC1014648,Phyllodytes gyrinaethes,52.2,0.75;4.25;10.25;13.25;18.5;36.75;43;48.75,"grupos de 4 a 6 notas entre 1 e 3,5 kHz"
+XC1014649,Phyllodytes gyrinaethes,121.0,4.25;9.75;16;26.5;42.5;50.5;65.25;75.5;86;103;114,"grupos de 4 a 6 notas entre 1 e 3,5 kHz"
+XC1014654,Gastrotheca pulchra,2.4,0,"dois grupos de batidas rápidas entre 1 e 3 kHz, umas doze por segundo"
+XC1014655,Pristimantis ramagii,75.6,,"as notas claras são diferentes das da outra gravação da espécie, e há outro anuro cantando junto"
+XC1023307,Rana dalmatina,8.4,,mistura o canto de anúncio com o de agonia: fica fora do treino
+XC1025221,Rhinella crucifer,102.9,2.25;9.75;25.75;30.75;33.75;61;75.5;80;86.5;93.25;96.25;99.25,trinado longo em 1 kHz
+XC1025222,Proceratophrys renalis,104.1,2.75;28;52;55.25;59.25;68.75;73.5;84.5;88;91;95.75;99.5,"notas graves e roucas em 0,7 kHz"
+XC1025223,Proceratophrys renalis,45.8,0.25;7.25;11.25;15.75;20.75;30;35.5;41,"notas graves e roucas em 0,7 kHz"
+XC1025226,Leptodactylus mystaceus,203.4,82;92;127.75;150.75;156.25;176.25;179.75;182.75;186.5;191.5;194.75;198.75,"notas que sobem, em 1,2 kHz"
+XC1025228,Phyllodytes edelmoi,22.6,0.5;4;15;18.5,"séries de umas 20 notas entre 1,2 e 3 kHz"
+XC1025229,Gastrotheca pulchra,17.2,1.6;12.3,"as mesmas batidas rápidas entre 1 e 3 kHz, 15 anos depois, na mesma mata"
+XC1025230,Pristimantis ramagii,22.7,,as notas são diferentes das da outra gravação da espécie; falta uma terceira para saber qual é o canto
+XC1032593,Raorchestes nerostagona,20.6,0;5;10;13,só os trechos em que o canto da espécie aparece claro
+XC1042804,Ischnocnema spanios,49.1,12.6;23.8;33.2;43.6,"a série longa de notas em 3,5 kHz"
+XC1042806,Ischnocnema spanios,67.2,2;8;13;16;19;26;29;47,só os trechos em que o canto da espécie aparece claro
+XC1042856,Fritziana ohausi,15.0,1.2;6;11.1,"canto entre 1,8 e 2,9 kHz"
+XC1042859,Brachycephalus pitanga,60.0,28.8;32.1;37.9;41;46.5;50.2;53.3;56.4,"canto entre 4,2 e 6,3 kHz"
+XC1060010,Melanophryniscus xanthostomus,74.2,1.6;5.1;8.2;51.4;55.8;61.8;65.1;68.2,"canto entre 1,8 e 2,7 kHz"
+XC1061016,Hylarana humeralis,106.2,1.2;14.6;26;42.8;52.6;57.5;64.4,a nota curta e grave perto de 1 kHz; o trinado em 4 kHz e as séries são de outros
+XC1063750,Pristimantis crenunguis,40.4,0.3;15.6;24.3,"a série de notas entre 2 e 3,5 kHz"
+XC1065441,Rhinella horribilis,324.0,,quem gravou marcou como canto de agonia: não ensina o canto de anúncio
+XC1070957,Leptodactylus paranaru,25.0,,o canto grave da espécie fica coberto pelo de outras duas
+XC1074594,Polypedates maculatus,13.5,0.9;5.9,"canto entre 0,4 e 4,5 kHz"
+XC1075291,Hylarana humeralis,39.9,0.2;5;10;15.8;20.7;25.5;29.4;35.6,a nota curta entre 1 e 2 kHz
+XC1076609,Allophryne ruthveni,72.6,8.7;13.2;19;35.2;42;53.7;61.3;68.3,"canto entre 3,5 e 5,2 kHz"
+XC1076630,Ameerega munduruku,80.4,1.2;6.1;12.2;15.5;34.1;38.7;52.4;55.8,"canto entre 2,2 e 4,2 kHz"
+XC1076856,Microhyla achatina,78.0,0.3;2.5;5.2;7.5;10.5;12.8;14.8,"as notas curtas, cada uma com cinco ou seis pulsos"
+XC1076940,Odorrana hosii,77.7,0;8.8;14.3;20;23;33;47.9;56.2,"canto entre 2,5 e 7 kHz"
+XC1077193,Odorrana hosii,137.4,31.3;39.5;50;53.2;59.6;112.8,"canto entre 2,5 e 7 kHz"
+XC1077204,Limnonectes microdiscus,59.3,22;34.4;37.8;42.8;45.9;49;52.8;55.9,"canto entre 0,5 e 2 kHz"
+XC1077364,Ameerega flavopicta,29.0,0;3.2;7.7;10.8;14;17.1;20.3;25.2,"canto entre 2,8 e 3,9 kHz"
+XC1077378,Proceratophrys korekore,24.5,,as notas dela aparecem misturadas com as de Leptodactylus rhodomystax
+XC1078477,Leptodactylus troglodytes,24.9,2.25;6;17.75;21.75,"notas em 3 kHz, umas três por segundo; ficaram de fora os trechos com vento"
+XC1078490,Chiasmocleis avilapiresae,96.0,,coro com muitas espécies: não deu para isolar o canto dela
+XC1078632,Allophryne ruthveni,72.0,30.7;45;48.7;52.1;55.3;58.8;64.4;68,"canto entre 3,8 e 5,5 kHz"
+XC1078633,Allophryne ruthveni,7.2,0;3.6,"canto entre 3,8 e 6,5 kHz"
+XC1079165,Rhacophorus edentulus,90.9,0.4;1;29;30.6,"a série em 2,5 kHz com estalos; o zumbido em 5 kHz é de um inseto"
+XC1079642,Oreophryne zimmeri,316.2,20.2;77.3;80.4;146.2;149.6;222.9;226;306.6,canto entre 3 e 4 kHz
+XC1079862,Philautus aurifasciatus,16.2,2.3;11.8,"canto entre 2,2 e 3,4 kHz"
+XC1079866,Philautus aurifasciatus,12.5,0.5;6,"canto entre 2,2 e 3,4 kHz"
+XC1079867,Leptobrachium hasseltii,7.0,0.6;3.8,"canto entre 1,2 e 2,2 kHz"
+XC1079868,Leptobrachium hasseltii,3.9,0.6,"canto entre 1,2 e 2,2 kHz"
+XC1079871,Leptobrachium hasseltii,4.1,0.4,"canto entre 1,2 e 2,2 kHz"
+XC1079874,Rhacophorus reinwardtii,3.0,0,"canto entre 0,9 e 2 kHz"
+XC1079892,Odorrana hosii,17.9,0.2;5.8;10.4;14.8,"canto entre 2,5 e 7 kHz"
+XC1080224,Allobates tapajos,39.6,1.4;11.1;19.8;27.8;35.3,"canto entre 4,2 e 5,6 kHz"
+XC1080260,Limnonectes microdiscus,4.6,0.9,"canto entre 0,5 e 2 kHz"
+XC1080261,Limnonectes microdiscus,16.6,0.5;3.7;8.5;12.9,"canto entre 0,5 e 2 kHz"
+XC1080266,Limnonectes microdiscus,600.0,277.9;299.8;317.8;370;413.4;462;530.8;569.4,"canto entre 0,5 e 2 kHz"
+XC1080630,Oreophryne variabilis,225.4,2.7;3.3;109.7;110.3,"o trinado entre 1,5 e 3,5 kHz; as séries em 7 kHz, que se repetem mais, são de um inseto"
+XC1080904,Ingerophrynus celebensis,241.4,,"há outra espécie junto, e não deu para separar as duas"
+XC1083834,Leptodactylus paraensis,78.7,23.3;35.3;41.8;46.2;50.6;65.4;70.3;74.8,"canto entre 0,35 e 1,1 kHz"
+XC1084414,Boana semiguttata,34.9,0.3;15.1;31.1,"canto entre 1,4 e 3 kHz"
+XC1084416,Cycloramphus bolitoglossus,8.9,,"há mais de um tipo de nota, e não deu para saber qual é da espécie"
+XC1084422,Boana curupi,21.8,0;6;11.2;14.3;17.5,"canto entre 1,4 e 3 kHz"
+XC1084656,Craugastor raniformis,5.4,1.5,"a série de pulsos entre 1,5 e 4 kHz"
+XC1084657,Rhinella horribilis,28.0,,quem gravou marcou como canto de agonia: não ensina o canto de anúncio
+XC1084786,Leptodactylus paraensis,43.4,3.7;11.9;15.1;21.7;25.1;29.8;34.1;40.1,"canto entre 0,35 e 1,1 kHz"
+XC1085104,Brachycephalus ibitinga,82.3,,"as notas ficam em 4 kHz, bem diferentes das de XC1085105, em 6,5 kHz"
+XC1085105,Brachycephalus ibitinga,28.7,0;7.9;17.1;24.8,"canto entre 5,5 e 7,3 kHz"
+XC1085111,Proceratophrys bigibbosa,34.6,0.2;4.1;9;13.2;17.8;22.8;27.5,"canto entre 0,9 e 2,1 kHz"
+XC1089949,Epidalea calamita,3.5,,quem gravou marcou como canto de encontro entre machos: não ensina o canto de anúncio
+XC1098231,Bufotes boulengeri,23.9,1.5;2.5;11;18;19,"o trinado longo entre 1,5 e 3 kHz; os pios agudos são de um pássaro"
+XC1100866,Boana atlantica,61.3,1.5;9.5;15.75;19.5;26;30.5;39.25;44;49.5;55.25,"notas curtas em 2,2 kHz; ao fundo, grilos e outros anuros"
+XC1100883,Leptobrachium bompu,48.8,1.3;13.4;16.8;20.6;25.7;29.4;37.9;43.2,"canto entre 0,4 e 2,5 kHz"
+XC1101320,Pristimantis guianensis,6.0,0.9;2,"uma nota só, entre 3 e 5 kHz"
+XC1101321,Pristimantis zimmermanae,43.3,,"soa como Adenomera andreae, e é diferente da outra gravação da espécie, da mesma região"
+XC1101575,Leptobrachium hendricksoni,24.8,13.3;16;18;19.7,"a nota curta e isolada entre 1,5 e 3 kHz; a série que sobe, no começo, é de outra espécie"
+XC1101576,Leptobrachium hendricksoni,35.9,0.5;3;5.2;8.2;15.2;16.8;20.5;24;26;28.5;30.2;31.8,"a nota curta e isolada entre 1,5 e 3 kHz"
+XC1101733,Leptodactylus troglodytes,28.3,0;4;9.25;13;16;19;22.25;25.25,"notas em 3 kHz, umas três por segundo"
+XC1101735,Adenomera hylaedactyla,60.1,4.25;13;18.25;23.25;31;35.25;38.75;46.25;49.5;53.75,"notas em 2,2 e 4,5 kHz, em ritmo constante"
+XC1103035,Melanophryniscus milanoi,32.9,1;4;6;9;12;15;18;21;24;27;28.8,"as notas separadas em 3,2 kHz e, dos 8,7 s em diante, o trinado que não para"
+XC1103521,Scinax x-signatus,19.6,0;4;9;12;15.25,"notas roucas de 0,15 segundo, de 1 a 5 kHz, em grupos"
+XC1105546,Adenomera hylaedactyla,78.6,24;29.25;33.25;37.25;41.75;52.75;55.75;59.25;62.5;65.75;69.75;75.25,"notas em 2,3 e 4,6 kHz, em ritmo constante"
+XC1134269,Rana arvalis,14.3,,quem gravou marcou como canto de agonia: não ensina o canto de anúncio
+XC1135078,Boana semilineata,27.9,0.5;3.6;6.9;9.95;13;16.2;19.5;24,"canto limpo: notas curtas e graves, em grupos"
+XC1135111,Cycloramphus semipalmatus,19.3,,só estalos fracos: não deu para ter certeza
+XC1135128,Hylodes phyllodes,22.5,,mistura o canto de anúncio com o de soltura: fica fora do treino
+XC1149976,Lankanectes corrugatus,8.7,0;3.1,"canto entre 0,5 e 1,3 kHz"
+XC1153429,Zhangixalus dugritei,9.9,0;4.8,canto entre 1 e 4 kHz
+XC1153443,Zhangixalus chenfui,17.5,0.5;8;12.7,a nota curta entre 2 e 3 kHz
+XC1153757,Bufotes boulengeri,31.7,3;4.5;13;18.5;20,"o trinado longo entre 1,5 e 3 kHz; as notas em 5 kHz, que não param, são de outra espécie"
+XC1156590,Leptodactylus luctator,36.0,,"o nome diz L. luctator, mas as notas sobem depressa e param em 0,4 kHz, como as de L. vastus; as de L. luctator sobem devagar, de 0,2 a 0,35 kHz. Na dúvida, não ensina"
+XC1161328,Bombina orientalis,600.2,,mistura o canto de anúncio com o de soltura: fica fora do treino
+XC1162253,Dendropsophus branneri,18.1,1;5;11;14,"notas muito curtas em 6 kHz; os gritos fortes são de Boana albopunctata, e esses trechos ficaram de fora"
+XC1166740,Hylodes sazimai,20.6,,quem gravou não teve certeza da espécie (“cf. sazimai”)
+XC1167052,Melanophryniscus xanthostomus,87.3,2.9;6;12.1;15.2;72;75.8;78.9;82,"canto entre 2 e 3,2 kHz"
+XC1167054,Melanophryniscus xanthostomus,179.3,3;6;8;10;12;14,"as notas separadas e, dos 9 s em diante, o trinado que não para"
+XC1173607,Ikakogi tayrona,7.1,,"há outra espécie junto, e não deu para saber de quem são as notas"
+XC1173608,Geobatrachus walkeri,96.3,,"há outra espécie junto, e não deu para separar as duas"
+XC1173809,Pelophylax ridibundus,76.0,,quem gravou marcou como canto de agonia: não ensina o canto de anúncio
+XC1178125,Melanophryniscus milanoi,19.5,,quem gravou não teve certeza da espécie
+XC1179293,Eleutherodactylus cystignathoides,64.0,,"no Texas a espécie é Eleutherodactylus campi, separada desta depois; o app já a reconhece"
+XC1179373,Eleutherodactylus cystignathoides,33.7,,"no Texas a espécie é Eleutherodactylus campi, separada desta depois; o app já a reconhece"
+XC1180342,Pristimantis crenunguis,35.6,2;11.3;18.6,a série de notas entre 1 e 3 kHz
+XC1180588,Leptodactylus guianensis,15.5,1.1;4.7;8.9;12.1,"canto entre 0,25 e 1,1 kHz"
+XC1182491,Afrixalus delicatus,51.0,14.6;16.1;18.3;20.3;21.8;24;26.8,o estalo forte e o trinado curto que vem depois; o chiado que não para é de inseto
+XC1182505,Hylarana spinulosa,7.3,0.6;4.2,notas entre 1 e 3 kHz
+XC1182609,Feihyla hansenae,3.2,0,canto entre 3 e 6 kHz
+XC1184297,Alytes cisternasii,2.9,,quem gravou marcou como canto de agonia: não ensina o canto de anúncio
+XC1185499,Hyperolius pictus,120.5,16;31.2;39.2,"o estalo forte, uma nota só"
+XC1186564,Boulenophrys wuliangshanensis,33.8,2.2;5.3;9.9;25.4;28.7,"canto entre 2,6 e 4,4 kHz"
+XC882643,Afrixalus dorsalis,86.2,0;5;9;12;16;19;22;30;33;36;39;44,"zumbidos longos e notas curtas entre 3 e 5 kHz; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882644,Afrixalus dorsalis,21.7,5.6;6.8,"notas curtas em 4 kHz, só entre 7 e 9 s; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882645,Afrixalus fulvovittatus,140.4,7.3;21.3;33;36;42.4;46.4;55;65;67.6;75.2;108.6;117.4;124.2;127;134.6,"o zumbido de 1 segundo entre 3,5 e 5 kHz; os tiques que não param são de outra espécie; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882662,Allobates zaparo,57.7,,"as notas ficam entre 4,5 e 5,5 kHz; na outra gravação da espécie (XC217226), entre 2,5 e 3 kHz. Não dá para saber qual é a certa"
+XC882666,Ameerega petersi,77.3,2;6;9;12;15;18;22;25;28;32;37;42;45;48,"o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882667,Ameerega petersi,127.5,10.3;20;42.8;54.6;66.6;86.8;97.2,"séries curtas em 4 kHz; no fim, o pesquisador fala"
+XC882673,Anomaloglossus surinamensis,207.3,70.6;85.7;92.5;100.6;107.9;111.6;123;138.1,"canto entre 4,6 e 5,6 kHz"
+XC882676,Atelopus franciscus,96.1,2.5;5;25.2;27.6;37.5;43;48;51;54;57,"nota longa que sobe de 2,8 a 4 kHz; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882677,Atelopus ignescens,69.0,0;3;9;12;15;20;25;29,"trinado em 2,3 kHz no começo e depois pios baixinhos em 2 kHz; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882678,Atelopus ignescens,64.5,2;5;8;13;16;20;23;26;29,"pios baixinhos em 2 kHz; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882679,Atelopus spumarius,107.5,0;4;9;12;17;20;24;27;30;33;37;42;46;51;54,"o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882680,Atelopus spumarius,124.2,0;3;8;11;18;21;24;27;69;73;78;81;85;88,"o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882713,Boana lemai,107.6,0;3;6;11;15;18;21;26;29;32;63;66;80,"notas curtas em 2,6 kHz; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882718,Boana ornatissima,302.6,152;156;160;166;172;176;180;184,"notas entre 1,5 e 3 kHz, só entre 150 e 187 s; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882730,Boana sibleszi,92.4,0;3;8;12;15;18;21;24;27;32;36;40;43;47;52;55;58;61,"o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882731,Boana wavrini,200.9,40;46;50;53;60;65;71;74;77;81;84;125;130;133;138;146;151;154;157;161,"séries graves em 0,5 a 1 kHz; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882733,Dendrobates leucomelas,37.6,0,"trinado em 2,9 kHz; depois de 7 s o pesquisador fala"
+XC882738,Dendropsophus gaucheri,37.0,7.9;9.6,"os estalos agudos entre 3 e 7,5 kHz; as notas graves que se repetem são de outra espécie; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882739,Dendropsophus gaucheri,72.4,1.5;3.3;22.3;24.5;27.6;30.2;33.5;36.5;43.6;48.3;50.5;54;58;60,"estalos curtos entre 2 e 6 kHz, em grupos; no fim, o pesquisador fala"
+XC882741,Dendropsophus gaucheri,226.4,15.2;28.3;31.6;36.2;40.5;46.6;54;61.5;73;75.9;81.2;85.2;98;137.4;162;164.6;167;170.2;174.6;177.6,"os estalos agudos entre 3 e 7,5 kHz; o trinado de fundo é de Dendropsophus microcephalus; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882742,Dendropsophus gaucheri,58.5,0;3;8;11;15;18;21;25;28;33;37;40,"os estalos agudos acima de 6 kHz; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882764,Dendropsophus riveroi,22.3,0;2;4.9;7.9;10;12.9,"canto entre 3 e 4,2 kHz; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882765,Dendropsophus rossalleni,57.9,2;5;8;12,"pios em 5 kHz; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882766,Dendropsophus rossalleni,119.4,26;31;35;39;42;45;49;52;55;58;61;64;69,"pios em 5 kHz; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882769,Elachistocleis ovalis,36.5,7.8;9.2;20.2;21.6,"o apito longo em 4 kHz; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882774,Hyloscirtus alytolylax,84.3,0;3.2;27;30.2,"a nota em 3 kHz, quatro vezes; os sons em 6 kHz são de outro bicho; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882775,Hyloxalus pulchellus,110.1,0;3;6;9;12;15;19;24;28;32;37;41;46;49;53;57;60,"o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882776,Hyloxalus toachi,113.7,1;5;8;11;14;17;22;39;42;45;54;57;60;63;66;69,"canto entre 3,2 e 4,3 kHz; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882777,Hyperolius baumanni,122.4,29;33;38;41;45;50;53;56;61;64;67;72;75;78;82;85;90;95;99;102,"o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882788,Hyperolius igbettensis,118.8,0;3;6;9;12;15;18;21;24;27;30;33;37;41;45;50;53;56;60;63,"o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882789,Hyperolius nitidulus,61.7,0;5;9;12;16;19;22;25;30,"o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882792,Leptodactylus bolivianus,87.1,8;13;18;21;26;29;32;36;40;43;48,"o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882801,Leptodactylus lithonaetes,146.3,30;33;38;43;49;54;58;61;65;69;76;82;86;90;94;102;105;108;112;116,"nota que sobe de 1,5 a 3 kHz; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882806,Leptodactylus poecilochilus,95.7,,"gravada no Suriname, onde a espécie não vive: o nome pode ser de outra. No fim, o pesquisador fala em holandês"
+XC882818,Leptopelis viridis,84.1,1;4;9;13;17;22;27;31;34;37;40;43;46;49;52;55;58;61,"o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882819,Lithobates palmipes,166.0,0.5;6.2;11.3;20.4;35.3;42.7,"notas curtas que descem de 2,5 a 1 kHz, a 20 metros ou mais; no fim, o pesquisador fala o nome da espécie, em holandês, e essa parte ficou de fora"
+XC882827,Osteocephalus verruciger,88.1,1.4;8.4;21.3;27.3;32.9,"as notas graves perto de 1 kHz; as séries entre 4 e 7 kHz são de outra espécie; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882831,Physalaemus fischeri,46.4,,só ruído do gravador: não achei o canto da espécie
+XC882833,Pipa pipa,90.5,0;5;9;12;16;20;23;26;29;32;36;39;43;47;51;54;58;61;64;67,"o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882837,Pristimantis chiastonotus,94.2,7;10;17.3;21.7;33;36.4;40.2;44.8;47.2;49.8;55.2;57.8;64.8;68.8,"estalo curto entre 1 e 4 kHz; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882839,Pristimantis inguinalis,118.8,5;10.4;15.5;20.2;26;31.5;35;37.3;42;47.2;50;54.8;57.8,"canto entre 2,8 e 4 kHz; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882840,Pristimantis zeuctotylus,123.5,0;2.8;5.4;7.4;15.6;34.2;37.8;45;48.6;58.6;66.6;71;80.2;85;90;97.6,"rajadas entre 2 e 4 kHz; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882841,Pristimantis zeuctotylus,136.9,23;28.4;34;41;47.2;92;99.2;110.8,"rajadas entre 2 e 4 kHz; no fim, o pesquisador fala"
+XC882842,Pristimantis zeuctotylus,143.2,0;6;12.6,"rajadas entre 2 e 4 kHz; o que vem depois de 100 s é de outra espécie; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882843,Pristimantis zeuctotylus,65.5,18.2;19.4,"uma nota só, aos 20 s; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882844,Pristimantis zimmermanae,126.6,4;14.6;21.5;28.8;33.4,"uma nota muito curta entre 3 e 5 kHz, a cada 7 a 10 segundos; depois de 72 s o pesquisador fala"
+XC882847,Pseudopaludicola pusilla,124.2,0.3;3.5;7;10.5;14;17.5;21;24.5;28;31.5;35;88;92;96;100;104;108,"notas curtas entre 3 e 6 kHz; no meio e no fim, o pesquisador fala"
+XC882848,Pseudopaludicola pusilla,308.9,14;26;30;40;50;76;94;118;136;152;172;182;198;210;218;226;234;246;252;260,só a parte sem gente falando
+XC882851,Rhinella merianae,171.2,1;6;13;16;29;35;39;45;59;63;67;71;85;91;102;105;110;117;120;124,"trinado longo entre 2 e 3 kHz; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882855,Rhinella lescurei,60.0,2;6;10;13;17,"o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882857,Rhinella lescurei,132.3,9;12;15;19;22;26;29;33;36;39;43;48;51;55;61;64;67;71;74;78,"o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882865,Rhinella proboscidea,119.5,2;6;10;13;17;28;32;50;55.2;62;65;68;71;74;77;80;85,"o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882985,Synapturanus mirandaribeiroi,86.5,2.4;5.4;8.2;10.8;13.6;16.8;20.8;24.2;29.6;33;36.8;41;45.8;49.2;55;60.2;65.4;69.4,"nota curta em 1,3 kHz; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882986,Synapturanus mirandaribeiroi,115.1,2.2;4.4;20.4;26;31.2;33.6;37.2;41;43.8;54;58.2;63;66.8;70;74.2;78.8,"canto entre 0,8 e 2 kHz; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC882987,Synapturanus mirandaribeiroi,120.3,4.8;12.8;20;24.4;44;52,"nota curta em 1,3 kHz; o pesquisador fala em holandês no fim, e essa parte ficou de fora"
+XC883002,Trachycephalus typhonius,112.5,7.2;10;37.2;40.6;42.8,"os rosnados fortes entre 1 e 5 kHz; os pulsos que não param são de outra espécie; no fim, o pesquisador fala; no Xeno-canto está como T. vermiculatus, nome que hoje vale só do México ao noroeste da América do Sul"
+XC883003,Trachycephalus typhonius,130.9,12.2;15;28;31;38.6;51;54;57;74;77,"os rosnados fortes entre 0,5 e 4 kHz; no fim, o pesquisador fala; no Xeno-canto está como T. vermiculatus, nome que hoje vale só do México ao noroeste da América do Sul"
+XC883005,Xenopus laevis,153.2,,"a espécie é africana e não vive no Amapá; são estalos soltos, de outro animal"
+XC883006,Xenopus laevis,120.7,,"a espécie é africana e não vive no Amapá; são estalos soltos, de outro animal"
+XC883007,Xenopus laevis,130.0,,"a espécie é africana e não vive no Amapá; são estalos soltos, de outro animal"
+XC890062,Epidalea calamita,5.0,,quem gravou marcou como canto de agonia: não ensina o canto de anúncio
+XC891064,Uperoleia arenicola,29.7,0;3;8;13;18;21;25,só os trechos em que o canto da espécie aparece claro
+XC892826,Cyclorana longipes,34.1,0;4;7;10;15;21;28;31,só os trechos em que o canto da espécie aparece claro
+XC892838,Cyclorana maculosa,30.6,0;4;12;15;18;21;24;27,só os trechos em que o canto da espécie aparece claro
+XC897579,Bufo bufo,35.3,,quem gravou marcou como canto de soltura: não ensina o canto de anúncio
+XC899785,Bombina variegata,455.9,,mistura o canto de anúncio com o de soltura: fica fora do treino
+XC901662,Pithecopus rohdei,19.6,0.3;8.7;11.8;14.9,"canto entre 1,4 e 3 kHz"
+XC905208,Carichyla bicolor,60.0,9;12;17;20;29,só os trechos em que o canto da espécie aparece claro
+XC905942,Ololygon cardosoi,42.6,0.4;4;7.8;16.6;20.4;24.1;30;35.5,"canto entre 2,5 e 5 kHz"
+XC906454,Occidozyga lingnanica,28.4,1;4;7;12;15;18;21;24,só os trechos em que o canto da espécie aparece claro
+XC907089,Haddadus binotatus,67.9,0.7;15.4;30.2;49.3,"um estalo alto e curto, de 1 a 9 kHz; o resto é de aves"
+XC907091,Haddadus binotatus,43.7,0.1;20.3;36.1;39.1,"um estalo alto e curto, de 1 a 9 kHz, a cada vários segundos; as notas repetidas são de Aplastodiscus"
+XC907094,Elachistocleis cesarii,109.9,1.75;46;75.5;104,"o apito longo e trinado entre 2,5 e 4 kHz; os assobios curtos e repetidos são de Leptodactylus fuscus"
+XC908618,Latonia nigriventer,33.2,,as notas fortes são de Hyla savignyi; o canto da espécie é grave e fraco
+XC917372,Chirixalus trilaksonoi,3.8,0,"canto entre 3,2 e 6 kHz"
+XC924125,Proceratophrys goyana,2008.9,,"gravação longa, com muitas aves: não achei o canto da espécie com segurança"
+XC928840,Boana albomarginata,17.5,1.25;4.25;9;12.25,"notas em 1,2 e 2,4 kHz"
+XC928970,Ameerega pulchripecta,71.5,,"soa como Allobates femoralis, diferente das outras duas gravações da espécie, feitas na mesma região"
+XC928981,Dendropsophus decipiens,7.5,0;3.5,"notas muito curtas entre 5 e 6,5 kHz"
+XC928982,Dendropsophus counani,38.2,2;7;10;16;19;23;28;32,só os trechos em que o canto da espécie aparece claro
+XC929082,Pseudopaludicola mystacalis,10.1,1;4,notas rápidas entre 3 e 7 kHz; nos outros trechos canta mais um anuro
+XC929095,Pseudis laevis,25.9,0;5;8.9;13.2;18;21.1,"canto entre 3,5 e 8,5 kHz"
+XC929106,Trachycephalus coriaceus,12.2,0;5;8.1,"canto entre 0,3 e 3 kHz"
+XC929112,Scinax fuscomarginatus,15.3,0;4.25;7.25,"notas ásperas entre 3,3 e 5 kHz"
+XC929117,Dendropsophus branneri,12.0,0;3;6;9,notas muito curtas entre 6 e 7 kHz; as notas longas e fortes são de Scinax fuscomarginatus
+XC931576,Adenomera saci,56.0,,"nome trocado: as notas têm uma faixa só, em 2,1 kHz, como as de Leptodactylus mystacinus; a Adenomera saci gravada por especialistas tem duas, em 1,8 e 3,6 kHz"
+XC934066,Adenomera saci,300.0,,"nome trocado: as notas têm uma faixa só, em 2,2 kHz, umas quatro por segundo, como as de Leptodactylus mystacinus"
+XC934493,Physalaemus spiniger,38.4,,"o som mais forte, em 5 kHz, é de outro animal e aparece em todos os trechos"
+XC939418,Engystomops puyango,480.8,20;38;68;284;290;364;372;376,só os trechos em que o canto da espécie aparece claro
+XC940715,Ischnocnema holti,82.6,2.8;22;42.7;49;53.6;66;69.4;74.3,"séries de notas entre 1,9 e 2,9 kHz; as notas graves e fortes em 15 e 60 s são de outra espécie"
+XC942148,Ischnocnema holti,72.9,2.4;37.4;68.5,"grupos de três notas entre 1,5 e 7 kHz"
+XC943583,Proceratophrys itamari,108.1,6;10;14;27;31;34;39;42;47;51;54;57;60;63;73;78;82;85;89;93,só a parte sem gente falando
+XC950137,Dendropsophus counani,15.9,3;8;11,só os trechos em que o canto da espécie aparece claro
+XC950139,Pristimantis crepitaculus,10.3,0;5,"canto entre 3,3 e 4,7 kHz"
+XC952501,Leptodactylus guianensis,26.9,2.2;6.6;9.8;14.8;17.9;23.7,"canto entre 0,25 e 1,1 kHz"
+XC952503,Hyalinobatrachium mondolfii,106.3,1;6;11;14;17;20;23;28;33;38;42;46;51;54;59;62;68;76;81;84,só a parte sem gente falando
+XC952507,Pristimantis inguinalis,12.4,0.4;4.4;8.1,"canto entre 2,8 e 4 kHz"
+XC954214,Ingerophrynus ledongensis,5.4,1.3,a série de notas curtas e fortes
+XC955442,Boana buriti,33.6,,coro com quatro outras espécies: não deu para ter certeza de quais notas são dela. Quem gravou marcou como canto de corte
+XC956495,Trachycephalus coriaceus,67.7,,não achei o canto da espécie com segurança
+XC956662,Diasporus citrinobapheus,16.3,2;5;10;13,só os trechos em que o canto da espécie aparece claro
+XC958013,Elachistocleis surinamensis,6.8,0,"canto entre 3,8 e 4,8 kHz"
+XC961816,Anaxyrus americanus,21.6,,quem gravou marcou como canto de agonia: não ensina o canto de anúncio
+XC962075,Liuixalus hainanus,16.0,0.8;3.8;7.9;12.2,"canto entre 5 e 6,5 kHz"
+XC965582,Physalaemus atlanticus,254.9,122.6;127.9;134;176.4;180;185.3;190.8;196.3,"canto entre 0,8 e 2,2 kHz"
+XC965714,Boana semilineata,50.0,1;5.7;17.9;26,"as notas curtas e graves, mais fracas; o som mais forte é de Scinax imbegue"
+XC965717,Myersiella microps,99.2,24;33.1;37.2;52.1;56.7;79.2;85.9;89.4,"canto entre 2,6 e 3,5 kHz"
+XC965719,Brachycephalus hermogenesi,285.0,66;74;90;114;126;146;156;170,só os trechos em que o canto da espécie aparece claro
+XC966133,Brachycephalus hermogenesi,57.2,1;7;10;21;25;31;37;52,só os trechos em que o canto da espécie aparece claro
+XC966140,Ololygon littoralis,110.0,1.7;13.4;22.5;25.6;28.7;81.9;92.1;104.4,"canto entre 2 e 4,5 kHz"
+XC966142,Boana semilineata,135.0,55.2;84;87.9,"as notas curtas e graves, mais fracas; o som mais forte é de Boana faber"
+XC966155,Ischnocnema bolbodactyla,13.9,0,estalos curtos entre 3 e 8 kHz
+XC966158,Ischnocnema bolbodactyla,209.3,2.9;24.6;39.3;59.8;86.3;107.3;126.5;156.9,estalos curtos entre 3 e 8 kHz
+XC970870,Bokermannohyla circumdata,110.1,1;7.8;13.1;41.3;64.2;97.1,"canto entre 0,8 e 3 kHz"
+XC970876,Itapotihyla langsdorffii,60.1,2.6;24.4;53.5,"séries de cinco estalos entre 0,6 e 4 kHz; ao fundo, Rhinella ornata e Boana albomarginata o tempo todo"
+XC970951,Scinax eurydice,199.8,1;4;15;22;32;35;50;68;73;80;84;87,"notas roucas e largas, de 0,8 a 4 kHz"
+XC971184,Scinax eurydice,144.8,3;6;10;13;16;19;22;28;31;35;38;42,"notas roucas e largas, de 0,8 a 4 kHz; ficaram de fora os trechos com Dendropsophus elegans por cima"
+XC971186,Ololygon argyreornata,33.0,,o canto de Dendropsophus elegans cobre quase todos os trechos
+XC971187,Itapotihyla langsdorffii,43.0,1.2;4.5;9;22.4,"séries de estalos entre 0,6 e 4 kHz; as notas em 1,2 e 2,5 kHz são de Boana albomarginata"
+XC971190,Arcovomer passarellii,151.0,1;4;22;49;65;78;101;146,só os trechos em que o canto da espécie aparece claro
+XC971199,Pithecopus rohdei,55.0,2.3;30.2;49.8,"canto entre 1,2 e 3 kHz"
+XC971495,Physalaemus atlanticus,388.7,101.7;105.1;117.7;176.9;180.1;183.6;187.6;271.4,"canto entre 0,8 e 2,2 kHz"
+XC971526,Ischnocnema bolbodactyla,175.0,0;40.9;64.8;89.8;134.9,estalos curtos entre 3 e 8 kHz; os outros sons são de aves
+XC971532,Ololygon littoralis,16.1,0.9;6;11.2,"canto entre 2 e 4,5 kHz"
+XC971977,Ololygon argyreornata,10.0,0;3.2,"batidas entre 4 e 7,5 kHz, umas quinze por segundo"
+XC971978,Pithecopus rohdei,79.6,1.7;16.7;24.5;65.8,"notas curtas entre 1,5 e 2,5 kHz"
+XC971979,Pithecopus rohdei,52.5,47.1,"uma nota curta em 1,8 kHz; o som mais forte da gravação, em 4,5 kHz, é de Arcovomer passarellii"
+XC971981,Pithecopus rohdei,3.1,0,canto entre 1 e 3 kHz
+XC971983,Pithecopus rohdei,82.0,0.5;21;45.6;57.8;75,estalos em grupos de dois ou três; o pio grave que não para é de outra espécie
+XC971985,Ololygon argyreornata,60.0,0;3;6,"batidas entre 5 e 9 kHz, umas quinze por segundo"
+XC971987,Cycloramphus boraceiensis,166.0,0;50.2;160.4,"notas curtas entre 0,8 e 3 kHz, cobertas pelo barulho do riacho"
+XC971991,Gastrotheca albolineata,10.0,3.3,"canto entre 0,7 e 2,2 kHz"
+XC972402,Leptodactylus flavopictus,28.5,2.6;6.4;10.1;13.2;18;21.7;25.3,"canto entre 0,3 e 0,9 kHz"
+XC972416,Vitreorana parvula,126.9,13;16.75;21.25;25.5;34.5;39.75;43.25;58.5;63.25;68.75;74;90.25,"notas de 0,02 segundo em 5,1 kHz; o título diz Vitreorana uranoscopa, nome que deixou de valer em 2024"
+XC972659,Aplastodiscus eugenioi,135.1,49.3;56.6;65.1;75;79.7;100.5;108.2;113.6,"canto entre 2,2 e 3,6 kHz"
+XC972662,Dendropsophus giesleri,50.0,1.2;2.2;42.8;43.6,"notas fortes em 3,5 kHz; as notas graves do fundo são de outra espécie"
+XC972675,Dendropsophus giesleri,39.5,0;30.3,"só quatro notas, de 0,15 a 0,2 segundo, em 3,5 e 7 kHz"
+XC973373,Haddadus binotatus,278.9,1.9;23.8;58;77.6;98.8,"um estalo alto e curto, de 1 a 9 kHz; as notas repetidas são de outras espécies"
+XC973376,Fritziana mitus,20.6,,mistura o canto de anúncio com o de alarme: fica fora do treino
+XC973379,Fritziana goeldii,27.0,,mistura o canto de anúncio com o de alarme: fica fora do treino
+XC973450,Fritziana fissilis,50.5,0;5.2;9.2;12.6;20.5;27.2;37.5;41.3,"canto entre 2 e 3,1 kHz"
+XC973462,Phasmahyla guttata,105.0,8;11;23;32;51;71;94;97,só os trechos em que o canto da espécie aparece claro
+XC973465,Cycloramphus boraceiensis,290.0,2.6;17.4;32.2;37.6;44.6;51.2;74.1;87.9,"notas curtas entre 0,8 e 3 kHz"
+XC974058,Ischnocnema bolbodactyla,160.1,0.2;14.3;33.3;57,estalos curtos entre 3 e 8 kHz; os outros sons são de aves
+XC974068,Scinax eurydice,124.5,1;4;13;16;22;27;30;38;42;46;52;56,"notas roucas e largas, de 0,8 a 4 kHz; ficaram de fora os trechos com Dendropsophus elegans por cima"
+XC974084,Ololygon argyreornata,33.3,2.1;5.2;9.8;14.8;19.8;23.1,"batidas entre 5 e 9 kHz, umas quinze por segundo"
+XC974115,Itapotihyla langsdorffii,212.4,1;10;60;69;74;97;102;106,coro com centenas de indivíduos: só os trechos em que os estalos da espécie aparecem claros
+XC974120,Boana semilineata,83.2,,o canto da espécie está baixo demais para ter certeza; o som mais forte é de Boana albomarginata
+XC974131,Fritziana goeldii,25.0,,mistura o canto de anúncio com o de alarme: fica fora do treino
+XC974136,Vitreorana parvula,120.1,31.25;35.5;44;49;54.5;57.5;78.75;87.75;97.75;107.75;111.75;115.5,"notas de 0,02 segundo em 5 kHz; o título diz Vitreorana uranoscopa, nome que deixou de valer em 2024"
+XC976235,Bufo spinosus,22.1,,quem gravou marcou como canto de agonia: não ensina o canto de anúncio
+XC978315,Occidozyga lingnanica,44.2,2,só os trechos em que o canto da espécie aparece claro
+XC978721,Bufo gargarizans,25.1,,"é o canto de soltura, e não o de anúncio: serve para a página da espécie, não para o treino"
+XC979364,Pelobates cultripes,63.9,,as notas fortes são de Hyla meridionalis; o canto grave da espécie quase não aparece
+XC980811,Xenophrys serchhipii,51.7,16.8;20.1;26.1;29.5;32.5;36.1;42.2;47,"canto entre 2,3 e 3,9 kHz"
+XC980950,Hoplobatrachus tigerinus,16.0,,quem gravou marcou como canto de agonia: não ensina o canto de anúncio
+XC984528,Adenomera nana,15.7,,quem gravou marcou como canto de encontro entre machos: não ensina o canto de anúncio
+XC984529,Leptodactylus paranaru,10.4,,o canto grave da espécie fica coberto pelo de outras duas
+XC985169,Bokermannohyla circumdata,11.8,,soa mais como Scinax hayii do que como as outras gravações da espécie
+XC986094,Boana tetete,15.0,2.1;6.5;11.5,"canto entre 1,6 e 2,6 kHz"
+XC986095,Osteocephalus castaneicola,14.5,0;3;7;10,só os trechos em que o canto da espécie aparece claro
+XC986097,Afrixalus fulvovittatus,6.8,0.6;3.8,"canto entre 3,8 e 5,2 kHz"
+XC986098,Hyperolius pardalis,19.9,2;5;9;14,só os trechos em que o canto da espécie aparece claro
+XC986109,Hyalinobatrachium carlesvilai,31.1,0.7;27.6,"canto entre 3,8 e 5,2 kHz"
+XC987876,Rana macrocnemis,62.1,3;11;14;36;39;43;51;57,só os trechos em que o canto da espécie aparece claro
+XC989351,Zhangixalus dennysi,183.3,9.3;12.3;14.3;17;25.7;32;38,"as séries de estalos; os sons longos, cheios de harmônicos, são de outro animal"
+XC995522,Zhangixalus dennysi,265.9,6;12;24.7;28.5;39;44;48;56,"as séries de estalos; os sons longos, cheios de harmônicos, são de outro animal"
+XC996505,Pelophylax ridibundus,4.0,,quem gravou marcou como canto de agonia: não ensina o canto de anúncio
+XC998477,Rhacophorus bipunctatus,39.0,5;12;16;20;24;27;31;36,só os trechos em que o canto da espécie aparece claro
+XC999354,Kurixalus naso,58.3,0;9;16;24;27;35;41;55,só os trechos em que o canto da espécie aparece claro

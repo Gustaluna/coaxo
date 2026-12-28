@@ -1,0 +1,90 @@
+De onde vem cada arquivo desta pasta
+
+ouvido.onnx, cabeca.bin, lugar.onnx, especies.json
+  Feitos a partir do BirdNET+ V3.0 e do BirdNET+ Geomodel V4.1, da equipe BirdNET
+  (K. Lisa Yang Center for Conservation Bioacoustics, Cornell Lab of Ornithology, e TU Chemnitz).
+  Licença Apache 2.0: ver LICENCA-BirdNET.txt.
+  O que foi mudado aqui: o modelo de som foi cortado na camada de resumo (embeddings) e guardado
+  em 8 e 16 bits; das 16.852 classes do modelo completo ficaram as 1.917 espécies de anuros do
+  mundo e as classes de voz, música, chuva, vento, motor e água corrente; o modelo de lugar foi
+  cortado para as mesmas espécies. O programa que faz isso é treino/preparar_modelo.py.
+  Como citar: Lasseck, M., Eibl, M., Klinck, H., & Kahl, S. (2026). BirdNET+ V3.0 model files
+  (Version 3.0.1). Zenodo. https://doi.org/10.5281/zenodo.24362980
+  O Coaxo é um projeto independente, sem ligação com a equipe BirdNET.
+
+  Em especies.json, a régua de cada espécie ("ajuste") e a pergunta "tem anuro?" ("anuro") foram medidas aqui, com
+  7.048 gravações: treino/calibrar.py.
+
+olho.onnx e olho.json
+  A identificação por foto. A rede de partida é a TinyViT-11M, da Microsoft, já treinada com o ImageNet-22k (licença MIT,
+  copiada no fim deste arquivo): github.com/microsoft/Cream/tree/main/TinyViT. Foi ajustada aqui com fotos abertas do
+  iNaturalist de 2.335 espécies de anuros e de mais 18 grupos do que não é anuro adulto; as de objetos vêm do Caltech-101 e
+  do COCO. São só pesos: não há foto nenhuma dentro. A lista das fotos, com autor e licença, está em fotos_do_treino.csv,
+  dentro de coaxo-base.zip. Muitas são de uso não comercial (CC BY-NC). O caminho todo está em treino/olho/LEIA.txt.
+
+contraste.bin e contraste.json
+  Resumos em números (não dá para ouvir) de 1.100 sons sem anuro e de um canto de cada uma de 900 espécies de anuro.
+  Servem de contraexemplo quando você ensina um canto pelo celular. Vêm do iNaturalist, do AnuraSet e do ESC-50.
+
+extra.json
+  As 304 espécies ensinadas aqui, com gravações abertas do iNaturalist, do Xeno-canto (baixadas à mão), do AnuraSet
+  (Cañas e colegas, CC BY 4.0) e de artigos científicos (Zenodo), e o que você ensinar depois com treino/ensinar.py.
+  São só pesos: não há som nenhum dentro. "uma" marca as que tiveram uma gravação só, ou duas que não se reconhecem. "portao" diz de quais espécies a pergunta "tem anuro?" exige menos ou mais.
+  "teto" segura em "talvez" o que o modelo aberto sabe de uma espécie que ele aprendeu com gravação de nome trocado. "lugares" diz onde foram
+  feitas as gravações conferidas à mão: perto dali, a espécie é esperada.
+
+CREDITOS-cantos.txt
+  Quem fez cada gravação usada na régua, no treino e nos contraexemplos, com a licença e o endereço. No app: Ajustes,
+  "De onde vem tudo isto". A maioria é de uso não comercial (CC BY-NC), e algumas pedem que o que for feito com elas
+  seja livre do mesmo jeito (CC BY-NC-SA): por isso o Coaxo é, e precisa continuar, livre e de graça.
+
+exemplo.mp3
+  Trecho de "rock_savanna_night", gravado na Guiana Francesa em 5/12/2014, do projeto scikit-maad.
+  Licença BSD de 3 cláusulas, copiada abaixo.
+
+----------------------------------------------------------------------
+Copyright (C) 2018-2024 scikit-maad Developers.
+
+Redistribution and use in source and binary forms, with or without modification, 
+are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, 
+this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, 
+this list of conditions and the following disclaimer in the documentation 
+and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors 
+may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" 
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, 
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, 
+OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, 
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+----------------------------------------------------------------------
+TinyViT, licença MIT
+
+Copyright (c) Microsoft Corporation.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

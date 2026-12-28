@@ -1,0 +1,31 @@
+De onde vêm as informações, os mapas e as fotos
+
+Quem monta estes arquivos é dados/montar_fichas.py. Cada página de espécie, no app, mostra as fontes que usou.
+
+Nomes, famílias, países e situação na Lista Vermelha
+  AmphibiaWeb, Universidade da Califórnia em Berkeley, cópia de setembro de 2024 (CC BY-NC).
+Estados do Brasil
+  Catálogo Taxonômico da Fauna do Brasil, versão 1.17. Só 190 anuros têm a lista de estados nesta cópia.
+Tamanho, hábitos, comida e reprodução
+  AmphiBIO (Oliveira e outros, 2017); medidas da Colômbia (Mendoza-Henao e outros, 2019) e da Europa
+  (Trochet e outros, 2014); Wikipédia (CC BY-SA 4.0) e artigos citados em dados/notas.json.
+Levantamentos de campo
+  ATLANTIC AMPHIBIANS (Vancine e outros, 2018): 1.163 lugares da Mata Atlântica.
+Área provável
+  BirdNET Geomodel V4.1, treinado com registros do GBIF.
+Mapas e cidades
+  Natural Earth (domínio público) e GeoNames (CC BY 4.0).
+Cantos da pasta app/cantos
+  iNaturalist, Xeno-canto (baixados à mão por quem fez o app) e artigos científicos. Foram cortados e limpos aqui
+  (treino/fazer_cantos.py). Autor, licença e página de cada um estão em cantos.json e aparecem no app, junto do canto.
+Tipos de canto
+  A explicação de cada tipo segue Toledo e outros (2015) e Köhler e outros (2017). Os outros artigos estão em tipos.json.
+Porcentagens
+  regua.json: medidas aqui, em gravações e fotos que o treino nunca viu (treino/medir_confianca.py e treino/olho/medir.py).
+Fotos da pasta app/fotos
+  iNaturalist, cada uma com autor e licença em fotos.json e miniaturas.json e na página da espécie. A menor, do álbum, vem em pacotes (.pac). O endereço de cada foto é
+  https://www.inaturalist.org/photos/ seguido do número dela.
+
+O Coaxo é livre, de graça e sem anúncios. Por isso pode usar também o que só é liberado para uso não
+comercial, como a AmphibiaWeb e a maioria das fotos. Quem quiser copiar o app para vender ou pôr anúncios
+precisa trocar essas fontes ou pedir autorização.
