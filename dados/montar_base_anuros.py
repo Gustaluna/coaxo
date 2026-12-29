@@ -536,7 +536,7 @@ def gravar_resumo(destino, especies, linhas, trechos):
     for l in linhas:
         if l["situacao"] == "ok":
             grav[l["especie"]] += 1
-            minutos[l["especie"]] += float(l["duracao_s"]) / 60
+            minutos[l["especie"]] += float(l["duracao_s"] or 0) / 60
     for t in trechos:
         cortes[t["especie"]] += 1
         teste[t["especie"]] += t["conjunto"] == "teste"
