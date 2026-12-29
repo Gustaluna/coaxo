@@ -28,7 +28,7 @@ const LIMITE = 15 * 60;   // uma gravação para sozinha em 15 minutos
 const calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // preferências guardadas no aparelho
-const VERSAO = '10, de 29 de dezembro de 2026';      // aparece no fim dos Ajustes; mude junto com o CACHE de sw.js
+const VERSAO = '10.1, de 29 de dezembro de 2026';      // aparece no fim dos Ajustes; mude junto com o CACHE de sw.js
 const lembrar = (nome, padrao) => { try { return JSON.parse(localStorage.getItem('coaxo-' + nome)) ?? padrao; } catch { return padrao; } };
 const anotar = (nome, valor) => { try { localStorage.setItem('coaxo-' + nome, JSON.stringify(valor)); } catch {} };
 const prefs = { lugar: lembrar('lugar', null), sensibilidade: lembrar('sensibilidade', 'normal'), vermelha: lembrar('vermelha', false), teste: lembrar('teste', true), pais: lembrar('pais', null) };

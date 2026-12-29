@@ -5,30 +5,30 @@ Um app livre, de graça e sem anúncios, que diz que sapo, rã ou perereca está
 **Para usar agora:** abra https://gustaluna.github.io/coaxo/ no navegador do celular e, no menu, toque em "Adicionar à tela inicial".
 
 - **Pelo canto:** 2.027 espécies do mundo todo, 525 delas do Brasil. Destas, 655 foram aprendidas com 10 ou mais amostras; as outras aparecem como "em teste". Com 156 delas, aprendidas com uma gravação só, o app nunca passa de "talvez".
-- **Pela foto:** 2.335 espécies, 589 do Brasil.
-- **Pelo canto ou pela foto:** 2.918 espécies, 696 do Brasil.
+- **Pela foto:** 2.521 espécies, 589 do Brasil.
+- **Pelo canto ou pela foto:** 3.061 espécies, 696 do Brasil.
 - **Cada resposta vem com uma porcentagem** e uma frase: muito provável, provável, talvez ou pouco provável. Uma bolinha laranja avisa que a espécie é incomum no lugar; uma vermelha, que é rara ali.
 - **Cada informação vem com a fonte:** artigos e livros, com o link ao lado.
 
-## O que mudou nesta versão (10)
+## O que mudou na versão 10
 
 - **A rolagem.** As páginas não travam nem pulam mais quando você desce: álbum, "Por perto", página da espécie e créditos.
 - **Página nova: "Sapo, rã ou perereca?"**, na primeira tela. Três modelos em 3D que giram com o dedo, desenhos do disco que gruda, da glândula de veneno e do ninho de espuma, a história dos anuros desde 270 milhões de anos atrás e as famílias de cada grupo. No fim de cada parte, os artigos e livros de onde veio: são 31.
 - **O tamanho dos bichos,** na página de cada espécie, agora aparece em 3D, ao lado de uma régua ou de uma moeda.
 - **Fontes.** O que o app diz de cada espécie agora vem só de artigos, livros e bases científicas, com o link. O que vinha da Wikipédia saiu ou foi trocado. Entraram os tamanhos de machos e fêmeas de quase 500 espécies.
 - **Canto.** O app aprendeu 16 espécies com 190 gravações novas, todas de especialistas: 31 publicadas com artigos científicos, quase todas de Madagascar, e 159 de gravadores deixados no Parque Nacional da Serra do Cipó (Almeida e outros, 2026, Zenodo 23016923). Agora são 2.027 espécies (eram 2.013).
-- **Foto.** O modelo ainda é o da versão 9, com 2.335 espécies. Um treino com mais fotos está em andamento.
+- **Foto.** O app agora reconhece 2.521 espécies (eram 2.335). O treino foi refeito com 135 mil fotos, 38 mil a mais do que antes. Nas mesmas fotos de prova, a primeira resposta certa foi de 73% para 75% no Brasil e de 69% para 72% no mundo. Do Brasil são as mesmas 589 espécies, agora com mais fotos de cada: das outras ainda não há fotos abertas que bastem.
 - **Leveza.** O app se ajusta quando o celular é mais lento, e uma versão nova só baixa o que mudou.
 
 ## O quanto dá para confiar
 
 - **Canto, no campo do Brasil:** em gravações de dias que ele nunca tinha ouvido, reconheceu 84% das espécies marcadas por especialistas. Longe dos lugares em que treinou, acerta menos: na Colômbia, 39%.
-- **Foto:** em fotos de pessoas que o treino nunca viu, a primeira resposta estava certa em 72% das vezes, contando com o lugar, e a espécie certa estava entre as três primeiras em 87%. No Brasil, 73% e 88%. Muitos anuros parecidos só se separam pelo canto: gravar e fotografar juntos é o mais seguro.
+- **Foto:** em fotos de pessoas que o treino nunca viu, a primeira resposta estava certa em 72% das vezes, contando com o lugar, e a espécie certa estava entre as três primeiras em 86%. No Brasil, 75% e 88%. Muitos anuros parecidos só se separam pelo canto: gravar e fotografar juntos é o mais seguro.
 - **Porcentagem:** quando o app disse "muito provável" numa gravação de prova, acertou 96% das vezes; "provável", 85%; "talvez", 70%.
 
 ## Já tinha a versão anterior?
 
-- **No celular:** abra o app com internet, espere um minuto, feche e abra de novo. No fim dos Ajustes tem de aparecer "Versão 10". Seu álbum e seus registros continuam lá.
+- **No celular:** abra o app com internet, espere um minuto, feche e abra de novo. No fim dos Ajustes tem de aparecer "Versão 10.1". Seu álbum e seus registros continuam lá.
 - **No computador:** cole no Ubuntu `cd ~/coaxo && git pull`. Suas gravações e a base de cantos não são apagadas.
 
 ## Primeira vez (uns 10 minutos)

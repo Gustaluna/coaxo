@@ -11,6 +11,7 @@ import { olhos } from './olhos.js';
 
 const limpo = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const num = n => Number(n).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+const MM = '\u00a0mm';      // o número e a unidade não se separam no fim da linha
 const faixa = ([a, b], un = '') => (a === b ? num(a) : `${num(a)} a ${num(b)}`) + un;
 const juntar = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' e ' + l.at(-1);
 const SITUACAO = { LC: 'Pouco preocupante', NT: 'Quase ameaçada', VU: 'Vulnerável', EN: 'Em perigo', CR: 'Criticamente em perigo', DD: 'Dados insuficientes', EW: 'Extinta na natureza', EX: 'Extinta' };
@@ -28,9 +29,9 @@ export function tamanhos(d) {
   const { macho, femea, tam } = d, meio = f => (f[0] + f[1]) / 2, usadas = [];
   if (macho || femea) usadas.push(d.fonte_sexo); if (tam) usadas.push(d.fonte_tam || 'amphibio');
   if (!macho && !femea && !tam) return { html: '<p>Não achei uma medida confiável desta espécie.</p>', usadas };
-  const itens = [macho && { mm: meio(macho), papo: true, nome: 'Macho', texto: faixa(macho, ' mm') }, femea && { mm: meio(femea), nome: 'Fêmea', texto: faixa(femea, ' mm') }].filter(Boolean);
-  if (!itens.length) itens.push({ mm: tam, nome: 'Maior medida', texto: num(tam) + ' mm' });
-  const frase = macho || femea ? (tam && tam > Math.max(macho?.[1] || 0, femea?.[1] || 0) * 1.08 ? `<p>A maior medida que encontrei para a espécie é ${num(tam)} mm.</p>` : '') : '';
+  const itens = [macho && { mm: meio(macho), papo: true, nome: 'Macho', texto: faixa(macho, MM) }, femea && { mm: meio(femea), nome: 'Fêmea', texto: faixa(femea, MM) }].filter(Boolean);
+  if (!itens.length) itens.push({ mm: tam, nome: 'Maior medida', texto: num(tam) + MM });
+  const frase = macho || femea ? (tam && tam > Math.max(macho?.[1] || 0, femea?.[1] || 0) * 1.08 ? `<p>A maior medida que encontrei para a espécie é ${num(tam)}${MM}.</p>` : '') : '';
   return { html: escala(itens, d.grupo) + frase, usadas };
 }
 
@@ -39,7 +40,7 @@ export function sexos(d) {
   if (macho && femea) {
     const r = meio(femea) / meio(macho); usadas.push(d.fonte_sexo);
     const media = ['vagi', 'stevaux'].includes(d.fonte_sexo) ? ' em média' : '';
-    p.push(r > 1.05 ? `A fêmea é maior, com ${faixa(femea, ' mm')}${media}. O macho tem ${faixa(macho, ' mm')}.` : r < .95 ? `O macho é maior, com ${faixa(macho, ' mm')}${media}. A fêmea tem ${faixa(femea, ' mm')}. Isso é raro entre os anuros.` : 'Macho e fêmea têm quase o mesmo tamanho.');
+    p.push(r > 1.05 ? `A fêmea é maior, com ${faixa(femea, MM)}${media}. O macho tem ${faixa(macho, MM)}.` : r < .95 ? `O macho é maior, com ${faixa(macho, MM)}${media}. A fêmea tem ${faixa(femea, MM)}. Isso é raro entre os anuros.` : 'Macho e fêmea têm quase o mesmo tamanho.');
     if (d.n_sexo) p.push(`Média de ${d.n_sexo[0]} ${d.n_sexo[0] === 1 ? 'macho' : 'machos'} e ${d.n_sexo[1]} ${d.n_sexo[1] === 1 ? 'fêmea' : 'fêmeas'}.`);
   }
   if (sexo && (sexo.de !== '*' || !(macho && femea))) { p.push(limpo(sexo.valor[0])); usadas.push(...sexo.valor[1]); }

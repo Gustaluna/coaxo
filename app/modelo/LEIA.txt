@@ -18,7 +18,7 @@ ouvido.onnx, cabeca.bin, lugar.onnx, especies.json
 olho.onnx e olho.json
   A identificação por foto. A rede de partida é a TinyViT-11M, da Microsoft, já treinada com o ImageNet-22k (licença MIT,
   copiada no fim deste arquivo): github.com/microsoft/Cream/tree/main/TinyViT. Foi ajustada aqui com fotos abertas do
-  iNaturalist de 2.335 espécies de anuros e de mais 18 grupos do que não é anuro adulto; as de objetos vêm do Caltech-101 e
+  iNaturalist de 2.521 espécies de anuros e de mais 18 grupos do que não é anuro adulto; as de objetos vêm do Caltech-101 e
   do COCO. São só pesos: não há foto nenhuma dentro. A lista das fotos, com autor e licença, está em fotos_do_treino.csv,
   dentro de coaxo-base.zip. Muitas são de uso não comercial (CC BY-NC). O caminho todo está em treino/olho/LEIA.txt.
 

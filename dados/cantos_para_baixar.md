@@ -66,13 +66,55 @@ FNJV 0038890, 0044413, 0060396, 0060389, 0060392, 0059030, 0059393, 0004592, 000
 > [seu nome]
 > [seu contato]
 
-## 3. Unesp de Rio Claro: mais de 300 horas de anuros da Mata Atlântica
+## 3. Unesp de Rio Claro: mais de 300 horas de cantos
 
-O laboratório de herpetologia do professor Célio Haddad reuniu mais de 300 horas de gravação, que viraram um guia sonoro da Mata Atlântica com quase 500 sons, inclusive de briga e de corte ([Agência FAPESP](https://agencia.fapesp.br/sons-da-mata-atlantica/4333)). Escreva para o laboratório com o mesmo texto da Sapoteca, trocando "Sapoteca" por "acervo do Laboratório de Herpetologia" e "da Amazônia" por "da Mata Atlântica". É o acervo com mais chance de ter as espécies do litoral do Nordeste que faltam.
+O laboratório do professor Célio Haddad reuniu mais de 300 horas de gravação, e delas saiu um guia sonoro da Mata Atlântica ([Agência FAPESP, 2005](https://agencia.fapesp.br/sons-da-mata-atlantica/4333)). É um bom lugar para procurar as espécies da mata que ainda faltam. O Lattes e as páginas dele estão em https://bv.fapesp.br/pt/pesquisador/297/. Troque o que está entre colchetes:
+
+> **Assunto:** Pedido de autorização: cantos do acervo de Rio Claro em um aplicativo gratuito de anuros
+>
+> Olá, professor Célio!
+>
+> Meu nome é [seu nome], da [sua instituição]. Li na Agência FAPESP sobre as mais de 300 horas de cantos de anuros reunidas no laboratório de Rio Claro e sobre o Guia Sonoro dos Anfíbios Anuros da Mata Atlântica.
+>
+> Estou montando o Coaxo, um aplicativo livre, gratuito e sem anúncios que identifica anuros pelo canto e por foto, no próprio celular e sem internet: https://gustaluna.github.io/coaxo/
+>
+> Ele já reconhece cerca de 2.000 espécies pelo canto, mas ainda não conhece muitas da Mata Atlântica, principalmente do Nordeste, porque faltam gravações confiáveis. Por isso, pergunto:
+>
+> 1. O laboratório autorizaria o uso de gravações do acervo para treinar e testar o reconhecimento? Elas não seriam redistribuídas.
+> 2. Autorizaria trechos curtos, de até 6 segundos, como exemplo na página de cada espécie, com o nome de quem gravou e o crédito ao laboratório?
+>
+> Se a resposta for sim só para uma das duas, já ajuda muito. Para dar o menor trabalho possível, a lista das espécies que mais faltam está no fim desta mensagem: uma ou duas gravações de cada já ensinam o aplicativo.
+>
+> O aplicativo não tem uso comercial, e o código é aberto.
+>
+> Obrigado pela atenção,
+>
+> [seu nome]
+> [seu contato]
+>
+> Espécies que mais faltam: Thoropa miliaris, Dendropsophus elianeae, Boana caingua, Dendrophryniscus brevipollicatus, Dendropsophus seniculus, Chiasmocleis leucosticta, Chiasmocleis albopunctata, Chiasmocleis alagoana, Chiasmocleis carvalhoi, Chiasmocleis schubarti, Scinax cuspidatus, Scinax pachycrus, Leptodactylus spixi, Crossodactylus caramaschii, Aparasphenodon brunoi, Zachaenus parvulus, Ololygon trapicheiroi, Ololygon flavoguttata, Ololygon humilis, Ololygon longilinea, Ololygon melanodactyla, Dendropsophus jimi, Dendropsophus meridianus, Dendropsophus pseudomeridianus, Rhinella hoogmoedi, Rhinella rubescens, Rhinella pygmaea, Pristimantis vinhai, Phyllodytes melanomystax, Proceratophrys schirchi, Proceratophrys appendiculata, Proceratophrys melanopogon, Stereocyclops incrassatus, Sphaenorhynchus prasinus, Hylomantis granulosa, Hylomantis aspera, Ischnocnema octavioi, Ischnocnema verrucosa, Ischnocnema izecksohni, Brachycephalus ephippium, Brachycephalus didactylus, Cycloramphus acangatan, Bokermannohyla luctuosa, Bokermannohyla caramaschii, Phasmahyla cochranae, Ceratophrys aurita, Pipa carvalhoi.
 
 ## 4. Fonoteca Zoológica de Madri (FonoZoo)
 
-O Museu Nacional de Ciências Naturais, da Espanha, guarda mais de 52 mil gravações de animais, com muitos anuros da América do Sul e de Madagascar. O catálogo está em http://www.fonozoo.com, e os sons se pedem à fonoteca (em espanhol ou inglês). O texto da Sapoteca também serve.
+O Museu Nacional de Ciências Naturais, da Espanha, guarda mais de 58 mil gravações de animais ([CSIC](https://www.csic.es/en/node/196320)). Eles só mandam cópia para quem é ligado a uma universidade ou centro de pesquisa ([regras](https://www.csic.es/en/node/196327)): escreva do seu e-mail da universidade. O catálogo e o contato estão em http://www.fonozoo.com. O e-mail, já em espanhol:
+
+> **Assunto:** Solicitud de grabaciones de anuros para una aplicación libre y gratuita
+>
+> Estimados colegas de la Fonoteca Zoológica:
+>
+> Me llamo [seu nome] y trabajo en [sua instituição], en Brasil. Estoy desarrollando Coaxo, una aplicación libre, gratuita y sin anuncios que identifica anuros por el canto y por fotografía, en el propio teléfono y sin internet: https://gustaluna.github.io/coaxo/
+>
+> Ya reconoce unas 2.000 especies por el canto, pero le faltan muchas de Sudamérica, de África y de Madagascar, porque no hay suficientes grabaciones fiables. Quisiera solicitar copia de grabaciones de anuros de la colección, con fines científicos y educativos:
+>
+> 1. ¿Autorizarían su uso para entrenar y probar el reconocimiento? Las grabaciones no se redistribuirían.
+> 2. ¿Autorizarían, además, fragmentos cortos, de hasta 6 segundos, como ejemplo en la página de cada especie, con el nombre del autor y el crédito a la Fonoteca Zoológica (MNCN-CSIC)?
+>
+> Puedo enviarles la lista de las especies que faltan. La aplicación no tiene uso comercial y su código es abierto.
+>
+> Muchas gracias por su atención,
+>
+> [seu nome]
+> [seu contato]
 
 ## 5. Instituto Humboldt, da Colômbia: tentar de novo
 

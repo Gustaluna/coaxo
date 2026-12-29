@@ -44,7 +44,7 @@ const MITOS = [
 ];
 
 const EXTREMOS = [
-  [{ itens: [{ nome: 'sapo', mm: 7.1 }], escala: true, giro: .25, altura: .5 }, 'O menor vertebrado que se conhece mora na Bahia: o sapinho-pulga, <i>Brachycephalus pulex</i>. O macho tem em média 7,1 mm{bolanos}. Aqui, do tamanho dele, um sapo em cima de uma moeda de R$ 1.'],
+  [{ itens: [{ nome: 'sapo', mm: 7.1 }], escala: true, giro: .25, altura: .5 }, 'O menor vertebrado que se conhece mora na Bahia: o sapinho-pulga, <i>Brachycephalus pulex</i>. O macho tem em média 7,1 mm{bolanos}. Aqui, do tamanho dele, um sapo em cima de uma moeda de R$ 1.'],
   [{ itens: [{ nome: 'ra', mm: 340 }], escala: true, giro: .2, altura: .32 }, 'A rã-golias, <i>Conraua goliath</i>, dos rios da África Central, passa de 34 cm sem contar as pernas, e faz ninhos para os filhotes{schafer}. Aqui, do tamanho dela, uma rã ao lado da mesma moeda.'],
 ];
 

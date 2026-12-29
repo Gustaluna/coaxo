@@ -218,5 +218,60 @@
    0.5
   ],
   "zoom": 1.0
+ },
+ "Zhangixalus lishuiensis": {
+  "arq": "6a72801525e41190941689f7587ff70c",
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/325964553/original.jpg",
+  "lic": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "autor": "Huang Baochen | 黄宝臣",
+  "foco": [
+   0.4907,
+   0.5
+  ],
+  "zoom": 0.92
+ },
+ "Mantidactylus charlotteae": {
+  "arq": "b4295ae3cd3167ae4b481d82bc03a0ee",
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/403474/original.jpg",
+  "lic": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "autor": "John Sullivan",
+  "foco": [
+   0.52,
+   0.5
+  ],
+  "zoom": 0.92
+ },
+ "Nyctibates corrugatus": {
+  "arq": "0a20de5209da4a90fa71a94b6361e84e",
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/394814564/original.jpeg",
+  "lic": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "autor": "Maël Dewynter",
+  "foco": [
+   0.5845,
+   0.5
+  ],
+  "zoom": 0.92
+ },
+ "Notaden weigeli": {
+  "arq": "e68d057a409319abcaf16da20bec30ab",
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/469300629/original.jpeg",
+  "lic": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "autor": "Brendan Casey",
+  "foco": [
+   0.5,
+   0.457
+  ],
+  "zoom": 0.92
+ },
+ "Kassina somalica": {
+  "arq": "4862f77d7c7c05cb5dde68352bf414d5",
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/559305526/original.jpg",
+  "lic": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "autor": "Wasini Tour Guide",
+  "foco": [
+   0.5698,
+   0.4798
+  ],
+  "zoom": 0.7463
  }
 }
