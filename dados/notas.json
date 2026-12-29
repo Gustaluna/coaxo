@@ -1,1132 +1,1270 @@
 {
- "fontes": {
-  "amphibio": [
-   "Oliveira e outros, 2017. AmphiBIO, base mundial de características de anfíbios. Scientific Data 4:170123",
-   "https://doi.org/10.1038/sdata.2017.123"
-  ],
-  "amphibiaweb": [
-   "AmphibiaWeb, Universidade da Califórnia em Berkeley: nomes, países e situação na Lista Vermelha (cópia de setembro de 2024, CC BY-NC)",
-   "https://amphibiaweb.org"
-  ],
-  "fauna": [
-   "Catálogo Taxonômico da Fauna do Brasil, versão 1.17",
-   "http://fauna.jbrj.gov.br"
-  ],
-  "atlantic": [
-   "Vancine e outros, 2018. ATLANTIC AMPHIBIANS: anfíbios em 1.163 lugares da Mata Atlântica. Ecology 99:1692",
-   "https://doi.org/10.1002/ecy.2392"
-  ],
-  "colombia": [
-   "Mendoza-Henao e outros, 2019. Medidas de anuros da Colômbia. Ecology 100:e02685",
-   "https://doi.org/10.1002/ecy.2685"
-  ],
-  "europa": [
-   "Trochet e outros, 2014. Características dos anfíbios da Europa. Biodiversity Data Journal 2:e4123",
-   "https://doi.org/10.3897/BDJ.2.e4123"
-  ],
-  "geomodelo": [
-   "BirdNET Geomodel V4.1: onde cada espécie é esperada, a partir dos registros do GBIF",
-   "https://github.com/birdnet-team/geomodel"
-  ],
-  "wikipedia": [
-   "Wikipédia, texto adaptado (CC BY-SA 4.0), pela BirdNET+ Taxonomy v0.6",
-   "https://birdnet.cornell.edu/taxonomy"
-  ],
-  "vagi": [
-   "Vági e outros, 2019. Cuidado com a prole e tamanho de machos e fêmeas em anuros. Proceedings B 286:20182737",
-   "https://zenodo.org/records/5009828"
-  ],
-  "han": [
-   "Han e Fu, 2013. Tamanho de machos e fêmeas em 534 anuros. BMC Evolutionary Biology",
-   "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3570426/"
-  ],
-  "bufo": [
-   "Ibarra-Vega e outros, 2023. Substâncias da pele dos sapos da família Bufonidae. Toxins 15:145",
-   "https://doi.org/10.3390/toxins15020145"
-  ],
-  "atelopus": [
-   "Pearson e Tarvin, 2022. Defesa química nos sapos Atelopus. Toxicon: X 13:100092",
-   "https://doi.org/10.1016/j.toxcx.2022.100092"
-  ],
-  "sequestro": [
-   "Savitzky e outros, 2012. Animais que guardam toxinas da comida. Chemoecology 22:141",
-   "https://doi.org/10.1007/s00049-012-0112-z"
-  ],
-  "daly": [
-   "Daly, 1995. Alcaloides da pele de anfíbios. Em Chemical Ecology, National Academies",
-   "https://www.nationalacademies.org/read/4979/chapter/3"
-  ],
-  "jared": [
-   "Jared e outros, 2015. Pererecas peçonhentas que usam a cabeça como arma. Current Biology 25:2166",
-   "https://doi.org/10.1016/j.cub.2015.06.061"
-  ],
-  "kambo": [
-   "Revisão sobre a perereca do kambô, 2022. Frontiers in Pharmacology 13:997318",
-   "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9582840/"
-  ],
-  "kambomorte": [
-   "Kambô e morte súbita: revisão sistemática",
-   "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11833272/"
-  ],
-  "dietainpa": [
-   "Dieta de anuros na Amazônia, INPA",
-   "https://repositorio.inpa.gov.br/bitstream/1/15316/1/artigo-inpa.pdf"
-  ],
-  "dietape": [
-   "Dieta de seis anuros numa lagoa de mata em Pernambuco. Iheringia, Série Zoologia",
-   "https://scielo.br/j/isz/a/dQRD9jLZ87Qp6mC6jHmYHNG/?lang=en"
-  ],
-  "luteolus": [
-   "Dieta de Phyllodytes luteolus. Papéis Avulsos de Zoologia",
-   "https://scielo.br/j/paz/a/sKdKWLnjH8M74nMqmKnhhrt/?lang=en"
-  ],
-  "anurofagia": [
-   "Cavalheri e outros. Leptodactylus macrosternum que come outros anuros. Caldasia",
-   "https://revistas.unal.edu.co/index.php/cal/article/download/96789/84872/656946"
-  ],
-  "diplolister": [
-   "Medidas de 32 exemplares da Caatinga de Pernambuco. Brazilian Journal of Biology",
-   "https://www.scielo.br/j/bjb/a/kZbtTkRScXktLJqR6szvVCf/"
-  ],
-  "vastus": [
-   "Dieta e tamanho de Leptodactylus vastus, com base em de Sá e outros, 2014",
-   "https://www.redalyc.org/pdf/3190/319079764016.pdf"
-  ]
- },
- "veneno": {
-  "*": [
-   0,
-   "Não encontrei registro de perigo para pessoas. Como todo anuro, tem glândulas na pele que o protegem: se tocar, lave as mãos e não leve aos olhos.",
-   []
-  ],
-  "f:Bufonidae": [
-   2,
-   "A pele e as glândulas atrás dos olhos soltam um leite com bufadienolídeos, que agem no coração. Tocar não envenena: o risco é engolir ou levar aos olhos e à boca. É perigoso para cachorro que morde.",
-   [
-    "bufo",
-    "wikipedia"
-   ]
-  ],
-  "g:Atelopus": [
-   3,
-   "Junta dois tipos de defesa na pele: bufadienolídeos, que agem no coração, e alcaloides como a tetrodotoxina, que agem nos nervos. Não pegue.",
-   [
-    "atelopus"
-   ]
-  ],
-  "g:Melanophryniscus": [
-   2,
-   "Guarda alcaloides na pele. Não pegue com a mão.",
-   [
-    "daly"
-   ]
-  ],
-  "f:Dendrobatidae": [
-   2,
-   "Muitas espécies da família, mas não todas, guardam na pele alcaloides que vêm das formigas, ácaros e outros artrópodes que comem. Não pegue com a mão.",
-   [
-    "sequestro"
-   ]
-  ],
-  "g:Phyllobates": [
-   3,
-   "O gênero guarda batracotoxina na pele, um dos venenos mais fortes entre os animais. Nunca toque.",
-   [
-    "daly"
-   ]
-  ],
-  "f:Aromobatidae": [
-   0,
-   "É parente dos sapinhos venenosos, mas, pelo que se sabe, esta família não guarda alcaloides na pele.",
-   [
-    "sequestro"
-   ]
-  ],
-  "g:Mantella": [
-   2,
-   "Guarda alcaloides na pele, como os sapinhos venenosos das Américas.",
-   [
-    "daly"
-   ]
-  ],
-  "g:Pseudophryne": [
-   2,
-   "Tem alcaloides na pele.",
-   [
-    "daly"
-   ]
-  ],
-  "f:Phyllomedusidae": [
-   1,
-   "Várias espécies do grupo soltam na pele peptídeos com efeito forte no corpo; a mais famosa é a do kambô. Evite tocar e lave as mãos.",
-   [
-    "kambo"
-   ]
-  ],
-  "s:Phyllomedusa bicolor": [
-   3,
-   "A secreção da pele é o kambô, usado em rituais da Amazônia. Provoca vômito e queda de pressão, e há relatos de casos graves e de mortes. Não use.",
-   [
-    "kambo",
-    "kambomorte"
-   ]
-  ],
-  "g:Trachycephalus": [
-   1,
-   "Solta na pele um leite grudento que arde e dói muito se encostar nos olhos, no nariz ou na boca.",
-   [
-    "wikipedia"
-   ]
-  ],
-  "s:Corythomantis greeningi": [
-   3,
-   "É peçonhenta: tem espinhos no crânio que furam a pele e passam a toxina quando ela dá cabeçadas. Um pesquisador do Butantan se feriu assim. Não segure com a mão.",
-   [
-    "jared"
-   ]
-  ],
-  "s:Nyctimantis brunoi": [
-   3,
-   "É peçonhenta: tem espinhos no crânio que furam a pele e passam a toxina quando ela dá cabeçadas. É a mais tóxica das duas primeiras descritas. Não segure com a mão.",
-   [
-    "jared"
-   ]
-  ],
-  "s:Pleurodema diplolister": [
-   1,
-   "Quando se assusta, abaixa a cabeça e levanta o traseiro, com as glândulas de veneno viradas para o predador.",
-   [
-    "wikipedia"
-   ]
-  ]
- },
- "comida": {
-  "*": [
-   "Adultos caçam insetos, aranhas e outros artrópodes que passam perto.",
-   [
-    "dietainpa"
-   ]
-  ],
-  "f:Bufonidae": [
-   "Caça insetos e outros artrópodes. Várias espécies da família são especialistas em formigas e cupins.",
-   [
-    "dietainpa"
-   ]
-  ],
-  "f:Microhylidae": [
-   "Várias espécies da família são especialistas em formigas e cupins.",
-   [
-    "dietainpa"
-   ]
-  ],
-  "f:Dendrobatidae": [
-   "Caça artrópodes bem pequenos, com muita formiga no cardápio.",
-   [
-    "dietainpa"
-   ]
-  ],
-  "s:Rhinella granulosa": [
-   "Come formigas e cupins.",
-   [
-    "wikipedia"
-   ]
-  ],
-  "s:Rhinella diptycha": [
-   "Come invertebrados e também vertebrados pequenos.",
-   [
-    "wikipedia"
-   ]
-  ],
-  "s:Rhinella marina": [
-   "Come quase tudo que cabe na boca, vivo ou morto, o que é raro entre os anuros.",
-   [
-    "wikipedia"
-   ]
-  ],
-  "s:Dermatonotus muelleri": [
-   "Come cupins, debaixo do chão.",
-   [
-    "wikipedia"
-   ]
-  ],
-  "s:Physalaemus cuvieri": [
-   "Num estudo em Pernambuco, a presa principal foi formiga.",
-   [
-    "dietape"
-   ]
-  ],
-  "s:Boana albomarginata": [
-   "Come o que encontra, sem preferência clara, num estudo feito em Pernambuco.",
-   [
-    "dietape"
-   ]
-  ],
-  "s:Dendropsophus branneri": [
-   "Come principalmente artrópodes, sem preferência clara.",
-   [
-    "dietape",
-    "wikipedia"
-   ]
-  ],
-  "s:Dendropsophus minutus": [
-   "Come o que encontra, sem preferência clara, num estudo feito em Pernambuco.",
-   [
-    "dietape"
-   ]
-  ],
-  "s:Leptodactylus natalensis": [
-   "Come o que encontra, sem preferência clara, num estudo feito em Pernambuco.",
-   [
-    "dietape"
-   ]
-  ],
-  "s:Boana raniceps": [
-   "Caça parada, à espera, no alto da vegetação, e aceita muitos tipos de presa.",
-   [
-    "wikipedia"
-   ]
-  ],
-  "s:Phyllodytes luteolus": [
-   "Come principalmente formigas.",
-   [
-    "luteolus"
-   ]
-  ],
-  "s:Leptodactylus macrosternum": [
-   "Come artrópodes e também outros anuros: já foi vista comendo Physalaemus nattereri e Boana punctata.",
-   [
-    "anurofagia"
-   ]
-  ],
-  "s:Lithobates catesbeianus": [
-   "Come quase tudo que cabe na boca, inclusive outros anuros.",
-   [
-    "wikipedia"
-   ]
-  ],
-  "s:Xenohyla truncata": [
-   "Além de artrópodes, come frutas inteiras e ajuda a espalhar as sementes. Isso é raríssimo entre os anuros.",
-   [
-    "wikipedia"
-   ]
-  ],
-  "s:Leptodactylus vastus": [
-   "Come artrópodes e também vertebrados: já foi vista comendo outros anuros.",
-   [
-    "vastus",
-    "amphibio"
-   ]
-  ]
- },
- "sexo": {
-  "*": [
-   "Não achei medidas separadas de macho e fêmea. Na maioria dos anuros a fêmea é maior: em 534 espécies comparadas, o macho era claramente maior em só 9.",
-   [
-    "han"
-   ]
-  ],
-  "s:Dendropsophus branneri": [
-   "Os machos defendem o lugar: têm um canto só para briga e se chutam, se empurram e lutam.",
-   [
-    "wikipedia"
-   ]
-  ],
-  "s:Dermatonotus muelleri": [
-   "A fêmea é maior que o macho.",
-   [
-    "wikipedia"
-   ]
-  ],
-  "s:Dendropsophus minutus": [
-   "Os machos cantam em capins e arbustos na beira da água e disputam os melhores lugares.",
-   [
-    "wikipedia"
-   ]
-  ],
-  "s:Frostius pernambucensis": [
-   "Os machos fazem sinais com o corpo e brigam entre si.",
-   [
-    "wikipedia"
-   ]
-  ],
-  "s:Leptodactylus mystaceus": [
-   "O macho cava uma toca na lama, e a fêmea faz ali um ninho de espuma para os ovos.",
-   [
-    "wikipedia"
-   ]
-  ],
-  "s:Leptodactylus macrosternum": [
-   "Na época da reprodução, o macho tem dois espinhos escuros em cada polegar.",
-   [
-    "wikipedia"
-   ]
-  ],
-  "s:Leptodactylus latrans": [
-   "O macho é maior que a fêmea, o contrário do que acontece na maioria dos anuros.",
-   [
-    "wikipedia",
-    "han"
-   ]
-  ],
-  "s:Leptodactylus spixi": [
-   "Macho e fêmea têm praticamente o mesmo tamanho.",
-   [
-    "wikipedia"
-   ]
-  ]
- },
- "medidas": {
-  "Rhinella diptycha": [
-   [
-    130,
-    130
-   ],
-   [
-    150,
-    150
-   ],
-   "wikipedia"
-  ],
-  "Leptodactylus natalensis": [
-   [
-    29,
-    42
-   ],
-   [
-    33,
-    49
-   ],
-   "wikipedia"
-  ],
-  "Pithecopus nordestinus": [
-   [
-    32.1,
-    42.1
-   ],
-   [
-    38.6,
-    43.7
-   ],
-   "wikipedia"
-  ],
-  "Frostius pernambucensis": [
-   [
-    27.8,
-    36.8
-   ],
-   null,
-   "wikipedia"
-  ],
-  "Dendropsophus haddadi": [
-   [
-    16,
-    19
-   ],
-   [
-    22,
-    24
-   ],
-   "wikipedia"
-  ],
-  "Cycloramphus eleutherodactylus": [
-   [
-    36,
-    38
-   ],
-   [
-    35,
-    42
-   ],
-   "wikipedia"
-  ],
-  "Cycloramphus stejnegeri": [
-   [
-    45,
-    47
-   ],
-   [
-    45,
-    56
-   ],
-   "wikipedia"
-  ],
-  "Chiasmocleis antenori": [
-   [
-    11,
-    12
-   ],
-   [
-    12,
-    14
-   ],
-   "wikipedia"
-  ],
-  "Adelophryne mucronatus": [
-   [
-    11.6,
-    12.4
-   ],
-   [
-    13.6,
-    14.9
-   ],
-   "wikipedia"
-  ],
-  "Cycloramphus cedrensis": [
-   [
-    40,
-    44
-   ],
-   [
-    42,
-    50
-   ],
-   "wikipedia"
-  ],
-  "Physalaemus maculiventris": [
-   [
-    19,
-    22
-   ],
-   [
-    20,
-    25
-   ],
-   "wikipedia"
-  ],
-  "Scinax exiguus": [
-   [
-    18,
-    23
-   ],
-   [
-    20,
-    25
-   ],
-   "wikipedia"
-  ],
-  "Leptodactylus troglodytes": [
-   [
-    46,
-    53
-   ],
-   [
-    45,
-    53
-   ],
-   "wikipedia"
-  ],
-  "Adelophryne baturitensis": [
-   [
-    12,
-    13
-   ],
-   [
-    12,
-    16
-   ],
-   "wikipedia"
-  ],
-  "Callimedusa atelopoides": [
-   [
-    36,
-    37
-   ],
-   [
-    40,
-    45
-   ],
-   "wikipedia"
-  ],
-  "Aplastodiscus eugenioi": [
-   [
-    31,
-    36
-   ],
-   [
-    36,
-    39
-   ],
-   "wikipedia"
-  ],
-  "Pseudis fusca": [
-   [
-    36,
-    41
-   ],
-   [
-    41,
-    46
-   ],
-   "wikipedia"
-  ],
-  "Leptodactylus syphax": [
-   [
-    58,
-    83
-   ],
-   [
-    71,
-    90
-   ],
-   "wikipedia"
-  ],
-  "Dryaderces inframaculata": [
-   [
-    41,
-    48
-   ],
-   [
-    59,
-    65
-   ],
-   "wikipedia"
-  ],
-  "Leptodactylus notoaktites": [
-   [
-    43,
-    54
-   ],
-   [
-    43,
-    56
-   ],
-   "wikipedia"
-  ],
-  "Cycloramphus faustoi": [
-   [
-    31,
-    38
-   ],
-   [
-    42,
-    44
-   ],
-   "wikipedia"
-  ],
-  "Leptodactylus mystacinus": [
-   [
-    44,
-    65
-   ],
-   [
-    54,
-    67
-   ],
-   "wikipedia"
-  ],
-  "Allobates marchesianus": [
-   [
-    15,
-    16.6
-   ],
-   [
-    15.1,
-    17
-   ],
-   "wikipedia"
-  ],
-  "Aplastodiscus ibirapitanga": [
-   [
-    37,
-    41
-   ],
-   [
-    40,
-    43
-   ],
-   "wikipedia"
-  ],
-  "Physalaemus erikae": [
-   [
-    22,
-    27
-   ],
-   [
-    19,
-    27
-   ],
-   "wikipedia"
-  ],
-  "Dendropsophus berthalutzae": [
-   [
-    18,
-    21
-   ],
-   [
-    24,
-    24
-   ],
-   "wikipedia"
-  ],
-  "Proceratophrys bigibbosa": [
-   [
-    36,
-    44
-   ],
-   [
-    51,
-    53
-   ],
-   "wikipedia"
-  ],
-  "Fritziana ohausi": [
-   [
-    24,
-    31
-   ],
-   [
-    29,
-    37
-   ],
-   "wikipedia"
-  ],
-  "Scinax cruentomma": [
-   [
-    25,
-    28
-   ],
-   [
-    26,
-    31
-   ],
-   "wikipedia"
-  ],
-  "Bokermannohyla itapoty": [
-   [
-    38,
-    46
-   ],
-   [
-    43,
-    50
-   ],
-   "wikipedia"
-  ],
-  "Dryaderces pearsoni": [
-   [
-    43,
-    50
-   ],
-   [
-    53,
-    69
-   ],
-   "wikipedia"
-  ],
-  "Adenomera martinezi": [
-   [
-    22,
-    24
-   ],
-   [
-    26,
-    26
-   ],
-   "wikipedia"
-  ],
-  "Aplastodiscus cochranae": [
-   [
-    41,
-    46
-   ],
-   [
-    45,
-    50
-   ],
-   "wikipedia"
-  ],
-  "Cycloramphus acangatan": [
-   [
-    33,
-    43
-   ],
-   [
-    44,
-    48
-   ],
-   "wikipedia"
-  ],
-  "Adenomera araucaria": [
-   [
-    17,
-    19
-   ],
-   [
-    19,
-    20
-   ],
-   "wikipedia"
-  ],
-  "Pristimantis variabilis": [
-   [
-    16,
-    22
-   ],
-   [
-    22,
-    27
-   ],
-   "wikipedia"
-  ],
-  "Cruziohyla craspedopus": [
-   [
-    53,
-    66
-   ],
-   [
-    68,
-    76
-   ],
-   "wikipedia"
-  ],
-  "Boana beckeri": [
-   [
-    24,
-    29
-   ],
-   [
-    32,
-    34
-   ],
-   "wikipedia"
-  ],
-  "Adelophryne maranguapensis": [
-   [
-    12,
-    13
-   ],
-   [
-    17,
-    17
-   ],
-   "wikipedia"
-  ],
-  "Bokermannohyla sagarana": [
-   [
-    47,
-    55
-   ],
-   [
-    45,
-    49
-   ],
-   "wikipedia"
-  ],
-  "Leptodactylus spixi": [
-   [
-    39,
-    47
-   ],
-   [
-    39,
-    49
-   ],
-   "wikipedia"
-  ],
-  "Proceratophrys brauni": [
-   [
-    30,
-    35
-   ],
-   [
-    39,
-    40
-   ],
-   "wikipedia"
-  ],
-  "Pristimantis croceoinguinis": [
-   [
-    13,
-    18
-   ],
-   [
-    18,
-    22
-   ],
-   "wikipedia"
-  ],
-  "Proceratophrys concavitympanum": [
-   [
-    40,
-    52
-   ],
-   [
-    58,
-    60
-   ],
-   "wikipedia"
-  ],
-  "Chiasmocleis hudsoni": [
-   [
-    14,
-    23
-   ],
-   [
-    17,
-    28
-   ],
-   "wikipedia"
-  ],
-  "Pseudis bolbodactyla": [
-   [
-    34,
-    45
-   ],
-   [
-    38,
-    51
-   ],
-   "wikipedia"
-  ],
-  "Boana calcarata": [
-   [
-    28,
-    43
-   ],
-   [
-    46,
-    56
-   ],
-   "wikipedia"
-  ],
-  "Boana latistriata": [
-   [
-    35,
-    41
-   ],
-   [
-    41,
-    52
-   ],
-   "wikipedia"
-  ],
-  "Ctenophryne geayi": [
-   [
-    32,
-    43
-   ],
-   [
-    42,
-    55
-   ],
-   "wikipedia"
-  ],
-  "Leptodactylus macrosternum": [
-   [
-    65,
-    94
-   ],
-   [
-    69,
-    98
-   ],
-   "wikipedia"
-  ],
-  "Osteocephalus castaneicola": [
-   [
-    48,
-    51
-   ],
-   [
-    48,
-    63
-   ],
-   "wikipedia"
-  ],
-  "Adelophryne patamona": [
-   [
-    17,
-    18
-   ],
-   [
-    21,
-    23
-   ],
-   "wikipedia"
-  ],
-  "Boana nympha": [
-   [
-    24,
-    31
-   ],
-   [
-    26,
-    36
-   ],
-   "wikipedia"
-  ],
-  "Myersiella microps": [
-   [
-    20,
-    25
-   ],
-   [
-    25,
-    46
-   ],
-   "wikipedia"
-  ],
-  "Osteocephalus deridens": [
-   [
-    29,
-    35
-   ],
-   [
-    44,
-    51
-   ],
-   "wikipedia"
-  ],
-  "Leptodactylus latrans": [
-   [
-    90,
-    120
-   ],
-   [
-    80,
-    110
-   ],
-   "wikipedia"
-  ],
-  "Leptodactylus podicipinus": [
-   [
-    24,
-    43
-   ],
-   [
-    30,
-    54
-   ],
-   "wikipedia"
-  ],
-  "Proceratophrys cristiceps": [
-   [
-    40,
-    50
-   ],
-   null,
-   "wikipedia"
-  ],
-  "Pleurodema diplolister": [
-   [
-    33,
-    33
-   ],
-   [
-    34.6,
-    34.6
-   ],
-   "diplolister"
-  ]
- },
- "canto": {
-  "Frostius pernambucensis": [
-   "Um canto longo, de uns oito segundos, com sete batidas por segundo, repetido umas duas vezes por minuto.",
-   "wikipedia"
-  ],
-  "Boana faber": [
-   "Parece um martelo batendo numa bigorna.",
-   "wikipedia"
-  ],
-  "Lithobates catesbeianus": [
-   "Parece um boi mugindo.",
-   "wikipedia"
-  ],
-  "Leptodactylus fuscus": [
-   "Parece um assobio, daí o nome rã-assobiadora.",
-   "wikipedia"
-  ]
- },
- "sobre": {
-  "Rhinella crucifer": "Sapo da Mata Atlântica, do Ceará ao Rio de Janeiro, com uma listra clara no meio das costas. Cruza com Rhinella ornata onde as duas se encontram.",
-  "Rhinella granulosa": "Vive em áreas abertas, matas e margens de rio. De dia se esconde em buracos no chão.",
-  "Rhinella diptycha": "Um dos maiores anuros da América do Sul, comum em áreas abertas. Se reproduz de julho a outubro e põe milhares de ovos em cordões presos a plantas da água.",
-  "Boana albomarginata": "Perereca de árvore. Na hora de se reproduzir, desce para poças e riachos pequenos.",
-  "Boana raniceps": "Vive em matas secas e úmidas, brejos, lagoas e até em cidades.",
-  "Boana semilineata": "Usa matas baixas, brejos, lagoas, pastos e açudes.",
-  "Dendropsophus branneri": "Pererequinha da Mata Atlântica que se reproduz tanto em poças que secam quanto em lagoas permanentes, por isso aparece em tantos lugares.",
-  "Dendropsophus elegans": "Vive em matas, brejos, pastos e lagoas.",
-  "Dendropsophus minutus": "Uma das pererecas mais espalhadas da América do Sul, do nível do mar a 2.000 metros. Em 2014, cientistas acharam 47 grupos genéticos diferentes dentro dela.",
-  "Dendropsophus soaresi": "Vive em matas secas, savanas, arbustos e brejos.",
-  "Dendropsophus decipiens": "Muito comum em pastos, matas e restingas. Põe os ovos em folhas sobre a água, e os girinos caem nela ao nascer.",
-  "Scinax auratus": "Vive em matas baixas, brejos e áreas de pedra.",
-  "Scinax eurydice": "Vive em matas, brejos, lagoas e campos alagados.",
-  "Scinax fuscovarius": "Comum em quintais e cidades, além de campos, pastos e brejos.",
-  "Scinax nebulosus": "Vive em matas baixas, savanas, brejos, pastos e jardins.",
-  "Scinax x-signatus": "Muito comum, se adapta bem a lugares mudados pelas pessoas. Foi levada para ilhas do Caribe, como Guadalupe, e lá virou invasora.",
-  "Trachycephalus mesophaeus": "Vive na Mata Atlântica, de Pernambuco ao Rio Grande do Sul. Muitas se reproduzem ao mesmo tempo, em poucos dias, e os ovos boiam na água.",
-  "Trachycephalus typhonius": "Fica em galhos, de noite, em matas, pastos, quintais e cidades das Américas Central e do Sul.",
-  "Dermatonotus muelleri": "Vive debaixo do chão e sai para se reproduzir, muitos de uma vez, em poucos dias.",
-  "Lithobates palmipes": "Vive perto de água permanente, na Amazônia e em alguns pontos do Nordeste.",
-  "Proceratophrys renalis": "Vive no chão da mata. O macho canta do meio das folhas secas, e os girinos crescem em riachos de fundo de areia e pedra.",
-  "Phyllodytes edelmoi": "Vive em bromélias, no chão e nas árvores. Os ovos e os girinos ficam na água presa entre as folhas.",
-  "Frostius pernambucensis": "Vive em bromélias e nas folhas secas da mata, da Paraíba à Bahia, e põe os ovos nas bromélias. Perde espaço com o desmatamento e com a retirada de bromélias.",
-  "Leptodactylus vastus": "Vive no Cerrado e na Caatinga, perto de lagoas e açudes. Faz um ninho de espuma no chão para os ovos.",
-  "Leptodactylus natalensis": "Muito comum em lugares de lama, capoeiras e pastos molhados perto de mata.",
-  "Leptodactylus mystaceus": "Vive no chão, em matas, campos e áreas que alagam, perto de água temporária.",
-  "Leptodactylus troglodytes": "O nome vem do costume de se reproduzir em câmaras debaixo do chão.",
-  "Physalaemus cuvieri": "Muito comum em poças, brejos, pastos, plantações, jardins e cidades.",
-  "Pseudopaludicola mystacalis": "Vive em brejos, campos que alagam e pastos.",
-  "Pristimantis ramagii": "Muito comum nas matas do Nordeste, da Paraíba ao norte da Bahia, nas folhas secas e na vegetação baixa.",
-  "Pithecopus gonzagai": "Vive ao norte do rio São Francisco. Canta em poças temporárias e até em bebedouros de gado. A fêmea põe os ovos em folhas sobre a água, e os girinos caem nela.",
-  "Pithecopus nordestinus": "Vive em arbustos e na Caatinga. Muda de cor para combinar com o lugar, e a pele solta substâncias contra micróbios.",
-  "Gastrotheca fissipes": "Vive em bromélias da mata do litoral, de Pernambuco à Bahia.",
-  "Pleurodema diplolister": "Passa boa parte do tempo enterrada na areia da Caatinga, do Cerrado e das dunas. Se reproduz em poças, com ninho de espuma, e os girinos crescem depressa.",
-  "Corythomantis greeningi": "Vive na vegetação, em bromélias e em pedras da Caatinga. Se reproduz em riachos temporários.",
-  "Boana boans": "Perereca grande de matas baixas, rios e brejos.",
-  "Boana faber": "Faz ninhos na beira de poças, lagoas e riachos calmos.",
-  "Rhinella marina": "Foi levado para a Austrália, o Caribe e ilhas do Pacífico para controlar pragas da lavoura, e virou invasor em muitos desses lugares.",
-  "Phyllomedusa bicolor": "Perereca grande da Amazônia, das Guianas e do Cerrado do Maranhão.",
-  "Lithobates catesbeianus": "Nativa do leste da América do Norte. Foi criada para alimentação em muitos países, escapou e virou invasora, com prejuízo para os anuros nativos.",
-  "Leptodactylus labyrinthicus": "Rã grande do centro e do sudeste do Brasil."
- },
- "familias": {
-  "Hylidae": "Pererecas com discos na ponta dos dedos, que ajudam a subir nas plantas.",
-  "Pelodryadidae": "Pererecas da Austrália e da Nova Guiné.",
-  "Phyllomedusidae": "Pererecas que andam devagar pelos galhos e põem os ovos em folhas sobre a água.",
-  "Bufonidae": "Sapos de pele grossa e, em geral, de pernas curtas.",
-  "Leptodactylidae": "Rãs das Américas. Muitas fazem ninho de espuma para os ovos.",
-  "Microhylidae": "Sapinhos de boca pequena. Muitos vivem enterrados.",
-  "Dendrobatidae": "Sapinhos ativos de dia, muitos deles de cores fortes.",
-  "Aromobatidae": "Sapinhos do chão da mata, ativos de dia.",
-  "Ranidae": "Rãs de pernas compridas, boas de salto e de nado.",
-  "Centrolenidae": "Pererecas-de-vidro: a pele da barriga é tão clara que dá para ver por dentro.",
-  "Strabomantidae": "Rãzinhas em que os filhotes nascem já formados, sem fase de girino na água.",
-  "Craugastoridae": "Rãzinhas em que os filhotes nascem já formados, sem fase de girino na água.",
-  "Eleutherodactylidae": "Rãzinhas em que os filhotes, em geral, nascem já formados, sem fase de girino na água.",
-  "Brachycephalidae": "Sapinhos da mata em que os filhotes nascem já formados, sem fase de girino na água.",
-  "Hemiphractidae": "Pererecas em que a fêmea carrega os ovos nas costas.",
-  "Pipidae": "Vivem quase sempre dentro da água e não têm língua.",
-  "Rhacophoridae": "Pererecas da Ásia e da África. Muitas fazem ninho de espuma.",
-  "Hyperoliidae": "Pererecas da África, muitas de cores vivas.",
-  "Mantellidae": "Rãs que só existem em Madagascar e em Mayotte.",
-  "Myobatrachidae": "Rãs da Austrália e da Nova Guiné.",
-  "Megophryidae": "Sapos das matas da Ásia. Muitos parecem folhas secas.",
-  "Dicroglossidae": "Rãs da Ásia e da África, muitas da beira da água.",
-  "Odontophrynidae": "Sapos da América do Sul, de corpo largo. Alguns parecem folhas secas.",
-  "Hylodidae": "Rãs de riacho da Mata Atlântica, ativas de dia.",
-  "Ceratophryidae": "Sapos de boca enorme, que caçam parados.",
-  "Arthroleptidae": "Rãs e pererecas da África.",
-  "Pyxicephalidae": "Rãs da África.",
-  "Ptychadenidae": "Rãs da África, de focinho comprido e grandes saltadoras.",
-  "Phrynobatrachidae": "Rãzinhas de poça da África.",
-  "Ceratobatrachidae": "Rãs das ilhas do Pacífico e do sudeste da Ásia.",
-  "Bombinatoridae": "Sapos pequenos da Europa e da Ásia.",
-  "Alytidae": "Sapos da Europa, do norte da África e do Oriente Médio.",
-  "Pelobatidae": "Sapos que se enterram, com uma espora no pé.",
-  "Scaphiopodidae": "Sapos norte-americanos que se enterram, com uma espora no pé.",
-  "Pelodytidae": "Sapinhos da Europa e do Cáucaso.",
-  "Brevicipitidae": "Sapos africanos redondos, que vivem enterrados."
- },
- "tamanhos": {
-  "Leptodactylus vastus": [
-   180,
-   "vastus"
-  ],
-  "Pleurodema diplolister": [
-   null,
-   ""
-  ]
- }
+  "fontes": {
+    "amphibio": [
+      "Oliveira e outros, 2017. AmphiBIO, base mundial de características de anfíbios. Scientific Data 4:170123",
+      "https://doi.org/10.1038/sdata.2017.123"
+    ],
+    "amphibiaweb": [
+      "AmphibiaWeb, Universidade da Califórnia em Berkeley: nomes, países e situação na Lista Vermelha (cópia de setembro de 2024, CC BY-NC)",
+      "https://amphibiaweb.org"
+    ],
+    "fauna": [
+      "Catálogo Taxonômico da Fauna do Brasil, versão 1.17",
+      "http://fauna.jbrj.gov.br"
+    ],
+    "atlantic": [
+      "Vancine e outros, 2018. ATLANTIC AMPHIBIANS: anfíbios em 1.163 lugares da Mata Atlântica. Ecology 99:1692",
+      "https://doi.org/10.1002/ecy.2392"
+    ],
+    "colombia": [
+      "Mendoza-Henao e outros, 2019. Medidas de anuros da Colômbia. Ecology 100:e02685",
+      "https://doi.org/10.1002/ecy.2685"
+    ],
+    "europa": [
+      "Trochet e outros, 2014. Características dos anfíbios da Europa. Biodiversity Data Journal 2:e4123",
+      "https://doi.org/10.3897/BDJ.2.e4123"
+    ],
+    "geomodelo": [
+      "BirdNET Geomodel V4.1: onde cada espécie é esperada, a partir dos registros do GBIF",
+      "https://github.com/birdnet-team/geomodel"
+    ],
+    "vagi": [
+      "Vági e outros, 2019. Cuidado com os filhotes e tamanho de machos e fêmeas em anuros. Proceedings of the Royal Society B 286: 20182737",
+      "https://zenodo.org/records/5009828"
+    ],
+    "han": [
+      "Han e Fu, 2013. Tamanho de machos e fêmeas em anuros do mundo todo. BMC Evolutionary Biology 13: 27",
+      "https://doi.org/10.1186/1471-2148-13-27"
+    ],
+    "bufo": [
+      "Ibarra-Vega e outros, 2023. Substâncias da pele dos sapos da família Bufonidae. Toxins 15:145",
+      "https://doi.org/10.3390/toxins15020145"
+    ],
+    "atelopus": [
+      "Pearson e Tarvin, 2022. Defesa química nos sapos Atelopus. Toxicon: X 13:100092",
+      "https://doi.org/10.1016/j.toxcx.2022.100092"
+    ],
+    "sequestro": [
+      "Savitzky e outros, 2012. Animais que guardam toxinas da comida. Chemoecology 22:141",
+      "https://doi.org/10.1007/s00049-012-0112-z"
+    ],
+    "daly": [
+      "Daly, 1995. Alcaloides da pele de anfíbios. Em Chemical Ecology, National Academies",
+      "https://www.nationalacademies.org/read/4979/chapter/3"
+    ],
+    "jared": [
+      "Jared e outros, 2015. Pererecas peçonhentas que usam a cabeça como arma. Current Biology 25:2166",
+      "https://doi.org/10.1016/j.cub.2015.06.061"
+    ],
+    "kambo": [
+      "Nogueira e outros, 2022. A perereca do kambô: biologia, venenos e riscos. Frontiers in Pharmacology 13: 997318",
+      "https://doi.org/10.3389/fphar.2022.997318"
+    ],
+    "kambomorte": [
+      "Sacco e outros, 2025. Kambô e morte súbita: revisão sistemática. Cureus 17(1): e77646",
+      "https://doi.org/10.7759/cureus.77646"
+    ],
+    "dietainpa": [
+      "Almeida e outros, 2019. A comida de cinco anuros de uma mata do Acre. Herpetology Notes",
+      "https://repositorio.inpa.gov.br/handle/1/15316"
+    ],
+    "dietape": [
+      "Santos, Almeida e Vasconcelos, 2004. A comida de seis anuros de uma mata de Pernambuco. Iheringia, Série Zoologia 94(4)",
+      "https://www.scielo.br/j/isz/a/dQRD9jLZ87Qp6mC6jHmYHNG/abstract/?lang=en"
+    ],
+    "luteolus": [
+      "Mageski e outros, 2019. A comida da Phyllodytes luteolus na Mata Atlântica. Papéis Avulsos de Zoologia 59: e20195929",
+      "https://doi.org/10.11606/1807-0205/2019.59.29"
+    ],
+    "anurofagia": [
+      "Cavalheri e outros, 2023. Rãs Leptodactylus que comem outros anuros. Caldasia 45: 136-150",
+      "https://doi.org/10.15446/caldasia.v45n1.96789"
+    ],
+    "diplolister": [
+      "Teles e outros, 2015. Os vermes da Pleurodema diplolister na Caatinga de Pernambuco, com as medidas dela. Brazilian Journal of Biology 75: 251-253",
+      "https://doi.org/10.1590/1519-6984.08513"
+    ],
+    "vastus": [
+      "Coelho e outros, 2022. O que já se viu a Leptodactylus vastus comer. Acta Biológica Colombiana 27: 135-139",
+      "https://doi.org/10.15446/abc.v27n1.90678"
+    ],
+    "desa": [
+      "de Sá e outros, 2014. Revisão das rãs do gênero Leptodactylus. South American Journal of Herpetology 9: S1-S128",
+      "https://doi.org/10.2994/SAJH-D-13-00022.1"
+    ],
+    "magalhaes": [
+      "Magalhães e outros, 2020. Revisão das rãs-manteiga da América do Sul. Herpetological Monographs 34: 131-177",
+      "https://par.nsf.gov/servlets/purl/10332488"
+    ],
+    "andrade": [
+      "Andrade e outros, 2020. Uma nova perereca do gênero Pithecopus no Nordeste. European Journal of Taxonomy 723: 108-134",
+      "https://doi.org/10.5852/ejt.2020.723.1147"
+    ],
+    "junca": [
+      "Juncá e outros, 2012. O canto das espécies do gênero Frostius. Acta Herpetologica 7: 189-201",
+      "https://doi.org/10.13128/Acta_Herpetol-9898"
+    ],
+    "machado": [
+      "Machado e outros, 2024. Comida, reprodução e tamanho da Boana raniceps na Caatinga. Caldasia 46: 71-80",
+      "https://doi.org/10.15446/caldasia.v46n1.99220"
+    ],
+    "aguiar": [
+      "Aguiar e outros, 2022. Briga entre machos de Dendropsophus branneri. Caldasia 44: 203-207",
+      "https://doi.org/10.15446/caldasia.v44n1.88112"
+    ],
+    "cuestas": [
+      "Cuestas Carrillo e outros, 2020. Dieta da Dermatonotus muelleri no oeste do Brasil. Cuadernos de Herpetología 34: 251-255",
+      "https://core.ac.uk/download/355094426.pdf"
+    ],
+    "stanescu": [
+      "Stănescu e outros, 2016. Idade, crescimento e tamanho da Dermatonotus muelleri no Chaco. Herpetological Journal 26",
+      "https://ri.conicet.gov.ar/handle/11336/39450"
+    ],
+    "araujofilho": [
+      "Araújo Filho e outros, 2015. Um verme da Dermatonotus muelleri da Caatinga e os hábitos dela. Zootaxa 4012: 386-390",
+      "https://doi.org/10.11646/zootaxa.4012.2.10"
+    ],
+    "cavalcante": [
+      "Cavalcante e outros, 2017. A secreção da pele da Dermatonotus muelleri. Toxicon 130: 127-135",
+      "https://doi.org/10.1016/j.toxicon.2017.02.028"
+    ],
+    "cuite": [
+      "Oliveira e outros, 2014. O que come o sapo-cururu em Cuité, na Paraíba. Agropecuária Científica no Semiárido 10(4): 19-25",
+      "https://acsa.revistas.ufcg.edu.br/acsa/index.php/ACSA/article/download/566/pdf/2208"
+    ],
+    "santana": [
+      "Santana e Juncá, 2007. Dieta de dois anuros de uma mata da Bahia. Brazilian Journal of Biology 67: 125-131",
+      "https://doi.org/10.1590/S1519-69842007000100017"
+    ],
+    "madelaire": [
+      "Madelaire e outros, 2020. Três anuros da Caatinga na chuva e na seca. Journal of Parasitology 106: 334-340",
+      "https://doi.org/10.1645/16-130"
+    ],
+    "cassettari": [
+      "Cassettari e outros, 2022. Canto, hormônios e defesas do sapo Rhinella granulosa. Hormones and Behavior 137: 105083",
+      "https://doi.org/10.1016/j.yhbeh.2021.105083"
+    ],
+    "arantes": [
+      "Arantes e outros, 2015. Machos, fêmeas, crescimento e idade de dois sapos do Cerrado. Copeia 103(2)",
+      "https://doi.org/10.1643/CH-14-092"
+    ],
+    "stevaux": [
+      "Stevaux, 2002. Descrição do sapo-cururu do Nordeste (Bufo jimi). Revista Brasileira de Zoologia 19(supl. 1): 235-242",
+      "https://www.scielo.br/j/rbzool/a/5Xfp7z6kxFCq3zbVZ4Qtw9w/?lang=en"
+    ],
+    "tanacs": [
+      "Tanacs e Littlefair, 2014. Olhos inflamados pela pele da perereca Trachycephalus. Wilderness and Environmental Medicine 25: 486-487",
+      "https://doi.org/10.1016/j.wem.2014.04.012"
+    ],
+    "garbino": [
+      "Garbino e outros, 2020. Micos-leões-pretos que comem pererecas de pele tóxica. Primates 61: 567-572",
+      "https://doi.org/10.1007/s10329-020-00818-1"
+    ],
+    "gehara": [
+      "Gehara e outros, 2014. A diversidade escondida na perereca Dendropsophus minutus. PLoS One 9: e103958",
+      "https://doi.org/10.1371/journal.pone.0103958"
+    ],
+    "thome": [
+      "Thomé e outros, 2010. História dos sapos do grupo da Rhinella crucifer na Mata Atlântica. Molecular Phylogenetics and Evolution 55: 1018-1031",
+      "https://doi.org/10.1016/j.ympev.2010.02.003"
+    ],
+    "ruano": [
+      "Ruano-Fajardo e outros, 2016. O fungo quitrídio nas bromélias da Phyllodytes edelmoi. Diseases of Aquatic Organisms 121: 223-232",
+      "https://doi.org/10.3354/dao03045"
+    ],
+    "pelinson": [
+      "Pelinson e outros, 2016. O gado e os brejos da Pseudopaludicola mystacalis. PLoS One 11: e0163094",
+      "https://doi.org/10.1371/journal.pone.0163094"
+    ],
+    "monteiro": [
+      "Monteiro e outros, 2023. Os micróbios dos ninhos de espuma das rãs. Microorganisms 11: 900",
+      "https://doi.org/10.3390/microorganisms11040900"
+    ],
+    "kokubum": [
+      "Kokubum e outros, 2009. Reprodução da rã Leptodactylus troglodytes. Herpetological Journal 19: 119-126",
+      "https://repositorio.bc.ufg.br/handle/ri/10945"
+    ],
+    "giaretta": [
+      "Giaretta e Kokubum, 2004. Reprodução da Leptodactylus furnarius e do grupo da L. fuscus. Herpetozoa 16: 115-126",
+      "https://www.zobodat.at/pdf/HER_16_3_4_0115-0126.pdf"
+    ],
+    "santosamorim": [
+      "Santos e Amorim, 2006. Cuidado com os filhotes na Leptodactylus natalensis, em Pernambuco. Iheringia, Série Zoologia 96: 491-494",
+      "https://doi.org/10.1590/S0073-47212006000400015"
+    ],
+    "shine": [
+      "Shine, 2010. O efeito do sapo-cururu-da-Amazônia nos bichos da Austrália. Quarterly Review of Biology 85: 253-291",
+      "https://doi.org/10.1086/655116"
+    ],
+    "moreno": [
+      "Moreno-de-Lima e outros, 2022. A rã-touro invasora e as doenças de uma rã nativa. Diseases of Aquatic Organisms 149: 53-58",
+      "https://doi.org/10.3354/dao03653"
+    ],
+    "mendes": [
+      "Mendes e outros, 2016. A secreção da pele da Corythomantis greeningi. Toxicon 122: 133-141",
+      "https://doi.org/10.1016/j.toxicon.2016.10.004"
+    ],
+    "moreira": [
+      "Moreira e outros, 2021. Os músculos de dois anuros que dormem enterrados na Caatinga. Frontiers in Physiology 12: 769833",
+      "https://doi.org/10.3389/fphys.2021.769833"
+    ],
+    "butantan": [
+      "Antoniazzi e Jared, 2017. Anfíbios. Em Animais venenosos, 2ª edição, Instituto Butantan",
+      "https://publicacoeseducativas.butantan.gov.br/web/animais-venenosos/pages/pdf/animais_venenosos.pdf"
+    ],
+    "nogueira": [
+      "de-Oliveira-Nogueira e outros, 2023. Frutas, flores e néctar: a comida da perereca Xenohyla truncata. Food Webs 35",
+      "https://ui.adsabs.harvard.edu/abs/2023FWebs..3500281D"
+    ],
+    "martins": [
+      "Martins e Haddad, 1988. Canto e reprodução do sapo-ferreiro. Amphibia-Reptilia 9: 49-60",
+      "https://doi.org/10.1163/156853888X00206"
+    ],
+    "ufv": [
+      "Museu de Zoologia João Moojen, 2009. Sapo-martelo. Universidade Federal de Viçosa",
+      "https://museudezoologia.ufv.br/wp-content/uploads/2021/03/edicao07.pdf"
+    ],
+    "ventania": [
+      "Oliveira e outros, 2025. O barulho dos parques eólicos e o canto de três anuros da Caatinga. PLoS One 20: e0318517",
+      "https://doi.org/10.1371/journal.pone.0318517"
+    ],
+    "zaracho": [
+      "Zaracho e outros, 2018. O canto da Trachycephalus typhonius de um lugar para outro. Zootaxa 4521: 404-416",
+      "https://doi.org/10.11646/zootaxa.4521.3.6"
+    ]
+  },
+  "veneno": {
+    "*": [
+      0,
+      "Não encontrei registro de perigo para pessoas. Como todo anuro, tem glândulas na pele que o protegem: se tocar, lave as mãos e não leve aos olhos.",
+      []
+    ],
+    "f:Bufonidae": [
+      2,
+      "A pele e as glândulas atrás dos olhos soltam um leite com bufadienolídeos, que agem no coração. Tocar não envenena: o risco é engolir ou levar aos olhos e à boca. É perigoso para cachorro que morde.",
+      [
+        "bufo",
+        "butantan"
+      ]
+    ],
+    "g:Atelopus": [
+      3,
+      "Junta dois tipos de defesa na pele: bufadienolídeos, que agem no coração, e alcaloides como a tetrodotoxina, que agem nos nervos. Não pegue.",
+      [
+        "atelopus"
+      ]
+    ],
+    "g:Melanophryniscus": [
+      2,
+      "Guarda alcaloides na pele. Não pegue com a mão.",
+      [
+        "daly"
+      ]
+    ],
+    "f:Dendrobatidae": [
+      2,
+      "Muitas espécies da família, mas não todas, guardam na pele alcaloides que vêm das formigas, ácaros e outros artrópodes que comem. Não pegue com a mão.",
+      [
+        "sequestro"
+      ]
+    ],
+    "g:Phyllobates": [
+      3,
+      "O gênero guarda batracotoxina na pele, um dos venenos mais fortes entre os animais. Nunca toque.",
+      [
+        "daly"
+      ]
+    ],
+    "f:Aromobatidae": [
+      0,
+      "É parente dos sapinhos venenosos, mas, pelo que se sabe, esta família não guarda alcaloides na pele.",
+      [
+        "sequestro"
+      ]
+    ],
+    "g:Mantella": [
+      2,
+      "Guarda alcaloides na pele, como os sapinhos venenosos das Américas.",
+      [
+        "daly"
+      ]
+    ],
+    "g:Pseudophryne": [
+      2,
+      "Tem alcaloides na pele.",
+      [
+        "daly"
+      ]
+    ],
+    "f:Phyllomedusidae": [
+      1,
+      "Várias espécies do grupo soltam na pele peptídeos com efeito forte no corpo; a mais famosa é a do kambô. Evite tocar e lave as mãos.",
+      [
+        "kambo"
+      ]
+    ],
+    "s:Phyllomedusa bicolor": [
+      3,
+      "A secreção da pele é o kambô, usado em rituais da Amazônia. Provoca vômito e queda de pressão, e há relatos de casos graves e de mortes. Não use.",
+      [
+        "kambo",
+        "kambomorte"
+      ]
+    ],
+    "g:Trachycephalus": [
+      1,
+      "Solta na pele um leite grudento e tóxico. Já houve quem ficasse com os olhos inflamados depois de pegar numa: não leve a mão ao rosto.",
+      [
+        "tanacs",
+        "garbino"
+      ]
+    ],
+    "s:Corythomantis greeningi": [
+      3,
+      "É peçonhenta: tem espinhos no crânio que furam a pele e passam a toxina quando ela dá cabeçadas. Um pesquisador do Butantan se feriu assim. Não segure com a mão.",
+      [
+        "jared"
+      ]
+    ],
+    "s:Nyctimantis brunoi": [
+      3,
+      "É peçonhenta: tem espinhos no crânio que furam a pele e passam a toxina quando ela dá cabeçadas. É a mais tóxica das duas primeiras descritas. Não segure com a mão.",
+      [
+        "jared"
+      ]
+    ]
+  },
+  "comida": {
+    "*": [
+      "Adultos caçam insetos, aranhas e outros artrópodes que passam perto.",
+      [
+        "dietainpa"
+      ]
+    ],
+    "f:Bufonidae": [
+      "Caça insetos e outros artrópodes. Várias espécies da família são especialistas em formigas e cupins.",
+      [
+        "dietainpa"
+      ]
+    ],
+    "f:Microhylidae": [
+      "Várias espécies da família são especialistas em formigas e cupins.",
+      [
+        "dietainpa"
+      ]
+    ],
+    "f:Dendrobatidae": [
+      "Caça artrópodes bem pequenos, com muita formiga no cardápio.",
+      [
+        "dietainpa"
+      ]
+    ],
+    "s:Rhinella granulosa": [
+      "Come principalmente cupins e formigas.",
+      [
+        "santana"
+      ]
+    ],
+    "s:Rhinella diptycha": [
+      "Come principalmente besouros, num estudo com mais de cem sapos da Paraíba.",
+      [
+        "cuite"
+      ]
+    ],
+    "s:Dermatonotus muelleri": [
+      "Come principalmente cupins, e também formigas.",
+      [
+        "cuestas",
+        "araujofilho"
+      ]
+    ],
+    "s:Physalaemus cuvieri": [
+      "Num estudo em Pernambuco, a presa principal foi formiga.",
+      [
+        "dietape"
+      ]
+    ],
+    "s:Boana albomarginata": [
+      "Come o que encontra, sem preferência clara, num estudo feito em Pernambuco.",
+      [
+        "dietape"
+      ]
+    ],
+    "s:Dendropsophus branneri": [
+      "Come principalmente artrópodes, sem preferência clara.",
+      [
+        "dietape"
+      ]
+    ],
+    "s:Dendropsophus minutus": [
+      "Come o que encontra, sem preferência clara, num estudo feito em Pernambuco.",
+      [
+        "dietape"
+      ]
+    ],
+    "s:Leptodactylus natalensis": [
+      "Come o que encontra, sem preferência clara, num estudo feito em Pernambuco.",
+      [
+        "dietape"
+      ]
+    ],
+    "s:Boana raniceps": [
+      "Come um pouco de tudo, principalmente besouros.",
+      [
+        "machado"
+      ]
+    ],
+    "s:Phyllodytes luteolus": [
+      "Come principalmente formigas.",
+      [
+        "luteolus"
+      ]
+    ],
+    "s:Leptodactylus macrosternum": [
+      "Come artrópodes e também outros anuros: já foi vista comendo Physalaemus nattereri e Boana punctata.",
+      [
+        "anurofagia"
+      ]
+    ],
+    "s:Lithobates catesbeianus": [
+      "É uma caçadora voraz, que come também outros anuros.",
+      [
+        "moreno"
+      ]
+    ],
+    "s:Xenohyla truncata": [
+      "Além de insetos, come frutas, flores e néctar. Isso é raríssimo entre os anuros: ela espalha as sementes e pode levar pólen de uma flor a outra.",
+      [
+        "nogueira"
+      ]
+    ],
+    "s:Leptodactylus vastus": [
+      "Come artrópodes e também vertebrados pequenos: outros anuros, répteis e até mamíferos.",
+      [
+        "vastus"
+      ]
+    ]
+  },
+  "sexo": {
+    "*": [
+      "Não achei medidas separadas de macho e fêmea. Na maioria dos anuros a fêmea é maior: em 534 espécies comparadas, o macho era claramente maior em só 9.",
+      [
+        "han"
+      ]
+    ],
+    "s:Dendropsophus branneri": [
+      "Os machos brigam pelo lugar: já foram vistos se empurrando e se chutando num capim, com um canto que só usam na luta.",
+      [
+        "aguiar"
+      ]
+    ],
+    "s:Dermatonotus muelleri": [
+      "A fêmea é maior que o macho.",
+      [
+        "stanescu"
+      ]
+    ],
+    "s:Frostius pernambucensis": [
+      "Dois machos já foram vistos disputando o lugar de cantar, com acenos das pernas de trás e empurrões.",
+      [
+        "junca"
+      ]
+    ],
+    "s:Leptodactylus natalensis": [
+      "A fêmea fica junto dos ovos e depois do cardume de girinos. Isso foi visto em poças da Mata Atlântica de Pernambuco.",
+      [
+        "santosamorim"
+      ]
+    ],
+    "s:Leptodactylus macrosternum": [
+      "O macho tem dois espinhos em cada mão.",
+      [
+        "magalhaes"
+      ]
+    ],
+    "s:Leptodactylus latrans": [
+      "Em média, o macho é um pouco maior que a fêmea, o contrário do que acontece na maioria dos anuros. Ele também tem dois espinhos em cada mão.",
+      [
+        "magalhaes",
+        "han"
+      ]
+    ],
+    "s:Leptodactylus luctator": [
+      "Em média, o macho é um pouco maior que a fêmea. Ele também tem dois espinhos em cada mão.",
+      [
+        "magalhaes"
+      ]
+    ],
+    "s:Leptodactylus spixi": [
+      "Macho e fêmea têm praticamente o mesmo tamanho.",
+      [
+        "desa"
+      ]
+    ],
+    "s:Leptodactylus syphax": [
+      "O macho tem espinhos pretos, grandes e afiados nos polegares.",
+      [
+        "desa"
+      ]
+    ],
+    "s:Boana faber": [
+      "O macho constrói o ninho de barro, canta de dentro dele e leva a fêmea até lá. Também defende o lugar dos outros machos.",
+      [
+        "martins"
+      ]
+    ],
+    "s:Rhinella diptycha": [
+      "Já num estudo no Cerrado, eram as fêmeas que cresciam mais, e elas tinham glândulas de veneno maiores.",
+      [
+        "arantes"
+      ]
+    ]
+  },
+  "medidas": {
+    "Leptodactylus mystacinus": [
+      [
+        43.6,
+        65
+      ],
+      [
+        53.5,
+        67.1
+      ],
+      "desa"
+    ],
+    "Leptodactylus notoaktites": [
+      [
+        42.5,
+        54.2
+      ],
+      [
+        43.4,
+        55.8
+      ],
+      "desa"
+    ],
+    "Leptodactylus syphax": [
+      [
+        57.5,
+        83.4
+      ],
+      [
+        70.5,
+        89.8
+      ],
+      "desa"
+    ],
+    "Leptodactylus troglodytes": [
+      [
+        45.5,
+        52.8
+      ],
+      [
+        44.9,
+        52.7
+      ],
+      "desa"
+    ],
+    "Leptodactylus natalensis": [
+      [
+        28.7,
+        42.1
+      ],
+      [
+        33.1,
+        48.9
+      ],
+      "desa"
+    ],
+    "Leptodactylus podicipinus": [
+      [
+        24.5,
+        43.3
+      ],
+      [
+        29.3,
+        54
+      ],
+      "desa"
+    ],
+    "Leptodactylus mystaceus": [
+      [
+        42.4,
+        52.2
+      ],
+      [
+        44.5,
+        56.1
+      ],
+      "desa"
+    ],
+    "Leptodactylus spixi": [
+      [
+        38.8,
+        47.1
+      ],
+      [
+        38.7,
+        48.6
+      ],
+      "desa"
+    ],
+    "Leptodactylus fuscus": [
+      [
+        32.4,
+        55.3
+      ],
+      [
+        36.5,
+        56.3
+      ],
+      "desa"
+    ],
+    "Leptodactylus vastus": [
+      [
+        135,
+        180.3
+      ],
+      [
+        120.4,
+        167
+      ],
+      "desa"
+    ],
+    "Leptodactylus labyrinthicus": [
+      [
+        110.6,
+        188
+      ],
+      [
+        124,
+        166
+      ],
+      "desa"
+    ],
+    "Leptodactylus pentadactylus": [
+      [
+        100.2,
+        195
+      ],
+      [
+        133.9,
+        174.2
+      ],
+      "desa"
+    ],
+    "Leptodactylus knudseni": [
+      [
+        94,
+        170
+      ],
+      [
+        102.7,
+        154
+      ],
+      "desa"
+    ],
+    "Leptodactylus paraensis": [
+      [
+        99.1,
+        128.7
+      ],
+      [
+        110.8,
+        139.8
+      ],
+      "desa"
+    ],
+    "Leptodactylus leptodactyloides": [
+      [
+        28.3,
+        47.9
+      ],
+      [
+        34.8,
+        56.2
+      ],
+      "desa"
+    ],
+    "Leptodactylus viridis": [
+      [
+        63,
+        70.9
+      ],
+      [
+        55.8,
+        72.2
+      ],
+      "desa"
+    ],
+    "Leptodactylus melanonotus": [
+      [
+        32.2,
+        43.4
+      ],
+      [
+        34.3,
+        48.1
+      ],
+      "desa"
+    ],
+    "Leptodactylus petersii": [
+      [
+        26.6,
+        41.1
+      ],
+      [
+        31.2,
+        51.3
+      ],
+      "desa"
+    ],
+    "Leptodactylus pustulatus": [
+      [
+        33.1,
+        47.7
+      ],
+      [
+        36.5,
+        61
+      ],
+      "desa"
+    ],
+    "Leptodactylus validus": [
+      [
+        27.8,
+        42.9
+      ],
+      [
+        29.5,
+        51.5
+      ],
+      "desa"
+    ],
+    "Leptodactylus wagneri": [
+      [
+        39.1,
+        60.7
+      ],
+      [
+        52.3,
+        81.7
+      ],
+      "desa"
+    ],
+    "Leptodactylus riveroi": [
+      [
+        42.1,
+        63.5
+      ],
+      [
+        56.8,
+        89
+      ],
+      "desa"
+    ],
+    "Leptodactylus latrans": [
+      [
+        63.2,
+        124.9
+      ],
+      [
+        61.4,
+        104.7
+      ],
+      "magalhaes"
+    ],
+    "Leptodactylus macrosternum": [
+      [
+        48.7,
+        98.9
+      ],
+      [
+        55.9,
+        90.8
+      ],
+      "magalhaes"
+    ],
+    "Leptodactylus luctator": [
+      [
+        72.7,
+        121.6
+      ],
+      [
+        73.9,
+        115.8
+      ],
+      "magalhaes"
+    ],
+    "Leptodactylus paranaru": [
+      [
+        78.9,
+        126.3
+      ],
+      [
+        75.2,
+        106.3
+      ],
+      "magalhaes"
+    ],
+    "Pithecopus gonzagai": [
+      [
+        28.5,
+        37.8
+      ],
+      [
+        35.3,
+        40.7
+      ],
+      "andrade"
+    ],
+    "Pithecopus nordestinus": [
+      [
+        32.9,
+        42.5
+      ],
+      null,
+      "andrade"
+    ],
+    "Frostius pernambucensis": [
+      [
+        27.8,
+        36.8
+      ],
+      null,
+      "junca"
+    ],
+    "Boana raniceps": [
+      [
+        58.1,
+        69.7
+      ],
+      [
+        62.1,
+        78.6
+      ],
+      "machado"
+    ],
+    "Rhinella diptycha": [
+      [
+        147.5,
+        147.5
+      ],
+      [
+        133.8,
+        133.8
+      ],
+      "stevaux"
+    ],
+    "Pleurodema diplolister": [
+      [
+        33,
+        33
+      ],
+      [
+        34.6,
+        34.6
+      ],
+      "diplolister"
+    ]
+  },
+  "canto": {
+    "Frostius pernambucensis": [
+      "Um canto longo, de uns sete segundos e meio, com sete batidas por segundo, repetido umas duas vezes por minuto.",
+      "junca"
+    ],
+    "Boana faber": [
+      "Parece um martelo batendo em metal: daí os nomes sapo-martelo e sapo-ferreiro.",
+      "ufv"
+    ],
+    "Leptodactylus fuscus": [
+      "Um assobio curto, que sobe de tom, mais ou menos um por segundo.",
+      "desa"
+    ]
+  },
+  "sobre": {
+    "Rhinella crucifer": [
+      "Sapo que só existe na Mata Atlântica. Faz parte de um grupo de cinco espécies muito parecidas.",
+      [
+        "thome"
+      ]
+    ],
+    "Rhinella granulosa": [
+      "Na seca da Caatinga, continua caçando enquanto outros anuros dormem enterrados. Quando chove, muitos se reproduzem de uma vez, em poucos dias.",
+      [
+        "madelaire",
+        "cassettari"
+      ]
+    ],
+    "Rhinella diptycha": [
+      "Na seca da Caatinga, continua caçando enquanto outros anuros dormem enterrados.",
+      [
+        "madelaire"
+      ]
+    ],
+    "Boana raniceps": [
+      "Usa matas, lagoas, poças e rios, e também lugares mexidos pelas pessoas e cidades.",
+      [
+        "machado"
+      ]
+    ],
+    "Dendropsophus minutus": [
+      "Uma das pererecas mais espalhadas da América do Sul, e talvez sejam várias: em 2014, cientistas acharam 43 linhagens no grupo dela, 25 só entre as que levam este nome.",
+      [
+        "gehara"
+      ]
+    ],
+    "Scinax x-signatus": [
+      "Na Caatinga, os machos cantam em poças que só existem na chuva.",
+      [
+        "ventania"
+      ]
+    ],
+    "Trachycephalus typhonius": [
+      "Vive nas Américas Central e do Sul, e o canto muda de um lugar para outro.",
+      [
+        "zaracho"
+      ]
+    ],
+    "Dermatonotus muelleri": [
+      "Vive debaixo do chão. Só come e se reproduz na época da chuva, e a reprodução dura poucos dias.",
+      [
+        "araujofilho",
+        "cavalcante"
+      ]
+    ],
+    "Phyllodytes edelmoi": [
+      "Só existe na Mata Atlântica do Nordeste. Adultos e girinos vivem na água presa entre as folhas das bromélias.",
+      [
+        "ruano"
+      ]
+    ],
+    "Frostius pernambucensis": [
+      "Vive na Mata Atlântica, da Paraíba à Bahia. O macho canta em troncos e arbustos, e os girinos crescem na água das bromélias.",
+      [
+        "junca"
+      ]
+    ],
+    "Leptodactylus vastus": [
+      "Rã grande, que põe os ovos num ninho de espuma.",
+      [
+        "desa",
+        "monteiro"
+      ]
+    ],
+    "Leptodactylus natalensis": [
+      "Nas matas de Pernambuco, a fêmea cuida dos ovos e dos girinos em poças que secam.",
+      [
+        "santosamorim"
+      ]
+    ],
+    "Leptodactylus mystaceus": [
+      "Como as outras do grupo da rã-assobiadora, põe os ovos em espuma, numa câmara debaixo do chão.",
+      [
+        "giaretta"
+      ]
+    ],
+    "Leptodactylus troglodytes": [
+      "Põe os ovos em espuma, dentro de câmaras debaixo do chão com várias salas, perto de poças que secam.",
+      [
+        "kokubum"
+      ]
+    ],
+    "Physalaemus cuvieri": [
+      "Põe os ovos num ninho de espuma.",
+      [
+        "monteiro"
+      ]
+    ],
+    "Pseudopaludicola mystacalis": [
+      "Vive em brejos, e aparece mais onde o gado pisa a lama.",
+      [
+        "pelinson"
+      ]
+    ],
+    "Pithecopus gonzagai": [
+      "Vive ao norte do rio São Francisco, do Rio Grande do Norte a Alagoas. A fêmea põe os ovos em folhas sobre a água, e os girinos caem nela. Foi descrita em 2020, com exemplares de Limoeiro, em Pernambuco.",
+      [
+        "andrade"
+      ]
+    ],
+    "Pithecopus nordestinus": [
+      "Vive ao sul do rio São Francisco, em Sergipe e na Bahia. Ao norte do rio, o lugar dela é de uma parente quase igual, a Pithecopus gonzagai.",
+      [
+        "andrade"
+      ]
+    ],
+    "Gastrotheca fissipes": [
+      "Perereca-marsupial: a fêmea carrega os ovos numa dobra da pele das costas.",
+      [
+        "butantan"
+      ]
+    ],
+    "Pleurodema diplolister": [
+      "Passa a seca da Caatinga enterrada e sai quando chove.",
+      [
+        "madelaire",
+        "moreira"
+      ]
+    ],
+    "Corythomantis greeningi": [
+      "Só vive no semiárido do Brasil. A cabeça é chata, dura e cheia de espinhos, e tapa o buraco em que ela se esconde.",
+      [
+        "mendes"
+      ]
+    ],
+    "Boana faber": [
+      "O macho faz uma panela de barro na beira da água, e é nela que os ovos e os girinos novos ficam.",
+      [
+        "martins",
+        "butantan"
+      ]
+    ],
+    "Rhinella marina": [
+      "Foi levado para a Austrália em 1935 e virou invasor. Quem mais sofre são os bichos grandes que comem sapos, envenenados por ele.",
+      [
+        "shine"
+      ]
+    ],
+    "Phyllomedusa bicolor": [
+      "É a perereca do kambô, conhecida pelas substâncias que solta na pele.",
+      [
+        "kambo"
+      ]
+    ],
+    "Lithobates catesbeianus": [
+      "Rã da América do Norte que virou invasora no Brasil: come os anuros daqui, disputa lugar com eles e pode espalhar doenças.",
+      [
+        "moreno"
+      ]
+    ]
+  },
+  "familias": {
+    "Hylidae": [
+      "Pererecas com discos na ponta dos dedos, que ajudam a subir nas plantas.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Pelodryadidae": [
+      "Pererecas da Austrália e da Nova Guiné.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Phyllomedusidae": [
+      "Pererecas que andam devagar pelos galhos e põem os ovos em folhas sobre a água.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Bufonidae": [
+      "Sapos de pele grossa e, em geral, de pernas curtas.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Leptodactylidae": [
+      "Rãs das Américas. Muitas fazem ninho de espuma para os ovos.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Microhylidae": [
+      "Sapinhos de boca pequena. Muitos vivem enterrados.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Dendrobatidae": [
+      "Sapinhos ativos de dia, muitos deles de cores fortes.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Aromobatidae": [
+      "Sapinhos do chão da mata, ativos de dia.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Ranidae": [
+      "Rãs de pernas compridas, boas de salto e de nado.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Centrolenidae": [
+      "Pererecas-de-vidro: a pele da barriga é tão clara que dá para ver por dentro.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Strabomantidae": [
+      "Rãzinhas em que os filhotes nascem já formados, sem fase de girino na água.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Craugastoridae": [
+      "Rãzinhas em que os filhotes nascem já formados, sem fase de girino na água.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Eleutherodactylidae": [
+      "Rãzinhas em que os filhotes, em geral, nascem já formados, sem fase de girino na água.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Brachycephalidae": [
+      "Sapinhos da mata em que os filhotes nascem já formados, sem fase de girino na água.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Hemiphractidae": [
+      "Pererecas em que a fêmea carrega os ovos nas costas.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Pipidae": [
+      "Vivem quase sempre dentro da água e não têm língua.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Rhacophoridae": [
+      "Pererecas da Ásia e da África. Muitas fazem ninho de espuma.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Hyperoliidae": [
+      "Pererecas da África, muitas de cores vivas.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Mantellidae": [
+      "Rãs que só existem em Madagascar e em Mayotte.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Myobatrachidae": [
+      "Rãs da Austrália e da Nova Guiné.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Megophryidae": [
+      "Sapos das matas da Ásia. Muitos parecem folhas secas.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Dicroglossidae": [
+      "Rãs da Ásia e da África, muitas da beira da água.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Odontophrynidae": [
+      "Sapos da América do Sul, de corpo largo. Alguns parecem folhas secas.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Hylodidae": [
+      "Rãs de riacho da Mata Atlântica, ativas de dia.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Ceratophryidae": [
+      "Sapos de boca enorme, que caçam parados.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Arthroleptidae": [
+      "Rãs e pererecas da África.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Pyxicephalidae": [
+      "Rãs da África.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Ptychadenidae": [
+      "Rãs da África, de focinho comprido e grandes saltadoras.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Phrynobatrachidae": [
+      "Rãzinhas de poça da África.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Ceratobatrachidae": [
+      "Rãs das ilhas do Pacífico e do sudeste da Ásia.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Bombinatoridae": [
+      "Sapos pequenos da Europa e da Ásia.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Alytidae": [
+      "Sapos da Europa, do norte da África e do Oriente Médio.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Pelobatidae": [
+      "Sapos que se enterram, com uma espora no pé.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Scaphiopodidae": [
+      "Sapos norte-americanos que se enterram, com uma espora no pé.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Pelodytidae": [
+      "Sapinhos da Europa e do Cáucaso.",
+      [
+        "amphibiaweb"
+      ]
+    ],
+    "Brevicipitidae": [
+      "Sapos africanos redondos, que vivem enterrados.",
+      [
+        "amphibiaweb"
+      ]
+    ]
+  },
+  "tamanhos": {
+    "Leptodactylus vastus": [
+      180,
+      "desa"
+    ],
+    "Pleurodema diplolister": [
+      null,
+      ""
+    ]
+  }
 }

@@ -22,7 +22,7 @@ export function criarEnsino(app) {
   function abrir(sci = null, gravacao = null) { som = gravacao; aula = null; if (!sci) return escolher(); if (jaSabeBem(sci)) return jaSei(sci); origem(sci); }
 
   function escolher() {
-    folha(`<div><h2>Ensinar um canto</h2><p class="suave" style="margin-top:8px">Que anuro canta ${som ? 'nesta gravação' : 'no som que você tem'}? Dá para ensinar qualquer um dos 7.898 do mundo.</p></div>
+    folha(`<div><h2>Ensinar um canto</h2><p class="suave" style="margin-top:8px">Que anuro canta ${som ? 'nesta gravação' : 'no som que você tem'}? Dá para ensinar qualquer espécie do mundo.</p></div>
       <input type="search" id="busca-aula" placeholder="Nome da espécie" aria-label="Nome da espécie" autocomplete="off"><ul class="lista" id="nomes-aula"></ul>`);
     const procurar = async () => {
       const t = semAcento($('busca-aula').value).replace(/-/g, ' ').trim(), { especies: mundo, familias } = await dados('mundo'); if (!$('busca-aula')) return;

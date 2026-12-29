@@ -237,7 +237,7 @@ def tamanhos_do_zenodo(nomes, sexos):
     """Vági e outros, 2019: mais de mil espécies. Os nomes das colunas são procurados, não supostos."""
     try: t = urllib.request.urlopen(urllib.request.Request(VAGI, headers={"User-Agent": "coaxo"}), timeout=60).read().decode("latin-1")
     except Exception as e: return print("  não consegui abrir o Zenodo:", str(e)[:100])
-    d = pd.read_csv(io.StringIO(t), sep=None, engine="python"); c = {re.sub(r"[^a-z]", "", str(k).lower()): k for k in d.columns}
+    d = pd.read_csv(io.StringIO(t), sep=None, engine="python", decimal="," if t.split("\n", 1)[0].count(";") > 5 else "."); c = {re.sub(r"[^a-z]", "", str(k).lower()): k for k in d.columns}
     esp = next((v for k, v in c.items() if "species" in k or "taxon" in k or "binomial" in k), None)
     f = next((v for k, v in c.items() if ("svl" in k or "size" in k or "length" in k) and ("female" in k or k.endswith("f"))), None)
     m = next((v for k, v in c.items() if ("svl" in k or "size" in k or "length" in k) and v != f and "female" not in k and ("male" in k or k.endswith("m"))), None)

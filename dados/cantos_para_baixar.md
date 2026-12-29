@@ -66,11 +66,19 @@ FNJV 0038890, 0044413, 0060396, 0060389, 0060392, 0059030, 0059393, 0004592, 000
 > [seu nome]
 > [seu contato]
 
-## 3. Instituto Humboldt, da Colômbia: tentar de novo
+## 3. Unesp de Rio Claro: mais de 300 horas de anuros da Mata Atlântica
+
+O laboratório de herpetologia do professor Célio Haddad reuniu mais de 300 horas de gravação, que viraram um guia sonoro da Mata Atlântica com quase 500 sons, inclusive de briga e de corte ([Agência FAPESP](https://agencia.fapesp.br/sons-da-mata-atlantica/4333)). Escreva para o laboratório com o mesmo texto da Sapoteca, trocando "Sapoteca" por "acervo do Laboratório de Herpetologia" e "da Amazônia" por "da Mata Atlântica". É o acervo com mais chance de ter as espécies do litoral do Nordeste que faltam.
+
+## 4. Fonoteca Zoológica de Madri (FonoZoo)
+
+O Museu Nacional de Ciências Naturais, da Espanha, guarda mais de 52 mil gravações de animais, com muitos anuros da América do Sul e de Madagascar. O catálogo está em http://www.fonozoo.com, e os sons se pedem à fonoteca (em espanhol ou inglês). O texto da Sapoteca também serve.
+
+## 5. Instituto Humboldt, da Colômbia: tentar de novo
 
 São 529 gravações de anuros da Colômbia, umas 250 de espécies que o app não conhece ou conhece mal, com licença aberta (CC BY-NC-SA 4.0). Em 28/12/2026 a página delas funcionava (https://colecciones.humboldt.org.co/visor-csa/), mas os arquivos de som estavam fora do ar. Daqui a umas semanas, peça ao Claude: "Veja se as gravações do Instituto Humboldt voltaram, confira e junte." Se continuarem fora, o e-mail da coleção é sonidos@humboldt.org.co.
 
-## 4. Pantanal: precisa de uma conta no Kaggle
+## 6. Pantanal: precisa de uma conta no Kaggle
 
 O concurso BirdCLEF+ 2026 publicou gravações do Pantanal com o canto dos anuros marcado por especialistas. Para baixar, é preciso ter conta no site Kaggle e aceitar as regras do concurso, o que só você pode fazer. Leia antes se elas deixam usar os sons num app gratuito.
 
@@ -78,6 +86,10 @@ O concurso BirdCLEF+ 2026 publicou gravações do Pantanal com o canto dos anuro
 
 - **Na conversa com o Claude na nuvem:** junte em .zip, umas 30 gravações em cada, anexe e peça para treinar com elas.
 - **No computador:** ponha tudo em `dados/minhas_gravacoes/` e peça ao Claude Code: "Confira as gravações novas, junte à base e refaça o treino."
+
+## O que já foi vasculhado
+
+Na internet aberta, o que serve para o app já entrou: o iNaturalist, o Xeno-canto (baixado por você), o AnuraSet e, no Zenodo, uma busca por quase mil publicações com sons. A última trouxe 190 gravações, 159 delas do Parque Nacional da Serra do Cipó (Almeida e outros, 2026, Zenodo 23016923). Há uma coleção europeia enorme, de 20 GB (FrogSetEurope, Zenodo 21282595), mas são 37 espécies que o app já conhece bem.
 
 ## Do Parque Dois Irmãos, no Recife
 

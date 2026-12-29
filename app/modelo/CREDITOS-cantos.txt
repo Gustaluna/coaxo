@@ -286,6 +286,7 @@ Anas platyrhynchos - Kyle Aldinger - CC BY-NC - https://www.inaturalist.org/obse
 Anaxipha exigua - Bert Harris - CC BY-NC - https://www.inaturalist.org/observations/250119226
 Anaxipha rosamacula - Texas Bird Family - CC BY - https://www.inaturalist.org/observations/242342244
 Anaxipha tinnulenta - John Schmidt - CC BY - https://www.inaturalist.org/observations/235655799
+Anaxyrus compactilis - Haro Galván et al. (2026), Zenodo 19074582 - CC BY 4.0 - https://zenodo.org/records/19074582
 Anaxyrus nelsoni - Elliott Smeds - CC BY-NC - https://www.inaturalist.org/observations/202751537
 Andigena hypoglauca - David Monroy R - CC BY-NC - https://www.inaturalist.org/observations/239230708
 Andigena laminirostris - Chrissy McClarren and Andy Reago - CC0 - https://www.inaturalist.org/observations/149778861
@@ -657,6 +658,7 @@ Boana cinerascens - anne-guillois - CC BY-NC - https://www.inaturalist.org/obser
 Boana cinerascens - augustinbussac - CC BY-NC - https://www.inaturalist.org/observations/276070902
 Boana cinerascens - augustinbussac - CC BY-NC - https://www.inaturalist.org/observations/276070903
 Boana cinerascens - lucymrm - CC BY-NC - https://www.inaturalist.org/observations/341932528
+Boana cipoensis - Almeida et al. (2026), Zenodo 23016923 - CC BY 4.0 - https://zenodo.org/records/23016923
 Boana cipoensis - Felipe Andrade - CC BY-NC - https://www.inaturalist.org/observations/250161291
 Boana cordobae - Franco montaño - CC BY-NC - https://www.inaturalist.org/observations/337622024
 Boana cordobae - JuanMa PerezIglesias - CC BY-NC - https://www.inaturalist.org/observations/65154827
@@ -1024,9 +1026,18 @@ Bokermannohyla pseudopseudis - Felipe Andrade - CC BY-NC - https://www.inaturali
 Bokermannohyla sapiranga - Esteban Diego Koch - CC BY-NC - https://www.inaturalist.org/observations/192087055
 Bokermannohyla sapiranga - Jean Martins - CC BY-NC - https://www.inaturalist.org/observations/101527109
 Bombycilla cedrorum - axicus - CC BY-NC - https://www.inaturalist.org/observations/338089629
+Boophis ankarafensis - Rosa et al. (2014), Zenodo 901878 - CC BY 4.0 - https://zenodo.org/records/901878
+Boophis archeri - Vences et al. (2024), Zenodo 10557964 - CC BY 4.0 - https://zenodo.org/records/10557964
+Boophis janewayae - Vences et al. (2024), Zenodo 10557964 - CC BY 4.0 - https://zenodo.org/records/10557964
+Boophis kirki - Vences et al. (2024), Zenodo 10557964 - CC BY 4.0 - https://zenodo.org/records/10557964
 Boophis luteus - Bernard Foy - CC BY-NC - https://www.inaturalist.org/observations/414353047
 Boophis luteus - James Bailey - CC BY-NC - https://www.inaturalist.org/observations/366867978
+Boophis marojezensis - Vences et al. (2024), Zenodo 10557964 - CC BY 4.0 - https://zenodo.org/records/10557964
+Boophis picardi - Vences et al. (2024), Zenodo 10557964 - CC BY 4.0 - https://zenodo.org/records/10557964
+Boophis pikei - Vences et al. (2024), Zenodo 10557964 - CC BY 4.0 - https://zenodo.org/records/10557964
 Boophis pyrrhus - James Bailey - CC BY-NC - https://www.inaturalist.org/observations/366850278
+Boophis siskoi - Vences et al. (2024), Zenodo 10557964 - CC BY 4.0 - https://zenodo.org/records/10557964
+Boophis williamsi - Fanomezantsoa et al. (2026), Zenodo 20835850 - CC BY 4.0 - https://zenodo.org/records/20835850
 Boulenophrys binchuanensis - Dave GUO - CC BY-NC-SA - https://xeno-canto.org/962064
 Boulenophrys binchuanensis - Dave Guo - CC BY-NC-SA - https://xeno-canto.org/1002677
 Boulenophrys binchuanensis - wresy - CC BY-NC - https://www.inaturalist.org/observations/388768689
@@ -1295,6 +1306,7 @@ Colibri coruscans - Daniela Gómez León - CC BY-NC - https://www.inaturalist.or
 Colibri cyanotus - Fundación Dodo Colombia - CC BY-NC - https://www.inaturalist.org/observations/224972275
 Colluricincla megarhyncha - Scott W. Gavins - CC BY - https://www.inaturalist.org/observations/350440393
 Colonia colonus - gabrielmendesmiranda - CC BY-NC - https://www.inaturalist.org/observations/394408157
+Colostethus inguinalis - Jose Gabriel Julio Guzman - CC BY-NC - https://www.inaturalist.org/observations/17110690
 Colostethus ruthveni - Gabriel Laufer - CC BY-NC - https://www.inaturalist.org/observations/147928803
 Colostethus ruthveni - Gabriel Laufer - CC BY-NC - https://www.inaturalist.org/observations/147928807
 Colostethus ruthveni - Jorge I. Merchán Mayorga - CC BY-SA - https://www.inaturalist.org/observations/105727026
@@ -2161,7 +2173,12 @@ Gastrotheca riobambae - pauly santiana - CC BY-NC - https://www.inaturalist.org/
 Gastrotheca riobambae - pauly santiana - CC BY-NC - https://www.inaturalist.org/observations/415344498
 Geositta rufipennis - Pichard - CC BY-NC - https://www.inaturalist.org/observations/195604936
 Geothlypis velata - Daniel Donadio - CC BY-NC - https://www.inaturalist.org/observations/395201756
+Gephyromantis angano - Scherz et al. (2017), Zenodo 1139688 - CC0 - https://zenodo.org/records/1139688
+Gephyromantis bemiray - Vences (2023), Zenodo 10278042 - CC BY 4.0 - https://zenodo.org/records/10278042
+Gephyromantis fuscus - Vences (2023), Zenodo 10278042 - CC BY 4.0 - https://zenodo.org/records/10278042
 Gephyromantis lomorina - Scherz et al. (2018), Zenodo 1226336 - CC0 - https://zenodo.org/records/1226336
+Gephyromantis lomorina - Scherz et al. (2018), Zenodo 1226338 - CC0 - https://zenodo.org/records/1226338
+Gephyromantis moseri - Vences (2023), Zenodo 10278042 - CC BY 4.0 - https://zenodo.org/records/10278042
 Glandirana reliquia - WATANABE Hitoshi 渡辺仁 - CC BY - https://www.inaturalist.org/observations/227803251
 Glandirana reliquia - WATANABE Hitoshi 渡辺仁 - CC BY - https://www.inaturalist.org/observations/233263844
 Glandirana rugosa - campbellfmh - CC BY-NC - https://www.inaturalist.org/observations/387721806
@@ -2552,14 +2569,15 @@ Ischnocnema holti - Rodrigo Dela Rosa - CC BY-NC - https://www.inaturalist.org/o
 Ischnocnema holti - Rodrigo Dela Rosa - CC BY-NC-SA - https://xeno-canto.org/940715
 Ischnocnema holti - Rodrigo Dela Rosa - CC BY-NC-SA - https://xeno-canto.org/942147
 Ischnocnema holti - Rodrigo Dela Rosa - CC BY-NC-SA - https://xeno-canto.org/942148
+Ischnocnema juipoca - Almeida et al. (2026), Zenodo 23016923 - CC BY 4.0 - https://zenodo.org/records/23016923
 Ischnocnema juipoca - Augusto Matheus dos Santos - CC BY-NC-SA - https://xeno-canto.org/985167
 Ischnocnema juipoca - Esteban Diego Koch - CC BY-NC - https://www.inaturalist.org/observations/254335142
 Ischnocnema juipoca - Henry Miller Alexandre - CC BY-NC-SA - https://xeno-canto.org/973458
+Ischnocnema juipoca - João Victor A. Lacerda - CC BY-NC - https://www.inaturalist.org/observations/258387772
 Ischnocnema lactea - Augusto Matheus dos Santos - CC BY-NC - https://www.inaturalist.org/observations/294896771
 Ischnocnema manezinho - André Ambrozio - CC BY - https://www.inaturalist.org/observations/340207687
 Ischnocnema parva - Felipe Andrade - CC BY-NC - https://www.inaturalist.org/observations/250161344
 Ischnocnema parva - Felipe Andrade - CC BY-NC - https://www.inaturalist.org/observations/250194796
-Ischnocnema parva - Gabriel lima - CC BY-NC - https://www.inaturalist.org/observations/173858138
 Ischnocnema parva - Oliprioli - CC BY-NC - https://www.inaturalist.org/observations/417948141
 Ischnocnema spanios - Rodrigo Dela Rosa - CC BY-NC-SA - https://xeno-canto.org/1042804
 Ischnocnema spanios - Rodrigo Dela Rosa - CC BY-NC-SA - https://xeno-canto.org/1042806
@@ -2622,6 +2640,7 @@ Leptobrachella laui - Colin Chiu - CC BY-NC - https://www.inaturalist.org/observ
 Leptobrachella liui - Shuangqi Liu - CC BY-NC-SA - https://xeno-canto.org/891695
 Leptobrachella sabahmontana - Averroes Oktaliza - CC BY-NC - https://www.inaturalist.org/observations/194980924
 Leptobrachium ailaonicum - Dave Guo - CC BY-NC-SA - https://xeno-canto.org/1002679
+Leptobrachium aryatium - Purkayastha et al. (2025), Zenodo 14594500 - CC BY 4.0 - https://zenodo.org/records/14594500
 Leptobrachium bompu - Shuangqi Liu - CC BY-NC-SA - https://xeno-canto.org/1100883
 Leptobrachium hainanense - Dave Guo - CC BY-NC - https://www.inaturalist.org/observations/373107523
 Leptobrachium hainanense - Shuangqi Liu - CC BY-NC-SA - https://xeno-canto.org/1182506
@@ -2635,14 +2654,17 @@ Leptobrachium hendricksoni - Yingyod Lapwong - CC BY-NC-SA - https://xeno-canto.
 Leptobrachium montanum - Averroes Oktaliza - CC BY-NC - https://www.inaturalist.org/observations/194980922
 Leptobrachium nigrops - Drima - CC BY-NC - https://www.inaturalist.org/observations/182432594
 Leptobrachium pullus - Jungmoon Ha - CC BY-NC-SA - https://xeno-canto.org/997081
+Leptobrachium sylheticum - Sarmah et al. (2026), Zenodo 16626216 - CC BY 4.0 - https://zenodo.org/records/16626216
 Leptocoma minima - Aswathi - CC BY-NC - https://www.inaturalist.org/observations/352455078
 Leptodactylus bolivianus - M.S. Hoogmoed - CC BY - https://xeno-canto.org/882792
 Leptodactylus bufonius - JuanMa PerezIglesias - CC BY-NC - https://www.inaturalist.org/observations/66465887
 Leptodactylus bufonius - Leonardo Adrián LEIVA - CC BY-NC - https://www.inaturalist.org/observations/197072023
 Leptodactylus bufonius - Tomás Carranza Perales - CC BY - https://www.inaturalist.org/observations/259162066
+Leptodactylus camaquara - Almeida et al. (2026), Zenodo 23016923 - CC BY 4.0 - https://zenodo.org/records/23016923
 Leptodactylus colombiensis - Dayan Alejandro Alvarez Ruiz - CC BY-NC-SA - https://xeno-canto.org/1106597
 Leptodactylus colombiensis - Lesly Clavijo - CC BY-NC - https://www.inaturalist.org/observations/341888166
 Leptodactylus colombiensis - Wilmar Agudelo Sánchez - CC BY-NC - https://www.inaturalist.org/observations/28216186
+Leptodactylus cunicularius - Almeida et al. (2026), Zenodo 23016923 - CC BY 4.0 - https://zenodo.org/records/23016923
 Leptodactylus elenae - B Howe - CC BY-NC - https://www.inaturalist.org/observations/327167532
 Leptodactylus elenae - Esteban Diego Koch - CC BY-NC - https://www.inaturalist.org/observations/198690490
 Leptodactylus elenae - Guille Ivan Spajic - CC BY-NC - https://www.inaturalist.org/observations/279461120
@@ -3095,6 +3117,8 @@ Leptodon cayanensis - Ana Laura Campioto - CC BY-NC - https://www.inaturalist.or
 Leptomantis belalongensis - Averroes Oktaliza - CC BY-NC - https://www.inaturalist.org/observations/194980916
 Leptopelis argenteus - Ruben Foquet - CC BY-NC - https://www.inaturalist.org/observations/190432038
 Leptopelis argenteus - probreviceps - CC BY-NC - https://www.inaturalist.org/observations/148190654
+Leptopelis aubryi - Rödel et al. (2014), Zenodo 901563 - CC BY 4.0 - https://zenodo.org/records/901563
+Leptopelis aubryi - Rödel et al. (2014), Zenodo 901565 - CC BY 4.0 - https://zenodo.org/records/901565
 Leptopelis bocagii - Kurt van Wyk - CC BY-NC - https://www.inaturalist.org/observations/100303643
 Leptopelis christyi - Mahomed Desai - CC BY-NC - https://www.inaturalist.org/observations/109239656
 Leptopelis concolor - probreviceps - CC BY-NC - https://www.inaturalist.org/observations/148190778
@@ -3106,6 +3130,7 @@ Leptopelis flavomaculatus - probreviceps - CC BY-NC - https://www.inaturalist.or
 Leptopelis grandiceps - Ardgard Mwamgeni - CC BY-NC - https://xeno-canto.org/1185503
 Leptopelis grandiceps - Yusuph Wilangali - CC BY-NC - https://xeno-canto.org/1189652
 Leptopelis macrotis - Rödel et al. (2014), Zenodo 901567 - CC BY 4.0 - https://zenodo.org/records/901567
+Leptopelis spiritusnoctis - Rödel et al. (2014), Zenodo 901569 - CC BY 4.0 - https://zenodo.org/records/901569
 Leptopelis uluguruensis - Ardgard Mwamgeni - CC BY-NC - https://xeno-canto.org/1185504
 Leptopelis uluguruensis - Yusuph Wilangali - CC BY-NC - https://xeno-canto.org/1189651
 Leptopelis vannutellii - Rob Felix - CC BY - https://www.inaturalist.org/observations/203515408
@@ -3135,6 +3160,8 @@ Leucostethus fraterdanieli - jsulloa - CC BY-NC - https://www.inaturalist.org/ob
 Leucostethus fraterdanieli - juandaza - CC BY-NC - https://www.inaturalist.org/observations/149140871
 Leucostethus fraterdanieli - nicolsahl - CC BY-NC - https://www.inaturalist.org/observations/112324798
 Leucostethus jota - Marley T. Gómez-Rincón - CC BY-NC - https://www.inaturalist.org/observations/100602530
+Leucostethus siapida - Grant e Bolívar-García (2021), Zenodo 5436841 - CC0 - https://zenodo.org/records/5436841
+Leucostethus siapida - Grant e Bolívar-García (2021), Zenodo 5436843 - CC0 - https://zenodo.org/records/5436843
 Lichmera indistincta - Donna Schakelaar - CC BY-NC - https://www.inaturalist.org/observations/352476889
 Limnodynastes depressus - Matt Clancy - CC BY-NC - https://www.inaturalist.org/observations/204846881
 Limnodynastes interioris - Matt Clancy - CC BY-NC - https://www.inaturalist.org/observations/401823679
@@ -4354,6 +4381,7 @@ Pristimantis lacrimosus - Alex Bentley - CC BY-NC - https://www.inaturalist.org/
 Pristimantis marmoratus - Augustin Bussac - CC BY-NC-SA - https://xeno-canto.org/929066
 Pristimantis medemi - laurarubiorocha - CC BY-NC - https://www.inaturalist.org/observations/79203619
 Pristimantis myops - Matt Clancy - CC BY-NC - https://www.inaturalist.org/observations/390206766
+Pristimantis orestes - Urgiles et al. (2019), Zenodo 3351880 - CC0 - https://zenodo.org/records/3351880
 Pristimantis paisa - Felipe Barrera Ocampo - CC BY-NC - https://www.inaturalist.org/observations/336434197
 Pristimantis paisa - Juan Camilo Arredondo - CC BY-NC - https://www.inaturalist.org/observations/75979831
 Pristimantis paisa - La Escuela de Ranita Chocolate - CC BY-NC-SA - https://xeno-canto.org/1084300
@@ -4987,6 +5015,7 @@ Rhinella proboscidea - M.S. Hoogmoed - CC BY - https://xeno-canto.org/882865
 Rhinella rubescens - Nereston (Nelinho) Camargo - CC BY-NC - https://www.inaturalist.org/observations/164535654
 Rhinella spinulosa - Omar Miranda B. - CC BY-NC - https://www.inaturalist.org/observations/214123543
 Rhinella spinulosa - Omar Miranda B. - CC BY-NC - https://www.inaturalist.org/observations/214124020
+Rhinella tacana - Ocampo et al. (2026), Zenodo 18776515 - CC BY 4.0 - https://zenodo.org/records/18776515
 Rhinoderma darwinii - Beatriz Pérez-Valencia - CC BY-NC - https://www.inaturalist.org/observations/344695820
 Rhinoderma darwinii - esebaiertass - CC BY-NC - https://www.inaturalist.org/observations/331205876
 Rhinoderma darwinii - gabicontrerasb - CC BY-NC - https://www.inaturalist.org/observations/153604900

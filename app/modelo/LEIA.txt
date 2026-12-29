@@ -27,7 +27,7 @@ contraste.bin e contraste.json
   Servem de contraexemplo quando você ensina um canto pelo celular. Vêm do iNaturalist, do AnuraSet e do ESC-50.
 
 extra.json
-  As 304 espécies ensinadas aqui, com gravações abertas do iNaturalist, do Xeno-canto (baixadas à mão), do AnuraSet
+  As 320 espécies ensinadas aqui, com gravações abertas do iNaturalist, do Xeno-canto (baixadas à mão), do AnuraSet
   (Cañas e colegas, CC BY 4.0) e de artigos científicos (Zenodo), e o que você ensinar depois com treino/ensinar.py.
   São só pesos: não há som nenhum dentro. "uma" marca as que tiveram uma gravação só, ou duas que não se reconhecem. "portao" diz de quais espécies a pergunta "tem anuro?" exige menos ou mais.
   "teto" segura em "talvez" o que o modelo aberto sabe de uma espécie que ele aprendeu com gravação de nome trocado. "lugares" diz onde foram

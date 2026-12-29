@@ -2,6 +2,9 @@
 import { dossie } from './catalogo.js';
 import { cantosDoApp, mostrarCantos } from './cantos.js';
 import { conhecePelaFoto } from './foto.js';
+import { montar3d, palco } from './bicho3d.js';
+import { grupoDe } from './grupos.js';
+import { quandoChegar } from './vigia.js';
 import { SEM_REDE, cantosDe, credito, fotosDe, paginaDaFoto } from './fotos.js';
 import { desenharMapa } from './mapa.js';
 import { olhos } from './olhos.js';
@@ -13,14 +16,12 @@ const juntar = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' e 
 const SITUACAO = { LC: 'Pouco preocupante', NT: 'Quase ameaçada', VU: 'Vulnerável', EN: 'Em perigo', CR: 'Criticamente em perigo', DD: 'Dados insuficientes', EW: 'Extinta na natureza', EX: 'Extinta' };
 const VENENO = ['Sem perigo conhecido para pessoas', 'Pode irritar', 'Tem veneno na pele', 'Perigosa: não toque'];
 
-/* Os bichos vistos de cima, na mesma escala de uma moeda de 1 real (27 mm). Do focinho ao fim do corpo = 100 */
-const bicho = papo => `<svg viewBox="0 ${papo ? -16 : 0} 100 ${papo ? 116 : 100}" aria-hidden="true">${papo ? '<ellipse cx="50" cy="2" rx="21" ry="18" fill="#ecc777"/>' : ''}<g fill="none" stroke="#2f6a4b" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="12" d="M34 84 13 58 25 91M66 84 87 58 75 91"/><path stroke-width="7" d="M25 91 5 95M75 91 95 95M27 42 14 56 12 37M73 42 86 56 88 37"/></g><path fill="#3f8460" d="M50 0c13 0 23 10 26 22 2 7 0 13 1 20 2 17-1 36-10 49-7 11-27 11-34 0-9-13-12-32-10-49 1-7-1-13 1-20C27 10 37 0 50 0Z"/><g fill="#e3ae4c"><circle cx="29" cy="20" r="7"/><circle cx="71" cy="20" r="7"/></g><g fill="#050c08"><ellipse cx="29" cy="20" rx="5" ry="2"/><ellipse cx="71" cy="20" rx="5" ry="2"/></g></svg>`;
-const MOEDA = '<svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="27" fill="#c79f3f"/><circle cx="27" cy="27" r="18.5" fill="#d5dad2"/><text x="27" y="36" text-anchor="middle" font-family="Alegreya Sans,sans-serif" font-weight="700" style="font-variant-numeric:lining-nums" font-size="25" fill="#5d655f">1</text></svg>';
-
-function escala(itens) {
-  const maior = Math.max(27, ...itens.map(i => i.mm)), largura = itens.reduce((s, i) => s + i.mm, 27), k = Math.min(3, 150 / maior, (300 - 16 * itens.length) / largura);
-  const peca = (svg, l, a, nome, medida) => `<figure><span style="width:${(l * k).toFixed(1)}px;height:${(a * k).toFixed(1)}px">${svg}</span><figcaption>${nome}<b>${medida}</b></figcaption></figure>`;
-  return `<div class="escala">${itens.map(i => peca(bicho(i.papo), i.mm, i.mm * (i.papo ? 1.16 : 1), i.nome, i.texto)).join('')}${peca(MOEDA, 27, 27, 'Moeda de R$ 1', '27 mm')}</div>`;
+/* O tamanho: um modelo 3D do grupo, na medida da espécie, ao lado de uma régua e de uma moeda de 1 real (27 mm). Os menores sobem na moeda */
+const MODELO = { sapo: 'um sapo qualquer', ra: 'uma rã qualquer', perereca: 'uma perereca qualquer' };
+function escala(itens, grupo) {
+  const nome = grupoDe(grupo || ''), cena = { itens: itens.map(i => ({ nome, mm: i.mm, papo: i.papo })), escala: true, giro: .12, altura: .42 };
+  return `${palco('escala', `${itens.map(i => `${i.nome}: ${i.texto}`).join('; ')}, com uma régua e uma moeda de 1 real`, itens.length > 1 ? 'escala dois' : 'escala').replace('<div ', `<div data-cena='${JSON.stringify(cena)}' `)}<div class="rotulos">${itens.map(i => `<span>${i.nome}<b>${i.texto}</b></span>`).join('')}<span>Moeda de R$ 1<b>27 mm</b></span></div>
+    <p class="suave">Medida do focinho ao fim do corpo, sem as pernas. O tamanho é o da espécie; o modelo é ${MODELO[nome]}, e a cor e o jeito não são os dela.</p>`;
 }
 
 export function tamanhos(d) {
@@ -30,14 +31,15 @@ export function tamanhos(d) {
   const itens = [macho && { mm: meio(macho), papo: true, nome: 'Macho', texto: faixa(macho, ' mm') }, femea && { mm: meio(femea), nome: 'Fêmea', texto: faixa(femea, ' mm') }].filter(Boolean);
   if (!itens.length) itens.push({ mm: tam, nome: 'Maior medida', texto: num(tam) + ' mm' });
   const frase = macho || femea ? (tam && tam > Math.max(macho?.[1] || 0, femea?.[1] || 0) * 1.08 ? `<p>A maior medida que encontrei para a espécie é ${num(tam)} mm.</p>` : '') : '';
-  return { html: escala(itens) + frase + '<p class="suave">Medida do focinho ao fim do corpo, sem as pernas.</p>', usadas };
+  return { html: escala(itens, d.grupo) + frase, usadas };
 }
 
 export function sexos(d) {
   const { macho, femea, sexo } = d, meio = f => (f[0] + f[1]) / 2, usadas = [], p = [];
   if (macho && femea) {
     const r = meio(femea) / meio(macho); usadas.push(d.fonte_sexo);
-    p.push(r > 1.05 ? `Tem diferença de tamanho: a fêmea é maior, com ${faixa(femea, ' mm')}. O macho tem ${faixa(macho, ' mm')}.` : r < .95 ? `Tem diferença de tamanho: o macho é maior, com ${faixa(macho, ' mm')}. A fêmea tem ${faixa(femea, ' mm')}. Isso é raro entre os anuros.` : 'Macho e fêmea têm quase o mesmo tamanho.');
+    const media = ['vagi', 'stevaux'].includes(d.fonte_sexo) ? ' em média' : '';
+    p.push(r > 1.05 ? `A fêmea é maior, com ${faixa(femea, ' mm')}${media}. O macho tem ${faixa(macho, ' mm')}.` : r < .95 ? `O macho é maior, com ${faixa(macho, ' mm')}${media}. A fêmea tem ${faixa(femea, ' mm')}. Isso é raro entre os anuros.` : 'Macho e fêmea têm quase o mesmo tamanho.');
     if (d.n_sexo) p.push(`Média de ${d.n_sexo[0]} ${d.n_sexo[0] === 1 ? 'macho' : 'machos'} e ${d.n_sexo[1]} ${d.n_sexo[1] === 1 ? 'fêmea' : 'fêmeas'}.`);
   }
   if (sexo && (sexo.de !== '*' || !(macho && femea))) { p.push(limpo(sexo.valor[0])); usadas.push(...sexo.valor[1]); }
@@ -71,8 +73,8 @@ function lugares(d) {
   return p.join('') || '<p>Não achei a lista de países desta espécie.</p>';
 }
 
-const curta = ref => (/^(.*?\d{4})\./.exec(ref) || [, ref.split(/[,:]/)[0]])[1];
-const fontes = (chaves, d) => { const c = [...new Set(chaves)].filter(k => d.fontes[k]); c.forEach(k => d.usadas.add(k)); return c.length ? `<p class="fonte">Fonte: ${c.map(k => `<a target="_blank" rel="noopener" href="${limpo(k === 'wikipedia' ? 'https://en.wikipedia.org/wiki/' + encodeURIComponent(d.sci.replace(' ', '_')) : d.fontes[k][1])}">${limpo(curta(d.fontes[k][0]))}</a>`).join('; ')}</p>` : ''; };
+const curta = ref => (/^(.*?\d{4})\./.exec(ref) || ['', ref.split(/[,:]/)[0]])[1];
+const fontes = (chaves, d) => { const c = [...new Set(chaves)].filter(k => d.fontes[k]); c.forEach(k => d.usadas.add(k)); return c.length ? `<p class="fonte">Fonte: ${c.map(k => `<a target="_blank" rel="noopener" href="${limpo(d.fontes[k][1])}">${limpo(curta(d.fontes[k][0]))}</a>`).join('; ')}</p>` : ''; };
 const bloco = (titulo, corpo, d, chaves = []) => corpo ? `<section class="bloco"><h2>${titulo}</h2>${corpo}${fontes(chaves, d)}</section>` : '';
 
 // quem gravou os cantos com que o app aprendeu: as licenças abertas pedem o crédito
@@ -97,11 +99,12 @@ export async function abrirPagina(raiz, { sci, doModelo, situacao, lugar, linhaD
     '<div data-cantos><p class="suave">Procurando mais exemplos…</p></div>',
     parecidas.length ? `<h3>Cantos parecidos</h3><ul class="lista">${parecidas.map(i => `<li>${linhaDe(i)}</li>`).join('')}</ul>` : '',
     d.conhecida ? `<details${e?.aqui ? ' open' : ''}><summary>Como o app aprendeu este canto</summary><p>${aprendeu}${jaDeu ? ' ' + jaDeu : ''}</p>${pelaFoto ? '<p>Ele também reconhece esta espécie por foto.</p>' : '<p>Por foto, o app ainda não a reconhece.</p>'}${autores(e?.creditos)}${ensinarEste}</details>` : `${jaDeu ? `<p>${jaDeu}</p>` : ''}${ensinarEste}`].join('');
+  const texto = d.sobre || d.familia;
   raiz.innerHTML = `<button class="voltar" data-voltar>‹ Voltar</button>
     <div class="fotos" data-fotos><figure class="semfoto">${olhos(sci, d.grupo)}<figcaption>Procurando foto…</figcaption></figure></div>
     <header class="titulo">${d.pop ? `<h1>${limpo(d.pop)}</h1><p class="cientifico"><i>${limpo(sci)}</i></p>` : `<h1><i>${limpo(sci)}</i></h1>`}
-      <p class="suave">${limpo(d.grupo)} da família ${limpo(d.fam)}.${d.ap ? ` Também chamada de ${limpo(juntar(d.ap.split(', ')))}.` : ''}${!d.pop && d.en ? ` Em inglês: ${limpo(d.en)}.` : ''}</p>
-      ${aqui ? `<p class="aqui" data-situacao="${situacao}">Em ${limpo(lugar.nome)}, ${aqui}.</p>` : ''}<div class="ouvir" data-ouvir hidden></div>${vezes ? `<button class="ligado" data-fig="${limpo(sci)}">No seu álbum: ${vezes} ${vezes === 1 ? 'encontro' : 'encontros'}</button>` : `<button class="ligado" data-fig="${limpo(sci)}">Ainda falta no seu álbum</button>`}${nivel === 3 ? `<p class="alerta">${VENENO[3]}. ${limpo(d.veneno.valor[1])}</p>` : ''}${d.sobre || d.familia ? `<p>${limpo(d.sobre || d.familia)}</p>` : ''}</header>
+      <p class="suave"><button class="na-frase" data-grupos="${grupoDe(d.grupo)}">${limpo(d.grupo)}</button> da família ${limpo(d.fam)}.${d.ap ? ` Também chamada de ${limpo(juntar(d.ap.split(', ')))}.` : ''}${!d.pop && d.en ? ` Em inglês: ${limpo(d.en)}.` : ''}</p>
+      ${aqui ? `<p class="aqui" data-situacao="${situacao}">Em ${limpo(lugar.nome)}, ${aqui}.</p>` : ''}<div class="ouvir" data-ouvir hidden></div>${vezes ? `<button class="ligado" data-fig="${limpo(sci)}">No seu álbum: ${vezes} ${vezes === 1 ? 'encontro' : 'encontros'}</button>` : `<button class="ligado" data-fig="${limpo(sci)}">Ainda falta no seu álbum</button>`}${nivel === 3 ? `<p class="alerta">${VENENO[3]}. ${limpo(d.veneno.valor[1])}</p>` : ''}${texto ? `<p>${limpo(texto[0])}</p>${fontes(texto[1], d)}` : ''}</header>
     ${bloco('Canto', canto, d)}
     <section class="bloco"><h2>Onde ocorre</h2><div class="mapa"><canvas data-mapa role="img" aria-label="Mapa de onde a espécie ocorre"></canvas><button class="quieto" data-mundo>Ver o mundo</button></div><ul class="legenda" data-legenda></ul>${lugares(d)}<p class="fonte" data-fontemapa></p></section>
     ${bloco('Tamanho', T.html, d, T.usadas)}
@@ -110,7 +113,7 @@ export async function abrirPagina(raiz, { sci, doModelo, situacao, lugar, linhaD
     ${bloco('É venenosa?', `<p class="nivel" data-nivel="${nivel}">${VENENO[nivel]}</p>${nivel === 3 ? '' : `<p>${limpo(d.veneno?.valor[1])}</p>`}`, d, d.veneno?.valor[2])}
     ${bloco('Vida e filhotes', V.html, d, V.usadas)}
     ${bloco('Situação na natureza', d.iucn ? `<p><b>${SITUACAO[d.iucn]}</b> na Lista Vermelha, que mede o risco de extinção.</p>` : '<p>Ainda sem avaliação de risco de extinção na cópia que usei.</p>', d, ['amphibiaweb'])}
-    <section class="bloco"><h2>Saber mais</h2><div class="acoes">${d.aweb ? `<a class="link" target="_blank" rel="noopener" href="https://amphibiaweb.org/species/${+d.aweb}">AmphibiaWeb</a>` : ''}<a class="link" target="_blank" rel="noopener" href="https://www.inaturalist.org/${d.inat ? 'taxa/' + +d.inat : 'search?q=' + encodeURIComponent(sci)}">iNaturalist</a><a class="link" target="_blank" rel="noopener" href="https://pt.wikipedia.org/wiki/${encodeURIComponent(sci.replace(' ', '_'))}">Wikipédia</a></div>
+    <section class="bloco"><h2>Saber mais</h2><div class="acoes">${d.aweb ? `<a class="link" target="_blank" rel="noopener" href="https://amphibiaweb.org/species/${+d.aweb}">AmphibiaWeb</a>` : ''}<a class="link" target="_blank" rel="noopener" href="https://www.inaturalist.org/${d.inat ? 'taxa/' + +d.inat : 'search?q=' + encodeURIComponent(sci)}">iNaturalist</a>${d.gbif ? `<a class="link" target="_blank" rel="noopener" href="https://www.gbif.org/species/${+d.gbif}">GBIF</a>` : ''}</div>
       <details><summary>Referências completas</summary><ul class="refs">${[...d.usadas, 'geomodelo'].filter((k, i, l) => d.fontes[k] && l.indexOf(k) === i).map(k => `<li>${limpo(d.fontes[k][0])}. <a target="_blank" rel="noopener" href="${limpo(d.fontes[k][1])}">Abrir</a></li>`).join('')}</ul></details></section>`;
 
   const achar = s => raiz.querySelector(s), tela = achar('[data-mapa]'); tela.dataset.sci = sci; let mundo = false;
@@ -123,6 +126,7 @@ export async function abrirPagina(raiz, { sci, doModelo, situacao, lugar, linhaD
   };
   achar('[data-mundo]').onclick = e => { mundo = !mundo; e.currentTarget.textContent = mundo ? 'Ver de perto' : 'Ver o mundo'; legenda(); };
   requestAnimationFrame(legenda);
+  const cena = achar('[data-cena]'); if (cena) quandoChegar(cena, () => montar3d(cena, JSON.parse(cena.dataset.cena), vivo), 500);
 
   fotosDe(d).then(({ fotos, falhou }) => {
     if (!vivo()) return; const c = achar('[data-fotos]');

@@ -6,6 +6,7 @@ import * as cofre from './gravacoes.js';
 import { RARIDADE } from './juntar.js';
 import { desenharMapa } from './mapa.js';
 import { olhos } from './olhos.js';
+import { quandoChegar, silabas } from './vigia.js';
 
 const limpo = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const plural = (n, um, varios) => `${n.toLocaleString('pt-BR')} ${n === 1 ? um : varios}`;
@@ -31,7 +32,7 @@ const MEDALHAS = [
 
 /* app: o que o maestro empresta. daqui() devolve as espécies do lugar escolhido: [{ sci, situacao }] */
 export function criarAlbum(app) {
-  const { $, folha, recado, especies, indice, prefs, lembrar, anotar } = app; let E = [], por = new Map(), escopo = lembrar('escopo', 'aqui'), mostrar = 'todas', nova = null;
+  const { $, folha, recado, especies, indice, prefs, lembrar, anotar } = app; let E = [], por = new Map(), escopo = lembrar('escopo', 'aqui'), mostrar = 'todas';
   const organizar = l => { E = l.sort((a, b) => a.quando - b.quando); por = new Map(); for (const e of E) por.set(e.sci, [...(por.get(e.sci) || []), e]); };
   const pronto = cofre.encontros().then(organizar).catch(() => {});
   const ficha = sci => especies()[indice().get(sci)], capas = () => lembrar('capas', {});
@@ -52,8 +53,8 @@ export function criarAlbum(app) {
   async function contar(encontros) { await pronto; const l = encontros.filter(e => por.has(e.sci) && !E.some(x => x.sci === e.sci && x.gravacao && x.gravacao === e.gravacao)); for (const e of l) await guardar(e).catch(() => {}); return l.map(e => e.sci); }
 
   async function festa(sci) {
-    nova = sci; const l = await lista('aqui'), n = l.findIndex(x => x.sci === sci) + 1, g = sci.split(' ')[0], irmas = l.filter(x => x.sci.startsWith(g + ' ')), faltam = irmas.filter(x => !por.has(x.sci)).length, f = faseDe(por.size), subiu = f.de === por.size && por.size > 0;
-    folha(`<div class="festa">${figurinha({ sci, n: n || null }, true)}</div><div><h2>Figurinha nova!</h2><p style="margin-top:6px"><b>${nome(sci)}</b> entrou no seu álbum.${irmas.length > 1 ? faltam ? ` Falta${faltam > 1 ? 'm' : ''} ${faltam} do gênero <i>${limpo(g)}</i> na sua região.` : ` Você completou o gênero <i>${limpo(g)}</i> na sua região!` : ''}</p>${subiu ? `<p style="margin-top:6px">Você passou de fase: <b>${f.nome}</b>.</p>` : ''}${por.size <= 12 ? '<p class="suave" style="margin-top:6px">Na mata da primeira tela, mais um par de olhos se acendeu.</p>' : ''}</div>
+    const l = await lista('aqui'), n = l.findIndex(x => x.sci === sci) + 1, g = sci.split(' ')[0], irmas = l.filter(x => x.sci.startsWith(g + ' ')), faltam = irmas.filter(x => !por.has(x.sci)).length, f = faseDe(por.size), subiu = f.de === por.size && por.size > 0;
+    folha(`<div class="festa">${figurinha({ sci, n: n || null }, { nova: true })}</div><div><h2>Figurinha nova!</h2><p style="margin-top:6px"><b>${nome(sci)}</b> entrou no seu álbum.${irmas.length > 1 ? faltam ? ` Falta${faltam > 1 ? 'm' : ''} ${faltam} do gênero <i>${limpo(g)}</i> na sua região.` : ` Você completou o gênero <i>${limpo(g)}</i> na sua região!` : ''}</p>${subiu ? `<p style="margin-top:6px">Você passou de fase: <b>${f.nome}</b>.</p>` : ''}${por.size <= 12 ? '<p class="suave" style="margin-top:6px">Na mata da primeira tela, mais um par de olhos se acendeu.</p>' : ''}</div>
       <button class="cheio" data-fig="${limpo(sci)}">Ver a figurinha</button><button class="quieto" data-fechar>Continuar</button>`);
     retratos($('conteudo-folha'));
   }
@@ -71,14 +72,22 @@ export function criarAlbum(app) {
     return l.sort((a, b) => n[b.fam] - n[a.fam] || a.fam.localeCompare(b.fam) || a.sci.localeCompare(b.sci));
   }
 
-  const figurinha = ({ sci, n, situacao, grupo }, festa = false) => {
+  // noGenero: debaixo do nome do gênero, basta a inicial dele (D. minutus)
+  const figurinha = ({ sci, n, situacao, grupo }, { nova = false, noGenero = false } = {}) => {
     const e = ficha(sci), tem = por.has(sci), r = RARIDADE[situacao], vezes = por.get(sci)?.length || 0;
-    return `<button class="figurinha${tem ? ' colada' : ''}${festa ? ' nova' : ''}" data-fig="${limpo(sci)}" aria-label="${limpo(e?.pop || sci)}, ${tem ? 'no álbum' : 'falta no álbum'}"><span class="retrato"${tem ? ` data-retrato="${limpo(sci)}"` : ''}>${olhos(sci, grupo || e?.grupo)}</span>${n ? `<span class="numero">${n}</span>` : ''}${r ? `<span class="bolinha ${r.cor}" title="${r.texto}"></span>` : ''}${vezes > 1 ? `<span class="vezes">${vezes}×</span>` : ''}<span class="legenda-fig">${e?.pop ? limpo(e.pop) : `<i>${limpo(sci)}</i>`}</span></button>`;
+    return `<button class="figurinha${tem ? ' colada' : ''}${nova ? ' nova' : ''}" data-fig="${limpo(sci)}" aria-label="${limpo(e?.pop || sci)}, ${tem ? 'no álbum' : 'falta no álbum'}"><span class="retrato" data-retrato="${limpo(sci)}" data-grupo-de="${limpo(grupo || e?.grupo)}"></span>${n ? `<span class="numero">${n}</span>` : ''}${r ? `<span class="bolinha ${r.cor}" title="${r.texto}"></span>` : ''}${vezes > 1 ? `<span class="vezes">${vezes}×</span>` : ''}<span class="legenda-fig">${e?.pop ? silabas(limpo(e.pop)) : `<i>${silabas(limpo(noGenero ? sci.replace(/^(.)\S+/, '$1.') : sci))}</i>`}</span></button>`;
   };
 
-  // a foto de cada figurinha colada só entra quando aparece na tela
-  const vigia = new IntersectionObserver(l => { for (const x of l) if (x.isIntersecting) { vigia.unobserve(x.target); retrato(x.target); } }, { rootMargin: '300px' });
-  const retratos = raiz => raiz.querySelectorAll('[data-retrato]:not([data-visto])').forEach(s => { s.dataset.visto = 1; vigia.observe(s); });
+  // os olhos e a foto só entram quando a figurinha está para aparecer: num país inteiro são mais de mil. O tamanho de cada uma não muda com isso, e a página não pula
+  const retratos = raiz => raiz.querySelectorAll('[data-retrato]:not([data-visto])').forEach(s => { s.dataset.visto = 1; quandoChegar(s, () => { s.insertAdjacentHTML('afterbegin', olhos(s.dataset.retrato, s.dataset.grupoDe)); if (por.has(s.dataset.retrato)) retrato(s); }, 1200); });
+  // de vez em quando, um par de olhos pisca, só entre os que estão à vista. Uma animação por figurinha pesava na rolagem
+  let rolou = 0; const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+  $('tela-album').addEventListener('scroll', () => { rolou = Date.now(); }, { passive: true });
+  setInterval(() => {
+    const t = $('tela-album'); if (t.hidden || document.hidden || calmo.matches || $('folha').open || Date.now() - rolou < 600) return;
+    const r = t.getBoundingClientRect(), o = document.elementFromPoint(r.left + Math.random() * r.width, r.top + r.height * (.12 + Math.random() * .76))?.closest('.figurinha:not(.colada)')?.querySelector('.acesos');
+    if (o) { o.classList.add('piscando'); setTimeout(() => o.classList.remove('piscando'), 320); }
+  }, 750);
   async function fotoDe(sci) {       // a que a pessoa escolheu; sem escolha, a dela mais nova; sem nenhuma, a do app
     const c = capas()[sci], id = c === 'app' ? null : c || (por.get(sci) || []).filter(e => e.foto).at(-1)?.foto;
     if (id) { const x = await cofre.pegarFoto(id).catch(() => null); if (x) return { url: URL.createObjectURL(x.corte), minha: true, id, app: x.de || null }; }      // de: quando a pessoa escolheu uma foto do iNaturalist, o crédito
@@ -96,9 +105,11 @@ export function criarAlbum(app) {
     return { especies: por, encontros: E, porGravacao, generoCompleto: Object.values(generos).some(g => g.length >= 3 && g.every(s => por.has(s))) };
   }
 
-  let vez = 0;
+  let vez = 0, montado = '';
   async function abrir() {
     const t = $('tela-album'), minha = ++vez; await pronto; const semLugar = !prefs.lugar, qual = semLugar && escopo !== 'minhas' ? 'minhas' : escopo, [l, a] = await Promise.all([lista(qual), conta()]); if (minha !== vez) return;
+    // nada mudou desde a última vez: a página fica como estava, no mesmo ponto da rolagem
+    const como = JSON.stringify([qual, mostrar, prefs.lugar?.nome, app.pais(), l.length, l[0]?.sci, l.at(-1)?.sci, E.length, E.at(-1)?.id, capas()]); if (como === montado && t.querySelector('.folha-album')) return; montado = como;
     const tenho = l.filter(x => por.has(x.sci)).length, f = faseDe(por.size), parte = f.ate ? (por.size - f.de) / (f.ate - f.de) : 1, familias = new Map(); l.forEach((x, i) => { x.n = i + 1; if (mostrar === 'coladas' ? por.has(x.sci) : mostrar === 'faltam' ? !por.has(x.sci) : true) familias.set(x.fam, [...(familias.get(x.fam) || []), x]); });
     // as que a pessoa encontrou e não são da lista deste lugar também precisam aparecer
     const deFora = qual === 'minhas' || mostrar === 'faltam' ? [] : (await lista('minhas')).filter(x => !l.some(y => y.sci === x.sci));
@@ -115,17 +126,28 @@ export function criarAlbum(app) {
     if (deFora.length) t.insertAdjacentHTML('beforeend', `<section class="folha-album"><header><h2>De outros lugares</h2><span class="tanto">${deFora.length}</span></header><p class="suave">Você encontrou, mas não ${deFora.length === 1 ? 'é esperada' : 'são esperadas'} por aqui.</p><div class="figurinhas">${deFora.map(x => figurinha(x)).join('')}</div></section>`), retratos(t);
     const fila = [...familias]; const mais = () => {
       if (minha !== vez) return; const g = fila.shift(); if (!g) return; const [fam, xs] = g, generos = new Map(); for (const x of xs) generos.set(x.sci.split(' ')[0], [...(generos.get(x.sci.split(' ')[0]) || []), x]);
-      t.insertAdjacentHTML('beforeend', `<section class="folha-album"><header><h2>${limpo(fam)}</h2><span class="tanto">${totais[fam][0]} de ${totais[fam][1]}</span></header>${textos[fam] ? `<p class="suave">${limpo(textos[fam])}</p>` : ''}${[...generos].map(([g, ys]) => `<h3><i>${limpo(g)}</i></h3><div class="figurinhas">${ys.map(x => figurinha(x)).join('')}</div>`).join('')}</section>`);
-      retratos(t); fila.length && setTimeout(mais, 0);
-    }; mais();
+      const titulo = `<h2>${limpo(fam)}</h2><span class="tanto">${totais[fam][0]} de ${totais[fam][1]}</span>`;
+      t.insertAdjacentHTML('beforeend', `<section class="folha-album" data-familia="${limpo(fam)}"><header>${familias.size > 2 ? `<button data-familias aria-label="${limpo(fam)}, ${totais[fam][0]} de ${totais[fam][1]}. Ir para outra família">${titulo}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>` : titulo}</header>${textos[fam] ? `<p class="suave">${limpo(textos[fam][0])}</p>` : ''}${[...generos].map(([g, ys]) => `<h3><i>${limpo(g)}</i></h3><div class="figurinhas">${ys.map(x => figurinha(x, { noGenero: true })).join('')}</div>`).join('')}</section>`);
+      retratos(t); prender(t, t.lastElementChild.firstElementChild); fila.length && setTimeout(mais, 0);
+    }; soltar(); mais();
   }
+
+  // o nome da família só ganha fundo quando gruda no alto, com as figurinhas passando por baixo
+  let vigia = null; const soltar = () => { vigia?.disconnect(); vigia = null; };
+  const prender = (t, alto) => { vigia ??= new IntersectionObserver(l => { for (const x of l) x.target.classList.toggle('presa', !!x.rootBounds && x.boundingClientRect.top < x.rootBounds.top); }, { root: t, rootMargin: `${-1 - parseFloat(getComputedStyle(t).paddingTop) - parseFloat(getComputedStyle(alto).top)}px 0px 0px`, threshold: [0, .5, 1] }); vigia.observe(alto); };
+
+  // a lista de um país é comprida: o nome da família fica no alto enquanto se passa por ela, e um toque nele leva a qualquer outra
+  function folhaFamilias() {
+    folha(`<h2>Ir para uma família</h2><ul class="lista">${[...$('tela-album').querySelectorAll('[data-familia]')].map(s => `<li><button class="cartao familia-linha" data-ir-familia="${limpo(s.dataset.familia)}"><span class="nome">${limpo(s.dataset.familia)}</span><span class="tanto">${s.querySelector('.tanto').textContent}</span></button></li>`).join('')}</ul>`);
+  }
+  function irPara(fam) { $('folha').close(); const s = $('tela-album').querySelector(`[data-familia="${CSS.escape(fam)}"]`); s?.scrollIntoView({ block: 'start' }); s?.querySelector('header button')?.focus({ preventScroll: true }); }
 
   // Uma figurinha: a foto, os números dos encontros e cada um deles
   async function abrirFigurinha(s, vivo) {
     const t = $('tela-figurinha'); t.scrollTop = 0; t.innerHTML = '<button class="voltar" data-voltar>‹ Voltar</button>'; await pronto; if (!vivo()) return; const sci = s.sci, l = por.get(sci) || [], e = ficha(sci);
     if (!l.length) {
       t.innerHTML = `<button class="voltar" data-voltar>‹ Voltar</button><div class="festa">${figurinha({ sci, grupo: e?.grupo })}</div><div class="titulo"><h1>${nome(sci)}</h1>${e?.pop ? `<p class="cientifico"><i>${limpo(sci)}</i></p>` : ''}<p>Esta ainda falta no seu álbum. ${app.reconhece(sci) ? '' : 'O app ainda não reconhece o canto desta espécie, mas você pode anotar se a encontrar.'}</p></div>
-        <div class="acoes"><button class="cheio" data-sci="${limpo(sci)}">Ver como ela é e ouvir o canto</button><button class="quieto" data-anotar="${limpo(sci)}">Eu já encontrei esta</button></div>`; return;
+        <div class="acoes"><button class="cheio" data-sci="${limpo(sci)}">Ver como ela é e ouvir o canto</button><button class="quieto" data-anotar="${limpo(sci)}">Eu já encontrei esta</button></div>`; retratos(t); return;
     }
     const horas = Array(24).fill(0), meses = Array(12).fill(0), lugares = new Map(); for (const x of l) { const d = new Date(x.quando); horas[d.getHours()]++; meses[d.getMonth()]++; const k = x.lugar?.nome || 'Lugar não informado', q = lugares.get(k) || { n: 0, lugar: x.lugar }; q.n++; lugares.set(k, q); }
     const ouvida = l.filter(x => x.como.includes('canto')).length, vista = l.filter(x => x.como.includes('foto') || x.como === 'visto').length, pontos = [...lugares.values()].filter(q => q.lugar).map(q => [q.lugar.lat, q.lugar.lon]);
@@ -141,7 +163,7 @@ export function criarAlbum(app) {
     if (tela) { tela.dataset.sci = sci; const m = (await dados('mundo')).especies.find(x => x[0] === sci); if (vivo()) desenharMapa(tela, { sci, paises: m ? m[3].split(',').filter(Boolean) : [], meus: pontos, online: false }); }
   }
   // barras de uma cor só, com o número ao tocar
-  const barras = (v, titulo, eixo) => { const m = Math.max(1, ...v), L = 100 / v.length; return `<div class="barras" role="img" aria-label="${v.map((n, i) => n ? `${titulo(i)}: ${n}` : '').filter(Boolean).join('; ') || 'nenhum'}">${v.map((n, i) => `<span class="coluna" data-dica="${titulo(i)}: ${plural(n, 'vez', 'vezes')}" tabindex="${n ? 0 : -1}"><i style="height:${n ? Math.max(6, n / m * 100).toFixed(1) : 0}%"></i><small>${eixo(i)}</small></span>`).join('')}</div>`; };
+  const barras = (v, titulo, eixo) => { const m = Math.max(1, ...v); return `<div class="barras" role="img" aria-label="${v.map((n, i) => n ? `${titulo(i)}: ${n}` : '').filter(Boolean).join('; ') || 'nenhum'}">${v.map((n, i) => `<span class="coluna" data-dica="${titulo(i)}: ${plural(n, 'vez', 'vezes')}" tabindex="${n ? 0 : -1}"><i style="height:${n ? Math.max(6, n / m * 100).toFixed(1) : 0}%"></i><small>${eixo(i)}</small></span>`).join('')}</div>`; };
   function quandoMais(h) { const n = h.reduce((s, x) => s + x, 0); if (n < 3) return 'Com mais encontros, aparece aqui o melhor horário para procurar.'; let melhor = 0, q = -1; for (let i = 0; i < 24; i++) { const s = h[i] + h[(i + 1) % 24] + h[(i + 2) % 24]; if (s > q) { q = s; melhor = i; } } return `${Math.round(q / n * 100)}% dos seus encontros foram entre ${melhor} h e ${(melhor + 3) % 24} h.`; }
 
   /* ----------------------------------------------------------- escolher a foto */
@@ -169,6 +191,8 @@ export function criarAlbum(app) {
   async function toque(d) {
     if (d.escopo) { escopo = d.escopo; anotar('escopo', escopo); return abrir(), true; }
     if (d.mostrar) { mostrar = d.mostrar; return abrir(), true; }
+    if ('familias' in d) return folhaFamilias(), true;
+    if (d.irFamilia) return irPara(d.irFamilia), true;
     if (d.trocarFoto) return trocarFoto(d.trocarFoto), true;
     if (d.doInat) { await usarDoInat(d.de, +d.doInat); return true; }
     if (d.capa) { definirCapa(d.de, d.capa === 'app' ? 'app' : +d.capa); $('folha').close(); app.renovar(); return true; }

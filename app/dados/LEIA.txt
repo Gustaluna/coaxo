@@ -7,8 +7,13 @@ Nomes, famílias, países e situação na Lista Vermelha
 Estados do Brasil
   Catálogo Taxonômico da Fauna do Brasil, versão 1.17. Só 190 anuros têm a lista de estados nesta cópia.
 Tamanho, hábitos, comida e reprodução
-  AmphiBIO (Oliveira e outros, 2017); medidas da Colômbia (Mendoza-Henao e outros, 2019) e da Europa
-  (Trochet e outros, 2014); Wikipédia (CC BY-SA 4.0) e artigos citados em dados/notas.json.
+  AmphiBIO (Oliveira e outros, 2017); tamanho de machos e fêmeas do mundo todo (Vági e outros, 2019, Zenodo 5009828);
+  medidas da Colômbia (Mendoza-Henao e outros, 2019) e da Europa (Trochet e outros, 2014). O resto vem dos 58 artigos e
+  livros listados em dados/notas.json, com o link de cada um. Nada vem da Wikipédia.
+A página "Sapo, rã ou perereca?"
+  grupos.json: os 31 artigos e livros que ela cita, com o link de cada um. Os desenhos e os três modelos em 3D
+  (app/bichos3d/) foram feitos para o Coaxo e podem ser usados com a mesma licença do código. Os modelos são genéricos:
+  não são de uma espécie, e as medidas de cada página vêm dos artigos, não deles.
 Levantamentos de campo
   ATLANTIC AMPHIBIANS (Vancine e outros, 2018): 1.163 lugares da Mata Atlântica.
 Área provável

@@ -89,7 +89,7 @@ if __name__=='__main__':
             with torch.autocast('cpu',dtype=torch.bfloat16): e=m.b(x)
             z=m.h(m.bn(e.float())); l=F.cross_entropy(z,y,label_smoothing=.1); o.zero_grad(set_to_none=True); l.backward(); nn.utils.clip_grad_norm_([p for p in m.parameters() if p.requires_grad],2.); o.step(); k+=1; per+=l.item(); ac+=(z.argmax(1)==y).float().mean().item(); v+=1
             with torch.no_grad(): d=min(P['media'],(k+1)/(k+10)); torch._foreach_lerp_(soma[0],soma[1],1-d); [a.copy_(b) for a,b in resto]
-            if k%400==0: guardar()
+            if k%100==0: guardar()
             if k%100==0: print(time.strftime('%H:%M:%S'),f'volta {ep+1} passo {k}/{passos} perda {per/v:.3f} acerto no treino {ac/v:.3f} | {1000*(time.time()-t0)/((k-k0)*P["lote"]):.0f} ms por foto',flush=True); per=ac=v=0.
         guardar(); torch.save(suave.state_dict(),f'{P["saida"]}_volta{ep+1}.pth')
     torch.save(suave.state_dict(),P['saida']+'.pth'); print('fim',flush=True)

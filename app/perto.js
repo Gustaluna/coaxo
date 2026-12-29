@@ -3,6 +3,7 @@ import { cantoPrincipal, guardarCantos, temCanto } from './cantos.js';
 import { guardarOlho } from './foto.js';
 import { guardarFotos } from './fotos.js';
 import { RARIDADE } from './juntar.js';
+import { quandoChegar } from './vigia.js';
 
 const limpo = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -16,7 +17,6 @@ export function criarPerto(app) {
   };
 
   // o botão de ouvir só aparece quando há um canto conferido; o endereço já fica pronto antes do toque
-  const vigia = new IntersectionObserver(l => { for (const x of l) if (x.isIntersecting) { vigia.unobserve(x.target); botao(x.target); } }, { rootMargin: '300px' });
   async function botao(s) { const sci = s.dataset.ouvirDe, c = await temCanto(sci) && await cantoPrincipal(sci); if (!c || !s.isConnected) return; const b = Object.assign(document.createElement('button'), { className: 'bola', ariaLabel: 'Ouvir o canto', innerHTML: app.TOCAR }); b.onclick = () => app.tocar(c.url, b); s.replaceWith(b); }
 
   async function abrir(caixa, conta) {
@@ -26,7 +26,7 @@ export function criarPerto(app) {
     const bloco = (titulo, texto, x) => x.length ? `<section><h2>${titulo}</h2>${texto ? `<p class="suave">${texto}</p>` : ''}<ul class="bichos">${x.map(cartao).join('')}</ul></section>` : '';
     caixa.innerHTML = `<div class="fichas" role="group" aria-label="Filtrar">${[['todos', 'Todos'], ['Perereca', 'Pererecas'], ['Rã', 'Rãs'], ['Sapo', 'Sapos'], ['faltam', 'Faltam no álbum']].map(([k, r]) => `<button data-grupo="${k}" aria-pressed="${k === grupo}">${r}</button>`).join('')}</div>
       ${bloco('As mais prováveis agora', '', esperadas.slice(0, 12))}${bloco('Também vivem por aqui', '', esperadas.slice(12))}${bloco('Incomuns por aqui', 'Podem aparecer, mas desconfie: confirme com mais cuidado.', raras)}${l.length ? '' : `<p class="vazio" style="padding-inline:0">${grupo === 'faltam' ? 'Você já encontrou todas. Que coleção!' : 'Nenhuma espécie deste grupo por aqui.'}</p>`}`;
-    app.olhar(caixa); caixa.querySelectorAll('[data-ouvir-de]').forEach(x => vigia.observe(x)); guardar(tudo.map(x => x.sci));
+    app.olhar(caixa); caixa.querySelectorAll('[data-ouvir-de]').forEach(x => quandoChegar(x, botao)); guardar(tudo.map(x => x.sci));
   }
 
   function guardar(quais) {                                                      // fotos e cantos da região, para o brejo sem sinal

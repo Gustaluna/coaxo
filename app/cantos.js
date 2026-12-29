@@ -3,6 +3,7 @@ import { dados } from './catalogo.js';
 import { desenharParado } from './espectrograma.js';
 import { LICENCAS } from './fotos.js';
 import { TAXA, abrirArquivo, mono, para16bits } from './som.js';
+import { quandoChegar } from './vigia.js';
 
 const PACOTES = false;        // verdadeiro só na cópia de teste que roda dentro do Claude, onde os cantos vão juntos em poucos arquivos
 const limpo = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), aqui = nome => new URL(nome, import.meta.url).href;
@@ -34,7 +35,7 @@ export async function mostrarCantos(caixa, sci, { tocar, TOCAR, vivo }) {
   caixa.innerHTML = `${l.map((x, k) => { const n = conta[x.tipo] = (conta[x.tipo] || 0) + 1, varios = l.filter(y => y.tipo === x.tipo).length > 1; return `<div class="canto-cartao"><h3>${x.nome}${varios ? `, exemplo ${n}` : ''}</h3>${n === 1 ? `<p class="suave">${x.tipo === 'anuncio' ? 'O macho chama a fêmea e avisa os outros. É o que você mais vai ouvir.' : limpo(t.tipos[x.tipo].texto)}</p>` : ''}${x.nota ? `<p class="suave">${limpo(x.nota)}</p>` : ''}<div class="canto-app"><button class="bola" data-canto-app="${k}" aria-label="Tocar: ${x.nome.toLowerCase()}">${TOCAR}</button><canvas data-tela="${k}" aria-hidden="true"></canvas></div><p class="fonte">${credito(x)}</p></div>`; }).join('')}
     ${falta.length ? `<details class="outros-cantos"><summary>${falta.length === 1 ? 'Outro canto já descrito' : `Outros ${falta.length} cantos já descritos`}</summary><p class="suave">A ciência já gravou, mas ainda não achei uma gravação aberta para pôr aqui.</p><ul>${falta.map(([k, texto, f]) => `<li><b>${t.tipos[k].nome}</b>${limpo(`: ${t.tipos[k].curto}. ${texto}`.trim())} <a class="fonte" target="_blank" rel="noopener" href="${limpo(t.fontes[f][1])}">${limpo(t.fontes[f][0].split('.')[0])}</a></li>`).join('')}</ul></details>` : ''}
     ${l.length || falta.length ? '<button class="ligado" data-tipos-de-canto>Que tipos de canto existem?</button>' : ''}`;
-  const v = new IntersectionObserver(q => { for (const x of q) if (x.isIntersecting) { v.unobserve(x.target); sonograma(x.target, l[x.target.dataset.tela].url); } }, { rootMargin: '200px' }); caixa.querySelectorAll('[data-tela]').forEach(x => v.observe(x));
+  caixa.querySelectorAll('[data-tela]').forEach(x => quandoChegar(x, () => sonograma(x, l[x.dataset.tela].url), 400));
   caixa.onclick = e => { const b = e.target.closest('[data-canto-app]'); if (b) tocar(l[b.dataset.cantoApp].url, b); }; return l.length;
 }
 

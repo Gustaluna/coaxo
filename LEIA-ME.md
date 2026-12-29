@@ -2,20 +2,23 @@
 
 Um app livre, de graça e sem anúncios, que diz que sapo, rã ou perereca está cantando, ou é o da foto. Tudo acontece no seu celular, sem internet: o som e as fotos não saem dele.
 
-- **Pelo canto:** 2.013 espécies do mundo todo, 525 delas do Brasil. Destas, 652 foram aprendidas com 10 ou mais amostras; as outras aparecem como "em teste". Com 150 delas, aprendidas com uma gravação só, o app nunca passa de "talvez".
+**Para usar agora:** abra https://gustaluna.github.io/coaxo/ no navegador do celular e, no menu, toque em "Adicionar à tela inicial".
+
+- **Pelo canto:** 2.027 espécies do mundo todo, 525 delas do Brasil. Destas, 655 foram aprendidas com 10 ou mais amostras; as outras aparecem como "em teste". Com 156 delas, aprendidas com uma gravação só, o app nunca passa de "talvez".
 - **Pela foto:** 2.335 espécies, 589 do Brasil.
-- **Pelo canto ou pela foto:** 2.904 espécies, 696 do Brasil.
+- **Pelo canto ou pela foto:** 2.918 espécies, 696 do Brasil.
 - **Cada resposta vem com uma porcentagem** e uma frase: muito provável, provável, talvez ou pouco provável. Uma bolinha laranja avisa que a espécie é incomum no lugar; uma vermelha, que é rara ali.
+- **Cada informação vem com a fonte:** artigos e livros, com o link ao lado.
 
-## O que mudou nesta versão
+## O que mudou nesta versão (10)
 
-- **Cara nova.** A mata de noite, vista com uma lanterna. Uma perereca espera na bromélia da primeira tela: toque nela para ouvir. Cada espécie que entra no seu álbum acende mais um par de olhos na mata.
-- **Foto.** O app reconhece 2.335 espécies (eram 1.713). O treino foi refeito com 97 mil fotos, 32 mil a mais do que antes, todas recortadas no bicho e mais nítidas. Nas mesmas fotos de prova, a primeira resposta certa foi de 71% para 73% no Brasil e de 54% para 72% no mundo. Bichos e coisas que não são anuros enganam o app pela metade das vezes de antes.
-- **Canto.** O app aprendeu com os áudios do sapo18_1 (33 dos 34 serviram) e com mais 19 gravações publicadas com artigos científicos. São 304 espécies ensinadas aqui, além do que o modelo aberto já sabia.
-- **Luz vermelha.** Em Ajustes, você deixa a tela toda vermelha, para os seus olhos não perderem o costume do escuro no campo.
-- **No computador,** as telas agora aproveitam a largura da janela.
-- **Quantas espécies ele reconhece** aparece em Ajustes, com a conta do país em que você está.
-- **Onde foi parar o resto:** "Abrir uma gravação", "Conferir um nome", "Ensinar um canto" e "Ouvir um exemplo" ficam no botão **Mais** da primeira tela.
+- **A rolagem.** As páginas não travam nem pulam mais quando você desce: álbum, "Por perto", página da espécie e créditos.
+- **Página nova: "Sapo, rã ou perereca?"**, na primeira tela. Três modelos em 3D que giram com o dedo, desenhos do disco que gruda, da glândula de veneno e do ninho de espuma, a história dos anuros desde 270 milhões de anos atrás e as famílias de cada grupo. No fim de cada parte, os artigos e livros de onde veio: são 31.
+- **O tamanho dos bichos,** na página de cada espécie, agora aparece em 3D, ao lado de uma régua ou de uma moeda.
+- **Fontes.** O que o app diz de cada espécie agora vem só de artigos, livros e bases científicas, com o link. O que vinha da Wikipédia saiu ou foi trocado. Entraram os tamanhos de machos e fêmeas de quase 500 espécies.
+- **Canto.** O app aprendeu 16 espécies com 190 gravações novas, todas de especialistas: 31 publicadas com artigos científicos, quase todas de Madagascar, e 159 de gravadores deixados no Parque Nacional da Serra do Cipó (Almeida e outros, 2026, Zenodo 23016923). Agora são 2.027 espécies (eram 2.013).
+- **Foto.** O modelo ainda é o da versão 9, com 2.335 espécies. Um treino com mais fotos está em andamento.
+- **Leveza.** O app se ajusta quando o celular é mais lento, e uma versão nova só baixa o que mudou.
 
 ## O quanto dá para confiar
 
@@ -25,7 +28,8 @@ Um app livre, de graça e sem anúncios, que diz que sapo, rã ou perereca está
 
 ## Já tinha a versão anterior?
 
-Baixe o `coaxo.zip` novo e repita só o passo 4 abaixo. Ele troca os arquivos do app e não apaga suas gravações. Se você já tinha ensinado espécies pelo computador, peça depois ao Claude: "Traga a base de cantos e refaça o treino."
+- **No celular:** abra o app com internet, espere um minuto, feche e abra de novo. No fim dos Ajustes tem de aparecer "Versão 10". Seu álbum e seus registros continuam lá.
+- **No computador:** cole no Ubuntu `cd ~/coaxo && git pull`. Suas gravações e a base de cantos não são apagadas.
 
 ## Primeira vez (uns 10 minutos)
 
@@ -37,10 +41,10 @@ Baixe o `coaxo.zip` novo e repita só o passo 4 abaixo. Ele troca os arquivos do
    ```
 
 3. Feche a janela do Ubuntu e abra de novo.
-4. Com o arquivo `coaxo.zip` na pasta Downloads do Windows, cole:
+4. Cole:
 
    ```
-   cd ~ && python3 -m zipfile -e "$(ls -t /mnt/c/Users/*/Downloads/coaxo*.zip | grep -v base | head -1)" . && cd coaxo && claude
+   cd ~ && git clone https://github.com/gustaluna/coaxo && cd coaxo && claude
    ```
 
 5. O Claude Code vai abrir o navegador para você entrar na sua conta. Se ele perguntar se você confia nesta pasta, responda que sim. Depois, escreva para ele:
@@ -54,7 +58,7 @@ Antes de rodar um comando ou mudar um arquivo, o Claude Code mostra o que vai fa
 Abra o Ubuntu e cole `cd ~/coaxo && claude`. Daí em diante é conversa. Alguns pedidos que funcionam:
 
 - "Ligue o app."
-- "Quero o app no meu celular."
+- "Ponha a mudança no ar, para eu ver no celular."
 - "Baixei uns cantos do Xeno-canto. Confira, junte à base e refaça o treino."
 - "Tenho uns áudios de vídeos com o nome do bicho. Confira se são verdade."
 - "Baixei do app o que ensinei no celular. Junte para todo mundo."
@@ -77,7 +81,7 @@ O app já vem treinado. Para ensinar mais cantos sem perder o que ele aprendeu, 
 cd ~/coaxo && python3 -m zipfile -e "$(ls -t /mnt/c/Users/*/Downloads/coaxo-base*.zip | head -1)" dados
 ```
 
-O arquivo `dados/cantos_para_baixar.md` diz onde estão os cantos que ainda faltam: o pedido pronto para a Fonoteca da Unicamp e o e-mail para a Sapoteca do INPA. Do Xeno-canto já veio tudo o que ajudava. Ponha os arquivos em `coaxo/dados/minhas_gravacoes`, sem mudar o nome, e peça ao Claude para conferir e juntar.
+O arquivo `dados/cantos_para_baixar.md` diz onde estão os cantos que ainda faltam e traz os pedidos prontos: Fonoteca da Unicamp, Sapoteca do INPA, coleção da Unesp de Rio Claro e Fonoteca Zoológica de Madri. Do Xeno-canto já veio tudo o que ajudava. Ponha os arquivos em `coaxo/dados/minhas_gravacoes`, sem mudar o nome, e peça ao Claude para conferir e juntar.
 
 ## Só para ligar o app, sem o Claude
 
@@ -91,7 +95,7 @@ cd ~/coaxo && bash iniciar.sh
 - **`claude: command not found`**: feche e abra o Ubuntu de novo. Se continuar, cole a mensagem inteira na conversa do Claude.
 - **A página não abre**: veja se a janela do Ubuntu com o app ligado continua aberta.
 - **O microfone não abre**: clique no cadeado ao lado do endereço, no navegador, e libere o microfone.
-- **`No such file or directory` no passo 4**: o `coaxo.zip` não está em Downloads. Baixe de novo e repita.
+- **`git: command not found` no passo 4**: cole `sudo apt update && sudo apt install -y git`, digite a sua senha do Ubuntu e repita.
 
 ## Licença
 

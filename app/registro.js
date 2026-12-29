@@ -5,6 +5,7 @@ import * as cofre from './gravacoes.js';
 import { RARIDADE, abrirRegua, chanceDaCandidata, chanceDoCanto, confirmarCanto, cruzar, dizer, reguaDaFoto } from './juntar.js';
 import { desenharParado } from './espectrograma.js';
 import { emJanelas, fazerWav } from './som.js';
+import { quandoChegar } from './vigia.js';
 
 const limpo = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const relogio = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -39,7 +40,7 @@ export function criarRegistro(app) {
     ul.innerHTML = l.length ? l.map(g => `<li><button class="cartao" data-gravacao="${g.id}">${cara(g)}<span class="nome">${nomes(g)}</span>
       <span class="sub">${quando(g.quando)}${g.duracao ? `, ${relogio(g.duracao)}` : ''}${g.fotos?.length ? g.duracao ? ', com foto' : ', foto' : ''}${onde(g) ? `<br>${limpo(onde(g))}` : ''}</span></button></li>`).join('')
       : '<li class="vazio">Suas gravações e fotos aparecem aqui, guardadas só neste aparelho.</li>';
-    const v = new IntersectionObserver(q => { for (const x of q) if (x.isIntersecting) { v.unobserve(x.target); cofre.pegarFoto(+x.target.dataset.fotoDe).then(f => { if (f && x.target.isConnected) x.target.innerHTML = `<img alt="" src="${imagem(f.corte)}">`; }).catch(() => {}); } }, { rootMargin: '200px' }); ul.querySelectorAll('[data-foto-de]').forEach(x => v.observe(x)); app.olhar(ul);
+    ul.querySelectorAll('[data-foto-de]').forEach(x => quandoChegar(x, () => cofre.pegarFoto(+x.dataset.fotoDe).then(f => { if (f && x.isConnected) x.innerHTML = `<img alt="" src="${imagem(f.corte)}">`; }).catch(() => {}))); app.olhar(ul);
   }
 
   /* ---------------------------------------------------------- um registro */

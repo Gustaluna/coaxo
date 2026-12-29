@@ -1,8 +1,9 @@
 // O maestro do app: liga os botões, as telas, o microfone e os modelos.
 import { criarAlbum } from './album.js';
-import { cantoPrincipal, explicarTipos } from './cantos.js';
+import { credito as creditoDoCanto, explicarTipos } from './cantos.js';
 import { dados, ondeFica, semAcento, situacoesEm } from './catalogo.js';
 import { Decisor, REGRAS, certeza, conferirNome } from './decisao.js';
+import { apagar3d } from './bicho3d.js';
 import { criarEnsino } from './ensino.js';
 import { Espectrograma } from './espectrograma.js';
 import { asDaFoto, camera, criarFoto } from './foto.js';
@@ -13,8 +14,10 @@ import { buscarCidade, nomeDoPonto, semanaDoAno } from './lugar.js';
 import { acordar, perereca, plantar } from './mata.js';
 import { olhos } from './olhos.js';
 import { abrirPagina } from './pagina.js';
+import { criarGrupos } from './grupos.js';
 import { criarPerto } from './perto.js';
 import { criarRegistro } from './registro.js';
+import { quandoChegar } from './vigia.js';
 import { Escuta, JANELA, TAXA, abrirArquivo, duracaoDe, emJanelas, fazerWav, mono, para16bits, para32k, volume } from './som.js';
 
 const $ = id => document.getElementById(id);
@@ -22,8 +25,10 @@ const limpo = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)
 const relogio = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const milhar = n => n.toLocaleString('pt-BR');
 const LIMITE = 15 * 60;   // uma gravação para sozinha em 15 minutos
+const calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // preferências guardadas no aparelho
+const VERSAO = '10, de 29 de dezembro de 2026';      // aparece no fim dos Ajustes; mude junto com o CACHE de sw.js
 const lembrar = (nome, padrao) => { try { return JSON.parse(localStorage.getItem('coaxo-' + nome)) ?? padrao; } catch { return padrao; } };
 const anotar = (nome, valor) => { try { localStorage.setItem('coaxo-' + nome, JSON.stringify(valor)); } catch {} };
 const prefs = { lugar: lembrar('lugar', null), sensibilidade: lembrar('sensibilidade', 'normal'), vermelha: lembrar('vermelha', false), teste: lembrar('teste', true), pais: lembrar('pais', null) };
@@ -90,6 +95,7 @@ const daqui = () => { if (!situacoes) return []; const chance = i => (especies[i
 const ABAS = ['ouvir', 'foto', 'perto', 'album', 'gravacoes']; let atual = { tela: 'ouvir', n: 0 }, pilha = [atual], semHistorico = false;
 function abrir(tela, extra = {}, troca = false) {
   if (sessao && ABAS.includes(tela) && !extra.ouvindo) return recado('Pare a escuta antes de sair desta tela.');
+  if (tela === atual.tela && ABAS.includes(tela) && !extra.ouvindo && !troca && !extra.para) return $('tela-' + tela).scrollTo({ top: 0, behavior: calmo() ? 'auto' : 'smooth' });      // tocar de novo na aba volta ao começo dela
   if (tela === 'ouvir' && !extra.ouvindo && !troca && atual.n) { const n = atual.n; if (!semHistorico) return history.go(-n); pilha.length = 1; return mostrar(pilha[0]); }
   if (ABAS.includes(tela) && atual.tela !== 'ouvir' && ABAS.includes(atual.tela)) troca = true;
   const novo = { tela, ...extra, n: troca ? atual.n : atual.n + 1 };
@@ -97,11 +103,11 @@ function abrir(tela, extra = {}, troca = false) {
   mostrar(novo);
 }
 function voltar() { if (!atual.n) return mostrar({ tela: 'ouvir', n: 0 }); if (!semHistorico) return history.back(); pilha.pop(); mostrar(pilha.at(-1)); }
-addEventListener('popstate', e => { const s = e.state?.tela ? e.state : { tela: 'ouvir', n: 0 }; pilha.length = Math.min(pilha.length, s.n); pilha.push(s); $('folha').close(); mostrar(s); });
+addEventListener('popstate', e => { const s = e.state?.tela ? e.state : { tela: 'ouvir', n: 0 }; s.rolagem = pilha.find(x => x.n === s.n && x.tela === s.tela)?.rolagem; pilha.length = Math.min(pilha.length, s.n); pilha.push(s); $('folha').close(); mostrar(s); });
 try { history.replaceState(atual, ''); } catch { semHistorico = true; }
 
 function mostrar(s) {
-  const antes = atual, seta = document.querySelector(`#tela-${antes.tela}`); document.body.dataset.tela = s.tela; document.body.toggleAttribute('data-rolou', false); if (seta) antes.rolagem = seta.scrollTop; atual = s; calar(); if (antes.tela === 'gravacao') registro.largar();
+  const antes = atual, seta = document.querySelector(`#tela-${antes.tela}`); document.body.dataset.tela = s.tela; document.body.toggleAttribute('data-rolou', false); if (seta) antes.rolagem = seta.scrollTop; atual = s; calar(); apagar3d(); if (antes.tela === 'gravacao') registro.largar();
   for (const x of document.querySelectorAll('main>section')) x.hidden = x.id !== 'tela-' + s.tela;
   const aba = s.tela === 'foto' ? 'ouvir' : ABAS.includes(s.tela) ? s.tela : s.aba || (antes.tela === 'foto' ? 'ouvir' : antes.aba || antes.tela); atual.aba = ABAS.includes(s.tela) ? undefined : aba;      // a foto é um dos jeitos de descobrir: não tem botão próprio embaixo
   for (const b of document.querySelectorAll('nav button')) b.dataset.tela === aba ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
@@ -111,10 +117,11 @@ function mostrar(s) {
   if (s.tela === 'gravacoes') registro.listar();
   if (s.tela === 'foto') { if (!voltou || !$('tela-foto').children.length) foto.inicio(s.para || null); }
   if (s.tela === 'perto' && !(voltou && $('perto').children.length + $('especies').children.length)) listarEspecies();
-  if (s.tela === 'album') album.abrir().then(() => { if (atual === s && voltou && s.rolagem) setTimeout(() => { $('tela-album').scrollTop = s.rolagem; }, 60); });
+  if (s.tela === 'album') album.abrir().then(() => { if (atual === s && voltou && s.rolagem) requestAnimationFrame(() => { if ($('tela-album').scrollTop < 9) $('tela-album').scrollTop = s.rolagem; }); });
   if (s.tela === 'figurinha') album.abrirFigurinha(s, () => atual === s);
   if (s.tela === 'gravacao') registro.abrir(s, () => atual === s);
   if (s.tela === 'especie') paginaDe(s);
+  if (s.tela === 'grupos') { $('tela-grupos').scrollTop = 0; grupos.abrir(s, () => atual === s).then(() => { if (atual === s && voltou && s.rolagem) $('tela-grupos').scrollTop = s.rolagem; }).catch(e => { console.error(e); recado('Não consegui abrir esta página agora.'); }); }
 }
 function estado(e) {
   $('tela-ouvir').dataset.estado = e; const ouvindo = e === 'ouvindo';
@@ -143,14 +150,13 @@ const linhaDeFora = (sci, fam, pelaFoto) => `<button class="linha${pelaFoto ? ''
 const linhaDe = (sci, c = null, situacao = null) => indice.has(sci) ? linha(indice.get(sci), c, situacao) : `<button class="linha" data-sci="${limpo(sci)}"${c ? ` data-grau="${c.grau}"` : ''}>${retrato(sci, '', c)}<span><span class="nome"><i>${limpo(sci)}</i></span><span class="sub">o app só a reconhece por foto${raro(situacao)}</span></span>${c ? medida(c) : ''}</button>`;
 const nomeCurto = sci => { const e = especies[indice.get(sci)]; return e?.pop ? limpo(e.pop) : `<i>${limpo(sci)}</i>`; };
 
-// põe a foto em cada linha só quando ela aparece na tela
-const vigia = new IntersectionObserver(l => { for (const x of l) if (x.isIntersecting) { vigia.unobserve(x.target); porFoto(x.target); } }, { rootMargin: '200px' });
+// põe a foto em cada linha só quando ela está para aparecer na tela
 async function porFoto(s) {
   const sci = s.dataset.mini, f = await miniatura(especies[indice.get(sci)] || { sci }).catch(() => null); if (!f || !s.isConnected) return;
   const img = Object.assign(new Image(), { alt: '', decoding: 'async' }); img.style.objectPosition = `${f.foco[0] * 100}% ${f.foco[1] * 100}%`;
   img.onload = () => { s.querySelector('img')?.remove(); s.prepend(img); }; img.src = s.closest('.bicho') ? f.cartao || f.mini : f.mini;
 }
-const olhar = raiz => raiz.querySelectorAll('.mini[data-mini]:not([data-visto])').forEach(s => { s.dataset.visto = 1; vigia.observe(s); });
+const olhar = raiz => raiz.querySelectorAll('.mini[data-mini]:not([data-visto])').forEach(s => { s.dataset.visto = 1; quandoChegar(s, porFoto); });
 
 /* ------------------------------------------------ a mata da tela inicial */
 
@@ -303,8 +309,8 @@ function julgar(dito, decisor, lista) {
 
 let pintura = 0;
 function encher(ul, itens, desenhar) {                                          // listas compridas entram aos poucos, conforme a pessoa rola
-  const vez = ++pintura; let n = 0; ul.innerHTML = '';
-  const mais = () => { ul.querySelector('.fim')?.remove(); ul.insertAdjacentHTML('beforeend', itens.slice(n, n + 40).map(x => `<li>${desenhar(x)}</li>`).join('')); n += 40; olhar(ul); if (n < itens.length) { const f = document.createElement('li'); f.className = 'fim'; ul.append(f); const o = new IntersectionObserver(l => { if (l[0].isIntersecting) { o.disconnect(); if (vez === pintura) mais(); } }, { rootMargin: '600px' }); o.observe(f); } };
+  const vez = ul.vez = (ul.vez || 0) + 1; let n = 0; ul.innerHTML = '';
+  const mais = () => { ul.querySelector('.fim')?.remove(); ul.insertAdjacentHTML('beforeend', itens.slice(n, n + 60).map(x => `<li>${desenhar(x)}</li>`).join('')); n += 60; olhar(ul); if (n < itens.length) { const f = document.createElement('li'); f.className = 'fim'; ul.append(f); quandoChegar(f, () => { if (vez === ul.vez) mais(); }, 2400); } };      // com folga de quase três telas, a lista nunca acaba debaixo do dedo
   mais();
 }
 
@@ -369,6 +375,7 @@ const comum = { $, folha, recado, pedir, prefs, lembrar, anotar, abrir, voltar, 
   renovar: () => { if (atual.tela === 'album') album.abrir(); if (atual.tela === 'figurinha') album.abrirFigurinha(atual, () => true); if (atual.tela === 'perto') listarEspecies(); } };
 const album = criarAlbum(comum), perto = criarPerto({ ...comum, album });
 const foto = criarFoto(Object.assign(comum, { aoIdentificar: async r => { const id = await registro.receberFoto(r); if (atual.tela === 'foto') abrir('gravacao', { id }, true); else recado('A foto está em Registros.'); } }));
+const grupos = criarGrupos(Object.assign(comum, { creditoDoCanto, guardarEstado: s => { try { history.replaceState({ ...s, rolagem: undefined }, ''); } catch {} } }));
 const registro = criarRegistro(Object.assign(comum, { album, ensino, pedirFoto: para => abrir('foto', { para }), gravarCom: par => { abrir('ouvir', {}, true); comecar({ junto: par }); } }));
 
 function baixar(blob, nome) { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: nome }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
@@ -403,6 +410,7 @@ function folhaAjustes() {
     ${instalar ? '<button class="cheio" data-instalar>Instalar no celular</button>' : ''}
     <details><summary>De onde vem tudo isto</summary><p class="suave" style="margin-top:8px">O reconhecimento usa os modelos abertos BirdNET+ V3.0 e BirdNET Geomodel V4.1, do Cornell Lab of Ornithology e da TU Chemnitz (Apache 2.0), adaptados para anuros. A identificação por foto parte da rede aberta TinyViT, da Microsoft (MIT), treinada aqui com fotos abertas do iNaturalist. O Coaxo é um projeto independente. Nomes, países e situação vêm da AmphibiaWeb. Fotos e cantos de referência são de pessoas do iNaturalist e do Xeno-canto e de artigos científicos, com o crédito em cada um. Cada página de espécie lista as próprias fontes. O treino feito aqui usou gravações abertas do iNaturalist, do Xeno-canto e do AnuraSet.</p><div class="acoes"><button class="quieto" data-quem-gravou>Quem gravou os cantos</button><button class="quieto" data-quem-fotografou>Quem tirou as fotos</button></div></details>
     <p class="suave">O Coaxo é livre, de graça e sem anúncios. O resultado é um palpite: confirme antes de usar em pesquisa.</p>
+    <p class="fonte">Versão ${VERSAO}</p>
     <button class="quieto" data-fechar style="justify-self:start">Fechar</button>`); contarEspecies().catch(() => {});
 }
 
@@ -413,16 +421,22 @@ async function contarEspecies() {
   if (caixa) caixa.innerHTML = `<p><b>Pelo canto:</b> ${milhar(especies.length)}. ${no}: ${milhar(especies.filter(e => la.has(e.sci)).length)}. Do total, ${milhar(bem)} ele aprendeu com 10 amostras ou mais. Com ${milhar(uma)}, aprendidas com uma gravação só, nunca passa de “talvez”. As outras aparecem como “em teste”.</p><p><b>Pela foto:</b> ${milhar(foto.size)}. ${no}: ${milhar([...foto].filter(s => la.has(s)).length)}.</p><p><b>Por um dos dois:</b> ${milhar(especies.length + soFoto.length)} das ${milhar(m.especies.length)} que existem. ${no}: ${milhar(especies.filter(e => la.has(e.sci)).length + soFoto.filter(s => la.has(s)).length)} de ${milhar(la.size)}.</p>`;
 }
 
+// Uma folha com milhares de créditos: [endereço, texto]
+function folhaDeCreditos(abre, linhas) {
+  folha(`${abre}<ul class="creditos"></ul><button class="quieto" data-fechar style="justify-self:start">Fechar</button>`);
+  encher($('conteudo-folha').querySelector('.creditos'), linhas, ([url, texto]) => `<a href="${limpo(url)}" target="_blank" rel="noopener">${texto}</a>`);
+}
+
 // O crédito de cada gravação usada no treino, como pedem as licenças: uma linha por gravação, com o endereço no fim
 async function quemGravou() {
   const t = await fetch('modelo/CREDITOS-cantos.txt').then(r => r.ok ? r.text() : Promise.reject()).catch(() => null); if (!t) return recado('Não consegui abrir a lista. Tente com internet.');
-  const linhas = t.split('\n').slice(2).filter(Boolean).map(l => { const p = l.split(' - '), url = p.pop(); return `<li><a href="${limpo(url)}" target="_blank" rel="noopener">${limpo(p.join(', '))}</a></li>`; });
-  folha(`<h2>Quem gravou</h2><p class="suave">Estas ${milhar(linhas.length)} gravações ajudaram a treinar o app. Obrigado a cada pessoa.</p><ul class="creditos">${linhas.join('')}</ul><button class="quieto" data-fechar style="justify-self:start">Fechar</button>`);
+  const linhas = t.split('\n').slice(2).filter(Boolean).map(l => { const p = l.split(' - '), url = p.pop(); return [url, limpo(p.join(', '))]; });
+  folhaDeCreditos(`<h2>Quem gravou</h2><p class="suave">Estas ${milhar(linhas.length)} gravações ajudaram a treinar o app. Obrigado a cada pessoa.</p>`, linhas);
 }
 
 async function quemFotografou() {
   const m = await dados('miniaturas').catch(() => null); if (!m) return recado('Não consegui abrir a lista. Tente com internet.'); const l = Object.entries(m).sort((a, b) => a[0].localeCompare(b[0]));
-  folha(`<h2>Quem tirou as fotos</h2><p class="suave">Estas ${milhar(l.length)} fotos ilustram o app. O treino usou outras, das mesmas pessoas e de muitas mais, todas do iNaturalist e de licença aberta: a lista completa vem com a base de cantos.</p><ul class="creditos">${l.map(([sci, [, , , id, autor, lic]]) => `<li><a href="${paginaDaFoto({ id })}" target="_blank" rel="noopener"><i>${limpo(sci)}</i>: ${limpo(credito({ autor, lic }))}</a></li>`).join('')}</ul><button class="quieto" data-fechar style="justify-self:start">Fechar</button>`);
+  folhaDeCreditos(`<h2>Quem tirou as fotos</h2><p class="suave">Estas ${milhar(l.length)} fotos ilustram o app. O treino usou outras, das mesmas pessoas e de muitas mais, todas do iNaturalist e de licença aberta: a lista completa vem com a base de cantos.</p>`, l.map(([sci, [, , , id, autor, lic]]) => [paginaDaFoto({ id }), `<i>${limpo(sci)}</i>: ${limpo(credito({ autor, lic }))}`]));
 }
 
 $('conteudo-folha').onclick = async e => {
@@ -457,8 +471,8 @@ const exemplo = async () => { try { comecar({ exemplo: await abrirArquivo(await 
 const arquivoNovo = () => { delete $('arquivo').dataset.dito; delete $('arquivo').dataset.aula; $('arquivo').click(); };
 $('mais').onclick = () => {
   if (!document.body.dataset.pronto) return recado('Espere um instante: o app ainda está abrindo.');
-  folha(`<h2>O que mais dá para fazer</h2><ul class="lista">${[['abrir-arquivo', 'Abrir uma gravação', 'um arquivo de som que você já tem'], ['conferir', 'Conferir um nome', 'o vídeo diz “sapo cururu cantando”. Será mesmo?'], ['ensinar', 'Ensinar um canto', 'para o app aprender um que ele ainda não conhece'], ['ouvir-exemplo', 'Ouvir um exemplo', 'veja o app trabalhar com um canto de verdade']].map(([id, n, t]) => `<li><button class="cartao" id="${id}"><span class="nome">${n}</span><span class="sub">${t}</span></button></li>`).join('')}</ul>`);
-  const faz = { 'abrir-arquivo': arquivoNovo, conferir: folhaConferir, ensinar: () => ensino.abrir(), 'ouvir-exemplo': exemplo }; for (const [id, f] of Object.entries(faz)) $(id).onclick = e => { e.stopPropagation(); if (id !== 'conferir' && id !== 'ensinar') $('folha').close(); f(); };
+  folha(`<h2>O que mais dá para fazer</h2><ul class="lista">${[['abrir-arquivo', 'Abrir uma gravação', 'um arquivo de som que você já tem'], ['conferir', 'Conferir um nome', 'o vídeo diz “sapo cururu cantando”. Será mesmo?'], ['ensinar', 'Ensinar um canto', 'para o app aprender um que ele ainda não conhece'], ['ouvir-exemplo', 'Ouvir um exemplo', 'veja o app trabalhar com um canto de verdade'], ['ver-grupos', 'Sapo, rã ou perereca?', 'as diferenças, em 3D, e a história deles']].map(([id, n, t]) => `<li><button class="cartao" id="${id}"><span class="nome">${n}</span><span class="sub">${t}</span></button></li>`).join('')}</ul>`);
+  const faz = { 'abrir-arquivo': arquivoNovo, conferir: folhaConferir, ensinar: () => ensino.abrir(), 'ouvir-exemplo': exemplo, 'ver-grupos': () => abrir('grupos') }; for (const [id, f] of Object.entries(faz)) $(id).onclick = e => { e.stopPropagation(); if (id !== 'conferir' && id !== 'ensinar') $('folha').close(); f(); };
 };
 $('arquivo').onchange = e => { const f = e.target.files[0], dito = e.target.dataset.dito ? ditoAgora : null, aula = e.target.dataset.aula ? aulaAgora : null; e.target.value = ''; if (f) analisarArquivo(f, dito, aula); };
 $('abrir-lugar').onclick = () => sessao ? recado('Pare a escuta antes de trocar de lugar.') : folhaLugar(); $('abrir-ajustes').onclick = folhaAjustes;
@@ -474,6 +488,7 @@ document.addEventListener('click', async e => {
   if (d.tela) abrir(d.tela);
   if (d.fig) abrir('figurinha', { sci: d.fig });
   if (d.sci) abrir('especie', { sci: d.sci });
+  if ('grupos' in d) abrir('grupos', { grupo: d.grupos || 'geral' });
   if ('tirar' in d) $('tirar-foto').click(); if ('galeria' in d) $('escolher-foto').click(); if ('fotoInicio' in d) foto.inicio(foto.para);
   if ('tiposDeCanto' in d) { calar(); explicarTipos({ folha, tocar: tocarReferencia, TOCAR, nome: nomeCurto }); }
   if (d.grupo) { perto.filtrar(d.grupo); listarEspecies(); }
