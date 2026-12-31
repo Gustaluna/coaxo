@@ -16,6 +16,12 @@ async function fazer(modo, ...resto) {
   const acao = resto.pop(), b = await abrir();
   return new Promise((ok, erro) => { const t = b.transaction(resto, modo); let r; t.oncomplete = () => ok(r?.result); t.onerror = t.onabort = () => erro(t.error); r = acao(...resto.map(n => t.objectStore(n))); });
 }
+// tudo o que está guardado, para o arquivo de exportar: { loja: [{ key, value }] }. Uma transação só, para não sair ficha sem som
+const LOJAS = ['fichas', 'sons', 'fotos', 'encontros', 'licoes', 'ensinadas'];
+export const retrato = () => fazer('readonly', ...LOJAS, (...lojas) => {
+  const pedidos = lojas.map(l => [l.getAllKeys(), l.getAll()]);
+  return { get result() { return Object.fromEntries(pedidos.map(([chaves, valores], i) => [LOJAS[i], chaves.result.map((key, n) => ({ key, value: valores.result[n] }))])); } };
+});
 // ficha: data, duração, lugar e espécies; som: arquivo WAV
 export async function guardar(ficha, som) {
   const id = await fazer('readwrite', 'fichas', f => f.add(ficha));
