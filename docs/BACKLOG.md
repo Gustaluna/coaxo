@@ -43,7 +43,7 @@ Alternativas descartadas:
 Os marcados com (observação) são análise de quem escreveu o backlog, não decisão.
 
 - **O deploy ainda publica só o legado.** `publicar.yml` dispara com mudanças em `apps/legacy/**` e envia só essa pasta. Quando o app novo existir, ele terá de montar `/coaxo/` e `/coaxo/novo/` na mesma publicação.
-- **O `sw.js` do legado apaga outros caches da mesma origem** (mesmo endereço `gustaluna.github.io`). Resolver R8 antes de o app novo guardar qualquer coisa.
+- **O `sw.js` do legado apaga outros caches da mesma origem** (mesmo endereço `gustaluna.github.io`). O R8 é corrigido na entrega E1b da spec do site novo (versão 10.3 do legado); até lá, o app novo não cria cache.
 - **(observação) `/coaxo/novo/` fica dentro do alcance do service worker do legado,** que vale para tudo abaixo de `/coaxo/`. Ele pode interceptar os arquivos do app novo.
 - **Os dados da pessoa ficam no navegador, e o app novo deve aproveitá-los.** São o banco IndexedDB `coaxo` (versão 3, em `apps/legacy/gravacoes.js`) e os caches. Nunca apagar o que já está guardado.
 - **(observação) Os dois endereços têm a mesma origem,** então o app novo consegue ler o mesmo banco. Mudar de domínio quebraria isso.
@@ -54,7 +54,7 @@ Os marcados com (observação) são análise de quem escreveu o backlog, não de
 ## 2. Riscos e lacunas
 
 ### R1. O que a pessoa guarda não tem cópia de segurança
-- **Situação:** retomado por Arthur em 31/12/2026. Exportar, no site atual (versão 10.2), tem a [própria spec](https://github.com/Gustaluna/coaxo/blob/spec/exportar-album/docs/specs/2026-12-31-exportar-album/spec.md), aguardando validação. Importar fica no app novo, na entrega E7b da [spec do site novo](specs/2026-12-31-site-novo/spec.md).
+- **Situação:** retomado por Arthur em 31/12/2026. Exportar, no site atual (versão 10.2; sempre tudo; botão em Ajustes e no fim do Álbum; publicada sem teste em iPhone e Android, por decisão dele), tem a [própria spec](https://github.com/Gustaluna/coaxo/blob/spec/exportar-album/docs/specs/2026-12-31-exportar-album/spec.md), aguardando validação. Importar fica no app novo, na entrega E7b da [spec do site novo](specs/2026-12-31-site-novo/spec.md).
 - **Problema:** álbum e registros ficam só no navegador. Dá para baixar um áudio, uma foto ou "o que ensinei", mas não se achou como salvar e restaurar tudo, nem pedido de armazenamento permanente.
 - **Por que importa:** limpeza do navegador ou falta de espaço pode apagar os encontros da pessoa.
 - **Arquivos:** `apps/legacy/gravacoes.js`, `apps/legacy/registro.js`, `apps/legacy/ensino.js`, `apps/legacy/album.js`.
@@ -97,7 +97,7 @@ Os marcados com (observação) são análise de quem escreveu o backlog, não de
 - **Feito quando:** há novas gravações e fotos para as espécies fracas, e as provas foram refeitas e anotadas. Ver as pendências P1 a P11.
 
 ### R8. A atualização apaga outros caches do mesmo endereço
-- **Situação:** confirmado em teste. A correção está proposta para a versão 10.2 do site atual (decisão D4 da spec de exportar o álbum, sem resposta). É preciso antes da entrega E6 do app novo.
+- **Situação:** confirmado em teste. Arthur decidiu (31/12/2026) não corrigir na versão de exportar. A correção é a entrega E1b da [spec do site novo](specs/2026-12-31-site-novo/spec.md): versão 10.3 do site atual, com `CACHE` novo, logo depois da E1. Bloqueia a E6 (sem internet) e, por ela, a E8 em diante.
 - **Problema:** ao atualizar, o `sw.js` apaga todos os caches de `gustaluna.github.io` que não sejam os dois atuais do Coaxo.
 - **Por que importa:** outro app publicado no mesmo endereço, inclusive um Coaxo novo, pode perder o que guardou.
 - **Arquivos:** `apps/legacy/sw.js`.
