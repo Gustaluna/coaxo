@@ -94,6 +94,38 @@ async function checkLegacy(legacyDir: string): Promise<void> {
   }
 }
 
+/**
+ * Lists what has base_anuros in its path under a folder. It walks on its own because listFiles
+ * skips empty folders and dot names. It stops at the first match of each branch.
+ */
+async function findRecordingBase(root: string, folder: string): Promise<string[]> {
+  const found: string[] = [];
+  for (const entry of await readdir(join(root, folder), { withFileTypes: true })) {
+    const path = folder ? `${folder}/${entry.name}` : entry.name;
+    // Upper case also catches U+017F, which macOS reads as "s".
+    if (entry.name.toUpperCase().includes('BASE_ANUROS')) {
+      found.push(path);
+    } else if (entry.isDirectory()) {
+      found.push(...(await findRecordingBase(root, path)));
+    }
+  }
+  return found.sort();
+}
+
+/** The recording base is for non-commercial use: not even its file names may be published. */
+async function checkRecordingBase(legacyDir: string, outDir: string): Promise<void> {
+  const found = (await findRecordingBase(outDir, '')).map((path) => `out/${path}`);
+  for (const folder of SHARED_FOLDERS) {
+    const paths = await findRecordingBase(legacyDir, folder);
+    found.push(...paths.map((path) => `apps/legacy/${path}`));
+  }
+  if (found.length > 0) {
+    throw new Error(
+      `Refusing to assemble: base_anuros must never be published\n${found.join('\n')}`,
+    );
+  }
+}
+
 /** A page or file of the new app must not take the place of something shared. */
 async function checkCollisions(outDir: string): Promise<void> {
   const reserved = new Set<string>([...SHARED_FOLDERS, MANIFEST]);
@@ -176,6 +208,7 @@ export async function assembleSite(options: AssembleOptions): Promise<AssembleSu
     throw new Error(`Missing out/index.html in ${webDir}. Run "npm run build" first.`);
   }
   await checkLegacy(legacyDir);
+  await checkRecordingBase(legacyDir, outDir);
   await checkCollisions(outDir);
   await checkHeavyFiles(outDir);
   const shared = await listSharedFiles(legacyDir);

@@ -1,9 +1,25 @@
-import { mkdir, mkdtemp, readFile, rm, truncate, writeFile } from 'node:fs/promises';
+import type * as fsPromises from 'node:fs/promises';
+import {
+  copyFile,
+  mkdir,
+  mkdtemp,
+  readdir,
+  readFile,
+  rm,
+  truncate,
+  writeFile,
+} from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { assembleSite, compareShared } from '../scripts/assemble-site.ts';
 import { SHARED_FOLDERS } from '../src/lib/site-paths.ts';
+
+// copyFile is watched so that a test can spoil a copy; everywhere else it is the real one.
+vi.mock('node:fs/promises', async (importOriginal) => {
+  const real = await importOriginal<typeof fsPromises>();
+  return { ...real, copyFile: vi.fn(real.copyFile) };
+});
 
 let root: string;
 let legacyDir: string;
@@ -152,6 +168,50 @@ describe('assembleSite', () => {
     }
 
     await expect(assemble()).rejects.toThrow('10 MB');
+  });
+});
+
+describe('the comparison after copying', () => {
+  it('makes the assembly fail when a copy differs from the legacy app', async () => {
+    // writeFile stands for a copy that went wrong.
+    vi.mocked(copyFile).mockImplementation(async (_from, to) => writeFile(to, 'spoiled'));
+    try {
+      await expect(assemble()).rejects.toThrow(
+        'differs from the legacy app:\ndifferent content: manifest.webmanifest',
+      );
+    } finally {
+      vi.mocked(copyFile).mockReset();
+    }
+  });
+});
+
+describe('base_anuros', () => {
+  // Paths are relative to the temporary tree, which only exists once the test runs.
+  it.each([
+    ['a file of the new app', 'file', 'web/out/base_anuros.csv', 'out/base_anuros.csv'],
+    ['a folder of the new app', 'file', 'web/out/a/base_anuros/x', 'out/a/base_anuros'],
+    ['an empty folder', 'folder', 'web/out/base_anuros', 'out/base_anuros'],
+    ['another case', 'folder', 'web/out/Base_Anuros', 'out/Base_Anuros'],
+    ['a shared folder', 'file', 'legacy/dados/base_anuros/x', 'apps/legacy/dados/base_anuros'],
+    [
+      'an empty shared folder',
+      'folder',
+      'legacy/cantos/base_anuros',
+      'apps/legacy/cantos/base_anuros',
+    ],
+    ['a dot name', 'file', 'legacy/fotos/.base_anuros', 'apps/legacy/fotos/.base_anuros'],
+    ['a dot folder', 'folder', 'legacy/dados/.a/base_anuros', 'apps/legacy/dados/.a/base_anuros'],
+  ])('is refused in %s, before anything is copied', async (_case, kind, planted, reported) => {
+    if (kind === 'file') {
+      await put(join(root, planted));
+    } else {
+      await mkdir(join(root, planted), { recursive: true });
+    }
+
+    await expect(assemble()).rejects.toThrow(
+      `Refusing to assemble: base_anuros must never be published\n${reported}`,
+    );
+    await expect(readdir(destDir)).rejects.toThrow('ENOENT');
   });
 });
 

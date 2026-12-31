@@ -41,6 +41,26 @@ O primeiro comando abre o app novo em http://127.0.0.1:4173/coaxo/; o segundo, e
 
 **Ensaiar a troca** (quando a entrega ler ou gravar dados): abra o atual na porta 4173 (`npm run serve -- --site legacy`), guarde um registro, pare o servidor com Ctrl+C e rode `npm run serve` na mesma porta. Ao recarregar a página, aparece o novo, com os mesmos dados. E o contrário.
 
+## Testar no celular
+
+Para testar nos celulares, o app fica neste computador e um **túnel** (um endereço temporário na internet que aponta para cá) é aberto pelo programa `cloudflared`. Nada é publicado: desligou, sumiu.
+
+1. **Antes da primeira vez:** instalar o `cloudflared` e pôr o teste no ar **pedem o sim de Arthur**. Sem ele, dá para fazer o passo 2 e ensaiar a troca (passo 5) no computador, mas não ligar o túnel (passo 3).
+2. **Preparar:** no ramo `por-ordem-na-casa`, dentro de `apps/web/`:
+
+   ```
+   npm ci
+   npm run build
+   npm run assemble
+   npm run serve
+   ```
+3. **Ligar o túnel,** em outra janela: `cloudflared tunnel --url http://127.0.0.1:4173`. Ele mostra um endereço novo a cada vez. Abrir esse endereço nos celulares, com `/coaxo/` no fim.
+4. **Testar:** o que está em "QA em celular de verdade", na [spec geral](../../docs/specs/2026-12-31-site-novo/spec.md), e a lista de [`revisao-final.md`](../../docs/specs/2026-12-31-site-novo/revisao-final.md).
+5. **Ensaiar a troca:** parar o servidor (Ctrl+C), ligar o app atual com `npm run serve -- --site legacy`, guardar registros, parar de novo e ligar o novo com `npm run serve`, na mesma porta. O túnel fica ligado, para o endereço não mudar.
+6. **Encerrar:** desligar o túnel e o servidor (Ctrl+C nas duas janelas), conferir que o endereço não abre mais e anotar no PR os aparelhos, as versões, a data e o que falhou. **Não anotar o endereço nem dados pessoais:** o repositório é público.
+7. **Limites:** não pede conta; o endereço muda a cada sessão, então o ícone instalado num dia não serve no outro; aceita até 200 pedidos ao mesmo tempo; não há garantia de ficar no ar. **Se pedir conta, cartão ou senha, parar e perguntar.**
+8. **Nunca** servir a raiz do repositório nem `apps/fabrica/`: só `_site/` ou `apps/legacy/`, sempre pelo `npm run serve`.
+
 ## O que há aqui
 
 | Onde                         | O quê                                                         |
