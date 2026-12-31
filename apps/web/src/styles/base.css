@@ -1,0 +1,89 @@
+/* General rules of the app. The fonts are the files of the current app, never copied. */
+@font-face {
+  font-family: Alegreya;
+  src: url("/coaxo/fontes/alegreya.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Alegreya;
+  src: url("/coaxo/fontes/alegreya-italico.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("/coaxo/fontes/alegreya-sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("/coaxo/fontes/alegreya-sans-500.woff2") format("woff2");
+  font-weight: 500 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("/coaxo/fontes/alegreya-sans-700.woff2") format("woff2");
+  font-weight: 700 900;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: radial-gradient(130% 60% at 50% -8%, var(--clareira), transparent 72%), var(--mata);
+  color: var(--luar);
+  font:
+    400 18px / 1.42 "Alegreya Sans",
+    system-ui,
+    sans-serif;
+  font-variant-numeric: lining-nums;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--serifa);
+  font-size: clamp(34px, 9.4vw, 42px);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+i {
+  font-family: var(--serifa);
+  font-style: italic;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--iris);
+  text-underline-offset: 4px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--iris);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* The button keeps its pill shape when it receives the keyboard focus. */
+a:focus-visible {
+  border-radius: 26px;
+}

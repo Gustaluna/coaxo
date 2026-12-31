@@ -2,10 +2,10 @@
 
 | Pasta | O que é | Endereço |
 | --- | --- | --- |
-| `legacy/` | o app que está no ar: HTML, CSS e JavaScript puros, sem etapa de montagem | https://gustaluna.github.io/coaxo/ |
+| `legacy/` | o app que as pessoas usam: HTML, CSS e JavaScript puros, sem etapa de montagem | https://gustaluna.github.io/coaxo/ |
 | `fabrica/` | os programas de coleta e de treino, que produzem os modelos e dados do app. Não é publicada | — |
-| `web/` | o app novo (Next.js, site estático). **Ainda não existe** | previsto: `/coaxo/novo/` |
+| `web/` | o app novo (Next.js, site estático). Por enquanto, uma página só, "em construção". Veja [`web/README.md`](web/README.md) | https://gustaluna.github.io/coaxo/novo/ (depois de publicado) |
 
-Os testes do app (`testes/`) continuam na raiz do repositório.
+Os dois apps saem da mesma publicação (`.github/workflows/publicar.yml`). Os testes do app atual (`testes/`) continuam na raiz do repositório; os do app novo ficam em `web/`.
 
-Para ligar o app no computador, na raiz: `bash iniciar.sh`.
+Para ligar o app atual no computador, na raiz: `bash iniciar.sh`.

@@ -10,7 +10,7 @@ Palavras usadas aqui: **deploy** é publicar o app; **cache** é a cópia de arq
 
 ## 1. Migração lado a lado (prioridade máxima)
 
-**Situação:** caminho decidido por Arthur. **Passos 1 e 2 feitos** em ramos (falta juntar e publicar): o site atual foi para `apps/legacy/` e a fábrica para `apps/fabrica/`. O app Next.js ainda não foi criado.
+**Situação:** caminho decidido por Arthur. **Passos 1 e 2 feitos** e juntados em `por-ordem-na-casa` (falta ir para a `main`): o site atual foi para `apps/legacy/` e a fábrica para `apps/fabrica/`. A [spec do site novo](specs/2026-12-31-site-novo/spec.md) foi validada por Arthur em 31/12/2026. A entrega E1 (base do app em `apps/web` e publicação dos dois) está escrita no ramo `feat/site-novo-e1`: **falta a revisão, o PR e publicar.** O app novo ainda é só uma página "em construção"; as funcionalidades começam na E2.
 
 ### A decisão
 
@@ -27,7 +27,7 @@ Alternativas descartadas:
 
 - **Problema:** passar o app para Next.js sem tirar do ar nem mudar o que as pessoas usam hoje.
 - **Por que importa:** o site está no ar, e o álbum e os registros de cada pessoa só existem no navegador dela.
-- **Arquivos:** `apps/legacy/`, `apps/web` (ainda não existe), `apps/README.md`, `.github/workflows/publicar.yml`, `apps/legacy/sw.js`, `apps/legacy/gravacoes.js`, `docs/superpowers/specs/2026-12-30-monorepo-design.md`.
+- **Arquivos:** `apps/legacy/`, `apps/web/`, `apps/README.md`, `.github/workflows/publicar.yml`, `apps/legacy/sw.js`, `apps/legacy/gravacoes.js`, `docs/superpowers/specs/2026-12-30-monorepo-design.md`.
 
 ### Partes
 
@@ -42,18 +42,20 @@ Alternativas descartadas:
 
 Os marcados com (observação) são análise de quem escreveu o backlog, não decisão.
 
-- **O deploy ainda publica só o legado.** `publicar.yml` dispara com mudanças em `apps/legacy/**` e envia só essa pasta. Quando o app novo existir, ele terá de montar `/coaxo/` e `/coaxo/novo/` na mesma publicação.
-- **O `sw.js` do legado apaga outros caches da mesma origem** (mesmo endereço `gustaluna.github.io`). Resolver R8 antes de o app novo guardar qualquer coisa.
+- **Os dois saem da mesma publicação.** `publicar.yml` monta `/coaxo/` e `/coaxo/novo/` juntos; um defeito no app novo segura também uma correção do atual. Saída: reverter o PR do app novo.
+- **`/coaxo/novo` sem a barra no fim** não abre para quem já usou o app atual, até a E1b. Divulgar sempre com a barra.
+- **O `sw.js` do legado apaga outros caches da mesma origem** (mesmo endereço `gustaluna.github.io`). O R8 é corrigido na entrega E1b da spec do site novo (versão 10.3 do legado); até lá, o app novo não cria cache.
 - **(observação) `/coaxo/novo/` fica dentro do alcance do service worker do legado,** que vale para tudo abaixo de `/coaxo/`. Ele pode interceptar os arquivos do app novo.
 - **Os dados da pessoa ficam no navegador, e o app novo deve aproveitá-los.** São o banco IndexedDB `coaxo` (versão 3, em `apps/legacy/gravacoes.js`) e os caches. Nunca apagar o que já está guardado.
 - **(observação) Os dois endereços têm a mesma origem,** então o app novo consegue ler o mesmo banco. Mudar de domínio quebraria isso.
 - **(observação) Se o app novo aumentar a versão do banco,** o legado, que abre a versão 3, deixa de conseguir abri-lo. Os dois precisam conviver.
 - **(observação) A troca de lugar precisa de plano próprio:** quem já instalou o app no celular aponta para `/coaxo/`. O endereço do legado depois da troca ainda não foi definido.
-- Antes de migrar, convém resolver R1 (cópia de segurança), para haver como recuperar os dados se algo der errado.
+- Exportar o álbum (R1) vem antes de o app novo gravar no álbum ou nos registros, e o app novo importa esse arquivo na entrega E7b da spec do site novo. Ver a decisão SN-4 dela.
 
 ## 2. Riscos e lacunas
 
 ### R1. O que a pessoa guarda não tem cópia de segurança
+- **Situação:** retomado por Arthur em 31/12/2026. Exportar, no site atual (versão 10.2; sempre tudo; botão em Ajustes e no fim do Álbum; publicada sem teste em iPhone e Android, por decisão dele), tem a [própria spec](https://github.com/Gustaluna/coaxo/blob/spec/exportar-album/docs/specs/2026-12-31-exportar-album/spec.md), aguardando validação. Importar fica no app novo, na entrega E7b da [spec do site novo](specs/2026-12-31-site-novo/spec.md).
 - **Problema:** álbum e registros ficam só no navegador. Dá para baixar um áudio, uma foto ou "o que ensinei", mas não se achou como salvar e restaurar tudo, nem pedido de armazenamento permanente.
 - **Por que importa:** limpeza do navegador ou falta de espaço pode apagar os encontros da pessoa.
 - **Arquivos:** `apps/legacy/gravacoes.js`, `apps/legacy/registro.js`, `apps/legacy/ensino.js`, `apps/legacy/album.js`.
@@ -84,7 +86,7 @@ Os marcados com (observação) são análise de quem escreveu o backlog, não de
 - **Feito quando:** há uma decisão sobre como guardar os arquivos grandes.
 
 ### R6. Programas auxiliares sem versão fixa
-- **Problema:** `requirements.txt` lista só três pacotes, sem versões; os outros estão citados nos textos; não há `package.json`.
+- **Problema:** `requirements.txt` lista só três pacotes, sem versões; os outros estão citados nos textos; só o app novo tem `package.json` com versões fixas (`apps/web/`).
 - **Por que importa:** um treino ou teste que funciona hoje pode parar de funcionar.
 - **Arquivos:** `apps/fabrica/requirements.txt`, `apps/fabrica/treino/olho/LEIA.txt`, `CLAUDE.md`, `testes/testar_app.mjs`.
 - **Feito quando:** um computador novo consegue instalar tudo, com versões anotadas, e rodar os testes.
@@ -96,6 +98,7 @@ Os marcados com (observação) são análise de quem escreveu o backlog, não de
 - **Feito quando:** há novas gravações e fotos para as espécies fracas, e as provas foram refeitas e anotadas. Ver as pendências P1 a P11.
 
 ### R8. A atualização apaga outros caches do mesmo endereço
+- **Situação:** confirmado em teste. Arthur decidiu (31/12/2026) não corrigir na versão de exportar. A correção é a entrega E1b da [spec do site novo](specs/2026-12-31-site-novo/spec.md): versão 10.3 do site atual, com `CACHE` novo, logo depois da E1. Bloqueia a E6 (sem internet) e, por ela, a E8 em diante.
 - **Problema:** ao atualizar, o `sw.js` apaga todos os caches de `gustaluna.github.io` que não sejam os dois atuais do Coaxo.
 - **Por que importa:** outro app publicado no mesmo endereço, inclusive um Coaxo novo, pode perder o que guardou.
 - **Arquivos:** `apps/legacy/sw.js`.
@@ -232,5 +235,5 @@ Pedido de Arthur. O processo inteiro está em [`PROCESSO.md`](PROCESSO.md). F1 a
 
 - **F1. QA humano e feedbacks:** uma pessoa testa a funcionalidade e devolve o que achou.
 - **F2. Abertura do PR depois do QA.**
-- **F3. CI/CD:** testes e publicação automáticos. Junta o antigo risco "publicação direta a partir da `main`": hoje um envio para a `main` publica direto, o ramo não tem proteção, o CI não roda testes e não há ambiente de teste. **Arthur aceita isso por enquanto: é melhoria para depois, não urgência.** O que se quer no futuro: os testes rodam antes de publicar e há uma forma de ver a mudança antes de ela ir ao ar. Arquivos: `.github/workflows/publicar.yml`, `testes/`, `apps/fabrica/testes/`.
-- **F4. Regras de estilo de código:** **definidas e aprovadas** em [`ESTILO.md`](ESTILO.md). Falta configurar o Biome quando o app novo for criado e ligar as checagens no CI (F3).
+- **F3. CI/CD:** testes e publicação automáticos. Junta o antigo risco "publicação direta a partir da `main`": hoje um envio para a `main` publica direto, o ramo não tem proteção, não há checagem no PR nem ambiente de teste. A publicação roda `check` e os testes de unidade do app novo, mas não os de navegador nem os de `testes/`. **Arthur aceita isso por enquanto: é melhoria para depois, não urgência.** O que se quer no futuro: os testes rodam antes de publicar e há uma forma de ver a mudança antes de ela ir ao ar. Arquivos: `.github/workflows/publicar.yml`, `testes/`, `apps/fabrica/testes/`.
+- **F4. Regras de estilo de código:** **definidas e aprovadas** em [`ESTILO.md`](ESTILO.md). O Biome está configurado em `apps/web/` e roda na publicação. Falta ligar as checagens no PR (F3).
