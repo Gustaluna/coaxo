@@ -43,10 +43,6 @@
   background: var(--iris-clara);
 }
 
-.notice {
-  color: var(--musgo);
-}
-
 .footer {
   border-top: 1px solid var(--veio);
   padding-top: 12px;

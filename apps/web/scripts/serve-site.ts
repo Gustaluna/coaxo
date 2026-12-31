@@ -1,4 +1,5 @@
-// Serves _site/ under /coaxo/, like GitHub Pages. Usage: serve-site.ts [--port 4173].
+// Serves a site under /coaxo/, like GitHub Pages.
+// Usage: serve-site.ts [--site new|legacy] [--port 4173].
 
 import { createReadStream, type Stats } from 'node:fs';
 import { stat } from 'node:fs/promises';
@@ -10,6 +11,10 @@ import { parseArgs } from 'node:util';
 const HOST = '127.0.0.1';
 const BASE = '/coaxo';
 const DEFAULT_PORT = 4173;
+const SITE_DIRS = {
+  new: resolve(import.meta.dirname, '../../../_site'),
+  legacy: resolve(import.meta.dirname, '../../legacy'),
+};
 
 const CONTENT_TYPES: Record<string, string> = {
   '.css': 'text/css; charset=utf-8',
@@ -57,9 +62,24 @@ async function statOrNull(path: string): Promise<Stats | null> {
   }
 }
 
-function notFound(response: ServerResponse): void {
-  response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
-  response.end('404 Not Found\n');
+/** Answers 404 with the 404.html at the root of the site, when it has one. */
+async function notFound(siteDir: string, response: ServerResponse): Promise<void> {
+  const page = join(siteDir, '404.html');
+  const info = await statOrNull(page);
+  if (!info?.isFile()) {
+    response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
+    response.end('404 Not Found\n');
+    return;
+  }
+  response.writeHead(404, {
+    'content-type': 'text/html; charset=utf-8',
+    'content-length': info.size,
+  });
+  if (response.req.method === 'HEAD') {
+    response.end();
+    return;
+  }
+  pipeline(createReadStream(page), response, () => undefined);
 }
 
 async function handle(
@@ -80,7 +100,7 @@ async function handle(
 
   const sitePath = toSitePath(pathname);
   if (sitePath === null) {
-    notFound(response);
+    await notFound(siteDir, response);
     return;
   }
   let file = join(siteDir, sitePath);
@@ -95,7 +115,7 @@ async function handle(
     info = await statOrNull(file);
   }
   if (!info?.isFile()) {
-    notFound(response);
+    await notFound(siteDir, response);
     return;
   }
   response.writeHead(200, {
@@ -110,41 +130,58 @@ async function handle(
   pipeline(createReadStream(file), response, () => undefined);
 }
 
+export type SiteServer = {
+  server: Server;
+  /** Changes the folder being served, keeping the same port: the same origin for the browser. */
+  serveFrom: (siteDir: string) => void;
+};
+
 /** Starts serving siteDir under /coaxo/ on 127.0.0.1. Port 0 picks a free one. */
-export function startSiteServer(options: { siteDir: string; port: number }): Promise<Server> {
+export function startSiteServer(options: { siteDir: string; port: number }): Promise<SiteServer> {
+  let { siteDir } = options;
   const server = createServer((request, response) => {
-    handle(options.siteDir, request, response).catch((error: unknown) => {
+    handle(siteDir, request, response).catch((error: unknown) => {
       console.error(error);
       response.destroy();
     });
   });
+  const serveFrom = (next: string) => {
+    siteDir = next;
+  };
   return new Promise((done, fail) => {
     server.once('error', fail);
-    server.listen(options.port, HOST, () => done(server));
+    server.listen(options.port, HOST, () => done({ server, serveFrom }));
   });
 }
 
-function readPort(args: string[]): number {
-  const { values } = parseArgs({ args, options: { port: { type: 'string' } } });
+/** Receives the command line arguments and returns which folder to serve and on which port. */
+export function readOptions(args: string[]): { siteDir: string; port: number } {
+  const { values } = parseArgs({
+    args,
+    options: { site: { type: 'string', default: 'new' }, port: { type: 'string' } },
+  });
+  if (values.site !== 'new' && values.site !== 'legacy') {
+    throw new Error(`Invalid site: ${values.site}. Use "new" or "legacy".`);
+  }
+  const siteDir = SITE_DIRS[values.site];
   if (values.port === undefined) {
-    return DEFAULT_PORT;
+    return { siteDir, port: DEFAULT_PORT };
   }
   const port = Number(values.port);
   if (!/^\d+$/.test(values.port) || port > 65535) {
     throw new Error(`Invalid port: ${values.port}`);
   }
-  return port;
+  return { siteDir, port };
 }
 
 if (import.meta.main) {
   try {
-    const siteDir = resolve(import.meta.dirname, '../../../_site');
+    const { siteDir, port } = readOptions(process.argv.slice(2));
     if (!(await statOrNull(siteDir))?.isDirectory()) {
       throw new Error('There is no _site/ folder yet. Run "npm run assemble" first.');
     }
-    const port = readPort(process.argv.slice(2));
     await startSiteServer({ siteDir, port });
-    console.log(`Serving _site/ at http://${HOST}:${port}${BASE}/`);
+    console.log(`Serving ${siteDir} at http://${HOST}:${port}${BASE}/`);
   } catch (error) {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

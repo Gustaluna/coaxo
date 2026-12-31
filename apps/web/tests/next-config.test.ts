@@ -1,4 +1,4 @@
-import { PHASE_PRODUCTION_BUILD } from 'next/constants';
+import { PHASE_DEVELOPMENT_SERVER, PHASE_PRODUCTION_BUILD } from 'next/constants';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import config from '../next.config.ts';
 
@@ -19,5 +19,28 @@ describe('build id', () => {
   it('is the same "local" on every build with no commit', () => {
     vi.stubEnv('NEXT_PUBLIC_BUILD_ID', '');
     expect(buildId()).toBe('local');
+  });
+});
+
+describe('addresses', () => {
+  it('exports the app at the root of the site', () => {
+    expect(config(PHASE_PRODUCTION_BUILD)).toMatchObject({
+      basePath: '/coaxo',
+      output: 'export',
+      trailingSlash: true,
+    });
+  });
+
+  it('borrows only the shared folders in development', async () => {
+    const development = config(PHASE_DEVELOPMENT_SERVER);
+
+    expect(development.output).toBeUndefined();
+    expect(await development.rewrites?.()).toEqual([
+      {
+        source: '/coaxo/:folder(modelo|dados|cantos|fotos|fontes|icones|bichos3d|vendor)/:path*',
+        destination: 'http://127.0.0.1:8000/:folder/:path*',
+        basePath: false,
+      },
+    ]);
   });
 });
