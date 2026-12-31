@@ -1,0 +1,5 @@
+/* The still coin: literal colors of .moeda-parada in estilo.css. */
+:root {
+  --coin-silver: #c9cfcb;
+  --coin-gold: #d2a13a;
+}
