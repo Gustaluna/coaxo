@@ -5,6 +5,10 @@ Validada por: —
 
 Escrita em 31/12/2026, sobre o ramo `por-ordem-na-casa` (commit `24278a4`). Segue [`PROCESSO.md`](../../PROCESSO.md) e [`ESTILO.md`](../../ESTILO.md) e continua o [item 1 do backlog](../../BACKLOG.md#1-migração-lado-a-lado-prioridade-máxima) e o [documento do monorepo](../../superpowers/specs/2026-12-30-monorepo-design.md).
 
+**Spec irmã:** [Exportar o álbum (site atual)](https://github.com/Gustaluna/coaxo/blob/spec/exportar-album/docs/specs/2026-12-31-exportar-album/spec.md), no ramo `spec/exportar-album`, também aguardando validação. Ela cria a versão 10.2 do site atual e define o formato do arquivo que o app novo vai importar.
+
+**Numeração das decisões:** as desta spec são **SN-1 a SN-4** ("site novo"); as da spec irmã aparecem aqui como **EA-D1 a EA-D5** ("exportar álbum"). "F1 a F20", aqui, são os itens do inventário; as etapas F1 a F4 do backlog vêm sempre com "do backlog".
+
 **O que esta spec libera:** a entrega 1 (E1), detalhada aqui. As entregas E2 em diante têm aqui a ordem e as regras comuns; cada uma ganha a própria spec curta antes de ser feita.
 
 ## Objetivo
@@ -13,14 +17,14 @@ Criar a casa do app novo e publicá-la ao lado do atual, sem que nada mude para 
 
 Ao fim da E1:
 
-- `https://gustaluna.github.io/coaxo/` entrega os mesmos arquivos de hoje, byte por byte;
+- `https://gustaluna.github.io/coaxo/` entrega os mesmos arquivos de `apps/legacy` que já estavam no ar antes da E1, byte por byte;
 - `https://gustaluna.github.io/coaxo/novo/` mostra uma página simples do app novo, com a cara do Coaxo e um botão para o app atual;
 - os dois saem da mesma publicação, e nenhum modelo, foto ou canto foi copiado.
 
 ## Fora do escopo
 
-- Qualquer mudança em `apps/legacy/`, inclusive um link para o app novo. A correção do `sw.js` (R8) é um PR à parte, sujeito à decisão D2.
-- Exportar e importar o álbum: **adiado por Arthur** (registrado em R1, no backlog).
+- Qualquer mudança em `apps/legacy/` dentro das entregas do app novo, inclusive um link para ele. O site atual só muda pelas versões dele: a 10.2, da spec irmã, e a correção de SN-2.
+- Criar o arquivo de exportação e mudar o formato dele: é da spec irmã. Aqui entra só a importação (E7b).
 - A troca de lugar entre os dois apps: terá spec própria (E13).
 - Mudar de hospedagem, de endereço ou de domínio.
 - CI completo (F3 do backlog): checagens no PR, proteção do ramo e ambiente de teste.
@@ -51,7 +55,7 @@ Uma página só, em português, com a cara descrita no `CLAUDE.md`:
 | Caso | O que acontece |
 | --- | --- |
 | A montagem do app novo falha | Nada é publicado. O site atual continua no ar como estava |
-| A pessoa abre `/coaxo/novo` **sem a barra no fim** e já usou o app atual | O navegador mostra erro de conexão. É uma limitação do `sw.js` atual (medida abaixo) até a correção D2. Divulgar sempre o endereço com a barra |
+| A pessoa abre `/coaxo/novo` **sem a barra no fim** e já usou o app atual | O navegador mostra erro de conexão. É uma limitação do `sw.js` atual (medida abaixo) até a correção de SN-2. Divulgar sempre o endereço com a barra |
 | Endereço que não existe em `/coaxo/novo/...` | Página 404 padrão do GitHub. O Pages só usa o `404.html` da raiz, e criá-lo mudaria `/coaxo/` |
 | Fonte Alegreya não carrega | Vale a letra de reserva (Georgia ou a do sistema) |
 | JavaScript desligado | O texto e o botão aparecem: estão no HTML exportado |
@@ -72,7 +76,7 @@ Teste em um protótipo descartável, fora do repositório, com Next.js 16.5.3 ex
 | E se o novo subir o banco para a versão 4? | **O legado quebra** (`VersionError`) |
 | O modelo do legado roda num Web Worker do Next.js sem cópia? | Sim. `lugar.onnx` e `ort.wasm` vieram de `/coaxo/` e responderam |
 | Importar `onnxruntime-web` do npm duplica algo? | **Sim:** o build copia 14,8 MB de `.wasm`. Carregar o `ort.mjs` que já está em `/coaxo/vendor/ort/` resolve (a saída cai de 15 MB para 0,7 MB) |
-| O site no ar é o do repositório? | O `sw.js` no ar tem o mesmo sha256 do repositório. Os outros arquivos não foram comparados |
+| O site no ar é o do repositório (versão 10.1)? | O `sw.js` no ar tem o mesmo sha256 do repositório. Os outros arquivos não foram comparados |
 
 ## Inventário do site atual
 
@@ -98,8 +102,10 @@ O que o app novo precisa fazer antes da troca. Caminhos em `apps/legacy/`; os n�
 | F16 | Álbum: figurinhas, fases, família, figurinha com horas, meses, mapa e troca de foto | `album.js`, `olhos.js`, `mapa.js` | banco, `localStorage` |
 | F17 | Registros: lista, detalhe, tocar, comparar cantos, juntar foto, apagar, baixar | `registro.js`, `gravacoes.js` | banco |
 | F18 | Guardar tudo no aparelho | `gravacoes.js` | IndexedDB `coaxo`, versão 3 |
-| F19 | Abrir sem internet, atualizar e reaproveitar o que é pesado | `sw.js` | caches `coaxo-10-1` e `coaxo-fotos` |
+| F19 | Abrir sem internet, atualizar e reaproveitar o que é pesado | `sw.js` | caches `coaxo-<versão>` (hoje `coaxo-10-1`; `coaxo-10-2` com a spec irmã) e `coaxo-fotos` |
 | F20 | Instalar no celular | `manifest.webmanifest`, `icones/`, `app.js` (`beforeinstallprompt`) | — |
+
+A versão 10.2 acrescenta "Exportar meu álbum", em Ajustes. O app novo também precisa exportar antes da troca (E10), no mesmo formato.
 
 Provas que já existem: `testes/testar_app.mjs` (F1 a F19 no navegador) e `testes/testar_regras.mjs` (F10). A lista de `ok` do primeiro é o roteiro de comparação para a troca.
 
@@ -109,23 +115,85 @@ Vai do que só lê para o que grava, e do leve para o que depende de modelo. Cad
 
 | Entrega | O que passa | Itens | Precisa de | Mexe em dados da pessoa? |
 | --- | --- | --- | --- | --- |
-| **E1** | Base do app e publicação dos dois | — | `por-ordem-na-casa` na `main` (D1) | não |
-| E2 | "Sapo, rã ou perereca?" (D3) | F15, parte de F1 | E1 | não |
-| E3 | Lugar e Ajustes | F3, F4, resto de F1 | E1 | preferências |
-| E4 | Lista e busca de todas as espécies; página da espécie | F13, F14, parte de F11 | E1 | não |
-| E5 | Por perto: lugar, época e país | resto de F11 | E3, E4 | não |
-| E6 | Sem internet | F12, F19 | E4 e a correção do R8 (D2) | caches |
-| E7 | Álbum e Registros, só para ver | leitura de F16, F17 e F18 | E4 | só lê |
-| E8 | Ouvir, abrir gravação e exemplo; guardar o registro e contar no álbum | F2, F5, F6, F10, escrita de F18 | E5, E6, E7 e D4 | **grava** |
-| E9 | Foto, e foto junto com o canto | F9 | E8 | **grava** |
-| E10 | Mexer no álbum e nos registros: colar, apagar, trocar foto, comparar | resto de F16 e F17 | E8, E9 | **grava e apaga** |
+| **E1** | Base do app e publicação dos dois | — | `por-ordem-na-casa` na `main` para publicar (SN-1) | não |
+| E2 | Moldura do app e "Sapo, rã ou perereca?" (SN-3) | F1, F15, e o visor 3D e o tocador de canto que E4 reaproveita | E1 | não |
+| E3 | Lugar e Ajustes | F3, F4 | E2 | preferências |
+| E4 | Lista e busca de todas as espécies; página da espécie | F13, F14, "Todas" de F11 | E2 | não |
+| E5 | Por perto: lugar, época e país | resto de F11, menos o que depende do álbum | E3, E4 | não |
+| E6 | Sem internet | F19, F12 | E5 (que já traz E3 e E4) e o R8 corrigido (EA-D4) | caches |
+| E7 | Álbum e Registros, só para ver | leitura de F16, F17 e F18; F10; marcas do álbum em F11 e F13 | E5 | só lê |
+| **E7b** | Importar o arquivo do álbum | contrato da spec irmã | E7; versão 10.2 publicada; `backup-v1.zip` | **grava, só acrescenta** |
+| E8 | Ouvir, abrir gravação e exemplo; guardar o registro e contar no álbum | F2, F5, F6, escrita de F18 | E6, E7b e SN-4 | **grava** |
+| E9 | Foto, foto junto com o canto e o modelo da foto em F12 | F9 | E8 | **grava** |
+| E10 | Mexer no álbum e nos registros: colar, apagar, trocar foto, comparar; exportar | resto de F16 e F17 | E8, E9 | **grava e apaga** |
 | E11 | Conferir um nome | F7 | E8 | não |
-| E12 | Ensinar um canto | F8 | E8 | **grava** |
+| E12 | Ensinar um canto; treinar de novo o que a importação deixou pendente | F8 | E7b, E8 | **grava** |
 | E13 | Troca de lugar, com instalação e atualização de quem já usa | F20 | tudo acima, plano próprio | todos |
 
-E2, E3 e E4 podem andar ao mesmo tempo depois da E1, porque não dependem uma da outra. E11 e E12 também, depois da E8.
+**O que anda ao mesmo tempo:**
+
+- **E2 vai sozinha:** cria a moldura, que todas as outras usam.
+- **E3 e E4** correm juntas depois da E2, pelo contrato da moldura abaixo.
+- **E6 e E7** correm juntas depois da E5. A E6 mexe em service worker, montagem e no botão de guardar a região; a E7, em leitura do banco e nas telas dela.
+- **E9, E11 e E12** podem correr juntas depois da E8, se as specs delas separarem os arquivos.
+
+**Por que E6 depende da E5:** "Guardar tudo daqui" (F12) usa a lista de espécies do lugar e da época. O lugar vem da E3, os cantos e fotos da E4 e a lista da E5. O modelo da foto, que o site atual também guarda, entra nesse botão só na E9; até lá, o texto diz que a foto ainda não funciona no app novo.
+
+**Por que F10 vem na E7:** os registros guardam as notas, e a porcentagem é calculada ao mostrar (`juntarTudo`, em `registro.js:17`).
+
+### Contrato da moldura (E2)
+
+Quem faz a E2 é dono de `src/frame/`. Depois dela, cada entrega só mexe no que está na última coluna. Mudar o contrato passa pelo coordenador.
+
+| Peça | Contrato | Quem mexe depois |
+| --- | --- | --- |
+| `AppFrame` | `({ children })`. Faixa de cima, área da tela e abas. Fica no `layout.tsx` | ninguém |
+| `NAV_ITEMS` (`nav-items.ts`) | lista de `{ href, label, icon }`. Só mostra o que já existe no app novo; o resto fica num link para o app atual | E4, E7 e E8: uma linha cada |
+| `HeaderActions` (`header-actions.tsx`) | `() => ReactNode`; vazio na E2 | só a E3: botões de lugar e Ajustes |
+| `Screen` | `({ title, backHref?, children })`. A tela rola por dentro e volta para onde estava | ninguém |
+| `useSheet()` | `{ open(content: ReactNode, label: string): void; close(): void }`. O "voltar" fecha a folha antes de sair da tela | ninguém |
+| `useToast()` | `(message: string) => void` | ninguém |
+| `useNearViewport` | `(ref, onNear, margin = 700)`; usa a `Screen` como raiz, como `vigia.js` | ninguém |
+| `Viewer3d` (`src/viewer3d/`) | `({ items, label })`; mostra a imagem parada sem WebGL | ninguém |
+| `SongPlayer` (`src/songs/`) | `play(url)`, `stop()`; toca um canto por vez | E4 acrescenta tipos de canto e sonograma |
+
+A E3 é dona de `src/preferences/`, e a E4, de `src/species/`. Uma não importa a outra: na E4, a página da espécie sai sem o que depende do lugar, e a E5 liga as duas. Se SN-3 escolher outra primeira funcionalidade, a moldura vai junto com ela.
 
 **Uma funcionalidade só conta como passada** quando faz o mesmo que a atual em celular e computador, tem testes e foi conferida lado a lado. Enquanto falta algo, o app novo diz isso e oferece o app atual.
+
+## Importar o álbum (E7b)
+
+O app novo lê o arquivo criado por "Exportar meu álbum" no site atual. **O contrato é a seção "Formato do arquivo, versão 1" da spec irmã**, inclusive "Obrigações de quem importa"; se houver diferença, vale ela. Esta seção diz como a importação entra no plano; a E7b ainda terá spec curta própria.
+
+**O que a pessoa vê:** em Ajustes, "Importar um álbum". Ela escolhe um ou mais arquivos, vê o que há neles e o que é novo, e confirma. No fim, o app conta o que entrou, o que já existia e o que faltou. Importar só acrescenta: nada é apagado nem substituído.
+
+Quem usa o mesmo navegador não precisa importar: o app novo já enxerga o mesmo banco. O arquivo serve para trocar de aparelho, juntar o app instalado com o navegador ou recuperar dados perdidos. A tela explica isso.
+
+**Partes e contratos:**
+
+| Parte | Contrato |
+| --- | --- |
+| `src/backup/zip-reader.ts` | `readZip(file: Blob): Promise<Map<string, Blob>>`. Só ZIP sem compressão; as entradas são fatias (`slice`) do arquivo, sem carregar tudo na memória |
+| `src/backup/validate.ts` | `validateBackup(files): Promise<ValidBackup>`. Confere `format`, `version`, tipos, limites, caminhos, `bytes` e `crc32`, lendo em pedaços |
+| `src/backup/merge-plan.ts` | `planMerge(backup, current): MergePlan`. Função pura: decide o que é novo pela tabela de igualdade da spec irmã |
+| `src/backup/apply.ts` | `applyMerge(plan): Promise<ImportSummary>`. Dá números novos e refaz as cinco ligações |
+
+**Regras:**
+
+1. Validar tudo primeiro e gravar depois, numa só transação do IndexedDB por arquivo. Se faltar espaço ou algo falhar, nada daquele arquivo entra. `capas` e preferências ficam no `localStorage`, fora da transação: são gravadas em seguida, e repetir a importação completa o que faltou.
+2. Aceitar as partes em qualquer ordem e em momentos diferentes. Faltando uma parte, dizer qual.
+3. `version` maior que 1: "Este arquivo é de uma versão mais nova do Coaxo".
+4. O banco continua `coaxo`, versão 3, com os campos de hoje. O app atual, quando aberto de novo, precisa mostrar o que entrou.
+5. **Espécies ensinadas:** se a espécie não existe no aparelho, entram as lições e o que foi aprendido. Se já existe e o arquivo traz lições novas dela, o certo é treinar de novo, e isso só chega na E12. Até lá, essas lições **não entram**, e o resumo diz quais espécies ficaram de fora e que o arquivo deve ser guardado para importar outra vez. Repetir não duplica nada.
+
+**Aceite:**
+
+- `testes/exemplos/backup-v1.zip`, da spec irmã (T4), entra num navegador limpo com as contagens certas, a ligação quebrada, o item de `missing` e textos com `<b>` mostrados como texto.
+- Exportar e importar no mesmo navegador dá **zero itens novos**. Importar duas vezes num navegador limpo, também na segunda.
+- Partes fora de ordem dão o mesmo resultado.
+- Arquivo cortado, comprimido, com CRC errado, caminho estranho ou outro `format` é recusado sem mudar o banco.
+- Interromper no meio não deixa dados pela metade.
+- Depois de importar, o app atual abre, lista os registros e mostra o álbum.
 
 ## Desenho técnico
 
@@ -269,18 +337,23 @@ apps/web/ ── next build ──► out/ ─► _site/novo/ → /coaxo/novo/
 - Separar as tarefas evita que pacotes do npm rodem com permissão de publicar.
 - `NEXT_TELEMETRY_DISABLED=1`; `NEXT_PUBLIC_BUILD_ID` recebe o `GITHUB_SHA` (local: `local`). No `setup-node`, `package-manager-cache: false`.
 - **Falhou, não publica:** o site no ar fica como está. O custo é que um defeito no app novo segura também uma correção do atual. Saída: reverter o PR do app novo.
-- As checagens dentro da publicação não substituem o F3: não rodam no PR. Os testes de navegador continuam manuais.
+- As checagens dentro da publicação não substituem o F3 do backlog: não rodam no PR. Os testes de navegador continuam manuais.
 - Limites do Pages: site de até 1 GB, publicação de até 10 minutos e 100 GB de tráfego por mês. Hoje são 148 MB; a E1 soma menos de 1 MB.
 
 ### Service worker, caches e instalação
 
 **Na E1 o app novo não registra service worker nem cria cache.** Quem já usa o atual terá o `/coaxo/novo/` servido pelo service worker do legado, internet primeiro. Consequências aceitas: cópias da página nova ficam no cache do legado até a próxima versão dele; em rede muito lenta (mais de 5 segundos), a primeira abertura pode falhar.
 
-**Antes da E6, corrigir o `sw.js` do legado (R8 e D2),** num PR só dele:
+**O R8 é corrigido na versão 10.2 do site atual,** e não por esta spec. A decisão é EA-D4, ainda sem resposta; este plano assume a opção recomendada, "sim".
 
-1. Em `activate`, apagar só os caches antigos do próprio legado: nomes `coaxo-` seguidos de número, diferentes do atual. A expressão `/^coaxo-\d/` já é usada no arquivo.
-2. Em `fetch`, não responder a nada de `/coaxo/novo` nem de `/coaxo/novo/...`. Isso resolve o endereço sem barra, os 5 segundos e as cópias misturadas.
-3. Não mudar `CACHE` nem `VERSAO`: nenhum outro arquivo muda, e o navegador já percebe o `sw.js` diferente.
+| | EA-D4 = sim (assumido) | EA-D4 = não |
+| --- | --- | --- |
+| Quando | na 10.2, num commit separado | numa versão própria do site atual, antes da E6 |
+| O que muda | o `activate` só apaga nomes que casem com `/^coaxo-\d/` e não sejam o `CACHE` atual | o mesmo |
+| `CACHE` e `VERSAO` | `coaxo-10-2` e 10.2, já previstos na spec irmã | um número novo nos dois, juntos (por exemplo, `coaxo-10-3` e 10.3) |
+| Efeito aqui | a E6 depende só da E5 | a E6 espera essa versão. E1 a E5, E7 e E7b não mudam, porque não criam cache. A E8 espera a E6 |
+
+**O que sobra para SN-2:** a correção acima não mexe no `fetch`. Continuam três efeitos em quem usa o app atual: `/coaxo/novo` sem a barra não abre; cópias da página nova ficam no cache do legado; e a primeira abertura falha se a rede passar de 5 segundos. A correção é uma condição no início do `fetch` do `sw.js`: não responder a `/coaxo/novo` nem a `/coaxo/novo/...`. A recomendação é incluí-la na 10.2, no mesmo commit do R8, para o site atual ser publicado uma vez só. Se SN-2 for "sim", o coordenador leva isso à spec irmã (T5). Nenhuma entrega depende dela.
 
 **Contrato do service worker do app novo (E6):**
 
@@ -288,8 +361,8 @@ apps/web/ ── next build ──► out/ ─► _site/novo/ → /coaxo/novo/
 | --- | --- |
 | Endereço e alcance | `/coaxo/novo/sw.js`, alcance `/coaxo/novo/` |
 | Nomes de cache | Sempre começam com `coaxo-novo-`. Só apaga os que começam assim |
-| Lista de arquivos | Gerada na montagem a partir de `out/`, com o commit como versão. Nada escrito à mão (evita o R9) |
-| Arquivos pesados compartilhados | Procurar no cache próprio, depois nos do legado (`coaxo-<número>`), depois na internet, guardando no próprio. Nunca gravar nem apagar em cache do legado |
+| Lista de arquivos | Gerada na montagem a partir de `out/`, com o commit como versão. Nada escrito à mão (evita o R9 do backlog) |
+| Arquivos pesados compartilhados | Procurar no cache próprio, depois nos do legado (qualquer `coaxo-<número>`, sem fixar a versão), depois na internet, guardando no próprio. Nunca gravar nem apagar em cache do legado |
 | `coaxo-fotos` | Compartilhado, com as mesmas chaves de `fotos.js:32` e `:87`. Pode acrescentar; não pode apagar |
 | Dados e modelo | `especies.json` e `cabeca.bin?v=` precisam ser da mesma versão; se não forem, não abrir o modelo |
 | Navegação | Nunca devolver resposta com redirecionamento |
@@ -311,28 +384,28 @@ IndexedDB `coaxo`, versão 3 (`gravacoes.js`):
 | `licoes` | `id`, automático | lições, só em números |
 | `ensinadas` | `sci` | espécies ensinadas |
 
-`localStorage`, valores em JSON: `coaxo-lugar`, `coaxo-sensibilidade`, `coaxo-vermelha`, `coaxo-teste`, `coaxo-pais`, `coaxo-fotos`, `coaxo-escopo`, `coaxo-capas`.
+`localStorage`, valores em JSON: `coaxo-lugar`, `coaxo-sensibilidade`, `coaxo-vermelha`, `coaxo-teste`, `coaxo-pais`, `coaxo-fotos` (o lugar guardado para usar sem internet; não vai no arquivo exportado), `coaxo-escopo`, `coaxo-capas`.
 
 Regras até a troca:
 
-1. Abrir sempre com `indexedDB.open('coaxo', 3)` e com os mesmos passos de criação do legado. **Nunca abrir sem a versão e nunca usar outra.**
+1. Abrir sempre com `indexedDB.open('coaxo', 3)` e com os mesmos passos de criação do legado (a 10.2 não muda o banco). **Nunca abrir sem a versão e nunca usar outra.**
 2. Não criar, renomear nem apagar tabela, índice ou campo. Ao regravar um objeto, manter os campos que o app novo não conhece.
 3. Fechar a conexão em `versionchange`, como o legado. Em `VersionError`, avisar e não tentar consertar.
 4. Dado próprio do app novo, se um dia precisar: banco `coaxo-novo` e chaves `coaxo-novo-...`.
 5. Se o legado precisar da versão 4, os dois mudam na mesma publicação.
-6. Antes da primeira entrega que grava (E8), há teste nos dois sentidos: o legado grava e o novo lê; o novo grava e o legado lê e mostra.
+6. Antes da primeira entrega que grava (E7b), há teste nos dois sentidos: o legado grava e o novo lê; o novo grava e o legado lê e mostra.
 
 ### Como verificar que `/coaxo/` não mudou
 
 | Quando | Verificação | Passa se |
 | --- | --- | --- |
-| No PR da E1 | `git diff --quiet origin/main -- apps/legacy` (com `por-ordem-na-casa` já na `main`) | nenhuma diferença |
+| No PR de qualquer entrega do app novo | `git diff --quiet origin/main -- apps/legacy` (com `por-ordem-na-casa` já na `main`) | nenhuma diferença |
 | Na montagem, sempre | `assemble-site` compara a lista e o sha256 de cada arquivo de `_site/`, sem `novo/`, com `apps/legacy/` | listas e somas iguais |
 | Antes do PR | `testes/testar_regras.mjs` e `testes/testar_app.mjs` (com `CANAL=chromium`; veja V2 no backlog) | os dois passam |
 | Depois de publicar | `check-live-site.ts` compara o site no ar com `_site/` | tudo igual |
-| Depois de publicar | Abrir `/coaxo/`, conferir "Versão 10.1" nos Ajustes e ouvir o exemplo | funciona |
+| Depois de publicar | Abrir `/coaxo/`, conferir nos Ajustes a mesma versão que está em `VERSAO` (`apps/legacy/app.js`) e ouvir o exemplo | versão igual à de antes da E1: 10.2, na ordem recomendada; 10.1, se a 10.2 ainda não saiu |
 
-Hoje `origin/main:app` e `HEAD:apps/legacy` têm o mesmo código de árvore no git (`c9860fca7304e733e269825611d0908bfeb24d31`), com 1.796 arquivos. O sha256 do `sw.js` no ar começa com `3d37c839` e é igual ao do repositório.
+Em 31/12/2026, na versão 10.1, `origin/main:app` e `HEAD:apps/legacy` têm o mesmo código de árvore no git (`c9860fca7304e733e269825611d0908bfeb24d31`), com 1.796 arquivos. O sha256 do `sw.js` no ar começa com `3d37c839` e é igual ao do repositório. **Esses números valem só para a 10.1:** a 10.2 muda os arquivos. As verificações comparam sempre com a `main` do momento, nunca com um valor escrito aqui.
 
 O que a igualdade de arquivos não cobre é o navegador de quem abre os dois apps. Por isso há testes de convivência na E1.
 
@@ -340,14 +413,20 @@ O que a igualdade de arquivos não cobre é o navegador de quem abre os dois app
 
 Situação em 31/12/2026: a `main` (`afcbce9`) é ancestral do ramo, então não há conflito; a árvore do site é idêntica; o ramo `main` não tem proteção; só a `main` pode publicar no ambiente `github-pages`.
 
-1. Arthur decide o momento (D1). A recomendação é ir antes da E1 e sozinho: se algo falhar, a causa é só a mudança de pastas.
-2. Refazer as conferências no último commit: ancestral, árvore igual, `testar_regras`, `testar_app` e `testar_conferencia`. Nesta data, `testar_regras` e `testar_app` (com `CANAL=chrome`) passaram no ramo; `testar_conferencia` não foi rodado, por falta do `onnxruntime` do Python na máquina.
+1. Arthur decide a ordem (SN-1). A recomendada combina com a spec irmã, que parte da `main` com o site ainda em `app/`:
+   1. publicar a 10.2 na `main`;
+   2. levar a `main` para `por-ordem-na-casa` com `git merge`, como descreve a spec irmã em "Publicar e levar para `por-ordem-na-casa`";
+   3. juntar `por-ordem-na-casa` na `main`, sozinho;
+   4. juntar a E1.
+
+   Na ordem inversa, o ramo da 10.2 precisa ser criado, ou atualizado, sobre a `main` com `apps/legacy/`, e os caminhos da spec irmã mudam.
+2. Refazer as conferências no último commit: `main` ancestral do ramo, `origin/main:app` igual a `HEAD:apps/legacy` (já com a 10.2), `testar_regras`, `testar_app` e `testar_conferencia`. Nesta data, `testar_regras` e `testar_app` (com `CANAL=chrome`) passaram no ramo; `testar_conferencia` não foi rodado, por falta do `onnxruntime` do Python na máquina.
 3. Conferir se há trabalho não enviado em `app/`, `dados/` ou `treino/` em outros computadores, sobretudo no da pesquisadora. Depois do `git pull`, os arquivos locais ignorados pelo git ficam no lugar antigo; `apps/fabrica/treino/lugar_antigo.py` avisa e mostra como mover.
 4. Abrir o PR de `por-ordem-na-casa` para a `main`. Juntar **dispara a publicação**, porque muda `apps/legacy/**` e `publicar.yml`: o mesmo conteúdo sai de outra pasta.
 5. Esperar uns 10 minutos (tempo de cache do Pages) e conferir o site no ar.
 6. Se der errado: reverter o PR na `main`, o que publica de novo a partir de `app/`. Como o conteúdo é o mesmo, os aparelhos não precisam de versão nova.
 
-A E1 sai de um ramo novo, criado a partir da `main` já atualizada.
+A E1 pode ser escrita antes, num ramo criado de `por-ordem-na-casa`, depois da validação. Nesse período, compare `apps/legacy` com `origin/por-ordem-na-casa`. O PR para a `main` só abre depois do passo 3 da ordem, com o ramo atualizado. Assim a espera pela 10.2 segura a publicação, não o trabalho.
 
 ## Partes e contratos
 
@@ -355,7 +434,7 @@ Partes da E1. A primeira cria a base; as outras correm em paralelo a partir dela
 
 | Parte | O que entrega | Contrato (o que recebe e o que devolve) | Depende de |
 | --- | --- | --- | --- |
-| P1. Base | `package.json`, lockfile, configurações, `.nvmrc`, `site-paths.ts`, página mínima, `.gitignore` (`apps/web/.next/`, `apps/web/out/`, `apps/web/next-env.d.ts`, `_site/`) | Comandos abaixo. `npm run build` cria `apps/web/out/index.html` com tudo em `/coaxo/novo/` | D1 |
+| P1. Base | `package.json`, lockfile, configurações, `.nvmrc`, `site-paths.ts`, página mínima, `.gitignore` (`apps/web/.next/`, `apps/web/out/`, `apps/web/next-env.d.ts`, `_site/`) | Comandos abaixo. `npm run build` cria `apps/web/out/index.html` com tudo em `/coaxo/novo/` | validação da spec |
 | P2. Página | `layout.tsx`, `page.tsx`, estilos | Recebe `sharedUrl()` e `NEXT_PUBLIC_BUILD_ID`. Devolve a página de "Comportamento esperado". Fontes por `@font-face` com `/coaxo/fontes/...`, ícone `/coaxo/icones/icone.svg` | P1 |
 | P3. Montagem e servidor local | `assemble-site.ts`, `serve-site.ts` e testes | Ver "Programas". Os testes usam pastas de mentira, sem esperar P2 | P1 |
 | P4. Conferência do site no ar | `check-live-site.ts` e testes | Ver "Programas". Testado contra um servidor local | P1 |
@@ -412,7 +491,7 @@ Comandos do `package.json`:
 5. Num aparelho limpo, abrir só `/coaxo/novo/` não cria banco, `localStorage`, cache nem service worker.
 6. Convivência: com o app atual aberto antes e o service worker ativo, `/coaxo/novo/` abre, e depois `/coaxo/` abre e carrega o modelo.
 7. Convivência ao contrário: novo primeiro, atual depois; o atual guarda e lista um registro.
-8. `/coaxo/novo` sem barra, com o service worker do legado: marcado com `test.fail`, para avisar quando a correção D2 chegar.
+8. `/coaxo/novo` sem barra, com o service worker do legado: se SN-2 já estiver no `sw.js`, precisa abrir; senão, fica marcado com `test.fail`, para avisar quando a correção chegar.
 
 ### Pronto quando
 
@@ -429,9 +508,12 @@ Comandos do `package.json`:
 
 | Risco | Cuidado |
 | --- | --- |
-| O app novo estragar o banco da pessoa, sem cópia de segurança (R1 adiado) | A E1 não toca nele; regras de "Dados"; testes nos dois sentidos; D4 antes da E8 |
-| O legado apagar os caches do app novo (R8) | Nenhum cache antes da correção D2 |
-| Alguém abrir `/coaxo/novo` sem barra | Divulgar com a barra; corrigir em D2 |
+| O app novo estragar o banco da pessoa | Exportar (10.2) e importar (E7b) existem antes da E8; regras de "Dados"; testes nos dois sentidos; SN-4 |
+| Importar um arquivo ruim ou malicioso | Validar tudo antes de gravar; uma transação; só acrescentar |
+| O formato mudar depois da E7b | A versão 1 é fixa; `backup-v1.zip` fica nos testes dos dois apps |
+| `por-ordem-na-casa` e a 10.2 se cruzarem | Seguir a ordem de SN-1 |
+| O legado apagar os caches do app novo (R8) | Nenhum cache antes de o R8 estar corrigido e publicado |
+| Alguém abrir `/coaxo/novo` sem barra | Divulgar com a barra; corrigir em SN-2 |
 | Copiar arquivos grandes sem perceber | Trava na montagem |
 | O app novo travar uma correção do atual | Reverter o PR do app novo; manter as entregas pequenas |
 | Regras duplicadas se separarem | Teste que compara as duas versões |
@@ -445,18 +527,20 @@ Comandos do `package.json`:
 
 - Next.js estático em `apps/web`, publicado em `/coaxo/novo/`; o atual fica em `/coaxo/` e não muda.
 - TypeScript estrito, Biome, CSS Modules.
-- Exportar e importar o álbum: adiado (31/12/2026).
+- Exportar o álbum foi retomado (31/12/2026) e tem spec própria. A importação entra aqui, na E7b.
 
 ### Só Arthur pode decidir
 
 | Nº | Pergunta | Opções | Recomendação |
 | --- | --- | --- | --- |
-| D1 | Quando `por-ordem-na-casa` vai para a `main`? | **a)** agora, sozinho, antes da E1; **b)** junto com a E1 | **a**: se algo falhar, a causa é clara |
-| D2 | Pode haver uma correção pequena no `sw.js` do app atual (R8 e o endereço sem barra)? | **a)** sim, num PR próprio, depois da E1 e antes da E6; **b)** não mexer, e o app novo fica sem uso garantido offline até a troca | **a**: a tela não muda, e sem isso o legado apaga o que o novo guardar |
-| D3 | Qual a primeira funcionalidade depois da base? | **a)** "Sapo, rã ou perereca?"; **b)** lista e página das espécies; **c)** ouvir pelo microfone | **a**: não usa modelo nem dados da pessoa |
-| D4 | O app novo pode gravar no álbum e nos registros sem existir cópia de segurança? | **a)** não: exportar o álbum volta à fila antes da E8; **b)** sim, só com os testes de convivência | **a**: esses dados só existem no aparelho da pessoa. Não trava E1 a E7 |
+| SN-1 | Em que ordem a mudança de pastas (`por-ordem-na-casa`) chega à `main`? | **a)** depois da 10.2 e antes da E1, sozinha; **b)** já, antes da 10.2, ajustando a spec irmã para `apps/legacy/`; **c)** junto com a E1 | **a**: segue a spec irmã e, se algo falhar, a causa é clara |
+| SN-2 | Além do R8 (EA-D4), o `sw.js` atual pode deixar de cuidar de `/coaxo/novo`, para o endereço sem barra abrir? | **a)** sim, junto na 10.2; **b)** sim, numa versão própria depois; **c)** não, e divulgar sempre com a barra | **a**: uma condição a mais e uma publicação só |
+| SN-3 | Qual a primeira funcionalidade depois da base? | **a)** "Sapo, rã ou perereca?"; **b)** lista e página das espécies; **c)** ouvir pelo microfone | **a**: não usa modelo nem dados da pessoa |
+| SN-4 | O que precisa existir antes de o app novo criar registros e mexer no álbum (E8 em diante)? | **a)** exportar publicado e importar funcionando (E7b); **b)** só exportar publicado, com a importação depois | **a**: uma cópia que não dá para restaurar não protege |
 
-Para validar e começar a E1, só a D1 é necessária.
+SN-1 é necessária para publicar a E1; SN-3, para começar a E2; SN-4, antes da E8. SN-2 não trava nada, mas precisa de resposta antes de a 10.2 ser feita, se for para ir junto.
+
+**Decisões da spec irmã que afetam este plano:** EA-D4 (R8), tratada em "Service worker, caches e instalação", e EA-D1 (exportar tudo ou sem os sons): nos dois casos, a importação precisa aceitar registro sem som.
 
 ### Escolhas feitas aqui, que o validador pode mudar
 
@@ -469,4 +553,6 @@ Para validar e começar a E1, só a D1 é necessária.
 
 | Data | Pergunta | Resposta | Quem decidiu |
 | --- | --- | --- | --- |
-| — | — | — | — |
+| 31/12/2026 | Exportar o álbum continua adiado? | Não: foi retomado, com spec própria | Arthur |
+
+As decisões foram renumeradas em 31/12/2026: D1 a D4 da primeira versão são agora SN-1 a SN-4, com SN-1, SN-2 e SN-4 reescritas.

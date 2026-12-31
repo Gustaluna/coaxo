@@ -49,12 +49,12 @@ Os marcados com (observação) são análise de quem escreveu o backlog, não de
 - **(observação) Os dois endereços têm a mesma origem,** então o app novo consegue ler o mesmo banco. Mudar de domínio quebraria isso.
 - **(observação) Se o app novo aumentar a versão do banco,** o legado, que abre a versão 3, deixa de conseguir abri-lo. Os dois precisam conviver.
 - **(observação) A troca de lugar precisa de plano próprio:** quem já instalou o app no celular aponta para `/coaxo/`. O endereço do legado depois da troca ainda não foi definido.
-- Convém resolver R1 (cópia de segurança, **adiado por Arthur**) antes de o app novo gravar no álbum ou nos registros, para haver como recuperar os dados se algo der errado. Está na decisão D4 da spec.
+- Exportar o álbum (R1) vem antes de o app novo gravar no álbum ou nos registros, e o app novo importa esse arquivo na entrega E7b da spec do site novo. Ver a decisão SN-4 dela.
 
 ## 2. Riscos e lacunas
 
 ### R1. O que a pessoa guarda não tem cópia de segurança
-- **Situação:** **adiado por Arthur em 31/12/2026.** Exportar e importar o álbum fica fora da spec do site novo e continua aqui para ser retomado.
+- **Situação:** retomado por Arthur em 31/12/2026. Exportar, no site atual (versão 10.2), tem a [própria spec](https://github.com/Gustaluna/coaxo/blob/spec/exportar-album/docs/specs/2026-12-31-exportar-album/spec.md), aguardando validação. Importar fica no app novo, na entrega E7b da [spec do site novo](specs/2026-12-31-site-novo/spec.md).
 - **Problema:** álbum e registros ficam só no navegador. Dá para baixar um áudio, uma foto ou "o que ensinei", mas não se achou como salvar e restaurar tudo, nem pedido de armazenamento permanente.
 - **Por que importa:** limpeza do navegador ou falta de espaço pode apagar os encontros da pessoa.
 - **Arquivos:** `apps/legacy/gravacoes.js`, `apps/legacy/registro.js`, `apps/legacy/ensino.js`, `apps/legacy/album.js`.
@@ -97,6 +97,7 @@ Os marcados com (observação) são análise de quem escreveu o backlog, não de
 - **Feito quando:** há novas gravações e fotos para as espécies fracas, e as provas foram refeitas e anotadas. Ver as pendências P1 a P11.
 
 ### R8. A atualização apaga outros caches do mesmo endereço
+- **Situação:** confirmado em teste. A correção está proposta para a versão 10.2 do site atual (decisão D4 da spec de exportar o álbum, sem resposta). É preciso antes da entrega E6 do app novo.
 - **Problema:** ao atualizar, o `sw.js` apaga todos os caches de `gustaluna.github.io` que não sejam os dois atuais do Coaxo.
 - **Por que importa:** outro app publicado no mesmo endereço, inclusive um Coaxo novo, pode perder o que guardou.
 - **Arquivos:** `apps/legacy/sw.js`.
