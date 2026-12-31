@@ -3,7 +3,7 @@
  * pictures of a device without 3D.
  */
 export function stageClasses(from: Element, mark: string): DOMTokenList | undefined {
-  return from.closest('section')?.querySelector(`[data-palco="${mark}"]`)?.classList;
+  return from.closest('main > section')?.querySelector(`[data-palco="${mark}"]`)?.classList;
 }
 
 /**
