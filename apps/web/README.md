@@ -17,16 +17,16 @@ npm run assemble
 npm run e2e
 ```
 
-| Comando            | Faz                                                                            |
-| ------------------ | ------------------------------------------------------------------------------ |
-| `npm ci`           | instala os pacotes nas versões anotadas                                        |
-| `npm run dev`      | desenvolvimento em `/coaxo/`; antes, `bash iniciar.sh` na raiz, na porta 8000  |
-| `npm run check`    | gera os tipos das rotas, roda o Biome (formato e lint) e confere os tipos      |
-| `npm test`         | testes de unidade (Vitest), em `tests/`                                        |
-| `npm run build`    | exporta o site para `out/`                                                     |
-| `npm run assemble` | junta `out/` e as pastas compartilhadas do app atual em `_site/`, na raiz      |
-| `npm run serve`    | serve `_site/` em http://127.0.0.1:4173/coaxo/                                 |
-| `npm run e2e`      | testes no navegador (Playwright), em `e2e/`, sobre `_site/` já montado         |
+| Comando            | Faz                                                                           |
+| ------------------ | ----------------------------------------------------------------------------- |
+| `npm ci`           | instala os pacotes nas versões anotadas                                       |
+| `npm run dev`      | desenvolvimento em `/coaxo/`; antes, `bash iniciar.sh` na raiz, na porta 8000 |
+| `npm run check`    | gera os tipos das rotas, roda o Biome (formato e lint) e confere os tipos     |
+| `npm test`         | testes de unidade (Vitest), em `tests/`                                       |
+| `npm run build`    | exporta o site para `out/`                                                    |
+| `npm run assemble` | junta `out/` e as pastas compartilhadas do app atual em `_site/`, na raiz     |
+| `npm run serve`    | serve `_site/` em http://127.0.0.1:4173/coaxo/                                |
+| `npm run e2e`      | testes no navegador (Playwright), em `e2e/`, sobre `_site/` já montado        |
 
 Na primeira vez, `npx playwright install chromium` baixa o navegador dos testes. Para usar um já instalado: `CANAL=chrome npm run e2e`. Se a porta 4173 estiver ocupada: `E2E_PORT=4180 npm run e2e`.
 
@@ -43,14 +43,14 @@ O primeiro comando abre o app novo em http://127.0.0.1:4173/coaxo/; o segundo, e
 
 ## O que há aqui
 
-| Onde                         | O quê                                                               |
-| ---------------------------- | ------------------------------------------------------------------- |
-| `src/app/`                   | a página, a 404 e o esqueleto (`layout.tsx`), com CSS Modules       |
-| `src/styles/`                | cores e fontes (`tokens.css`) e regras gerais (`base.css`)          |
-| `src/lib/site-paths.ts`      | o endereço do app e as pastas compartilhadas com o atual            |
-| `scripts/assemble-site.ts`   | monta `_site/`                                                      |
-| `scripts/serve-site.ts`      | o servidor local, que imita os endereços do GitHub Pages            |
-| `scripts/check-live-site.ts` | compara o site no ar com `_site/` (só a partir da troca)            |
+| Onde                         | O quê                                                         |
+| ---------------------------- | ------------------------------------------------------------- |
+| `src/app/`                   | a página, a 404 e o esqueleto (`layout.tsx`), com CSS Modules |
+| `src/styles/`                | cores e fontes (`tokens.css`) e regras gerais (`base.css`)    |
+| `src/lib/site-paths.ts`      | o endereço do app e as pastas compartilhadas com o atual      |
+| `scripts/assemble-site.ts`   | monta `_site/`                                                |
+| `scripts/serve-site.ts`      | o servidor local, que imita os endereços do GitHub Pages      |
+| `scripts/check-live-site.ts` | compara o site no ar com `_site/` (só a partir da troca)      |
 
 ## Regras
 
