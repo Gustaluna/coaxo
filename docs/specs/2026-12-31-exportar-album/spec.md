@@ -1,7 +1,7 @@
 # Exportar o álbum (site atual)
 
 Situação: aguardando validação
-Validada por: (ninguém ainda)
+Validada por: (ninguém ainda; o Arthur já respondeu as decisões de produto, no fim do documento)
 
 Base: `origin/main` em `afcbce9`, versão 10.1, com o site em `app/`. Os números de linha citados são desse commit. Este documento segue `docs/PROCESSO.md` e `docs/ESTILO.md`, que por enquanto só existem em `por-ordem-na-casa`.
 
@@ -19,6 +19,8 @@ Entregas:
 - Importar no site atual. Por isso o risco R1 do backlog (cópia de segurança) fica resolvido só pela metade.
 - As telas e a implementação da importação no app novo. Aqui há só o contrato e as regras que quem importa precisa respeitar.
 - Envio para a nuvem. Nada sai do aparelho sem a pessoa salvar ou compartilhar.
+- Corrigir o R8 (o `sw.js` atual apaga caches de outros apps da mesma origem). Fica para a entrega do app novo (D4).
+- Testar em iPhone e Android antes de publicar (D5).
 - Mudar o banco: continua `coaxo`, versão 3.
 - Substituir "Baixar o que ensinei" (`app/ensino.js:157`). Ele serve à fábrica, tem outro formato e continua igual.
 
@@ -67,20 +69,92 @@ Uma ligação pode estar **quebrada**, e isso é normal:
 
 ## Comportamento esperado
 
+### Onde fica o botão
+
+"Exportar meu álbum" aparece em dois lugares, e os dois abrem a mesma folha:
+
+1. **Ajustes**, logo abaixo de "O que eu ensinei" (`folhaAjustes`, `app/app.js:402`).
+2. **No fim do Álbum**, depois da última família:
+
+```
+  …última família do álbum…
+  ──────────────────────────────────────
+  Seu álbum fica só neste aparelho.
+  Guarde uma cópia dele num arquivo.
+
+  ( Exportar meu álbum )
+```
+
+- É a última coisa da tela, separada pelo fio (`--veio`). Botão só com contorno (`quieto`), sem ícone nem caixa: o dourado continua com as figurinhas e o botão principal.
+- Aparece em todas as vistas e filtros ("Da região", "Do país", "As minhas"), com ou sem lugar escolhido, e também com o álbum vazio: a pessoa pode ter registros sem ter colado nada.
+- Entra só **depois** de a última família ser desenhada. As famílias chegam aos poucos (`app/album.js:127-133`), e um botão que já estivesse ali fugiria do dedo.
+
 ### Caminho normal
 
-1. **Ajustes** ganha o botão "Exportar meu álbum", logo abaixo de "O que eu ensinei" (`folhaAjustes`, `app/app.js:402`).
-2. A folha mostra as contagens e avisa:
-   > **Exportar meu álbum**
-   > Vai tudo o que está guardado neste navegador: 34 encontros, 21 registros, 18 gravações, 25 fotos e 2 espécies ensinadas.
-   > O arquivo diz onde e quando você encontrou cada bicho, e as gravações podem ter vozes. Guarde com você e não publique.
-   > Se você usa o Coaxo instalado e também no navegador, exporte nos dois.
+1. A folha abre com as contagens, o tamanho e os avisos:
 
-   Botão principal: "Preparar o arquivo". Linhas com zero não aparecem.
-3. Durante o preparo, há uma barra de progresso e "Cancelar". Fechar a folha também cancela.
-4. Pronto: "O arquivo está pronto (182 MB)", com o botão "Salvar o arquivo". Se o aparelho aceitar compartilhar o arquivo, aparece também "Compartilhar".
-5. Com mais de uma parte: "São 3 arquivos. Salve todos.", e um botão para cada um. Botão já tocado muda para "Salvar a parte 1 de novo".
-6. Depois do toque: "Confira se o arquivo apareceu nos seus downloads antes de apagar qualquer coisa daqui." O app **não** diz "salvo": o navegador não informa se o download terminou.
+   > **Exportar meu álbum**
+   >
+   > Vai tudo o que está guardado neste navegador:
+   > 34 encontros no álbum
+   > 21 registros
+   > 18 gravações
+   > 25 fotos
+   > 6 cantos ensinados, de 2 espécies
+   >
+   > Tamanho: cerca de 182 MB.
+   >
+   > O arquivo diz onde e quando você encontrou cada bicho, e as gravações podem ter vozes. Guarde com você e não publique.
+   >
+   > Se você usa o Coaxo instalado e também no navegador, exporte nos dois.
+   >
+   > **[ Preparar o arquivo ]**  Fechar
+
+   Com mais de uma parte, a linha do tamanho diz: "Tamanho: cerca de 1,2 GB, em 3 arquivos."
+2. Durante o preparo: "Preparando o arquivo", "Deixe esta tela aberta.", a barra de progresso e "Cancelar". Fechar a folha também cancela.
+3. Pronto, com **um arquivo**:
+
+   > **O arquivo está pronto**
+   >
+   > **[ Salvar o arquivo (182 MB) ]**  ( Compartilhar )
+
+4. Pronto, com **várias partes**. O tamanho de cada uma aparece antes de salvar:
+
+   > **São 3 arquivos, 1,2 GB ao todo**
+   >
+   > Salve todos: cada um leva uma parte dos sons e das fotos.
+   >
+   > **[ Salvar a parte 1 de 3 (498 MB) ]**  ( Compartilhar )
+   > ( Salvar a parte 2 de 3 (487 MB) )  ( Compartilhar )
+   > ( Salvar a parte 3 de 3 (215 MB) )  ( Compartilhar )
+
+5. Depois do toque em Salvar, aparece embaixo: "Confira se o arquivo apareceu nos seus downloads antes de apagar qualquer coisa daqui." O app **não** diz "salvo": o navegador não informa se o download terminou.
+
+Rótulos dos botões:
+
+| Momento | Um arquivo | Parte `n` de `t` |
+| --- | --- | --- |
+| Ainda não tocado | Salvar o arquivo (182 MB) | Salvar a parte `n` de `t` (498 MB) |
+| Já tocado | Salvar de novo (182 MB) | Salvar de novo a parte `n` de `t` (498 MB) |
+
+- Só um botão fica cheio: o da primeira parte ainda não tocada. Quando todas foram tocadas, nenhum.
+- "Compartilhar" só existe se o aparelho disser que aceita (seção "Android, iPhone e computador"). Ele não muda o rótulo de Salvar.
+- Tamanhos em base 1.000, como os celulares mostram: MB sem casas decimais, GB com uma, vírgula decimal; abaixo de 1 MB, "menos de 1 MB".
+
+### O que cada contagem quer dizer
+
+| Linha | Conta |
+| --- | --- |
+| encontros no álbum | itens de `encontros` |
+| registros | itens de `fichas`, com ou sem som |
+| gravações | itens de `sons` |
+| fotos | itens de `fotos`: as dos registros, as escolhidas para figurinhas e as que nada usa mais |
+| cantos ensinados | itens de `licoes` |
+| de N espécies | nomes diferentes em `licoes` e `ensinadas` juntas |
+
+- **"Espécies" conta todas as que a pessoa ensinou, em qualquer estado:** `sabe` (aprendeu), `sabia` (o app já reconhecia), `ainda nao` (tentou e não aprendeu) e as que ainda não têm gravações suficientes, que só existem em `licoes`. É a mesma lista de "O que eu ensinei" (`resumo`, em `app/ensino.js:137-140`). O texto não diz "aprendidas", porque nem todas foram.
+- Linha com zero não aparece. Um só: "1 encontro no álbum", "1 registro", "1 gravação", "1 foto", "1 canto ensinado", "de 1 espécie".
+- Se só houver fotos de figurinha escolhidas (`capas`), a folha mostra a linha das fotos; se nem isso, "As fotos escolhidas das suas figurinhas".
 
 Exportar só lê. Nada é alterado nem apagado.
 
@@ -88,7 +162,7 @@ Exportar só lê. Nada é alterado nem apagado.
 
 | Situação | O que acontece |
 | --- | --- |
-| Nada guardado nas seis lojas nem em `capas` | "Ainda não há nada para exportar." Sem botão de preparar |
+| Nada guardado nas seis lojas nem em `capas` | "Ainda não há nada para exportar. Grave um canto ou tire uma foto primeiro." Só com o botão "Fechar" |
 | Escuta em andamento | recado "Pare a escuta antes de exportar." |
 | Um som ou foto não pôde ser lido | a exportação continua, e o final diz "Não consegui ler 1 gravação e 2 fotos. O resto está no arquivo." |
 | O banco não abre ou a leitura geral falha | "Não consegui ler o que está guardado. Feche as outras abas do Coaxo e tente de novo." |
@@ -119,6 +193,55 @@ ensinadas/<n>-pesos.f32     n: a posição na lista, porque a chave é um nome
 ```
 
 `backup.json` é a primeira entrada. Por ser ZIP, a pessoa também abre no computador e aproveita os áudios e as fotos.
+
+### `README.txt`
+
+Texto completo, igual em todas as partes, menos o que está entre `{}`. UTF-8, fim de linha `CRLF` (para abrir bem em qualquer computador). `{data}` é a data local por extenso. O trecho entre `[[` e `]]` só entra quando há mais de uma parte.
+
+```text
+COAXO: CÓPIA DO SEU ÁLBUM
+
+Feita em {data}, pela versão {versao} do Coaxo.
+[[Este é o arquivo {n} de {t}. Guarde todos juntos: cada um leva uma parte
+dos sons e das fotos.
+]]
+O QUE É
+Uma cópia do que o Coaxo guardava no navegador em que você a fez: o álbum,
+os registros, as gravações, as fotos, os cantos que você ensinou e os seus
+ajustes.
+
+COMO GUARDAR
+Guarde o arquivo .zip inteiro, sem mudar nada dentro dele, num lugar seguro.
+Se o computador abriu o .zip sozinho e deixou só uma pasta, baixe de novo ou
+guarde a pasta inteira. É o .zip que o Coaxo vai saber ler.
+
+COMO USAR
+O Coaxo atual ainda não abre este arquivo. A nova versão do app, que está
+sendo feita, vai poder trazer tudo de volta a partir dele. Até lá, não apague
+o que está no app.
+
+O QUE TEM DENTRO
+sons/         suas gravações, em WAV. Abrem em qualquer tocador.
+fotos/        suas fotos. "corte" é o quadro com o bicho; "inteira", a foto
+              toda, já reduzida pelo app.
+licoes/       os cantos que você ensinou, resumidos em números. Não são sons.
+ensinadas/    o que o app aprendeu com eles.
+backup.json   as datas, os lugares, as espécies e as ligações entre tudo.
+Uma pasta só aparece se houver algo nela.
+
+CUIDADO AO COMPARTILHAR
+O arquivo diz onde e quando você encontrou cada bicho, e as gravações podem
+ter vozes. Não publique. Lugares de espécies ameaçadas não devem circular.
+
+FOTOS DE OUTRAS PESSOAS
+Se você escolheu uma foto do iNaturalist para uma figurinha, ela também está
+aqui. O nome do autor e a licença estão em backup.json, junto da foto, no
+campo "de". Respeite a licença.
+
+As espécies que o app indicou são palpites, não identificações confirmadas.
+
+https://gustaluna.github.io/coaxo/
+```
 
 ### `backup.json`
 
@@ -164,7 +287,7 @@ Regras:
 
 ### Partes
 
-- O preparo cria uma parte nova quando a próxima mídia passaria de **500 MB** (`MAX_PART_BYTES`), ou de 60 mil entradas. O valor foi escolhido, não medido; a tarefa T5 confere no aparelho.
+- O preparo cria uma parte nova quando a próxima mídia passaria de **500 MB** (`MAX_PART_BYTES`), ou de 60 mil entradas. O valor foi escolhido, não medido. A T5 confere no computador; em celular, fica sem conferir (D5).
 - Uma mídia nunca é dividida entre partes.
 - **Cada parte leva o `backup.json` completo**; só `part.number` muda. As partes têm o mesmo `exportId`. Assim, qualquer uma traz o álbum inteiro em texto, e a ordem de importar não importa.
 
@@ -188,6 +311,7 @@ Para o app novo. Não descreve telas.
 | `ensinadas` | `sci` |
 | `fotos` | tamanho e CRC-32 de `corte` e de `inteira`; se a ficha dona já existe, a foto dela não entra outra vez |
 
+- `counts` é o número de itens de cada loja, para conferir a leitura. Não é o texto da folha: lá, "espécies" junta `licoes` e `ensinadas`.
 - O que já existe no aparelho vence; a importação completa o que falta, como um som que estava em outra parte.
 - `ensinadas` é um resultado calculado a partir das `licoes`. Se a espécie já existe e entraram lições novas, o certo é treinar de novo.
 - Preferência só entra se estiver vazia no destino. `capas` se junta por espécie.
@@ -211,20 +335,29 @@ Para o app novo. Não descreve telas.
 | `app/album-export.js` | **novo**: retrato do banco, `backup.json`, partes | idem |
 | `app/album-export-ui.js` | **novo**: a folha, o progresso, salvar e compartilhar | idem; textos em português |
 | `app/gravacoes.js` | função `retrato()` | jeito do arquivo |
-| `app/app.js` | botão nos Ajustes, ligação do toque, `VERSAO` | jeito do arquivo |
+| `app/app.js` | botão nos Ajustes, ligação do toque nos dois lugares, `VERSAO` | jeito do arquivo |
+| `app/album.js` | o convite e o botão no fim do Álbum | jeito do arquivo |
+| `app/estilo.css` | o espaço e o fio do convite, uma regra | jeito do arquivo |
 | `app/sw.js` | `CACHE` e os três arquivos em `BASICO` | jeito do arquivo |
 | `testes/testar_exportar.mjs` | **novo**: unidade e navegador | inglês |
 | `CLAUDE.md` | os arquivos novos no mapa | — |
 
 Sem biblioteca nova: o ZIP sem compressão é pequeno o bastante para escrever à mão, e o projeto não usa CDN.
 
+### O botão nos dois lugares
+
+- Os dois botões levam `data-exportar`. O dos Ajustes está na folha e é tratado em `$('conteudo-folha').onclick` (`app/app.js:442`); o do Álbum, no `click` do documento (`app/app.js:485`). Os dois chamam `open()`.
+- No Álbum, o convite é um `<div class="guardar-copia">` acrescentado por `mais()` (`app/album.js:127-133`) quando a fila acaba: depois da última família, ou logo, se não houver nenhuma. Entra depois de `prender`, que usa o último elemento da tela.
+- A tela do Álbum é reaproveitada quando nada mudou, e o convite fica junto. Não pode aparecer duas vezes.
+- Ao sair e voltar com a lista ainda chegando, o Álbum de hoje já pode parar no meio (`vez` muda e a tela é reaproveitada). Nesse caso raro o convite também falta; o botão dos Ajustes continua lá. Corrigir isso está fora do escopo.
+
 ### Ler sem encher a memória
 
 O tamanho vem dos sons. WAV mono de 16 bits a 32 kHz (`TAXA`, `app/som.js:2`) dá 3,84 MB por minuto, e uma gravação vai até 15 minutos (`LIMITE`, `app/app.js:27`): **57,6 MB**. Se o aparelho não aceitar 32 kHz, vale a taxa dele (`app/som.js:18-20`): a 48 kHz, 86,4 MB. Vinte gravações longas passam de 1 GB, então montar tudo na memória derrubaria a aba.
 
-1. `retrato()` abre **uma** transação de leitura nas seis lojas e devolve chaves e valores (`getAllKeys` e `getAll`). Uma só transação evita ficha sem som, se algo for gravado no meio. Os `Blob` vêm como referência.
+1. `retrato()` abre **uma** transação de leitura nas seis lojas e devolve chaves e valores (`getAllKeys` e `getAll`). Uma só transação evita ficha sem som, se algo for gravado no meio. Os `Blob` vêm como referência, e `blob.size` já dá o tamanho e o número de partes da primeira folha, sem ler nada.
 2. Cada mídia é lida em pedaços de 4 MB (`blob.slice(...).arrayBuffer()`) só para calcular o CRC-32. A barra anda por bytes lidos, e o cancelamento é conferido a cada pedaço.
-3. As partes são divididas, e o `backup.json` é montado.
+3. As partes são divididas, e o `backup.json` é montado. O tamanho mostrado nos botões é o final, com cabeçalhos.
 4. O ZIP é `new Blob([cabeçalho, blob, cabeçalho, blob, …, índice])`: os sons e fotos entram por referência. A parte só é criada quando a pessoa toca no botão dela.
 
 Se um `Blob` falhar na leitura, vai para `missing`. Proibido: base64, `JSON.stringify` de áudio ou `arrayBuffer()` de uma gravação inteira.
@@ -238,8 +371,9 @@ Se um `Blob` falhar na leitura, vai para `missing`. Proibido: base64, `JSON.stri
 
 - **Android (Chrome):** o caminho é Salvar. O Chromium só compartilha tipos de uma lista, e `.zip` não está nela ([código](https://raw.githubusercontent.com/chromium/chromium/main/chrome/browser/webshare/share_service_impl.cc)). `canShare` pode não avisar, então falha ao compartilhar sempre aponta para Salvar.
 - **iPhone, no Safari:** Salvar vai para os Downloads do app Arquivos.
-- **iPhone, instalado na tela de início:** o download é o ponto mais incerto; Compartilhar, com "Salvar em Arquivos", é a alternativa. **Conferir no aparelho (T5).**
-- **iPhone, dados separados:** esperamos que o app instalado e o Safari não dividam o que guardam. Não achamos isso confirmado nas páginas lidas; conferir na T5. O texto da folha já manda exportar nos dois.
+- **iPhone, instalado na tela de início:** o download é o ponto mais incerto; Compartilhar, com "Salvar em Arquivos", é a alternativa.
+- **iPhone, dados separados:** esperamos que o app instalado e o Safari não dividam o que guardam, mas não achamos isso confirmado nas páginas lidas. O texto da folha já manda exportar nos dois.
+- **Não verificado (D5):** nada do comportamento em iPhone e Android foi testado em aparelho, nem será antes de publicar. O que está acima vem da documentação e do código dos navegadores.
 - **Pressa no Safari:** ele pode apagar os dados de um site depois de sete dias de uso sem nenhum toque nele ([MDN](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria)).
 - **Mac:** o Safari pode abrir o ZIP sozinho e deixar uma pasta. A `README.txt` pede para guardar o `.zip`.
 
@@ -248,6 +382,7 @@ Se um `Blob` falhar na leitura, vai para `missing`. Proibido: base64, `JSON.stri
 - `CACHE`: `coaxo-10-1` → `coaxo-10-2` (`app/sw.js:3`). `VERSAO`: `10.2, de <data da publicação>` (`app/app.js:31`). Sempre juntos.
 - Os três arquivos novos entram em `BASICO`, para exportar sem internet.
 - O nome novo casa com `/^coaxo-\d/`, então `reaproveitar` traz os modelos já baixados (`app/sw.js:12-17`).
+- **O `activate` de `sw.js` não muda** (D4). A 10.2 continua apagando todo cache que não seja `coaxo-10-2` ou `coaxo-fotos` (`app/sw.js:24`). Hoje isso não atinge ninguém, porque o app novo ainda não existe.
 - Não mudam: `versao` de `especies.json` e de `olho.json`, e o cache `coaxo-fotos`.
 - `appVersion` do arquivo é o número de `VERSAO`, sem a data, passado por `app.js`: nada de terceiro lugar para a versão.
 
@@ -256,10 +391,10 @@ Se um `Blob` falhar na leitura, vai para `missing`. Proibido: base64, `JSON.stri
 | Parte | O que entrega | Contrato | Depende de |
 | --- | --- | --- | --- |
 | T1 ZIP | `app/zip-writer.js` e testes | `crc32OfBlob(blob, { onBytes, signal }): Promise<number>`; `buildZip(entries): Blob`, com `entries: [{ path, blob, crc32, modifiedAt }]`. Não lê os `Blob` em `buildZip` | — |
-| T2 Dados | `retrato()` em `gravacoes.js`, `app/album-export.js` e testes | `retrato(): Promise<{ [loja]: [{ key, value }] }>`; `readPreferences(storage)`; `summarize(snapshot, preferences): counts & { isEmpty }`; `prepareExport({ snapshot, preferences, appVersion, now, onProgress, signal }): Promise<{ parts: [{ name, bytes, build(): Blob }], counts, missing }>`. `onProgress` recebe de 0 a 1. Cancelar rejeita com `AbortError` | contrato da T1 |
-| T3 Tela | `app/album-export-ui.js`, botão nos Ajustes, textos e erros | `createAlbumExport({ $, folha, recado, isListening, appVersion })` devolve `{ open }`. Usa só o que a T2 devolve; até lá, um objeto de mentira | contrato da T2 |
+| T2 Dados | `retrato()` em `gravacoes.js`, `app/album-export.js` e testes | `retrato(): Promise<{ [loja]: [{ key, value }] }>`; `readPreferences(storage)`; `summarize(snapshot, preferences): { encontros, registros, gravacoes, fotos, cantosEnsinados, especiesEnsinadas, capas, estimatedBytes, estimatedParts, isEmpty }`; `prepareExport({ snapshot, preferences, appVersion, now, onProgress, signal }): Promise<{ parts: [{ name, bytes, build(): Blob }], counts, missing }>`. `onProgress` recebe de 0 a 1. Cancelar rejeita com `AbortError` | contrato da T1 |
+| T3 Tela | `app/album-export-ui.js`, os dois botões (`app.js`, `album.js`, `estilo.css`), textos e erros | `createAlbumExport({ $, folha, recado, isListening, appVersion })` devolve `{ open }`, que os dois botões chamam. Usa só o que a T2 devolve; até lá, um objeto de mentira | contrato da T2 |
 | T4 Exemplo | `testes/exemplos/backup-v1.zip`, com dados inventados | segue a seção do formato; tem as seis lojas, uma ligação quebrada, um item em `missing` e textos com `<b>` e acentos. Serve de prova para o app novo | T1 e T2 |
-| T5 Integração | `sw.js`, `VERSAO`, `CLAUDE.md`, teste no navegador e roteiro nos aparelhos | versão 10.2 pronta para o QA | T1 a T4 |
+| T5 Integração | `sw.js`, `VERSAO`, `CLAUDE.md`, teste no navegador e exportação grande no computador | versão 10.2 pronta para o QA. Não mexe no `activate` de `sw.js` | T1 a T4 |
 
 T1, T2 e T3 andam ao mesmo tempo. Só a T3 mexe em `app.js`, menos na linha `VERSAO`, que é da T5.
 
@@ -275,11 +410,16 @@ Sem navegador:
 - `unzip -t` e o `zipfile` do Python abrem o ZIP, e os bytes de cada entrada são iguais aos originais.
 - `Float32Array` vai e volta sem mudar um bit; as cinco ligações, a chave `'solta…'` e a ligação quebrada são preservadas.
 - Com um limite pequeno, as partes se dividem, cada uma leva o `backup.json` completo e nenhuma mídia falta ou se repete.
+- As contagens: cantos vêm de `licoes`; espécies juntam `sabe`, `sabia`, `ainda nao` e as que só têm lições, sem repetir; o singular sai certo.
+- A `README.txt` sai igual ao texto da spec, com e sem o trecho das partes.
 - `Blob` que falha vai para `missing`, e o resto sai. Cancelar rejeita e não entrega arquivo.
 
 No navegador (Playwright), com um banco preparado:
 
 - As contagens da folha batem com o banco; o download abre; o conteúdo bate com o banco, inclusive `capas`; a chave `coaxo-fotos` não aparece.
+- Os botões dos Ajustes e do fim do Álbum abrem a mesma folha.
+- No Álbum, o convite é o último elemento, aparece uma vez só e continua assim ao trocar de vista, filtrar, sair e voltar; aparece também com o álbum vazio e sem lugar escolhido.
+- Com partes, os botões mostram `n de t` e o tamanho **antes** do primeiro toque; depois, só o da parte tocada muda para "Salvar de novo". O tamanho mostrado bate com o do arquivo baixado.
 - O banco e o `localStorage` ficam idênticos antes e depois.
 - Banco vazio, escuta em andamento, cancelar e falha de leitura mostram os textos certos.
 - Funciona sem internet, depois de a versão nova estar instalada.
@@ -287,24 +427,32 @@ No navegador (Playwright), com um banco preparado:
 
 `testes/testar_regras.mjs` e `testes/testar_app.mjs` continuam passando. Na `main` não se sabe por que `testar_app.mjs` falha no microfone sem `CANAL=chromium`; rodar com ele.
 
-### Em aparelhos de verdade
+### No computador, antes de publicar
 
-| Aparelho | Conferir |
-| --- | --- |
-| Android, Chrome, no navegador e instalado | salvar arquivo pequeno e de umas 500 MB, e abri-lo no computador |
-| iPhone, Safari e instalado | o mesmo; Salvar, Compartilhar e se os dados são separados |
-| Computador, Chrome e Safari | salvar e abrir |
+- Uma exportação de umas 500 MB e uma de mais de uma parte, com sons inventados, no Chrome: a aba não fecha, e os arquivos abrem com o número certo de sons e fotos. Anotar o tempo e o tamanho.
+- Se der, o mesmo teste do navegador no WebKit do Playwright, o motor do Safari. Ajuda a achar defeitos, mas **não** substitui um iPhone. Falha ali é anotada e levada ao Arthur.
 
-Em cada um: a aba não fecha sozinha, e o arquivo abre com o número certo de sons e fotos. Anotar o tempo e o tamanho.
+### Não verificado, por decisão (D5)
+
+A versão sai **sem teste em iPhone e Android**. Fica sem confirmação:
+
+- salvar e compartilhar no iPhone, no Safari e com o app instalado;
+- se o app instalado e o Safari guardam dados separados;
+- se um arquivo de 500 MB cabe na memória de um celular;
+- salvar no Android, no navegador e instalado.
+
+Quem publicar anota isso no PR. Não se diz a ninguém que funciona no iPhone até alguém testar. O que as pessoas relatarem depois entra aqui.
 
 ### Está pronto quando
 
-1. Os testes automáticos passam e a tabela de aparelhos está preenchida.
-2. Um álbum real, com som, foto, capa e espécie ensinada, foi exportado e conferido item por item.
-3. `CACHE` e `VERSAO` dizem 10.2, e os arquivos novos estão em `BASICO`.
-4. `backup-v1.zip` está no repositório.
-5. Há 2 OKs da revisão, como pede o processo.
-6. Depois de publicado: a versão 10.2 aparece nos Ajustes de um celular que tinha a 10.1.
+1. Os testes automáticos passam, e a exportação grande no computador foi feita e anotada.
+2. Um álbum de teste, com som, foto, capa e espécies ensinadas em mais de um estado, foi exportado e conferido item por item.
+3. Os dois botões funcionam.
+4. `CACHE` e `VERSAO` dizem 10.2, e os arquivos novos estão em `BASICO`.
+5. `backup-v1.zip` está no repositório.
+6. Há 2 OKs da revisão, como pede o processo.
+7. O PR diz que iPhone e Android não foram verificados.
+8. Depois de publicado, o site mostra a versão 10.2 num navegador que tinha a 10.1.
 
 ## Publicar e levar para `por-ordem-na-casa`
 
@@ -327,23 +475,22 @@ Se der errado depois de publicar: `git revert` na `main` **com um `CACHE` novo**
 | Risco | O que fazer |
 | --- | --- |
 | `por-ordem-na-casa` chegar à `main` antes do passo 3 | a versão com exportação se perderia ou daria conflito grande. Fazer o passo 3 assim que publicar |
+| **A exportação falhar no iPhone ou no Android**, sem ninguém ter testado (D5) | há dois caminhos, Salvar e Compartilhar; exportar só lê, então uma falha não estraga dados; as partes limitam o tamanho; corrigir em versão seguinte |
 | Mudança no formato depois de publicado | a T4 fixa um exemplo; mudar exige `version` 2 |
 | A pessoa achar que salvou, e não salvou | o texto pede para conferir; o app nunca sugere apagar os dados |
 | Pouco espaço: o arquivo ocupa de novo o tamanho de tudo | mostrar o tamanho antes de salvar e dividir em partes |
 | Pessoa que não abre o site antes da troca | os dados continuam no banco, que o app novo enxerga por ter a mesma origem. O arquivo é a segunda garantia, não a única |
-| Lugar de espécie ameaçada num arquivo que circula | aviso na folha e na `README.txt`; ver D3 |
-| O `sw.js` atual apaga os caches de outros apps da mesma origem (R8, `app/sw.js:24`) | não atinge a exportação, mas atinge o app novo; ver D4 |
+| Lugar de espécie ameaçada num arquivo que circula | aviso na folha e na `README.txt`; a pessoa decide com quem divide (D3) |
+| O `sw.js` atual, também na 10.2, apaga os caches de outros apps da mesma origem (R8, `app/sw.js:24`) | não atinge a exportação. **A entrega do app novo precisa corrigir antes de ele guardar qualquer cache**, com outra versão do site atual (D4) |
 
 ## Dúvidas e respostas
 
-Decisões de produto, todas do Arthur. O texto acima já segue a opção recomendada, menos no D4, que só entra se ele disser sim.
+Decisões de produto, respondidas pelo Arthur em 31/12/2026, por meio do coordenador.
 
-| Nº | Pergunta | Opções | Resposta |
-| --- | --- | --- | --- |
-| D1 | O que a pessoa exporta? | **A) sempre tudo, em partes se for grande (recomendada)**; B) deixar escolher sem os sons, menor, mas incompleto | |
-| D2 | Onde fica o botão? | **A) só em Ajustes (recomendada)**; B) em Ajustes e no fim do Álbum, mais fácil de achar | |
-| D3 | O lugar vai como está guardado? | **A) sim, com aviso (recomendada)**: é a cópia da própria pessoa; B) arredondar para uns 10 km, o que perde dado | |
-| D4 | Corrigir já o R8, para o site atual parar de apagar caches alheios? | **A) sim, em commit separado nesta versão (recomendada)**: a correção precisa estar nos celulares antes do app novo; B) deixar para a entrega do app novo | |
-| D5 | Quem testa num iPhone e num Android antes de publicar? | **A) Arthur indica as pessoas (recomendada)**; B) publicar sem esse teste, com risco maior no iPhone | |
-
-Se o D4 for aprovado, a T5 muda só o filtro do `activate` em `sw.js`: apagar apenas nomes que casem com `/^coaxo-\d/` e não sejam o `CACHE` atual.
+| Nº | Pergunta | Resposta |
+| --- | --- | --- |
+| D1 | O que a pessoa exporta? | Sempre tudo, em partes se for grande |
+| D2 | Onde fica o botão? | Em Ajustes **e** no fim do Álbum |
+| D3 | O lugar vai como está guardado? | Sim, com aviso |
+| D4 | Corrigir já o R8, para o site atual parar de apagar caches alheios? | Não nesta versão. Fica para a entrega do app novo |
+| D5 | Testar em iPhone e Android antes de publicar? | Não. Publicar sem esse teste; o comportamento no iPhone fica registrado como não verificado |
