@@ -8,7 +8,7 @@ Preparar o repositório para um app novo, lado a lado com o atual, sem mudar nad
 
 ## Decisões de Arthur
 
-- Caminho lado a lado: o site atual é o legado; o app novo (Next.js estático) virá em `apps/web`, publicado em `/coaxo/novo/`, uma funcionalidade por vez; no fim os dois trocam de lugar.
+- Caminho lado a lado: o site atual é o legado; o app novo (Next.js estático) virá em `apps/web`, uma funcionalidade por vez; no fim ele ocupa o endereço do atual. (O plano de publicar os dois lado a lado foi trocado em 31/12/2026: veja a [spec do site novo](../../specs/2026-12-31-site-novo/spec.md).)
 - Nome da pasta: `apps/legacy`.
 - Passo 1: o site atual vira `apps/legacy`. Passo 2: a fábrica (`dados/` e `treino/`) entra ao lado.
 - Descartado: reescrever tudo e trocar de uma vez; substituir tela por tela no mesmo endereço.
@@ -55,5 +55,5 @@ Confirmado por Arthur: a fábrica é `dados/` e `treino/`. Ficou como **app** (e
 
 - Chegar à `main` dispara o `publicar.yml`, que publica de novo o mesmo conteúdo.
 - Outros ramos que mexam em `app/` precisam ser conferidos ao juntar.
-- App novo: o `sw.js` do legado vale para tudo abaixo de `/coaxo/` e apaga outros caches da mesma origem; o banco IndexedDB `coaxo` (versão 3) precisa ser preservado. Ver o item 1 do backlog.
+- App novo: vai usar o mesmo endereço do atual, então o banco IndexedDB `coaxo` (versão 3) precisa ser preservado, e o service worker novo substitui o `sw.js` atual na troca. Ver o item 1 do backlog.
 - Rodar testes antes de publicar não entrou neste passo (backlog, F3).

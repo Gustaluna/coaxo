@@ -23,7 +23,7 @@ Todo código novo segue `docs/ESTILO.md` (obrigatório): nomes e comentários em
 
 ## Mapa
 
-O repositório é um monorepo (um só repositório para vários projetos). O app que está no ar fica em `apps/legacy/`; o app novo, em `apps/web/`, publicado em `/coaxo/novo/`. A fábrica (os programas de coleta e de treino) fica em `apps/fabrica/`; os testes do app, em `testes/`, na raiz. Os programas se acham sozinhos: rode da raiz, com o caminho inteiro (`python3 apps/fabrica/treino/ensinar.py`). As mensagens e os textos de dentro deles falam `dados/` e `treino/` a partir de `apps/fabrica/`. Veja `apps/README.md`.
+O repositório é um monorepo (um só repositório para vários projetos). O app que está no ar fica em `apps/legacy/`; o app novo, em `apps/web/`, ainda não é publicado: quando fizer tudo o que o atual faz, vai ocupar o mesmo endereço, `/coaxo/`. Até lá, o app do ar só recebe correção de defeito, e o app novo se junta no ramo `por-ordem-na-casa`, não na `main` (plano em `docs/specs/2026-12-31-site-novo/spec.md`). A fábrica (os programas de coleta e de treino) fica em `apps/fabrica/`; os testes do app, em `testes/`, na raiz. Os programas se acham sozinhos: rode da raiz, com o caminho inteiro (`python3 apps/fabrica/treino/ensinar.py`). As mensagens e os textos de dentro deles falam `dados/` e `treino/` a partir de `apps/fabrica/`. Veja `apps/README.md`.
 
 | Onde | O quê |
 | --- | --- |
@@ -63,10 +63,10 @@ O repositório é um monorepo (um só repositório para vários projetos). O app
 | `apps/fabrica/treino/olho/` | tudo da identificação por foto, na ordem, em `apps/fabrica/treino/olho/LEIA.txt` |
 | `apps/fabrica/dados/montar_fichas.py`, `apps/fabrica/dados/notas.json` | refaz `apps/legacy/dados/` (raro). Precisa de `pip install pandas pyreadr rdata shapely py7zz openpyxl`. Use `--mais`: traz do Zenodo os tamanhos de machos e fêmeas |
 | `apps/fabrica/treino/preparar_modelo.py` | refaz `apps/legacy/modelo/` a partir do modelo aberto (raro) |
-| `apps/web/` | o app novo (Next.js, site estático): por enquanto uma página "em construção". Comandos e regras em `apps/web/README.md`. Usa os modelos, fotos e cantos de `apps/legacy/`, sem copiar |
-| `apps/web/scripts/` | montam os dois apps em `_site/` (`assemble-site.ts`), servem no computador (`serve-site.ts`) e comparam o site no ar (`check-live-site.ts`) |
-| `apps/web/tests/`, `apps/web/e2e/` | testes do app novo: de unidade e no navegador, inclusive a convivência com o atual |
-| `.github/workflows/publicar.yml` | publica os dois apps juntos no GitHub Pages |
+| `apps/web/` | o app novo (Next.js, site estático): por enquanto uma página "em construção", testada só no computador. Comandos e regras em `apps/web/README.md`. Usa os modelos, fotos e cantos de `apps/legacy/`, sem copiar |
+| `apps/web/scripts/` | montam o app novo em `_site/`, como site principal, ao lado só das pastas compartilhadas (`assemble-site.ts`), servem no computador o novo ou o atual (`serve-site.ts`) e, depois da troca, comparam o site no ar (`check-live-site.ts`) |
+| `apps/web/tests/`, `apps/web/e2e/` | testes do app novo: de unidade e no navegador, inclusive a troca do atual pelo novo, e a volta, sem perder os dados |
+| `.github/workflows/publicar.yml` | publica o app atual (`apps/legacy/`) no GitHub Pages |
 | `testes/` | `testar_app.mjs` abre o app num navegador; `testar_regras.mjs` testa `decisao.js`; `testar_zip.mjs`, `testar_exportar.mjs` e `testar_exportar_tela.mjs` testam a exportação (o último num navegador, com internet cortada e vindo da 10.1); `testar_exemplo.mjs` confere `exemplos/backup-v1.zip`, que `gerar_exemplo.mjs` cria |
 | `apps/fabrica/testes/testar_conferencia.py` | prova que título errado não passa |
 | `apps/fabrica/requirements.txt` | os pacotes de Python da fábrica |
@@ -152,7 +152,7 @@ O que foi tentado e não ajudou, com números, para não repetir:
 ## Etapas do projeto
 
 1. **Rodar no computador.** `bash iniciar.sh`. Testar com "Ouvir um exemplo" (tem uma *Boana boans*) e tocando cantos do iNaturalist perto do microfone.
-2. **Atualizar no celular.** Está no ar, pelo GitHub Pages. Depois de mudar algo: rode os testes, mude o `CACHE` em `sw.js` e a `VERSAO` em `app.js`, faça o commit e `git push`. O `publicar.yml` põe no ar a pasta `apps/legacy/`, em `/coaxo/`, e o app novo, em `/coaxo/novo/`; antes confere e testa o app novo, e se algo falhar nada é publicado. No celular, ela abre o app com internet, fecha e abre de novo; a versão aparece no fim dos Ajustes.
+2. **Atualizar no celular.** Está no ar, pelo GitHub Pages. Depois de mudar algo: rode os testes, mude o `CACHE` em `sw.js` e a `VERSAO` em `app.js`, faça o commit e `git push`. O `publicar.yml` põe no ar a pasta `apps/legacy/`, em `/coaxo/`; o app novo não é publicado. No celular, ela abre o app com internet, fecha e abre de novo; a versão aparece no fim dos Ajustes.
    - Limite do Pages: 100 GB por mês; cada pessoa nova baixa uns 60 MB, mais 12 MB na primeira foto; os cantos e as fotos descem só quando alguém abre. Numa versão nova, `sw.js` reaproveita o que é pesado e não mudou.
 3. **Aumentar a base e treinar o que está fraco.** A primeira rodada já foi feita (dezembro de 2026): gravações abertas do iNaturalist das 734 espécies fracas do mundo que têm alguma (até 60 de cada) e de 146 já bem conhecidas que vivem no Brasil (até 25 de cada), mais o AnuraSet inteiro. O que ela ensinou já está em `apps/legacy/modelo/extra.json`. Para continuar:
    - **Traga a base pronta antes de treinar.** Ela vem à parte, em `coaxo-base.zip`: descompacte em `apps/fabrica/dados/`, e aparece `apps/fabrica/dados/base_anuros/`. São os cantos já resumidos em números, com autor, licença e link de cada um, sem os áudios. Sem ela, `ensinar.py` refaz a espécie só com as gravações novas e joga fora o que as antigas ensinaram.
