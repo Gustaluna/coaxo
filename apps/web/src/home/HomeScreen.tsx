@@ -9,7 +9,6 @@ import { Screen } from '@/frame/Screen';
 import { useToast } from '@/frame/toast';
 import { Forest } from './Forest';
 import styles from './home.module.css';
-import './home.global.css';
 import { TreeFrog } from './TreeFrog';
 import { useFrogGaze } from './use-frog-gaze';
 

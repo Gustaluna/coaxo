@@ -134,3 +134,49 @@ test('shows still portraits on a device without 3D', async ({ page }) => {
   });
   await expect(portraits).toHaveCount(3);
 });
+
+test('keeps the lining figures of the current app', async ({ page }) => {
+  await page.goto(APP);
+  await expect(page.locator('body')).toHaveCSS('font-variant-numeric', 'lining-nums');
+});
+
+test('asks for the example song only after the model of the group', async ({ page }) => {
+  let release = () => {
+    // Replaced by the promise below.
+  };
+  const held = new Promise<void>((done) => {
+    release = done;
+  });
+  await page.route('**/bichos3d/sapo.bin*', async (route) => {
+    await held;
+    await route.continue();
+  });
+  let asked = false;
+  page.on('request', (request) => {
+    asked ||= request.url().includes('dados/cantos.json');
+  });
+  await openGroups(page);
+  await page.click('[data-aba-grupo=sapo]');
+  await page.waitForTimeout(500);
+  expect(asked).toBe(false);
+  await expect(page.locator(`${SCREEN} [data-ouvir-grupo]`)).toBeHidden();
+
+  release();
+  await expect(page.locator(`${SCREEN} [data-ouvir-grupo] button`)).toBeVisible();
+});
+
+test('starts the turn of the smallest over, keeping what the stage showed', async ({ page }) => {
+  await openGroups(page);
+  await waitForModel(page, 'trio');
+  const stage = page.locator(`${SCREEN} [data-palco=extremos]`);
+  await stage.scrollIntoViewIfNeeded();
+  await waitForModel(page, 'extremos');
+  await stage.locator('canvas').press('ArrowLeft');
+  await expect(stage).toHaveClass(/girou/);
+  const before = await stage.locator('canvas').elementHandle();
+
+  await page.click(`${SCREEN} [data-extremo="0"]`);
+  await expect.poll(() => before?.evaluate((canvas) => canvas.isConnected)).toBe(false);
+  await expect(stage).toHaveClass(/pronto/);
+  await expect(stage).toHaveClass(/girou/);
+});

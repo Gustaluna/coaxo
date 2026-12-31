@@ -35,6 +35,7 @@ Lista do que foi resolvido sem perguntar, porque a regra é fazer igual ao site 
 | --- | --- | --- |
 | E2 | Em aparelho sem 3D (WebGL), "O maior" muda o texto, mas a imagem continua a do sapo. Confirmado no navegador | "O menor e o maior", `grupos.js` e `bicho3d.js` |
 | E2 | Tocar duas vezes seguidas num canto que ainda está baixando mostra "Não consegui tocar este canto. Confira a internet.", mesmo com internet. Confirmado no navegador | `tocarReferencia`, `app.js` |
+| E2 | Em aparelho sem 3D (WebGL), a moeda de "O menor" fica enorme (761 px de largura numa tela de 1280) | "O menor e o maior", `montar3d`, em `bicho3d.js` |
 
 ## Textos novos, sem modelo no site atual
 

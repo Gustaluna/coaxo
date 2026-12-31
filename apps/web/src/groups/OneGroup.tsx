@@ -25,7 +25,7 @@ const ITEMS: Record<Group, ViewerItem[]> = {
 const FIGURES = { gland: PoisonGland, foam: FoamNest, toeDisc: ToeDisc };
 
 /** The model of the group and the buttons that show its parts up close. */
-function Model({ group }: { group: Group }) {
+function Model({ group, onSettled }: { group: Group; onSettled(): void }) {
   const viewer = useRef<Viewer3dHandle>(null);
   // -1 is the whole animal; null, the hint shown before any button is touched.
   const [chosen, setChosen] = useState<number | null>(null);
@@ -54,6 +54,7 @@ function Model({ group }: { group: Group }) {
         items={ITEMS[group]}
         turn={0.62}
         tilt={0.3}
+        onSettled={onSettled}
       />
       {/* biome-ignore lint/a11y/useSemanticElements: the current app uses a group, not a fieldset */}
       <div
@@ -124,13 +125,14 @@ export function OneGroup({
   world: World;
   species: AppSpecies[];
 }) {
+  const [modelSettled, setModelSettled] = useState(false);
   return (
     <>
       <p className={`${styles.lead} abre`}>
         <Cited text={texts.GROUP_LEADS[group]} />
       </p>
-      <Model group={group} />
-      <ExampleSong group={group} species={species} />
+      <Model group={group} onSettled={() => setModelSettled(true)} />
+      <ExampleSong group={group} species={species} modelSettled={modelSettled} />
       {texts.STORIES[group].map(({ title, figure, paragraphs }) => {
         const Figure = figure && FIGURES[figure];
         return (

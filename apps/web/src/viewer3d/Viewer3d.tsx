@@ -43,6 +43,8 @@ export function Viewer3d({
   tilt,
   size = 'regular',
   whenNear,
+  round = 0,
+  onSettled,
   ref,
 }: {
   /** Goes into data-palco. */
@@ -55,6 +57,10 @@ export function Viewer3d({
   size?: keyof typeof SIZES;
   /** Builds the scene only when this close, in px. */
   whenNear?: number;
+  /** A new value starts the scene over on a new canvas, keeping what the stage already showed. */
+  round?: number;
+  /** The scene was drawn, or the still pictures took its place. */
+  onSettled?(): void;
   ref?: Ref<Viewer3dHandle>;
 }) {
   const stage = useRef<HTMLDivElement>(null);
@@ -67,10 +73,12 @@ export function Viewer3d({
   const [still, setStill] = useState<Still | null>(null);
   // What the scene shows, compared by content: a parent may write the items inline. A change puts a
   // new canvas, because a canvas whose scene ended cannot draw again.
-  const content = JSON.stringify([items, scale, turn, tilt]);
+  const content = JSON.stringify([items, scale, turn, tilt, round]);
   const canvasKey = `${visit} ${content}`;
   const options = useRef({ items, scale, turn, tilt, whenNear });
   options.current = { items, scale, turn, tilt, whenNear };
+  const settled = useRef(onSettled);
+  settled.current = onSettled;
 
   useImperativeHandle(
     ref,
@@ -136,10 +144,12 @@ export function Viewer3d({
         }
         scene.current = built;
         setReady(true);
+        settled.current?.();
       } catch (error) {
         console.warn(error);
         if (wanted) {
           standStill();
+          settled.current?.();
         }
       }
     };

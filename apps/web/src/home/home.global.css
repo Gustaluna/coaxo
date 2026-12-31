@@ -1,5 +1,0 @@
-/* body[data-tela=ouvir] nav of estilo.css: no shade behind the tabs over the forest. The nav
-   belongs to the frame, so this rule cannot live in a CSS Module. */
-body[data-tela="ouvir"] nav {
-  background: none;
-}

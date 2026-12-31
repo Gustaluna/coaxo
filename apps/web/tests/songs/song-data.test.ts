@@ -122,4 +122,10 @@ describe('SongCredit', () => {
       }
     }
   });
+
+  it('joins what comes before into the first text node, as the current app writes one', () => {
+    const song = { author: 'Ana', license: 'cc0', link: 'https://example.org' } as data.Song;
+    const markup = renderToStaticMarkup(createElement(SongCredit, { song, lead: 'Rococó. ' }));
+    expect(markup).toMatch(/^Rococó\. Gravado por Ana, <a /);
+  });
 });

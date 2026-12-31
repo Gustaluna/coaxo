@@ -2,7 +2,7 @@
 
 O app novo, em Next.js, exportado como site estático. **Ainda não é publicado:** quando fizer tudo o que o atual faz (`apps/legacy/`), vai ocupar o mesmo endereço, `/coaxo/`, de uma vez. Até lá, as entregas se juntam no ramo `por-ordem-na-casa`, e o app atual, que continua no ar, só recebe correção de defeito. Plano e regras: [spec do site novo](../../docs/specs/2026-12-31-site-novo/spec.md). Processo e estilo: [`PROCESSO.md`](../../docs/PROCESSO.md) e [`ESTILO.md`](../../docs/ESTILO.md).
 
-**Hoje (entrega E1c):** uma página só, em português, que diz que o novo Coaxo está em construção. Não pede microfone, câmera nem lugar, não guarda nada no aparelho e não registra service worker.
+**Hoje (entrega E2):** a moldura do app atual (faixa de cima, abas, voltar, folha e avisos), a primeira tela com a mata e a perereca, ainda sem modelo ("Preparando o ouvido do app…", botão "Ouvir" apagado), e a página "Sapo, rã ou perereca?" inteira, com os modelos em 3D, os desenhos, as fontes e os cantos. Onde falta, aparece "Esta parte ainda está sendo feita.". Não pede microfone, câmera nem lugar, não guarda nada no aparelho e não registra service worker.
 
 ## Como rodar
 
@@ -15,6 +15,7 @@ npm test
 npm run build
 npm run assemble
 npm run e2e
+npm run fidelity
 ```
 
 | Comando            | Faz                                                                           |
@@ -27,8 +28,15 @@ npm run e2e
 | `npm run assemble` | junta `out/` e as pastas compartilhadas do app atual em `_site/`, na raiz     |
 | `npm run serve`    | serve `_site/` em http://127.0.0.1:4173/coaxo/                                |
 | `npm run e2e`      | testes no navegador (Playwright), em `e2e/`, sobre `_site/` já montado        |
+| `npm run fidelity` | compara o app novo com o atual, tela por tela, sobre `_site/` já montado      |
 
 Na primeira vez, `npx playwright install chromium` baixa o navegador dos testes. Para usar um já instalado: `CANAL=chrome npm run e2e`. Se a porta 4173 estiver ocupada: `E2E_PORT=4180 npm run e2e`.
+
+## Comparar com o app atual (`fidelity`)
+
+`npm run fidelity` abre o app novo (porta 4173) e o atual (porta 4174), faz as mesmas ações nos dois e compara imagem, texto, leitura de tela, animações, dados guardados, endereço e rolagem. Nenhuma cor de nenhum pixel pode diferir mais que 8. Para cada cena ficam, lado a lado, o atual, o novo e a diferença pintada, em `test-results/fidelity/`.
+
+As cenas ficam em `e2e/fidelity/*.fidelity.ts`, um arquivo por entrega. Portas ocupadas: `FIDELITY_NEW_PORT=4581 FIDELITY_LEGACY_PORT=4582 npm run fidelity`. Para conferir o próprio comando, com o atual dos dois lados: `FIDELITY_NEW_SITE=legacy npm run fidelity`.
 
 ## Testar no computador, lado a lado
 
@@ -63,14 +71,19 @@ Para testar nos celulares, o app fica neste computador e um **túnel** (um ender
 
 ## O que há aqui
 
-| Onde                         | O quê                                                         |
-| ---------------------------- | ------------------------------------------------------------- |
-| `src/app/`                   | a página, a 404 e o esqueleto (`layout.tsx`), com CSS Modules |
-| `src/styles/`                | cores e fontes (`tokens.css`) e regras gerais (`base.css`)    |
-| `src/lib/site-paths.ts`      | o endereço do app e as pastas compartilhadas com o atual      |
-| `scripts/assemble-site.ts`   | monta `_site/`                                                |
-| `scripts/serve-site.ts`      | o servidor local, que imita os endereços do GitHub Pages      |
-| `scripts/check-live-site.ts` | compara o site no ar com `_site/` (só a partir da troca)      |
+| Onde                         | O quê                                                            |
+| ---------------------------- | ---------------------------------------------------------------- |
+| `src/app/`                   | a página, a 404 e o esqueleto (`layout.tsx`)                     |
+| `src/frame/`                 | a moldura: faixa de cima, abas, voltar, folha e avisos           |
+| `src/home/`                  | a primeira tela: a mata, a perereca e os olhos                   |
+| `src/groups/`                | a página "Sapo, rã ou perereca?" e os desenhos dela (`figures/`) |
+| `src/viewer3d/`              | os modelos em 3D (WebGL puro)                                    |
+| `src/songs/`                 | os cantos e a folha dos tipos de canto                           |
+| `src/styles/`, `src/lib/`    | cores, fontes, regras gerais, classes comuns e funções comuns    |
+| `e2e/fidelity/`              | o comando que compara com o app atual                            |
+| `scripts/assemble-site.ts`   | monta `_site/`                                                   |
+| `scripts/serve-site.ts`      | o servidor local, que imita os endereços do GitHub Pages         |
+| `scripts/check-live-site.ts` | compara o site no ar com `_site/` (só a partir da troca)         |
 
 ## Regras
 
@@ -85,5 +98,3 @@ Para testar nos celulares, o app fica neste computador e um **túnel** (um ender
 O app novo não é publicado: o `publicar.yml` só envia `apps/legacy/`. A publicação dele é a entrega E13 (a troca na raiz), que terá spec própria.
 
 `node scripts/check-live-site.ts` compara o site no ar com `_site/`. **Antes da E13 não use:** o site no ar é o atual, e tudo apareceria como diferença.
-
-A "Versão de construção" no rodapé são os 7 primeiros caracteres do commit; montado no computador, aparece `local`. Para marcar o commit: `NEXT_PUBLIC_BUILD_ID=$(git rev-parse HEAD) npm run build`.

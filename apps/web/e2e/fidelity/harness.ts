@@ -43,9 +43,12 @@ export const currentAddress = `http://127.0.0.1:${
   process.env.FIDELITY_LEGACY_PORT || '4174'
 }/coaxo/`;
 
-// What scrolls: the sheet when it is open, otherwise the screen that is shown.
-const scroller = (page: Page) =>
-  page.locator('#folha[open], body > main > section:visible').first();
+// What scrolls: the sheet when it is open, otherwise the screen that is shown. A list of selectors
+// would give the screen even with the sheet open, since it comes first in the document.
+const scroller = async (page: Page) => {
+  const sheet = page.locator('#folha[open]');
+  return (await sheet.count()) > 0 ? sheet : page.locator('body > main > section:visible').first();
+};
 
 /** One capture, or one for each screenful until the end of what scrolls. */
 async function captureAll(app: OpenApp, wholeScreen: boolean): Promise<Buffer[]> {
@@ -53,7 +56,7 @@ async function captureAll(app: OpenApp, wholeScreen: boolean): Promise<Buffer[]>
   if (!wholeScreen) {
     return images;
   }
-  const area = scroller(app.page);
+  const area = await scroller(app.page);
   const start = await area.evaluate((element) => element.scrollTop);
   for (;;) {
     const moved = await area.evaluate((element) => {

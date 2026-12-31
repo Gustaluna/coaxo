@@ -10,10 +10,11 @@ const LICENSES: Record<string, string> = {
 };
 
 /** credito() of cantos.js: who recorded the song, where, and under which license. */
-export function SongCredit({ song }: { song: Song }) {
+export function SongCredit({ song, lead = '' }: { song: Song; lead?: string }) {
   return (
     <>
-      {`Gravado por ${song.author}${song.place ? ` em ${song.place}` : ''}, `}
+      {/* One text node, as in the current app: two shift the line by a fraction of a pixel. */}
+      {`${lead}Gravado por ${song.author}${song.place ? ` em ${song.place}` : ''}, `}
       <a target="_blank" rel="noopener" href={song.link}>
         {LICENSES[song.license] || song.license}
       </a>

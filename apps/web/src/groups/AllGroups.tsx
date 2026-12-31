@@ -116,14 +116,14 @@ function Extremes() {
     if (next !== shown) {
       setShown(next);
     } else if (!stageClasses(button, 'extremos')?.contains('parado')) {
-      // Not without 3D: a new viewer would swap the picture, which the current app keeps.
+      // Not without 3D: a new round would swap the picture, which the current app keeps.
       setRound(round + 1);
     }
   };
   return (
     <Block title={texts.EXTREMES_TITLE}>
       <Viewer3d
-        key={round}
+        round={round}
         mark="extremos"
         label={texts.EXTREMES_LABEL}
         items={extreme.items}

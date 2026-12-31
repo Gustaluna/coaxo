@@ -55,10 +55,11 @@ body {
   background:
     radial-gradient(130% 60% at 50% -8%, var(--clareira), var(--glow-end) 72%), var(--mata);
   color: var(--luar);
-  font:
-    400 18px / 1.42 "Alegreya Sans",
-    system-ui,
-    sans-serif;
+  /* No "font" shorthand: the build moves it after font-variant-numeric, which it resets. */
+  font-family: "Alegreya Sans", system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.42;
   font-variant-numeric: lining-nums;
   height: 100dvh;
   overflow: hidden;
