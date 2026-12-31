@@ -151,7 +151,7 @@ ul.check li{margin:.3em 0}
 <ul>
 <li>O app atual passa a apagar <b>só os próprios caches antigos</b> (R8).</li>
 <li>Se a SN-2 for "sim", ele também deixa de cuidar de <code>/coaxo/novo</code>, e o endereço sem barra passa a abrir.</li>
-<li>Muda só <code>sw.js</code> e <code>app.js</code>. Na tela, só o número da versão (10.3, ou o próximo livre). Nenhum dado da pessoa é tocado.</li>
+<li>Muda <code>sw.js</code> e <code>app.js</code> do app atual, cria o teste <code>testes/testar_sw.mjs</code> e, se a SN-2 for "sim", toca em um único arquivo do app novo, <code>apps/web/e2e/legacy-coexistence.spec.ts</code> (tira a marca de "falha esperada" do endereço sem barra). Na tela, só o número da versão (10.3, ou o próximo livre). Nenhum dado da pessoa é tocado.</li>
 <li>Vale em cada aparelho quando ele abre o app com internet e recebe a versão nova.</li>
 <li>Para desfazer: sempre com um nome de cache novo e, depois da E6, <b>mantendo a correção</b>.</li>
 </ul>
@@ -162,7 +162,7 @@ ul.check li{margin:.3em 0}
 <p class="soft">É uma ordem, sem datas: a spec não marca prazos. Vai do que só lê para o que grava. A tabela segue a opção recomendada da SN-4.</p>
 <ol class="tl">
 <li class="first"><div class="box hl"><b>E1 · Base do app e publicação dos dois</b> <span class="tag a">primeira entrega</span></div></li>
-<li><div class="box"><b>E1b e E2</b> (ao mesmo tempo, depois da E1)<ul><li><b>E1b:</b> correção do app atual (10.3)</li><li><b>E2:</b> moldura do app (abas, telas, "voltar") e "Sapo, rã ou perereca?" (SN-3)</li></ul></div></li>
+<li><div class="box"><b>E1b e E2</b> (ao mesmo tempo, depois da E1)<ul><li><b>E1b:</b> correção do app atual (10.3)</li><li><b>E2:</b> moldura do app (abas, telas, "voltar") e "Sapo, rã ou perereca?" (SN-3)</li></ul><span class="soft">Os arquivos não se cruzam: a E2 trabalha no resto de <code>apps/web</code>, com testes em arquivos próprios. Se ela fizer um teste de convivência falhar, o caso vai ao coordenador. A segunda a ser juntada atualiza o ramo com a <code>main</code> e roda de novo os testes das duas.</span></div></li>
 <li><div class="box"><b>E3 e E4</b> (juntas, depois da E2)<ul><li><b>E3:</b> lugar e Ajustes</li><li><b>E4:</b> lista, busca e página das espécies</li></ul></div></li>
 <li><div class="box"><b>E5:</b> "Por perto" (lugar, época e país), depois de E3 e E4</div></li>
 <li><div class="box"><b>E6 e E7</b> (juntas, depois da E5)<ul><li><b>E6:</b> abrir sem internet (precisa também da E1b publicada)</li><li><b>E7:</b> álbum e registros <b>só para ver</b></li></ul></div></li>
@@ -181,7 +181,8 @@ ul.check li{margin:.3em 0}
 <li>Confere o arquivo inteiro antes de gravar; se algo falhar, nada daquele arquivo entra. As preferências são gravadas em seguida.</li>
 <li>Quem usa o mesmo navegador não precisa importar. O arquivo serve para trocar de aparelho, juntar o app instalado com o navegador ou recuperar dados.</li>
 <li>Lições de uma espécie ensinada que já existe no aparelho só entram depois da E12. O app diz quais ficaram de fora e pede para guardar o arquivo.</li>
-<li>Para aceitar: um arquivo salvo num iPhone e outro num Android, de verdade, precisam ser importados. Se faltar um deles, a entrega precisa dizer.</li>
+<li>Um arquivo incompleto recebe uma mensagem que manda exportar de novo.</li>
+<li><b>Arquivos de um iPhone e de um Android de verdade não são condição para aceitar</b> a entrega (ponto em aberto PA-1). Se existirem, são importados como prova a mais; se ninguém fornecer, a E7b sai e registra "não testado com arquivo de iPhone nem de Android".</li>
 </ul>
 
 <h3>Relação com a spec de exportar o álbum</h3>
@@ -192,7 +193,7 @@ ul.check li{margin:.3em 0}
 <li><b>EA-D2:</b> o botão fica em Ajustes e no fim do Álbum.</li>
 <li><b>EA-D3:</b> o lugar vai como está guardado, com aviso.</li>
 <li><b>EA-D4:</b> o R8 não entra na 10.2; fica para o app novo. <b>Virou a E1b.</b></li>
-<li><b>EA-D5:</b> publicar sem teste em iPhone e Android. A E7b será a primeira prova.</li>
+<li><b>EA-D5:</b> publicar sem teste em iPhone e Android.</li>
 </ul>
 </div>
 
@@ -212,7 +213,7 @@ ul.check li{margin:.3em 0}
 <div class="box bad"><b>O app atual apagar os caches do novo (R8)</b><p>E1b antes da E6; nenhum cache do app novo até lá; ao desfazer, manter a correção.</p></div>
 <div class="box"><b>Alguém abrir o endereço sem a barra</b><p>Divulgar com a barra; corrigir na E1b (SN-2).</p></div>
 <div class="box"><b>Importar um arquivo ruim ou malicioso</b><p>Validar tudo antes; só acrescentar.</p></div>
-<div class="box"><b>Arquivo sair incompleto no iPhone ou Android</b><p>A E7b confere tamanho e integridade, explica o erro e testa arquivos dos dois.</p></div>
+<div class="box"><b>Arquivo sair incompleto no iPhone ou Android</b><p>A E7b confere tamanho e integridade e explica o erro. Sem arquivos reais, o risco continua (PA-1).</p></div>
 <div class="box"><b>O formato do arquivo mudar depois</b><p>A versão 1 é fixa; o exemplo fica nos testes dos dois apps.</p></div>
 <div class="box"><b>A arrumação de pastas e a 10.2 se cruzarem</b><p>Seguir a ordem da SN-1.</p></div>
 <div class="box"><b>Copiar arquivos grandes sem perceber</b><p>A montagem tem uma trava que recusa.</p></div>
@@ -247,6 +248,13 @@ ul.check li{margin:.3em 0}
 <h3>SN-4. O que precisa existir antes de o app novo criar registros e mexer no álbum (E8 em diante)?</h3>
 <div class="box opt ok"><b>a)</b> Exportar publicado e importar funcionando (E7b). <span class="tag rec">Recomendada</span><p>Uma cópia que não dá para restaurar não protege.</p></div>
 <div class="box opt"><b>b)</b> Só exportar publicado, com a importação depois.<p>Mudam: a E8 passa a depender de E6 e E7, sem esperar a E7b; a E7b pode ser feita a qualquer hora depois da E7 e antes da E13; a E12 depende só da E8, e o treino das lições importadas fica com a que vier por último.</p></div>
+
+<h3>PA-1. Ponto em aberto</h3>
+<div class="box opt"><p><b>Alguém vai fornecer um arquivo exportado num iPhone e outro num Android, para testar a importação (E7b)?</b> Ninguém foi indicado.</p>
+<ul>
+<li><b>Se sim:</b> Arthur diz quem. Os arquivos têm lugares, fotos e talvez vozes, então não vão para o repositório, que é público.</li>
+<li><b>Se ninguém fornecer:</b> nada trava. A E7b e a E8 seguem, com o registro de que isso não foi testado. Um defeito só desses aparelhos pode aparecer primeiro para quem for restaurar o álbum. A pergunta volta no plano da E13.</li>
+</ul></div>
 
 <h3>Escolhas já feitas, que você pode mudar</h3>
 <ul>
