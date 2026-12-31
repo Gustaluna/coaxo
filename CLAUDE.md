@@ -6,6 +6,8 @@ App de celular que diz que sapo, rã ou perereca está cantando (pelo microfone)
 
 Todo desenvolvimento segue `docs/PROCESSO.md`: leia antes de começar. Em resumo: toda feature tem spec (correção de defeito e mudança pequena, só uma spec curta em `.md`), um humano valida antes de implementar, e a tarefa precisa de 2 OKs na revisão.
 
+Todo código novo segue `docs/ESTILO.md` (obrigatório): nomes e comentários em inglês, textos da interface em português; o código antigo não é reformatado nem traduzido.
+
 ## Como trabalhar com a pessoa deste projeto
 
 - Ela nunca programou. Fale português simples, uma etapa por vez, e explique qualquer termo técnico na primeira vez que usar.
