@@ -10,7 +10,7 @@ Palavras usadas aqui: **deploy** é publicar o app; **cache** é a cópia de arq
 
 ## 1. Migração lado a lado (prioridade máxima)
 
-**Situação:** caminho decidido por Arthur. **Passos 1 e 2 feitos** em ramos (falta juntar e publicar): o site atual foi para `apps/legacy/` e a fábrica para `apps/fabrica/`. O app Next.js ainda não foi criado.
+**Situação:** caminho decidido por Arthur. **Passos 1 e 2 feitos** e juntados em `por-ordem-na-casa` (falta ir para a `main`): o site atual foi para `apps/legacy/` e a fábrica para `apps/fabrica/`. O app Next.js ainda não foi criado; a [spec do site novo](specs/2026-12-31-site-novo/spec.md) aguarda validação.
 
 ### A decisão
 
@@ -49,11 +49,12 @@ Os marcados com (observação) são análise de quem escreveu o backlog, não de
 - **(observação) Os dois endereços têm a mesma origem,** então o app novo consegue ler o mesmo banco. Mudar de domínio quebraria isso.
 - **(observação) Se o app novo aumentar a versão do banco,** o legado, que abre a versão 3, deixa de conseguir abri-lo. Os dois precisam conviver.
 - **(observação) A troca de lugar precisa de plano próprio:** quem já instalou o app no celular aponta para `/coaxo/`. O endereço do legado depois da troca ainda não foi definido.
-- Antes de migrar, convém resolver R1 (cópia de segurança), para haver como recuperar os dados se algo der errado.
+- Convém resolver R1 (cópia de segurança, **adiado por Arthur**) antes de o app novo gravar no álbum ou nos registros, para haver como recuperar os dados se algo der errado. Está na decisão D4 da spec.
 
 ## 2. Riscos e lacunas
 
 ### R1. O que a pessoa guarda não tem cópia de segurança
+- **Situação:** **adiado por Arthur em 31/12/2026.** Exportar e importar o álbum fica fora da spec do site novo e continua aqui para ser retomado.
 - **Problema:** álbum e registros ficam só no navegador. Dá para baixar um áudio, uma foto ou "o que ensinei", mas não se achou como salvar e restaurar tudo, nem pedido de armazenamento permanente.
 - **Por que importa:** limpeza do navegador ou falta de espaço pode apagar os encontros da pessoa.
 - **Arquivos:** `apps/legacy/gravacoes.js`, `apps/legacy/registro.js`, `apps/legacy/ensino.js`, `apps/legacy/album.js`.
