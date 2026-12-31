@@ -4,6 +4,8 @@
 
 import { type RefObject, useEffect, useRef } from 'react';
 
+type Watch = { element: Element; margin: number; observer: IntersectionObserver };
+
 /** Calls onNear once, when the element gets within margin px of showing in its screen. */
 export function useNearViewport(
   ref: RefObject<Element | null>,
@@ -12,11 +14,15 @@ export function useNearViewport(
 ): void {
   const callback = useRef(onNear);
   callback.current = onNear;
+  const watch = useRef<Watch | null>(null);
+  // After every render: the element may only exist once its data has arrived.
   useEffect(() => {
     const element = ref.current;
-    if (!element) {
+    const old = watch.current;
+    if (!element || (old?.element === element && old.margin === margin)) {
       return;
     }
+    old?.observer.disconnect();
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
@@ -25,9 +31,19 @@ export function useNearViewport(
         }
       },
       // Each screen scrolls by itself: without its root the margin is worth nothing.
-      { root: element.closest('main > section, dialog'), rootMargin: `${margin}px 0px` },
+      {
+        root: element.closest('.creditos, main > section, dialog'),
+        rootMargin: `${margin}px 0px`,
+      },
     );
     observer.observe(element);
-    return () => observer.disconnect();
-  }, [ref, margin]);
+    watch.current = { element, margin, observer };
+  });
+  useEffect(
+    () => () => {
+      watch.current?.observer.disconnect();
+      watch.current = null;
+    },
+    [],
+  );
 }

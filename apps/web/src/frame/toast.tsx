@@ -1,6 +1,6 @@
 'use client';
 
-// First version, made by P1: the frame (P2) finishes it.
+// recado() of app.js.
 
 import { createContext, type ReactNode, useCallback, useContext, useRef, useState } from 'react';
 import styles from './frame.module.css';
