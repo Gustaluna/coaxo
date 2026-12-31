@@ -350,7 +350,7 @@ Para o app novo. Não descreve telas.
 | `app/album.js` | o convite e o botão no fim do Álbum | jeito do arquivo |
 | `app/estilo.css` | o espaço e o fio do convite, uma regra | jeito do arquivo |
 | `app/sw.js` | `CACHE` e os três arquivos em `BASICO` | jeito do arquivo |
-| `testes/testar_exportar.mjs` | **novo**: unidade e navegador | inglês |
+| `testes/testar_zip.mjs`, `testar_exportar.mjs`, `testar_exportar_tela.mjs` | **novos**: o ZIP; os dados; a tela, no navegador | inglês |
 | `CLAUDE.md` | os arquivos novos no mapa | — |
 
 Sem biblioteca nova: o ZIP sem compressão é pequeno o bastante para escrever à mão, e o projeto não usa CDN.
@@ -407,15 +407,32 @@ Se um `Blob` falhar na leitura, vai para `missing`. Proibido: base64, `JSON.stri
 | T4 Exemplo | `testes/exemplos/backup-v1.zip`, com dados inventados | segue a seção do formato; tem as seis lojas, uma ligação quebrada, um item em `missing` e textos com `<b>` e acentos. Serve de prova para o app novo | T1 e T2 |
 | T5 Integração | `sw.js`, `VERSAO`, `CLAUDE.md`, teste no navegador e exportação grande no computador | versão 10.2 pronta para o QA. Não mexe no `activate` de `sw.js` | T1 a T4 |
 
+Detalhes do contrato da T1:
+
+- `onBytes(n)` recebe o **incremento**: os bytes do pedaço recém-lido, uma vez por pedaço, depois da leitura. A soma das chamadas dá `blob.size`; com um `Blob` vazio, não há chamada. Quem soma tudo e faz a conta de 0 a 1 é a T2.
+- `crc32` é **número inteiro sem sinal** (de 0 a 4.294.967.295), tanto no que `crc32OfBlob` devolve como no que `buildZip` recebe. O texto de 8 dígitos hexadecimais existe só no `backup.json`, e quem converte é a T2.
+- `modifiedAt` aceita milissegundos ou `Date`. No ZIP vai a hora local, com precisão de 2 segundos, que é o limite do formato.
+
 T1, T2 e T3 andam ao mesmo tempo. Só a T3 mexe em `app.js`, menos na linha `VERSAO`, que é da T5.
 
 ## Testes e critérios de aceite
 
-### Automáticos, em `testes/testar_exportar.mjs`
+### Automáticos
 
-O programa procura `apps/legacy` e, se não existir, usa `app`: assim serve nos dois ramos sem mudança.
+Cada tarefa tem o seu arquivo, para ninguém mexer no do outro:
 
-Sem navegador:
+| Arquivo | Dono | O que testa |
+| --- | --- | --- |
+| `testes/testar_zip.mjs` | T1 | CRC-32 e ZIP, sem navegador |
+| `testes/testar_exportar.mjs` | T2 | retrato, contagens, `backup.json`, `README.txt`, partes e `missing`, sem navegador |
+| `testes/testar_exportar_tela.mjs` | T3; passa para a T5 quando a T3 terminar | os botões, a folha, os textos e os erros, no navegador. Enquanto a T2 não chega, com dados de mentira |
+
+A T5 troca os dados de mentira pelos de verdade e acrescenta, no mesmo arquivo da tela, o que precisa do conjunto: conteúdo do download, sem internet e passagem da 10.1 para a 10.2. Cada arquivo roda sozinho com `node`. O da tela usa uma porta diferente da 8123, que é de `testar_app.mjs`.
+
+
+Cada programa procura `apps/legacy` e, se não existir, usa `app`: assim serve nos dois ramos sem mudança.
+
+Sem navegador (T1 e T2):
 
 - CRC-32 de `123456789` é `cbf43926`; vazio é `00000000`; o resultado não depende do tamanho do pedaço.
 - `unzip -t` e o `zipfile` do Python abrem o ZIP, e os bytes de cada entrada são iguais aos originais.
@@ -425,7 +442,7 @@ Sem navegador:
 - A `README.txt` sai igual ao texto da spec, com e sem o trecho das partes.
 - `Blob` que falha vai para `missing`, e o resto sai. O aviso sai certo para cada loja, no singular, no plural e com várias juntas. Cancelar rejeita e não entrega arquivo.
 
-No navegador (Playwright), com um banco preparado:
+No navegador (Playwright), com um banco preparado (T3 e T5):
 
 - As contagens da folha batem com o banco; o download abre; o conteúdo bate com o banco, inclusive `capas`; a chave `coaxo-fotos` não aparece.
 - Os botões dos Ajustes e do fim do Álbum abrem a mesma folha.
@@ -510,3 +527,11 @@ Decisões de produto, respondidas pelo Arthur em 31/12/2026, por meio do coorden
 | D3 | O lugar vai como está guardado? | Sim, com aviso |
 | D4 | Corrigir já o R8, para o site atual parar de apagar caches alheios? | Não nesta versão. Fica para a entrega do app novo |
 | D5 | Testar em iPhone e Android antes de publicar? | Não. Publicar sem esse teste; o comportamento no iPhone fica registrado como não verificado |
+
+Dúvidas técnicas da implementação, respondidas pelo autor da spec em 31/12/2026. Não mudam comportamento nem escopo.
+
+| De | Pergunta | Resposta |
+| --- | --- | --- |
+| T1 | `onBytes` recebe o incremento ou o total já lido? | O incremento |
+| T1 | T1, T2 e T3 escrevem no mesmo arquivo de testes? | Não: um arquivo para cada uma, na seção "Automáticos" |
+| T1 | De que tipo são `modifiedAt` e `crc32`? | Milissegundos ou `Date`; número sem sinal |
