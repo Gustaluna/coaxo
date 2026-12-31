@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exportar o álbum · resumo para validar</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f5f7f3; --card: #ffffff; --text: #17231b; --soft: #526257; --line: #d3ddd2;
+    --accent: #7a5600; --button: #e8b640; --button-text: #1c1500; --ok: #24683a; --warn: #a13a22;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b140f; --card: #122018; --text: #e8efe6; --soft: #9db3a2; --line: #2a3f31;
+      --accent: #efc355; --button: #e8b640; --button-text: #1c1500; --ok: #8fd19f; --warn: #ff9a80;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; }
+  h1 { font-size: 1.9rem; margin: 0 0 8px; }
+  h2 { margin: 44px 0 12px; padding-top: 20px; border-top: 1px solid var(--line); }
+  h3 { margin: 24px 0 8px; font-size: 1.1rem; }
+  code { font-size: .9em; overflow-wrap: anywhere; }
+  .soft { color: var(--soft); }
+  .lead { font-size: 1.2rem; border-left: 4px solid var(--button); padding: 4px 0 4px 14px; }
+  .screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  figure { margin: 0; min-width: 0; }
+  figcaption { color: var(--soft); font-size: .9rem; margin-bottom: 6px; }
+  .phone {
+    background: var(--card); border: 2px solid var(--line); border-radius: 22px;
+    padding: 18px 16px; font-size: .92rem;
+  }
+  .phone p { margin: 8px 0; }
+  .phone .title { font: bold 1.15rem Georgia, serif; }
+  .btn {
+    display: block; text-align: center; border: 1px solid var(--soft); border-radius: 999px;
+    padding: 8px 12px; margin: 10px 0 0;
+  }
+  .btn.full { background: var(--button); border-color: var(--button); color: var(--button-text); font-weight: 600; }
+  .btn.new { outline: 3px dashed var(--accent); outline-offset: 3px; }
+  .bar { height: 10px; background: var(--line); border-radius: 9px; overflow: hidden; margin: 14px 0; }
+  .bar i { display: block; width: 45%; height: 100%; background: var(--button); }
+  .flow { list-style: none; margin: 0; padding: 0; }
+  .flow li {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 14px; margin: 0;
+  }
+  .flow li + li { margin-top: 28px; position: relative; }
+  .flow li + li::before {
+    content: "↓"; position: absolute; top: -27px; left: 50%; color: var(--accent);
+    font-size: 1.2rem; line-height: 24px;
+  }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  pre {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; overflow-x: auto; font-size: .85rem; line-height: 1.5;
+  }
+  .decision { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 4px 16px 14px; margin: 14px 0; }
+  .decision ul { list-style: none; padding: 0; margin: 0; }
+  .decision li { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin-top: 8px; }
+  .decision li.rec { border: 2px solid var(--ok); }
+  .tag { color: var(--ok); font-weight: 700; }
+  .warn { color: var(--warn); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Exportar o álbum (no site atual)</h1>
+<p class="soft">Resumo para validação, de 31/12/2026. Situação: <b>aguardando validação</b>.
+A versão completa e técnica é o <code>spec.md</code>, na mesma pasta. Se os dois discordarem, vale o <code>spec.md</code>.</p>
+
+<h2>1. O que muda para quem usa</h2>
+<p class="lead">Um botão novo em Ajustes, <b>“Exportar meu álbum”</b>, salva num arquivo tudo o que a pessoa
+guardou no Coaxo: álbum, registros, áudios, fotos, o que ensinou e as preferências.</p>
+<p>Sai como a versão <b>10.2</b> do site atual. Exportar só <b>lê</b>: nada é alterado nem apagado.
+Nada sai do aparelho sem a pessoa salvar ou compartilhar.</p>
+
+<h2>2. Por que fazer</h2>
+<p>É o primeiro passo da mudança para o app novo, que vai <b>importar</b> esse arquivo depois.
+Por isso esta entrega inclui também o <b>formato do arquivo</b>, com número de versão: ele é o combinado
+entre o site atual e o app novo e, depois de publicado, a versão 1 não muda de sentido.</p>
+<p class="soft">O site atual não vai importar o arquivo. Então o problema “não há cópia de segurança”
+fica resolvido só pela metade.</p>
+
+<h2>3. Como vai funcionar</h2>
+
+<h3>As telas</h3>
+<p class="soft">Desenhos simplificados. Os números são só de exemplo.</p>
+<div class="screens">
+  <figure>
+    <figcaption>1. Ajustes (contorno tracejado = novo)</figcaption>
+    <div class="phone">
+      <p class="title">Ajustes</p>
+      <p class="soft">Sensibilidade, espécies em teste, luz vermelha…</p>
+      <span class="btn">O que eu ensinei</span>
+      <span class="btn new">Exportar meu álbum</span>
+    </div>
+  </figure>
+  <figure>
+    <figcaption>2. A folha que abre</figcaption>
+    <div class="phone">
+      <p class="title">Exportar meu álbum</p>
+      <p>Vai tudo o que está guardado neste navegador: 34 encontros, 21 registros, 18 gravações,
+      25 fotos e 2 espécies ensinadas.</p>
+      <p>O arquivo diz onde e quando você encontrou cada bicho, e as gravações podem ter vozes.
+      Guarde com você e não publique.</p>
+      <p>Se você usa o Coaxo instalado e também no navegador, exporte nos dois.</p>
+      <span class="btn full">Preparar o arquivo</span>
+    </div>
+  </figure>
+  <figure>
+    <figcaption>3. Preparando</figcaption>
+    <div class="phone">
+      <div class="bar"><i></i></div>
+      <span class="btn">Cancelar</span>
+      <p class="soft">Fechar a folha também cancela.</p>
+    </div>
+  </figure>
+  <figure>
+    <figcaption>4. Pronto</figcaption>
+    <div class="phone">
+      <p class="title">O arquivo está pronto (182 MB)</p>
+      <span class="btn full">Salvar o arquivo</span>
+      <span class="btn">Compartilhar</span>
+      <p class="soft">“Compartilhar” só aparece se o aparelho aceitar.</p>
+    </div>
+  </figure>
+  <figure>
+    <figcaption>5. Depois do toque em salvar</figcaption>
+    <div class="phone">
+      <p>Confira se o arquivo apareceu nos seus downloads antes de apagar qualquer coisa daqui.</p>
+      <p class="soft">O app não diz “salvo”: o navegador não avisa se o download terminou.</p>
+    </div>
+  </figure>
+  <figure>
+    <figcaption>Álbum muito grande: várias partes</figcaption>
+    <div class="phone">
+      <p class="title">São 3 arquivos. Salve todos.</p>
+      <p class="soft">Um botão para cada arquivo. O que já foi tocado muda para:</p>
+      <span class="btn">Salvar a parte 1 de novo</span>
+    </div>
+  </figure>
+</div>
+<p class="soft">Linhas com zero não aparecem nas contagens.</p>
+
+<h3>O caminho</h3>
+<ol class="flow">
+  <li>A pessoa abre <b>Ajustes</b> e toca em <b>Exportar meu álbum</b>.<br>
+    <span class="soft">Escutando? Recado: “Pare a escuta antes de exportar.” Nada guardado?
+    “Ainda não há nada para exportar.”, sem botão de preparar.</span></li>
+  <li>Vê as contagens e o aviso, e toca em <b>Preparar o arquivo</b>.</li>
+  <li>O app lê o que está guardado e monta o arquivo, com barra de progresso e <b>Cancelar</b>.</li>
+  <li>Se passar de 500 MB, divide em <b>partes</b>.</li>
+  <li>A pessoa toca em <b>Salvar o arquivo</b> (ou <b>Compartilhar</b>). São dois toques, preparar e salvar,
+    porque o compartilhamento do celular exige um toque na hora.</li>
+  <li>O app pede para <b>conferir</b> se o arquivo apareceu nos downloads.</li>
+</ol>
+
+<h3>Quando algo dá errado</h3>
+<div class="scroll">
+<table>
+  <tr><th>Situação</th><th>O que a pessoa vê</th></tr>
+  <tr><td>Um som ou uma foto não pôde ser lido</td><td>A exportação continua: “Não consegui ler 1 gravação e 2 fotos. O resto está no arquivo.”</td></tr>
+  <tr><td>Não dá para abrir ou ler o que está guardado</td><td>“Não consegui ler o que está guardado. Feche as outras abas do Coaxo e tente de novo.”</td></tr>
+  <tr><td>Outro erro no preparo</td><td>“Não consegui preparar o arquivo.” e “Tentar de novo”. Nenhum arquivo incompleto é oferecido</td></tr>
+  <tr><td>A pessoa fecha a janela de compartilhar</td><td>Nada muda; o botão continua lá</td></tr>
+  <tr><td>Compartilhar falha por outro motivo</td><td>“Não consegui compartilhar. Use Salvar o arquivo.”</td></tr>
+</table>
+</div>
+
+<h3>Por aparelho</h3>
+<ul>
+  <li><b>Android (Chrome):</b> o caminho é <b>Salvar</b>. O Chrome só compartilha alguns tipos de arquivo, e o ZIP não está entre eles.</li>
+  <li><b>iPhone, no Safari:</b> vai para os Downloads do app Arquivos.</li>
+  <li><b>iPhone, app instalado na tela de início:</b> é o caso mais incerto; a alternativa é Compartilhar,
+    com “Salvar em Arquivos”. <span class="warn">Precisa testar num iPhone.</span></li>
+  <li><b>Mac:</b> o Safari pode abrir o ZIP sozinho e deixar uma pasta; o texto que vai dentro pede para guardar o <code>.zip</code>.</li>
+</ul>
+
+<h2>4. O que entra no arquivo</h2>
+<p>É um <b>ZIP</b> comum (um “pacote” de vários arquivos num só), sem senha e sem compressão.
+Dá para abrir no computador e aproveitar os áudios e as fotos.
+Nome: <code>coaxo-album-AAAA-MM-DD.zip</code> (ano, mês e dia);
+em partes, <code>…-parte-1-de-3.zip</code>.</p>
+<pre>coaxo-album-AAAA-MM-DD.zip
+├── backup.json     todo o texto e os números, e a lista dos arquivos
+├── README.txt      em português: o que é e como usar
+├── sons/           as gravações
+├── fotos/          o recorte do bicho e a foto inteira
+├── licoes/         os cantos ensinados, resumidos em números
+└── ensinadas/      o que o app aprendeu</pre>
+
+<h3>Entra</h3>
+<ul>
+  <li>Os <b>registros</b>: data, lugar, origem, duração, espécies achadas, dúvidas, conferência e fotos.</li>
+  <li>As <b>gravações</b> e as <b>fotos</b>.</li>
+  <li>Os <b>encontros do álbum</b> e a foto escolhida para cada figurinha.</li>
+  <li>Os <b>cantos ensinados</b> e o que o app aprendeu com eles.</li>
+  <li>As <b>preferências</b>: lugar escolhido, país, filtro do álbum, sensibilidade, espécies em teste e luz vermelha.</li>
+</ul>
+<h3>Não entra</h3>
+<ul>
+  <li>O próprio app e as fotos do iNaturalist guardadas para uso sem internet: baixam de novo.
+    As que a pessoa pôs numa figurinha entram.</li>
+  <li>O nome do lugar baixado para usar sem internet: vale só para aquele aparelho.</li>
+  <li>Registros que não couberam no aparelho e sons de outras pessoas, que já somem ao fechar o app.</li>
+</ul>
+
+<h3>Partes</h3>
+<p>Uma parte nova começa quando a próxima gravação ou foto passaria de <b>500 MB</b> (valor escolhido,
+ainda não medido) ou de 60 mil arquivos. Nenhuma gravação é cortada ao meio. Toda parte leva a lista
+completa do álbum em texto, então a ordem de importar não importa.</p>
+<p class="soft">Para ter ideia: 15 minutos de gravação, o máximo, ocupam uns 58 MB (até 86 MB em alguns aparelhos).</p>
+
+<h3>O que o app novo vai ter de respeitar</h3>
+<ul>
+  <li>Não duplicar nem apagar: o que já existe no aparelho vence, e a importação só completa o que falta.</li>
+  <li>Importar no mesmo navegador de onde saiu não pode criar nada novo.</li>
+  <li>Desconfiar do arquivo, que pode vir de qualquer pessoa: conferir tudo antes de gravar.</li>
+  <li>Recusar um arquivo de versão mais nova, com um aviso.</li>
+</ul>
+
+<h2>5. O que fica de fora</h2>
+<ul>
+  <li>Importar o arquivo no site atual.</li>
+  <li>As telas de importação do app novo (aqui ficam só as regras).</li>
+  <li>Enviar qualquer coisa para a nuvem.</li>
+  <li>Mudar o banco de dados do navegador.</li>
+  <li>Trocar o “Baixar o que ensinei”, que continua como está.</li>
+</ul>
+
+<h2>6. Riscos</h2>
+<div class="scroll">
+<table>
+  <tr><th>Risco</th><th>O que fazer</th></tr>
+  <tr><td>O arquivo mostra onde a pessoa viu cada bicho, inclusive espécie ameaçada</td><td>Aviso na folha e dentro do arquivo (ver D3)</td></tr>
+  <tr><td>A pessoa achar que salvou e não ter salvado</td><td>Pedir para conferir; o app nunca sugere apagar os dados</td></tr>
+  <tr><td>Pouco espaço: o arquivo ocupa de novo o tamanho de tudo</td><td>Mostrar o tamanho antes de salvar e dividir em partes</td></tr>
+  <tr><td>O iPhone instalado não baixar o arquivo, ou ter dados separados dos do Safari</td><td>Testar no aparelho; o texto já manda exportar nos dois</td></tr>
+  <tr><td>O Safari apagar os dados de um site após sete dias de uso sem nenhum toque nele</td><td>Há pressa em oferecer a exportação</td></tr>
+  <tr><td>Precisar mudar o formato depois de publicado</td><td>Há um arquivo de exemplo fixo; mudança exige versão 2</td></tr>
+  <tr><td>A reorganização das pastas do projeto chegar ao ramo principal antes de receber esta versão</td><td>Levar a mudança para lá logo depois de publicar</td></tr>
+  <tr><td>Quem não abrir o site antes da troca pelo app novo</td><td>Os dados continuam no navegador, e o app novo os enxerga; o arquivo é a segunda garantia</td></tr>
+  <tr><td>A atualização do site atual apaga o que outros apps do mesmo endereço guardaram</td><td>Não afeta a exportação, mas afeta o app novo (ver D4)</td></tr>
+</table>
+</div>
+
+<h3>Como saber que ficou pronto</h3>
+<ul>
+  <li>Os testes automáticos passam, inclusive: nada muda no que está guardado, funciona sem internet e quem tinha a 10.1 não perde nada.</li>
+  <li>Teste em aparelhos de verdade: Android (navegador e instalado), iPhone (Safari e instalado) e computador (Chrome e Safari).</li>
+  <li>Um álbum real é exportado e conferido item por item.</li>
+  <li>Dois OKs da revisão. <b>Publicar só com a sua autorização</b>, porque juntar ao ramo principal já publica.</li>
+  <li>Depois de publicado, um celular que tinha a 10.1 mostra 10.2 nos Ajustes.</li>
+</ul>
+<p class="soft">Se der errado depois de publicar, desfaz-se a mudança com um número de versão novo. Como exportar só lê, os dados não são afetados.</p>
+
+<h2>7. O que você precisa decidir</h2>
+<p>Responda a D1 a D5 e diga se valida. Sem validação, nada é implementado.
+O resto do documento já segue as opções recomendadas, <b>menos a D4</b>, que só entra se você disser sim.</p>
+
+<div class="decision">
+  <h3>D1. O que a pessoa exporta?</h3>
+  <ul>
+    <li class="rec"><b>A)</b> Sempre tudo, em partes se for grande. <span class="tag">Recomendada</span></li>
+    <li><b>B)</b> Deixar escolher exportar sem os sons: menor, mas incompleto.</li>
+  </ul>
+</div>
+<div class="decision">
+  <h3>D2. Onde fica o botão?</h3>
+  <ul>
+    <li class="rec"><b>A)</b> Só em Ajustes. <span class="tag">Recomendada</span></li>
+    <li><b>B)</b> Em Ajustes e no fim do Álbum: mais fácil de achar.</li>
+  </ul>
+</div>
+<div class="decision">
+  <h3>D3. O lugar vai como está guardado?</h3>
+  <ul>
+    <li class="rec"><b>A)</b> Sim, com aviso: é a cópia da própria pessoa. <span class="tag">Recomendada</span></li>
+    <li><b>B)</b> Arredondar para uns 10 km, o que perde dado.</li>
+  </ul>
+</div>
+<div class="decision">
+  <h3>D4. Corrigir já o site atual, para parar de apagar o que outros apps guardaram no mesmo endereço?</h3>
+  <ul>
+    <li class="rec"><b>A)</b> Sim, em um registro de mudança separado, nesta versão: a correção precisa estar nos celulares antes do app novo. <span class="tag">Recomendada</span></li>
+    <li><b>B)</b> Deixar para a entrega do app novo.</li>
+  </ul>
+</div>
+<div class="decision">
+  <h3>D5. Quem testa num iPhone e num Android antes de publicar?</h3>
+  <ul>
+    <li class="rec"><b>A)</b> Você (Arthur) indica as pessoas. <span class="tag">Recomendada</span></li>
+    <li><b>B)</b> Publicar sem esse teste, com risco maior no iPhone.</li>
+  </ul>
+</div>
+
+</main>
+</body>
+</html>
