@@ -70,13 +70,41 @@ async function openSongTypes(page: Page) {
   await toTop(page, '#folha');
 }
 
+/**
+ * Runs the action and waits for its message, which then stays: on a loaded computer the 4.2 s of
+ * both apps could end before the picture is taken.
+ */
+async function showToast(page: Page, action: () => Promise<unknown>) {
+  await page.evaluate(() => {
+    const wait = window.setTimeout.bind(window);
+    window.setTimeout = ((handler: TimerHandler, ms?: number, ...rest: unknown[]) =>
+      // recado() of app.js and useToast ask for exactly this time to hide the message.
+      ms === 4200 ? 0 : wait(handler, ms, ...rest)) as typeof window.setTimeout;
+  });
+  await action();
+  await page.locator('#recado.mostra').waitFor();
+}
+
+/** Scrolls the page, leaves by a tab and comes back with "back". */
+async function returnScrolled(page: Page) {
+  await openGroups(page);
+  await page
+    .locator('#tela-grupos')
+    .evaluate((screen) => screen.scrollTo({ top: 1500, behavior: 'instant' }));
+  await page.locator('body[data-rolou]').waitFor();
+  await page.click('nav [data-tela=perto]');
+  await page.locator('body[data-tela=perto]:not([data-rolou])').waitFor();
+  await page.goBack();
+  await stage(page, 'trio');
+  await page.waitForFunction(() => document.querySelector('#tela-grupos')?.scrollTop === 1500);
+}
+
 const home: Scene = { name: 'home', steps: async () => undefined };
 
 const more: Scene = {
   name: 'home-more',
   steps: async (page) => {
-    await page.click('#mais');
-    await page.locator('#recado:not([hidden])').waitFor();
+    await showToast(page, () => page.click('#mais'));
   },
 };
 
@@ -111,6 +139,7 @@ compareScenes('e2', [
   groupsAll(0),
   groupsAll(1),
   ...groupScenes,
+  { name: 'groups-back-scrolled', steps: returnScrolled },
   { name: 'sheet-source', steps: openSource },
   { name: 'sheet-song-types', wholeScreen: true, steps: openSongTypes },
   {
@@ -145,8 +174,7 @@ compareScenes('e2', [
     name: 'groups-data-failed',
     steps: async (page) => {
       await page.route(/\/dados\/grupos\.json/, (route) => route.abort());
-      await page.click('[data-grupos]');
-      await page.locator('#recado:not([hidden])').waitFor();
+      await showToast(page, () => page.click('[data-grupos]'));
     },
   },
   { ...home, name: 'home-other-sizes', sizes: OTHER_SIZES },

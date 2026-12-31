@@ -23,7 +23,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext value={toast}>
       {children}
-      <div id="recado" role="status" className={`${styles.toast} ${shown ? styles.shown : ''}`}>
+      <div
+        id="recado"
+        role="status"
+        className={`${styles.toast} ${shown ? `${styles.shown} mostra` : ''}`}
+      >
         {message}
       </div>
     </ToastContext>

@@ -180,3 +180,39 @@ test('starts the turn of the smallest over, keeping what the stage showed', asyn
   await expect(stage).toHaveClass(/pronto/);
   await expect(stage).toHaveClass(/girou/);
 });
+
+const scrollTop = (page: Page) => page.locator(SCREEN).evaluate((screen) => screen.scrollTop);
+
+const scrollScreen = async (page: Page, top: number) => {
+  await page.locator(SCREEN).evaluate((screen, value) => screen.scrollTo(0, value), top);
+  await expect(page.locator('body[data-rolou]')).toHaveCount(1);
+};
+
+test('keeps the header dark when coming back to a scrolled page', async ({ page }) => {
+  await openGroups(page);
+  await waitForModel(page, 'trio');
+  await scrollScreen(page, 1500);
+  await page.click('nav [data-tela=perto]');
+  await expect(page.locator('body[data-rolou]')).toHaveCount(0);
+  await page.goBack();
+
+  await expect.poll(() => scrollTop(page)).toBe(1500);
+  await expect(page.locator('body[data-rolou]')).toHaveCount(1);
+});
+
+test('starts at the top on a new visit and on a new part', async ({ page }) => {
+  await openGroups(page);
+  await waitForModel(page, 'trio');
+  await scrollScreen(page, 1500);
+  // Clicked from inside the page: page.click would first scroll the button into view.
+  await page.locator('[data-aba-grupo=ra]').evaluate((button: HTMLElement) => button.click());
+  await expect.poll(() => scrollTop(page)).toBe(0);
+  await expect(page.locator('body[data-rolou]')).toHaveCount(0);
+
+  await waitForModel(page, 'um');
+  await scrollScreen(page, 600);
+  await page.locator(`${SCREEN} [data-voltar]`).evaluate((button: HTMLElement) => button.click());
+  await page.click('[data-grupos]');
+  await expect(page.locator(`${SCREEN} h1`)).toBeVisible();
+  await expect.poll(() => scrollTop(page)).toBe(0);
+});

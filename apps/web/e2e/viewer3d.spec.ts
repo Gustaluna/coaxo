@@ -216,18 +216,23 @@ async function openGroups(page: Page): Promise<void> {
 /** The canvas once it has stopped changing (the fade in lasts half a second). */
 async function settled(canvas: Locator): Promise<Buffer> {
   let previous = await canvas.screenshot();
+  // Each picture of a scene drawn in software is slow, more so on a loaded computer.
   await expect
-    .poll(async () => {
-      const next = await canvas.screenshot();
-      const same = next.equals(previous);
-      previous = next;
-      return same;
-    })
+    .poll(
+      async () => {
+        const next = await canvas.screenshot();
+        const same = next.equals(previous);
+        previous = next;
+        return same;
+      },
+      { timeout: 30_000 },
+    )
     .toBe(true);
   return previous;
 }
 
 test('dragging turns the model and hides the hint', async ({ page }) => {
+  test.slow();
   await page.goto(NEW_APP);
   await openGroups(page);
   const canvas = trio(page).locator('canvas');
@@ -250,6 +255,7 @@ test('dragging turns the model and hides the hint', async ({ page }) => {
 });
 
 test('the arrow keys turn the model', async ({ page }) => {
+  test.slow();
   await page.goto(NEW_APP);
   await openGroups(page);
   const canvas = trio(page).locator('canvas');

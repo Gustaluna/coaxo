@@ -72,6 +72,9 @@ export function GroupsScreen() {
   useLayoutEffect(() => {
     const section = top.current?.closest('section');
     if (ready && builtVisit !== undefined && tab && section) {
+      // Zero first, as mostrar() does: the browser puts the old position back by itself, and only a
+      // change raises the scroll event that darkens the header again.
+      section.scrollTop = 0;
       section.scrollTop = scroll.current;
     }
   }, [ready, builtVisit, tab]);
