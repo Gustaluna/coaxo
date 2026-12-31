@@ -14,6 +14,8 @@ export function HeaderActions() {
         type="button"
         className={`${styles.place} lugar`}
         id="abrir-lugar"
+        // No place chosen: the current app lights the button up, and E2 has no way to choose.
+        data-falta=""
         onClick={() => toast(NOT_MIGRATED_MESSAGE)}
       >
         <svg viewBox="0 0 20 20" aria-hidden="true">
