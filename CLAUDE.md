@@ -38,6 +38,7 @@ App de celular que diz que sapo, rã ou perereca está cantando (pelo microfone)
 | `app/lugar.js` | busca de cidade e nome do ponto do GPS |
 | `app/ouvido.js` | roda o modelo numa linha separada (Web Worker, ONNX Runtime Web) |
 | `app/som.js`, `captura.worklet.js`, `espectrograma.js`, `gravacoes.js` | microfone e arquivos, desenho do som, gravações e fotos guardadas no aparelho |
+| `app/album-export.js`, `album-export-ui.js`, `zip-writer.js` | "Exportar meu álbum" (Ajustes e fim do Álbum): tudo o que está no aparelho num .zip. O formato não muda depois de publicado; está em `docs/specs/2026-12-31-exportar-album/spec.md`. Só lê |
 | `app/sw.js` | faz abrir sem internet |
 | `app/modelo/`, `app/dados/`, `app/fotos/` | modelo, informações e fotos, com as licenças em `LEIA.txt` |
 | `dados/montar_base_anuros.py` | baixa gravações abertas e soma à base em `dados/base_anuros/` |
@@ -54,7 +55,7 @@ App de celular que diz que sapo, rã ou perereca está cantando (pelo microfone)
 | `treino/olho/` | tudo da identificação por foto, na ordem, em `treino/olho/LEIA.txt` |
 | `dados/montar_fichas.py`, `dados/notas.json` | refaz `app/dados/` (raro). Precisa de `pip install pandas pyreadr rdata shapely py7zz openpyxl`. Use `--mais`: traz do Zenodo os tamanhos de machos e fêmeas |
 | `treino/preparar_modelo.py` | refaz `app/modelo/` a partir do modelo aberto (raro) |
-| `testes/` | `testar_app.mjs` abre o app num navegador; `testar_regras.mjs` testa `decisao.js`; `testar_conferencia.py` prova que título errado não passa |
+| `testes/` | `testar_app.mjs` abre o app num navegador; `testar_regras.mjs` testa `decisao.js`; `testar_conferencia.py` prova que título errado não passa; `testar_zip.mjs`, `testar_exportar.mjs` e `testar_exportar_tela.mjs` testam a exportação (o último num navegador, com internet cortada e vindo da 10.1); `testar_exemplo.mjs` confere `exemplos/backup-v1.zip`, que `gerar_exemplo.mjs` cria |
 
 ## A cara do app
 

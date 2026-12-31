@@ -28,7 +28,7 @@ const LIMITE = 15 * 60;   // uma gravação para sozinha em 15 minutos
 const calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // preferências guardadas no aparelho
-const VERSAO = '10.1, de 29 de dezembro de 2026';      // aparece no fim dos Ajustes; mude junto com o CACHE de sw.js
+const VERSAO = '10.2, de 31 de dezembro de 2026';      // aparece no fim dos Ajustes; mude junto com o CACHE de sw.js
 const lembrar = (nome, padrao) => { try { return JSON.parse(localStorage.getItem('coaxo-' + nome)) ?? padrao; } catch { return padrao; } };
 const anotar = (nome, valor) => { try { localStorage.setItem('coaxo-' + nome, JSON.stringify(valor)); } catch {} };
 const prefs = { lugar: lembrar('lugar', null), sensibilidade: lembrar('sensibilidade', 'normal'), vermelha: lembrar('vermelha', false), teste: lembrar('teste', true), pais: lembrar('pais', null) };
@@ -378,6 +378,14 @@ const foto = criarFoto(Object.assign(comum, { aoIdentificar: async r => { const 
 const grupos = criarGrupos(Object.assign(comum, { creditoDoCanto, guardarEstado: s => { try { history.replaceState({ ...s, rolagem: undefined }, ''); } catch {} } }));
 const registro = criarRegistro(Object.assign(comum, { album, ensino, pedirFoto: para => abrir('foto', { para }), gravarCom: par => { abrir('ouvir', {}, true); comecar({ junto: par }); } }));
 
+// a tela de exportar só é baixada no primeiro toque: se ela falhar numa versão nova ainda não guardada, o resto do app abre do mesmo jeito
+let exportacao;
+async function exportar() {
+  try { exportacao ??= (await import('./album-export-ui.js')).createAlbumExport({ $, folha, recado, isListening: () => !!sessao, appVersion: VERSAO.split(',')[0] }); }
+  catch (e) { console.error(e); $('folha').close(); return recado('Não consegui abrir a exportação. Confira a internet, feche o app e abra de novo.'); }
+  exportacao.open();
+}
+
 function baixar(blob, nome) { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: nome }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
 
 /* --------------------------------------------------------- lugar e ajustes */
@@ -405,6 +413,7 @@ function folhaAjustes() {
     <label class="opcao"><input type="checkbox" id="opcao-teste"${prefs.teste ? ' checked' : ''}><span>Mostrar espécies em teste, que o app conhece por poucas amostras</span></label>
     <label class="opcao"><input type="checkbox" id="opcao-vermelha"${prefs.vermelha ? ' checked' : ''}><span>Luz vermelha, para os seus olhos não perderem o costume do escuro</span></label>
     <button class="quieto" data-ensinadas style="justify-self:start">O que eu ensinei</button>
+    <button class="quieto" data-exportar style="justify-self:start">Exportar meu álbum</button>
     <details><summary>A porcentagem e as bolinhas</summary><div class="explica"><p>A porcentagem diz quanto confiar. Ela foi medida em gravações e fotos que o app nunca tinha visto: das vezes em que ele disse 90%, acertou perto de 9 em cada 10.</p><p><b>Muito provável</b>: 90% ou mais. <b>Provável</b>: de 70% a 89%. <b>Talvez</b>: de 40% a 69%. <b>Pouco provável</b>: menos de 40%.</p>${legendaBolinhas}<p class="suave">Mesmo com 95%, um em cada vinte sai errado. Compare com o canto e com as fotos da espécie.</p></div></details>
     <details id="quantas"><summary>Quantas espécies o app reconhece</summary><div class="explica"></div></details>
     ${instalar ? '<button class="cheio" data-instalar>Instalar no celular</button>' : ''}
@@ -452,6 +461,7 @@ $('conteudo-folha').onclick = async e => {
   if ('conferirOuvir' in d) { $('folha').close(); comecar({ dito: ditoAgora }); }
   if ('conferirArquivo' in d) { $('arquivo').dataset.dito = 1; delete $('arquivo').dataset.aula; $('arquivo').click(); }
   if ('ensinadas' in d) ensino.mostrarEnsinadas();
+  if ('exportar' in d) exportar();
   if ('quemGravou' in d) quemGravou(); if ('quemFotografou' in d) quemFotografou();
   await ensino.toque(d, b);
   if ('instalar' in d) { instalar.prompt(); instalar = null; $('folha').close(); }
@@ -497,6 +507,7 @@ document.addEventListener('click', async e => {
   if (d.ensinar) sessao ? recado('Pare a escuta antes de ensinar.') : ensino.abrir(d.ensinar);
   if (d.filtro) { filtro = d.filtro; $('busca').value = ''; listarEspecies(); }
   if ('voltar' in d) voltar();
+  if ('exportar' in d && b.isConnected) exportar();      // o dos Ajustes é tratado pela folha, e a esta altura já saiu da página
   if ('abrirLugar' in d) folhaLugar();
   if ('lugarDaFoto' in d) folhaLugar(foto.mudarLugar);
 });

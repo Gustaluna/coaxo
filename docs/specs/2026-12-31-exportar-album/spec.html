@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exportar o álbum · resumo (v2)</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f5f7f3; --card: #ffffff; --text: #17231b; --soft: #526257; --line: #d3ddd2;
+    --accent: #7a5600; --button: #e8b640; --button-text: #1c1500; --ok: #24683a; --warn: #a13a22;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b140f; --card: #122018; --text: #e8efe6; --soft: #9db3a2; --line: #2a3f31;
+      --accent: #efc355; --button: #e8b640; --button-text: #1c1500; --ok: #8fd19f; --warn: #ff9a80;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; }
+  h1 { font-size: 1.9rem; margin: 0 0 8px; }
+  h2 { margin: 44px 0 12px; padding-top: 20px; border-top: 1px solid var(--line); }
+  h3 { margin: 24px 0 8px; font-size: 1.1rem; }
+  code { font-size: .9em; overflow-wrap: anywhere; }
+  .soft { color: var(--soft); }
+  .lead { font-size: 1.2rem; border-left: 4px solid var(--button); padding: 4px 0 4px 14px; }
+  .screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  figure { margin: 0; min-width: 0; }
+  figcaption { color: var(--soft); font-size: .9rem; margin-bottom: 6px; }
+  .phone {
+    background: var(--card); border: 2px solid var(--line); border-radius: 22px;
+    padding: 18px 16px; font-size: .92rem;
+  }
+  .phone p { margin: 8px 0; }
+  .phone .title { font: bold 1.15rem Georgia, serif; }
+  .btn {
+    display: block; text-align: center; border: 1px solid var(--soft); border-radius: 999px;
+    padding: 8px 12px; margin: 10px 0 0;
+  }
+  .btn.full { background: var(--button); border-color: var(--button); color: var(--button-text); font-weight: 600; }
+  .btn.new { outline: 3px dashed var(--accent); outline-offset: 3px; }
+  .bar { height: 10px; background: var(--line); border-radius: 9px; overflow: hidden; margin: 14px 0; }
+  .bar i { display: block; width: 45%; height: 100%; background: var(--button); }
+  .flow { list-style: none; margin: 0; padding: 0; }
+  .flow li {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 14px; margin: 0;
+  }
+  .flow li + li { margin-top: 28px; position: relative; }
+  .flow li + li::before {
+    content: "↓"; position: absolute; top: -27px; left: 50%; color: var(--accent);
+    font-size: 1.2rem; line-height: 24px;
+  }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  pre {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; overflow-x: auto; font-size: .85rem; line-height: 1.5;
+  }
+  .decision { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 4px 16px 14px; margin: 14px 0; }
+  .decision ul { list-style: none; padding: 0; margin: 0; }
+  .decision li { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin-top: 8px; }
+  .decision li.rec { border: 2px solid var(--ok); }
+  .tag { color: var(--ok); font-weight: 700; }
+  .warn { color: var(--warn); font-weight: 600; }
+  .alert { border: 2px solid var(--warn); border-radius: 14px; padding: 4px 16px 10px; margin: 20px 0; background: var(--card); }
+  .alert h2 { border: 0; margin: 10px 0 4px; padding: 0; color: var(--warn); font-size: 1.25rem; }
+  .btn small { display: block; }
+  .wire { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Exportar o álbum (no site atual)</h1>
+<p class="soft">Resumo de 31/12/2026. Situação: <b>validada</b>.
+Aprovada e validada por Arthur em 31/12/2026.
+A versão completa e técnica é o <code>spec.md</code>, na mesma pasta. Se os dois discordarem, vale o <code>spec.md</code>.</p>
+
+<div class="alert">
+  <h2>Atenção</h2>
+  <p><b>1. Sai sem teste em iPhone e Android (decisão D5).</b> Fica <span class="warn">não verificado</span>:</p>
+  <ul>
+    <li>salvar e compartilhar no iPhone, no Safari e com o app instalado;</li>
+    <li>se o app instalado e o Safari guardam dados separados;</li>
+    <li>se um arquivo de 500 MB cabe na memória de um celular;</li>
+    <li>salvar no Android, no navegador e instalado.</li>
+  </ul>
+  <p>Não se diz a ninguém que funciona no iPhone até alguém testar. Quem publicar anota isso no PR
+  (o pedido para juntar a mudança ao projeto).</p>
+  <p><b>2. O defeito R8 fica para depois (decisão D4).</b> A versão 10.2 <span class="warn">continua apagando</span>
+  o que outros apps do mesmo endereço guardaram para uso sem internet (o “cache”). Hoje não atinge ninguém,
+  porque o app novo ainda não existe. A entrega do app novo <b>precisa corrigir antes</b> de ele guardar qualquer cache,
+  com outra versão do site atual.</p>
+</div>
+
+<h2>1. O que muda para quem usa</h2>
+<p class="lead">Um botão novo, <b>“Exportar meu álbum”</b>, em <b>Ajustes</b> e no <b>fim do Álbum</b>, salva num arquivo
+tudo o que a pessoa guardou no Coaxo: álbum, registros, áudios, fotos, o que ensinou e as preferências.</p>
+<p>Sai como a versão <b>10.2</b> do site atual. Exportar só <b>lê</b>: nada é alterado nem apagado.
+Nada sai do aparelho sem a pessoa salvar ou compartilhar.</p>
+
+<h2>2. Por que fazer</h2>
+<p>É o primeiro passo da mudança para o app novo, que vai <b>importar</b> esse arquivo depois.
+Por isso esta entrega inclui também o <b>formato do arquivo</b>, com número de versão: ele é o combinado
+entre o site atual e o app novo e, depois de publicado, a versão 1 não muda de sentido.</p>
+<p class="soft">O site atual não vai importar o arquivo. Então o problema “não há cópia de segurança”
+fica resolvido só pela metade.</p>
+
+<h2>3. Como vai funcionar</h2>
+
+<h3>As telas</h3>
+<p class="soft">Desenhos simplificados. Os números são só de exemplo.</p>
+<div class="screens">
+  <figure>
+    <figcaption>Entrada 1: Ajustes (tracejado = novo)</figcaption>
+    <div class="phone">
+      <p class="title">Ajustes</p>
+      <p class="soft">Sensibilidade, espécies em teste, luz vermelha…</p>
+      <span class="btn">O que eu ensinei</span>
+      <span class="btn new">Exportar meu álbum</span>
+    </div>
+  </figure>
+  <figure>
+    <figcaption>Entrada 2: fim do Álbum</figcaption>
+    <div class="phone">
+      <p class="soft">…última família do álbum…</p>
+      <div class="wire">
+        <p>Seu álbum fica só neste aparelho.<br>Guarde uma cópia dele num arquivo.</p>
+        <span class="btn new">Exportar meu álbum</span>
+      </div>
+    </div>
+  </figure>
+  <figure>
+    <figcaption>1. A folha que abre (a mesma nas duas)</figcaption>
+    <div class="phone">
+      <p class="title">Exportar meu álbum</p>
+      <p>Vai tudo o que está guardado neste navegador:<br>34 encontros no álbum<br>21 registros<br>18 gravações<br>25 fotos<br>6 cantos ensinados, de 2 espécies</p>
+      <p>Tamanho: cerca de 182 MB.</p>
+      <p>O arquivo diz onde e quando você encontrou cada bicho, e as gravações podem ter vozes. Guarde com você e não publique.</p>
+      <p>Se você usa o Coaxo instalado e também no navegador, exporte nos dois.</p>
+      <span class="btn full">Preparar o arquivo</span>
+      <span class="btn">Fechar</span>
+    </div>
+  </figure>
+  <figure>
+    <figcaption>2. Preparando</figcaption>
+    <div class="phone">
+      <p class="title">Preparando o arquivo</p>
+      <p>Deixe esta tela aberta.</p>
+      <div class="bar"><i></i></div>
+      <span class="btn">Cancelar</span>
+      <p class="soft">Fechar a folha também cancela.</p>
+    </div>
+  </figure>
+  <figure>
+    <figcaption>3. Pronto, com um arquivo</figcaption>
+    <div class="phone">
+      <p class="title">O arquivo está pronto</p>
+      <span class="btn full">Salvar o arquivo (182 MB)</span>
+      <span class="btn">Compartilhar</span>
+    </div>
+  </figure>
+  <figure>
+    <figcaption>3. Pronto, com várias partes</figcaption>
+    <div class="phone">
+      <p class="title">São 3 arquivos, 1,2 GB ao todo</p>
+      <p>Salve todos: cada um leva uma parte dos sons e das fotos.</p>
+      <span class="btn full">Salvar a parte 1 de 3 (498 MB)</span>
+      <span class="btn">Compartilhar</span>
+      <span class="btn">Salvar a parte 2 de 3 (487 MB)</span>
+      <span class="btn">Compartilhar</span>
+      <span class="btn">Salvar a parte 3 de 3 (215 MB)</span>
+      <span class="btn">Compartilhar</span>
+    </div>
+  </figure>
+  <figure>
+    <figcaption>4. Depois do toque em salvar</figcaption>
+    <div class="phone">
+      <span class="btn">Salvar de novo (182 MB)</span>
+      <p>Confira se o arquivo apareceu nos seus downloads antes de apagar qualquer coisa daqui.</p>
+      <p class="soft">O app não diz “salvo”: o navegador não avisa se o download terminou.</p>
+    </div>
+  </figure>
+</div>
+<ul>
+  <li>Nas partes, o botão já tocado vira “Salvar de novo a parte 1 de 3 (498 MB)”. Só a primeira parte ainda não tocada fica com o botão cheio.</li>
+  <li>“Compartilhar” só aparece se o aparelho disser que aceita.</li>
+  <li>Linha com zero não aparece. Com um só, fica no singular (“1 gravação”).</li>
+  <li>“Espécies” conta todas as que a pessoa ensinou, aprendidas ou não.</li>
+  <li>No Álbum, o botão é a última coisa da tela, só com contorno, em qualquer vista ou filtro, mesmo com o álbum vazio.
+  Ele entra depois de a última família aparecer, para não fugir do dedo.</li>
+</ul>
+
+<h3>O caminho</h3>
+<ol class="flow">
+  <li>A pessoa toca em <b>Exportar meu álbum</b>, em Ajustes ou no fim do Álbum.<br>
+    <span class="soft">Escutando? Recado: “Pare a escuta antes de exportar.” Nada guardado?
+    “Ainda não há nada para exportar. Grave um canto ou tire uma foto primeiro.”, só com “Fechar”.</span></li>
+  <li>Vê as contagens, o tamanho e o aviso, e toca em <b>Preparar o arquivo</b>.</li>
+  <li>O app lê o que está guardado e monta o arquivo, com barra de progresso e <b>Cancelar</b>.</li>
+  <li>Se passar de 500 MB, divide em <b>partes</b>.</li>
+  <li>A pessoa toca em <b>Salvar o arquivo</b> (ou <b>Compartilhar</b>). São dois toques, preparar e salvar,
+    porque o compartilhamento do celular exige um toque na hora.</li>
+  <li>O app pede para <b>conferir</b> se o arquivo apareceu nos downloads.</li>
+</ol>
+
+<h3>Quando algo dá errado</h3>
+<div class="scroll">
+<table>
+  <tr><th>Situação</th><th>O que a pessoa vê</th></tr>
+  <tr><td>Um som ou uma foto não pôde ser lido</td><td>A exportação continua: “Não consegui ler 1 gravação e 2 fotos. O resto está no arquivo.”</td></tr>
+  <tr><td>Não dá para abrir ou ler o que está guardado</td><td>“Não consegui ler o que está guardado. Feche as outras abas do Coaxo e tente de novo.”</td></tr>
+  <tr><td>Outro erro no preparo</td><td>“Não consegui preparar o arquivo.” e “Tentar de novo”. Nenhum arquivo incompleto é oferecido</td></tr>
+  <tr><td>A pessoa fecha a janela de compartilhar</td><td>Nada muda; o botão continua lá</td></tr>
+  <tr><td>Compartilhar falha por outro motivo</td><td>Aviso dentro da folha: “Não consegui compartilhar. Use Salvar o arquivo.”</td></tr>
+  <tr><td>A tela de exportar não baixa</td><td>“Não consegui abrir a exportação. Confira a internet, feche o app e abra de novo.”</td></tr>
+</table>
+</div>
+
+<h3>Por aparelho</h3>
+<p class="warn">O que vem abaixo saiu da documentação e do código dos navegadores. Nada foi testado em celular, nem será antes de publicar.</p>
+<ul>
+  <li><b>Android (Chrome):</b> o caminho é <b>Salvar</b>. O Chrome só compartilha alguns tipos de arquivo, e o ZIP não está entre eles.</li>
+  <li><b>iPhone, no Safari:</b> vai para os Downloads do app Arquivos.</li>
+  <li><b>iPhone, app instalado na tela de início:</b> é o caso mais incerto; a alternativa é Compartilhar,
+    com “Salvar em Arquivos”. <span class="warn">Não verificado.</span></li>
+  <li><b>Mac:</b> o Safari pode abrir o ZIP sozinho e deixar uma pasta; o texto que vai dentro pede para guardar o <code>.zip</code>.</li>
+</ul>
+
+<h2>4. O que entra no arquivo</h2>
+<p>É um <b>ZIP</b> comum (um “pacote” de vários arquivos num só), sem senha e sem compressão.
+Dá para abrir no computador e aproveitar os áudios e as fotos.
+Nome: <code>coaxo-album-AAAA-MM-DD.zip</code> (ano, mês e dia);
+em partes, <code>…-parte-1-de-3.zip</code>.</p>
+<pre>coaxo-album-AAAA-MM-DD.zip
+├── backup.json     todo o texto e os números, e a lista dos arquivos
+├── README.txt      em português: o que é e como usar
+├── sons/           as gravações
+├── fotos/          o recorte do bicho e a foto inteira
+├── licoes/         os cantos ensinados, resumidos em números
+└── ensinadas/      o que o app aprendeu</pre>
+
+<h3>Entra</h3>
+<ul>
+  <li>Os <b>registros</b>: data, lugar, origem, duração, espécies achadas, dúvidas, conferência e fotos.</li>
+  <li>As <b>gravações</b> e as <b>fotos</b>.</li>
+  <li>Os <b>encontros do álbum</b> e a foto escolhida para cada figurinha.</li>
+  <li>Os <b>cantos ensinados</b> e o que o app aprendeu com eles.</li>
+  <li>As <b>preferências</b>: lugar escolhido, país, filtro do álbum, sensibilidade, espécies em teste e luz vermelha.</li>
+</ul>
+<h3>Não entra</h3>
+<ul>
+  <li>O próprio app e as fotos do iNaturalist guardadas para uso sem internet: baixam de novo.
+    As que a pessoa pôs numa figurinha entram.</li>
+  <li>O nome do lugar baixado para usar sem internet: vale só para aquele aparelho.</li>
+  <li>Registros que não couberam no aparelho e sons de outras pessoas, que já somem ao fechar o app.</li>
+</ul>
+
+<h3>O texto que vai dentro (README.txt)</h3>
+<p>Explica em português o que é o arquivo, como guardar (o <code>.zip</code> inteiro), que o Coaxo atual ainda não o abre
+(por isso não apagar o que está no app), o que há em cada pasta, o cuidado ao compartilhar, o crédito das fotos de
+outras pessoas e que as espécies indicadas são palpites. O texto completo está no <code>spec.md</code>.</p>
+
+<h3>Partes</h3>
+<p>Uma parte nova começa quando a próxima gravação ou foto passaria de <b>500 MB</b> (valor escolhido,
+ainda não medido; será conferido no computador, não em celular) ou de 60 mil arquivos. Nenhuma gravação é cortada ao meio. Toda parte leva a lista
+completa do álbum em texto, então a ordem de importar não importa.</p>
+<p class="soft">Para ter ideia: 15 minutos de gravação, o máximo, ocupam uns 58 MB (até 86 MB em alguns aparelhos).</p>
+
+<h3>O que o app novo vai ter de respeitar</h3>
+<ul>
+  <li>Não duplicar nem apagar: o que já existe no aparelho vence, e a importação só completa o que falta.</li>
+  <li>Importar no mesmo navegador de onde saiu não pode criar nada novo.</li>
+  <li>Desconfiar do arquivo, que pode vir de qualquer pessoa: conferir tudo antes de gravar.</li>
+  <li>Recusar um arquivo de versão mais nova, com um aviso.</li>
+</ul>
+
+<h2>5. O que fica de fora</h2>
+<ul>
+  <li>Importar o arquivo no site atual.</li>
+  <li>As telas de importação do app novo (aqui ficam só as regras).</li>
+  <li>Enviar qualquer coisa para a nuvem.</li>
+  <li><b>Corrigir o R8</b>: adiado para a entrega do app novo (D4).</li>
+  <li><b>Testar em iPhone e Android</b> antes de publicar (D5).</li>
+  <li>Mudar o banco de dados do navegador.</li>
+  <li>Trocar o “Baixar o que ensinei”, que continua como está.</li>
+</ul>
+
+<h2>6. Riscos</h2>
+<div class="scroll">
+<table>
+  <tr><th>Risco</th><th>O que fazer</th></tr>
+  <tr><td><span class="warn">A exportação falhar no iPhone ou no Android, sem ninguém ter testado</span></td><td>Há dois caminhos, Salvar e Compartilhar; exportar só lê, então uma falha não estraga dados; as partes limitam o tamanho; corrigir numa versão seguinte</td></tr>
+  <tr><td><span class="warn">A 10.2 ainda apaga o que outros apps do mesmo endereço guardaram (R8)</span></td><td>Não atinge a exportação. Corrigir antes de o app novo guardar qualquer coisa</td></tr>
+  <tr><td>O arquivo mostra onde a pessoa viu cada bicho, inclusive espécie ameaçada</td><td>Aviso na folha e dentro do arquivo; a pessoa decide com quem divide</td></tr>
+  <tr><td>A pessoa achar que salvou e não ter salvado</td><td>Pedir para conferir; o app nunca sugere apagar os dados</td></tr>
+  <tr><td>Pouco espaço: o arquivo ocupa de novo o tamanho de tudo</td><td>Mostrar o tamanho antes de salvar e dividir em partes</td></tr>
+  <tr><td>O Safari apagar os dados de um site após sete dias de uso sem nenhum toque nele</td><td>Há pressa em oferecer a exportação</td></tr>
+  <tr><td>Precisar mudar o formato depois de publicado</td><td>Há um arquivo de exemplo fixo; mudança exige versão 2</td></tr>
+  <tr><td>A reorganização das pastas do projeto chegar ao ramo principal antes de receber esta versão</td><td>Levar a mudança para lá logo depois de publicar</td></tr>
+  <tr><td>Quem não abrir o site antes da troca pelo app novo</td><td>Os dados continuam no navegador, e o app novo os enxerga; o arquivo é a segunda garantia</td></tr>
+</table>
+</div>
+
+<h3>Como saber que ficou pronto</h3>
+<ul>
+  <li>Os testes automáticos passam, inclusive: nada muda no que está guardado, funciona sem internet e quem tinha a 10.1 não perde nada.</li>
+  <li>No computador: uma exportação de umas 500 MB e uma de mais de uma parte, no Chrome. Se der, o teste também no motor do Safari, que <b>não substitui um iPhone</b>.</li>
+  <li>Um álbum de teste é exportado e conferido item por item, e os dois botões funcionam.</li>
+  <li>Dois OKs da revisão, e o PR diz que iPhone e Android não foram verificados.</li>
+  <li><b>Publicar só com a autorização do Arthur</b>, porque juntar ao ramo principal já publica.</li>
+  <li>Depois de publicado, um navegador que tinha a 10.1 mostra 10.2.</li>
+</ul>
+<p class="soft">Se der errado depois de publicar, desfaz-se a mudança com um número de versão novo. Como exportar só lê, os dados não são afetados.</p>
+
+<h2>7. O que já foi decidido</h2>
+<p class="soft">Respondido pelo Arthur em 31/12/2026, por meio do coordenador.</p>
+<div class="scroll">
+<table>
+  <tr><th>Nº</th><th>Pergunta</th><th>Decidido</th></tr>
+  <tr><td>D1</td><td>O que a pessoa exporta?</td><td><b>Sempre tudo</b>, em partes se for grande</td></tr>
+  <tr><td>D2</td><td>Onde fica o botão?</td><td>Em Ajustes <b>e</b> no fim do Álbum</td></tr>
+  <tr><td>D3</td><td>O lugar vai como está guardado?</td><td><b>Sim</b>, com aviso</td></tr>
+  <tr><td>D4</td><td>Corrigir já o R8?</td><td><span class="warn">Não nesta versão.</span> Fica para a entrega do app novo</td></tr>
+  <tr><td>D5</td><td>Testar em iPhone e Android antes de publicar?</td><td><span class="warn">Não.</span> O comportamento no iPhone fica registrado como não verificado</td></tr>
+</table>
+</div>
+<p><b>Validada:</b> o Arthur aprovou a spec em 31/12/2026.</p>
+
+</main>
+</body>
+</html>
