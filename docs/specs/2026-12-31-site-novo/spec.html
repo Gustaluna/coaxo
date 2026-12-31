@@ -31,10 +31,12 @@ code{font-size:.88em;background:var(--card);border:1px solid var(--line);border-
 .screen .t{font:700 1.3rem/1.25 Georgia,serif;margin:.7em 0}
 .screen .btn{display:inline-block;background:#e8b84a;color:#1b1503;font-weight:700;border-radius:99px;padding:9px 22px;margin:8px 0}
 .screen small{display:block;color:#a9bfae;margin-top:10px;font-size:.8rem}
+ol.flow{list-style:none;margin:0;padding:0}ol.flow li{margin:0}ol.flow li+li{margin-top:30px;position:relative}ol.flow li+li::before{content:"▼";position:absolute;top:-28px;left:50%;color:var(--soft)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.chain span{border:1px solid var(--line);border-radius:8px;padding:2px 10px;background:var(--card);font-weight:600}.chain i{font-style:normal;color:var(--soft)}
 ol.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--line)}
-ol.tl li{position:relative;margin:0 0 10px}
-ol.tl li::before{content:"";position:absolute;left:-26px;top:16px;width:13px;height:13px;border-radius:50%;background:var(--soft)}
-ol.tl li.first::before{background:var(--accent)}
+ol.tl>li{position:relative;margin:0 0 10px}
+ol.tl>li::before{content:"";position:absolute;left:-26px;top:16px;width:13px;height:13px;border-radius:50%;background:var(--soft)}
+ol.tl>li.first::before{background:var(--accent)}
 .opt{margin:8px 0}
 ul.check li{margin:.3em 0}
 @media (max-width:620px){.row{grid-template-columns:1fr}h1{font-size:1.5rem}}
@@ -46,6 +48,7 @@ ul.check li{margin:.3em 0}
 <p class="soft">Coaxo · resumo para validação · 31/12/2026</p>
 <h1>Site novo em Next.js, ao lado do atual</h1>
 <p><span class="tag a">Aguardando validação</span></p>
+<p class="soft">As decisões agora se chamam <b>SN-1 a SN-4</b> ("site novo"). As da spec de exportar o álbum aparecem como <b>EA-D1 a EA-D5</b>.</p>
 <p class="soft">Este é o resumo para pessoas. A versão completa e que vale é o <code>spec.md</code>, na mesma pasta. Se os dois discordarem, vale o <code>.md</code>.</p>
 
 <h2>1. Em uma frase</h2>
@@ -59,7 +62,7 @@ ul.check li{margin:.3em 0}
 <p><span class="tag a">É só isto que esta spec libera</span></p>
 <p>Ao fim dela:</p>
 <ul>
-<li><code>https://gustaluna.github.io/coaxo/</code> entrega os mesmos arquivos de hoje, byte por byte;</li>
+<li><code>https://gustaluna.github.io/coaxo/</code> entrega os mesmos arquivos do app atual que já estavam no ar antes da E1, byte por byte;</li>
 <li><code>https://gustaluna.github.io/coaxo/novo/</code> mostra a página abaixo, com a cara do Coaxo;</li>
 <li>os dois saem da mesma publicação, e nenhum modelo, foto ou canto é copiado.</li>
 </ul>
@@ -85,7 +88,7 @@ ul.check li{margin:.3em 0}
 <h3>Se algo der errado</h3>
 <ul>
 <li><b>A montagem do app novo falha:</b> nada é publicado; o site atual fica como estava.</li>
-<li><b>Endereço sem a barra no fim</b> (<code>/coaxo/novo</code>), em quem já usou o app atual: o navegador mostra erro de conexão. Divulgar sempre com a barra, até a correção da decisão D2.</li>
+<li><b>Endereço sem a barra no fim</b> (<code>/coaxo/novo</code>), em quem já usou o app atual: o navegador mostra erro de conexão. Divulgar sempre com a barra, até a entrega E1b, se a resposta à SN-2 for "sim".</li>
 <li><b>Endereço que não existe dentro de <code>/coaxo/novo/</code>:</b> aparece a página de erro padrão do GitHub.</li>
 <li><b>A letra Alegreya não carrega:</b> usa uma letra de reserva. <b>JavaScript desligado:</b> o texto e o botão aparecem assim mesmo.</li>
 </ul>
@@ -95,7 +98,7 @@ ul.check li{margin:.3em 0}
 <h3>Arquitetura: dois sites, um endereço base</h3>
 <div class="box"><p><b>Navegador da pessoa</b> (mesmo endereço, <code>gustaluna.github.io</code>)</p>
 <div class="row">
-<div class="box ok"><p><b><code>/coaxo/</code>: app atual</b></p><p>Pasta <code>apps/legacy/</code>. Não muda.</p><p>É o único dono dos modelos, dados, cantos, fotos e letras (148 MB).</p></div>
+<div class="box ok"><p><b><code>/coaxo/</code>: app atual</b></p><p>Pasta <code>apps/legacy/</code>. Não muda na E1.</p><p>É o único dono dos modelos, dados, cantos, fotos e letras (148 MB).</p></div>
 <div class="box hl"><p><b><code>/coaxo/novo/</code>: app novo</b></p><p>Pasta <code>apps/web/</code>. Next.js exportado como páginas prontas, sem servidor próprio.</p><p>Usa os arquivos pesados pelos endereços de <code>/coaxo/</code>, sem copiar.</p></div>
 </div>
 <div class="arrow">▲ o app novo busca os arquivos pesados no atual · ▼ os dois enxergam os mesmos dados</div>
@@ -116,7 +119,7 @@ ul.check li{margin:.3em 0}
 <div class="arrow">▼ se passou</div>
 <div class="box"><p><b>Tarefa "publicar"</b> (a única com permissão de publicar)</p><p><code>_site/</code> vira <code>/coaxo/</code> e <code>_site/novo/</code> vira <code>/coaxo/novo/</code>.</p></div>
 <div class="arrow">▼ depois</div>
-<div class="box">Conferir o site no ar, abrir <code>/coaxo/</code> (Versão 10.1 nos Ajustes) e ouvir o exemplo; abrir as duas páginas num celular.</div>
+<div class="box">Conferir o site no ar, abrir <code>/coaxo/</code> (mesma versão de antes nos Ajustes: 10.2 na ordem recomendada, 10.1 se ela ainda não saiu) e ouvir o exemplo; abrir as duas páginas num celular.</div>
 <p class="box bad"><b>Falhou em "montar": não publica nada.</b> O custo: um defeito no app novo segura também uma correção do atual. A saída é desfazer a mudança do app novo.</p>
 <p><b>Para voltar atrás:</b> desfazer a mudança da E1. A publicação seguinte tira <code>/coaxo/novo/</code>.</p>
 
@@ -127,42 +130,91 @@ ul.check li{margin:.3em 0}
 <ul>
 <li>A página exportada funciona em <code>/coaxo/novo/</code>, e o modelo do app atual roda no novo sem cópia.</li>
 <li>O app atual <b>apaga caches de outros apps</b> do mesmo endereço quando atualiza (risco "R8").</li>
+<li>A correção proposta (E1b) <b>funcionou</b> no protótipo: depois de atualizar, os caches de outros apps continuaram, o endereço sem barra abriu e o app atual abriu sem internet.</li>
 <li>Se o app novo abrir o banco do jeito errado, <b>o app atual quebra</b>. Por isso há regras fixas: abrir sempre na versão 3, sem criar, renomear ou apagar nada.</li>
 </ul>
 
-<h2>5. Linha do tempo das entregas</h2>
-<p class="soft">É uma ordem, sem datas: a spec não marca prazos. Vai do que só lê para o que grava.</p>
+<h2>5. A ordem de chegada: 10.2 → main → E1 → E1b</h2>
+<p>A "10.2" é a versão do app atual com "Exportar meu álbum". "main" é o ramo principal: o que entra nele é publicado. Esta é a ordem recomendada (opção a da SN-1):</p>
+<ol class="flow">
+<li class="box"><b>1. Publicar a versão 10.2</b> na <code>main</code><br><span class="soft">Spec de exportar o álbum.</span></li>
+<li class="box"><b>2. Levar a <code>main</code> para a arrumação de pastas</b> (<code>por-ordem-na-casa</code>)<br><span class="soft">Juntando os ramos (<code>git merge</code>), sem copiar à mão.</span></li>
+<li class="box"><b>3. Arrumação de pastas → <code>main</code>, sozinha</b><br><span class="soft">Publica o mesmo conteúdo, agora de outra pasta.</span></li>
+<li class="box hl"><b>4. E1</b> → <code>main</code>: aparece <code>/coaxo/novo/</code></li>
+<li class="box hl"><b>5. E1b</b> → <code>main</code>: versão 10.3, corrige o <code>sw.js</code></li>
+</ol>
+<p>A E1 pode ser <b>escrita antes</b>, num ramo criado da arrumação de pastas, depois da validação. O pedido para a <code>main</code> só abre depois do passo 3. Assim, a espera pela 10.2 segura a publicação, não o trabalho.</p>
+
+<h3>E1b: a correção do app atual</h3>
+<div class="box hl">
+<p><b>É a única entrega do site novo que mexe em <code>apps/legacy</code></b>, num pedido só dela, com spec curta própria.</p>
+<ul>
+<li>O app atual passa a apagar <b>só os próprios caches antigos</b> (R8).</li>
+<li>Se a SN-2 for "sim", ele também deixa de cuidar de <code>/coaxo/novo</code>, e o endereço sem barra passa a abrir.</li>
+<li>Muda só <code>sw.js</code> e <code>app.js</code>. Na tela, só o número da versão (10.3, ou o próximo livre). Nenhum dado da pessoa é tocado.</li>
+<li>Vale em cada aparelho quando ele abre o app com internet e recebe a versão nova.</li>
+<li>Para desfazer: sempre com um nome de cache novo e, depois da E6, <b>mantendo a correção</b>.</li>
+</ul>
+<p>Até ela estar publicada ficam <b>bloqueadas</b> a E6 (e, por ela, E8 a E13) e qualquer cache ou promessa de uso sem internet no app novo. E2, E3, E4, E5, E7 e E7b não esperam.</p>
+</div>
+
+<h2>6. Linha do tempo das entregas</h2>
+<p class="soft">É uma ordem, sem datas: a spec não marca prazos. Vai do que só lê para o que grava. A tabela segue a opção recomendada da SN-4.</p>
 <ol class="tl">
-<li><div class="box"><b>Antes:</b> a arrumação de pastas (<code>por-ordem-na-casa</code>) vai para a <code>main</code> (decisão D1).</div></li>
 <li class="first"><div class="box hl"><b>E1 · Base do app e publicação dos dois</b> <span class="tag a">primeira entrega</span></div></li>
-<li><div class="box"><b>E2, E3 e E4</b> (podem andar ao mesmo tempo)<ul><li><b>E2:</b> "Sapo, rã ou perereca?" (decisão D3)</li><li><b>E3:</b> lugar e Ajustes</li><li><b>E4:</b> lista, busca e página das espécies</li></ul></div></li>
-<li><div class="box"><b>E5:</b> "Por perto" (lugar, época e país), depois de E3 e E4<br><b>E6:</b> abrir sem internet, depois de E4 e da correção D2<br><b>E7:</b> álbum e registros <b>só para ver</b>, depois de E4</div></li>
-<li><div class="box"><b>E8:</b> ouvir pelo microfone, abrir gravação e exemplo; guarda o registro e conta no álbum <span class="tag w">grava</span><br><span class="soft">Depende de E5, E6, E7 e da decisão D4.</span></div></li>
-<li><div class="box"><b>E9:</b> foto, e foto junto com o canto <span class="tag w">grava</span><br><b>E10:</b> mexer no álbum e nos registros <span class="tag w">grava e apaga</span></div></li>
-<li><div class="box"><b>E11:</b> conferir um nome · <b>E12:</b> ensinar um canto <span class="tag w">grava</span><br><span class="soft">Depois da E8, podem andar ao mesmo tempo.</span></div></li>
+<li><div class="box"><b>E1b e E2</b> (ao mesmo tempo, depois da E1)<ul><li><b>E1b:</b> correção do app atual (10.3)</li><li><b>E2:</b> moldura do app (abas, telas, "voltar") e "Sapo, rã ou perereca?" (SN-3)</li></ul></div></li>
+<li><div class="box"><b>E3 e E4</b> (juntas, depois da E2)<ul><li><b>E3:</b> lugar e Ajustes</li><li><b>E4:</b> lista, busca e página das espécies</li></ul></div></li>
+<li><div class="box"><b>E5:</b> "Por perto" (lugar, época e país), depois de E3 e E4</div></li>
+<li><div class="box"><b>E6 e E7</b> (juntas, depois da E5)<ul><li><b>E6:</b> abrir sem internet (precisa também da E1b publicada)</li><li><b>E7:</b> álbum e registros <b>só para ver</b></li></ul></div></li>
+<li><div class="box hl"><b>E7b:</b> importar o arquivo do álbum <span class="tag w">grava, só acrescenta</span><br><span class="soft">Depois da E7, com a 10.2 publicada e o arquivo de exemplo <code>backup-v1.zip</code>.</span></div></li>
+<li><div class="box"><b>E8:</b> ouvir pelo microfone, abrir gravação e exemplo; guarda o registro e conta no álbum <span class="tag w">grava</span><br><span class="soft">Depois de E6 e E7b.</span></div></li>
+<li><div class="box"><b>E9:</b> foto, e foto junto com o canto <span class="tag w">grava</span><br><b>E10:</b> mexer no álbum e nos registros, e exportar <span class="tag w">grava e apaga</span></div></li>
+<li><div class="box"><b>E11:</b> conferir um nome · <b>E12:</b> ensinar um canto, e treinar o que a importação deixou pendente <span class="tag w">grava</span><br><span class="soft">E9, E11 e E12 podem andar juntas depois da E8, se as specs separarem os arquivos.</span></div></li>
 <li><div class="box"><b>E13:</b> troca de lugar entre os dois apps, com instalação no celular. Terá plano próprio.</div></li>
 </ol>
 <p>Uma funcionalidade só conta como passada quando faz o mesmo que a atual em celular e computador, tem testes e foi conferida lado a lado.</p>
 
-<h2>6. O que fica de fora</h2>
+<h3>E7b: importar o álbum</h3>
+<p>Em Ajustes, "Importar um álbum": a pessoa escolhe um ou mais arquivos, vê o que há neles e o que é novo, e confirma. No fim, o app conta o que entrou, o que já existia e o que faltou.</p>
 <ul>
-<li>Qualquer mudança no app atual, inclusive um link para o novo (a correção D2 seria um pedido à parte).</li>
+<li><b>Só acrescenta:</b> nada é apagado nem substituído.</li>
+<li>Confere o arquivo inteiro antes de gravar; se algo falhar, nada daquele arquivo entra. As preferências são gravadas em seguida.</li>
+<li>Quem usa o mesmo navegador não precisa importar. O arquivo serve para trocar de aparelho, juntar o app instalado com o navegador ou recuperar dados.</li>
+<li>Lições de uma espécie ensinada que já existe no aparelho só entram depois da E12. O app diz quais ficaram de fora e pede para guardar o arquivo.</li>
+<li>Para aceitar: um arquivo salvo num iPhone e outro num Android, de verdade, precisam ser importados. Se faltar um deles, a entrega precisa dizer.</li>
+</ul>
+
+<h3>Relação com a spec de exportar o álbum</h3>
+<p>Ela fica na branch <code>spec/exportar-album</code>, cria a versão 10.2 e define o formato do arquivo que a E7b lê. Também está aguardando validação. Arthur já respondeu as decisões dela:</p>
+<div class="box">
+<ul>
+<li><b>EA-D1:</b> exporta sempre tudo, em partes se for grande.</li>
+<li><b>EA-D2:</b> o botão fica em Ajustes e no fim do Álbum.</li>
+<li><b>EA-D3:</b> o lugar vai como está guardado, com aviso.</li>
+<li><b>EA-D4:</b> o R8 não entra na 10.2; fica para o app novo. <b>Virou a E1b.</b></li>
+<li><b>EA-D5:</b> publicar sem teste em iPhone e Android. A E7b será a primeira prova.</li>
+</ul>
+</div>
+
+<h2>7. O que fica de fora</h2>
+<ul>
+<li>Mudanças no app atual nas entregas do app novo, inclusive um link para ele. A única exceção é a E1b; a versão 10.2 é da outra spec.</li>
+<li>Criar o arquivo de exportação ou mudar o formato dele (outra spec). Aqui entra só a importação.</li>
 <li>A troca de lugar entre os dois apps (spec própria, E13).</li>
 <li>Mudar de hospedagem, endereço ou domínio.</li>
 <li>Checagens automáticas completas em cada pedido de mudança.</li>
 <li>Retreinar ou converter modelos; mudar textos sobre os bichos.</li>
 <li>Instalar o app novo no celular como app separado.</li>
 </ul>
-<div class="box hl">
-<p><b>Exportar e importar o álbum</b> não faz parte desta spec. Está numa <b>spec separada, em andamento na branch <code>spec/exportar-album</code></b>.</p>
-<p>O <code>spec.md</code> do site novo ainda diz que o assunto foi "adiado por Arthur". A outra spec também trata da correção do <code>sw.js</code> (R8): vale olhar as duas juntas antes de decidir D2 e D4.</p>
-</div>
-
-<h2>7. Riscos</h2>
+<h2>8. Riscos</h2>
 <div class="row">
-<div class="box bad"><b>Estragar o banco da pessoa,</b> que não tem cópia de segurança<p>A E1 não toca nele; regras fixas; testes nos dois sentidos; D4 antes da E8.</p></div>
-<div class="box bad"><b>O app atual apagar os caches do novo (R8)</b><p>O novo não cria cache antes da correção D2.</p></div>
-<div class="box"><b>Alguém abrir o endereço sem a barra</b><p>Divulgar com a barra; corrigir em D2.</p></div>
+<div class="box bad"><b>Estragar o banco da pessoa</b><p>Exportar (10.2) e importar (E7b) antes da E8; regras fixas; testes nos dois sentidos; SN-4.</p></div>
+<div class="box bad"><b>O app atual apagar os caches do novo (R8)</b><p>E1b antes da E6; nenhum cache do app novo até lá; ao desfazer, manter a correção.</p></div>
+<div class="box"><b>Alguém abrir o endereço sem a barra</b><p>Divulgar com a barra; corrigir na E1b (SN-2).</p></div>
+<div class="box"><b>Importar um arquivo ruim ou malicioso</b><p>Validar tudo antes; só acrescentar.</p></div>
+<div class="box"><b>Arquivo sair incompleto no iPhone ou Android</b><p>A E7b confere tamanho e integridade, explica o erro e testa arquivos dos dois.</p></div>
+<div class="box"><b>O formato do arquivo mudar depois</b><p>A versão 1 é fixa; o exemplo fica nos testes dos dois apps.</p></div>
+<div class="box"><b>A arrumação de pastas e a 10.2 se cruzarem</b><p>Seguir a ordem da SN-1.</p></div>
 <div class="box"><b>Copiar arquivos grandes sem perceber</b><p>A montagem tem uma trava que recusa.</p></div>
 <div class="box"><b>O app novo travar uma correção do atual</b><p>Desfazer a mudança do novo; entregas pequenas.</p></div>
 <div class="box"><b>Regras de decisão reescritas ficarem diferentes das antigas</b><p>Um teste compara as duas versões.</p></div>
@@ -171,27 +223,30 @@ ul.check li{margin:.3em 0}
 <div class="box"><b>Versões das ferramentas mudarem até a hora de fazer</b><p>Conferir de novo ao instalar e anotar.</p></div>
 </div>
 
-<h2>8. O que você precisa decidir</h2>
-<p class="box ok"><b>Para validar e começar a E1, só a D1 é necessária.</b></p>
+<h2>9. O que você precisa decidir</h2>
+<p class="box ok"><b>Quando cada uma é necessária:</b> SN-1 para publicar a E1; SN-3 para começar a E2; SN-2 antes da E1b (sem resposta, ela sai só com o R8); SN-4 antes da E8.</p>
 
-<h3>D1. Quando a arrumação de pastas vai para a <code>main</code>?</h3>
-<div class="box opt ok"><b>a)</b> Agora, sozinha, antes da E1. <span class="tag rec">Recomendada</span><p>Se algo falhar, a causa é clara.</p></div>
-<div class="box opt"><b>b)</b> Junto com a E1.</div>
-<p class="soft">Juntar na <code>main</code> já dispara uma publicação: o mesmo conteúdo sai de outra pasta.</p>
+<h3>SN-1. Em que ordem a arrumação de pastas chega à <code>main</code>?</h3>
+<div class="box opt ok"><b>a)</b> Depois da 10.2 e antes da E1, sozinha. <span class="tag rec">Recomendada</span><p>Segue a outra spec e, se algo falhar, a causa é clara. A espera ficou menor, porque a 10.2 sai sem o R8 e sem teste em aparelhos.</p>
+<div class="chain"><span>10.2</span><i>→</i><span>pastas na <code>main</code></span><i>→</i><span>E1</span><i>→</i><span>E1b</span></div></div>
+<div class="box opt"><b>b)</b> Já, antes da 10.2, ajustando a outra spec para a pasta nova.
+<div class="chain"><span>pastas na <code>main</code></span><i>→</i><span>10.2 (ajustada)</span></div></div>
+<div class="box opt"><b>c)</b> Junto com a E1.
+<div class="chain"><span>pastas + E1, num só passo</span></div></div>
 
-<h3>D2. Pode haver uma correção pequena no <code>sw.js</code> do app atual?</h3>
-<p class="soft">Ela resolve o apagamento de caches (R8) e o endereço sem barra. A tela não muda.</p>
-<div class="box opt ok"><b>a)</b> Sim, num pedido próprio, depois da E1 e antes da E6. <span class="tag rec">Recomendada</span><p>Sem isso, o app atual apaga o que o novo guardar.</p></div>
-<div class="box opt"><b>b)</b> Não mexer. O app novo fica sem uso garantido sem internet até a troca.</div>
+<h3>SN-2. A E1b também corrige o endereço sem barra?</h3>
+<p class="soft">Hoje <code>/coaxo/novo</code> não abre para quem já usou o app atual.</p>
+<div class="box opt ok"><b>a)</b> Sim, junto. <span class="tag rec">Recomendada</span><p>Uma condição a mais no mesmo arquivo e na mesma publicação, já testada no protótipo.</p></div>
+<div class="box opt"><b>b)</b> Não, só o R8, e divulgar sempre com a barra.</div>
 
-<h3>D3. Qual a primeira funcionalidade depois da base?</h3>
+<h3>SN-3. Qual a primeira funcionalidade depois da base?</h3>
 <div class="box opt ok"><b>a)</b> "Sapo, rã ou perereca?" <span class="tag rec">Recomendada</span><p>Não usa modelo nem dados da pessoa.</p></div>
 <div class="box opt"><b>b)</b> Lista e página das espécies.</div>
 <div class="box opt"><b>c)</b> Ouvir pelo microfone.</div>
 
-<h3>D4. O app novo pode gravar no álbum e nos registros sem existir cópia de segurança?</h3>
-<div class="box opt ok"><b>a)</b> Não: exportar o álbum volta à fila antes da E8. <span class="tag rec">Recomendada</span><p>Esses dados só existem no aparelho da pessoa. Não trava E1 a E7.</p></div>
-<div class="box opt"><b>b)</b> Sim, só com os testes de convivência entre os dois apps.</div>
+<h3>SN-4. O que precisa existir antes de o app novo criar registros e mexer no álbum (E8 em diante)?</h3>
+<div class="box opt ok"><b>a)</b> Exportar publicado e importar funcionando (E7b). <span class="tag rec">Recomendada</span><p>Uma cópia que não dá para restaurar não protege.</p></div>
+<div class="box opt"><b>b)</b> Só exportar publicado, com a importação depois.<p>Mudam: a E8 passa a depender de E6 e E7, sem esperar a E7b; a E7b pode ser feita a qualquer hora depois da E7 e antes da E13; a E12 depende só da E8, e o treino das lições importadas fica com a que vier por último.</p></div>
 
 <h3>Escolhas já feitas, que você pode mudar</h3>
 <ul>
@@ -205,6 +260,7 @@ ul.check li{margin:.3em 0}
 <ul class="check">
 <li>☐ Os testes e a montagem passam numa cópia limpa do projeto.</li>
 <li>☐ Nada mudou em <code>apps/legacy</code>, e os testes do app atual passam.</li>
+<li>☐ Depois de publicar, os Ajustes mostram a mesma versão de antes da E1.</li>
 <li>☐ O app novo pesa menos de 2 MB, sem nenhum modelo, som ou foto.</li>
 <li>☐ Dois OKs de revisão.</li>
 <li>☐ Depois de publicar, o site no ar confere e as duas páginas abrem num celular. Uma pessoa junta o pedido.</li>
