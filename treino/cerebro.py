@@ -4,12 +4,12 @@ from pathlib import Path
 import numpy as np, onnxruntime as ort
 
 RAIZ = Path(__file__).resolve().parent.parent
-MODELO, DADOS = RAIZ / "app" / "modelo", RAIZ / "app" / "dados"
+MODELO, DADOS = RAIZ / "apps" / "legacy" / "modelo", RAIZ / "apps" / "legacy" / "dados"
 TAXA, JANELA = 32000, 96000            # 3 segundos a 32 mil amostras por segundo
 UMA = .49                              # a maior nota de uma espécie ensinada com uma gravação só: o app só diz "talvez"
 POUCAS = 10                            # com menos amostras que isto, a espécie está "em teste"
 FALA = .33                             # acima disto, a janela tem gente falando (treino/fala.json)
-SEM_ANURO, CERTA, TEM_ANURO = .30, .80, .50     # abaixo de SEM_ANURO não deve haver anuro, e a nota de uma espécie só conta se chegar a CERTA; acima de TEM_ANURO, há (REGRAS, em app/decisao.js)
+SEM_ANURO, CERTA, TEM_ANURO = .30, .80, .50     # abaixo de SEM_ANURO não deve haver anuro, e a nota de uma espécie só conta se chegar a CERTA; acima de TEM_ANURO, há (REGRAS, em apps/legacy/decisao.js)
 
 
 def abrir_som(arquivo):
@@ -73,7 +73,7 @@ class Cerebro:
         self.dono = np.array(dono); self.nomes = [e["sci"] for e in self.especies]
         limite = ensinado.get("portao", {}); self.portao = np.array([0 if k < 0 else min(limite.get(self.nomes[k], SEM_ANURO), 1 if n else SEM_ANURO) for k, n in zip(dono, self.normal)], "f4")          # quanto "tem anuro?" precisa dar para cada linha valer
         self.indice = {s: i for i, s in enumerate(self.nomes) if i not in self.trocadas}; self.am = np.array([e.get("am", 0) for e in self.especies])
-        tetos = ensinado.get("teto", {}); self.teto = np.array([1 if k < 0 else UMA if n and self.especies[k].get("uma") else 1 if n else tetos.get(self.nomes[k], 1) for k, n in zip(dono, self.normal)], "f4")          # a maior nota de cada linha: UMA para a espécie ensinada com uma gravação só (REGRAS.tetoUma, em app/decisao.js) e para o que o modelo aberto sabe das de nome trocado
+        tetos = ensinado.get("teto", {}); self.teto = np.array([1 if k < 0 else UMA if n and self.especies[k].get("uma") else 1 if n else tetos.get(self.nomes[k], 1) for k, n in zip(dono, self.normal)], "f4")          # a maior nota de cada linha: UMA para a espécie ensinada com uma gravação só (REGRAS.tetoUma, em apps/legacy/decisao.js) e para o que o modelo aberto sabe das de nome trocado
         self.parecidas = {int(k): set(v) for k, v in ler(DADOS / "parecidas.json").items()}
         self.sessao = ort.InferenceSession(str(MODELO / "ouvido.onnx"), providers=["CPUExecutionProvider"]); self._lugar = None
 
@@ -132,7 +132,7 @@ class Cerebro:
         m[np.ix_(ok, self.com_mapa)] = r; return m[onde.ravel()]
 
     def decidir(self, notas, corte=.20, apoio=2, certo=.90):
-        """As regras de app/decisao.js para uma gravação inteira, uma linha de notas por segundo.
+        """As regras de apps/legacy/decisao.js para uma gravação inteira, uma linha de notas por segundo.
         Devolve {espécie: (melhor nota, em quantas janelas)}. Os cortes padrão são os de uma espécie esperada no lugar."""
         ouvidas = {}
         for t in range(len(notas)):

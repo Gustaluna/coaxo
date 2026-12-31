@@ -7,11 +7,11 @@ Serve para atualizar as fichas quando sair uma versão nova das bases.
 
 O que sai daqui:
   dados/anuros_do_mundo.csv    uma linha por espécie; abre no Excel ou no Google Planilhas
-  app/dados/fichas.json        o que a página de cada espécie mostra
-  app/dados/mundo.json         todos os anuros conhecidos, com os países de cada um
-  app/dados/registros.json     pontos reais de coleta na Mata Atlântica
-  app/dados/mapa.json          contorno dos países e dos estados do Brasil
-  app/dados/cidades.json       cidades para escolher o lugar
+  apps/legacy/dados/fichas.json        o que a página de cada espécie mostra
+  apps/legacy/dados/mundo.json         todos os anuros conhecidos, com os países de cada um
+  apps/legacy/dados/registros.json     pontos reais de coleta na Mata Atlântica
+  apps/legacy/dados/mapa.json          contorno dos países e dos estados do Brasil
+  apps/legacy/dados/cidades.json       cidades para escolher o lugar
 
 Regra da casa: dado que não está em nenhuma base fica vazio. Nada é inventado.
 As frases escritas à mão ficam em dados/notas.json, cada uma com a fonte.
@@ -28,7 +28,7 @@ from shapely.affinity import translate
 from shapely.geometry import MultiPolygon, Polygon, box
 
 warnings.filterwarnings("ignore")
-AQUI = Path(__file__).resolve().parent; RAIZ = AQUI.parent; APP = RAIZ / "app" / "dados"; CACHE = AQUI / "baixados"
+AQUI = Path(__file__).resolve().parent; RAIZ = AQUI.parent; APP = RAIZ / "apps" / "legacy" / "dados"; CACHE = AQUI / "baixados"
 GH, LFS = "https://raw.githubusercontent.com", "https://media.githubusercontent.com/media"
 CONV = "birdnet-team/model-converter/59c1a3322d463432b9ac6a3bb8e08b31cd151b61"
 FONTES = {   # cada endereço aponta para uma versão exata, para o resultado sair sempre igual

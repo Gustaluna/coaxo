@@ -4,7 +4,7 @@ ensinar.py - ensina espécies ao app com as gravações aprovadas da base.
 
 Como funciona: o "ouvido" do app já sabe resumir 3 segundos de som em 1.280 números.
 Aqui a gente mostra a ele exemplos da espécie e exemplos do que não é ela, e guarda o que ele
-aprendeu em app/modelo/extra.json. O app lê esse arquivo ao abrir.
+aprendeu em apps/legacy/modelo/extra.json. O app lê esse arquivo ao abrir.
 
 Cuidados para o app não aprender errado:
   - só entram gravações que passaram por treino/conferir.py (ele roda sozinho no começo). Nas espécies que o app
@@ -55,7 +55,7 @@ FREIO = 0.3           # quanto maior, mais simples o que ele aprende
 CONFIA = 20           # com quantas gravações a variação da própria espécie passa a contar pela metade
 JUNTO = .5            # numa gravação de outra espécie da região, o modelo aberto ouve esta com nota acima disto: deve estar cantando ao fundo, e a gravação não serve de contraexemplo
 MELHORA = .04         # quanto o acerto precisa subir para valer a pena mexer numa espécie que o app já conhecia
-CORTE_APP = .20       # a menor nota que o app aceita de uma espécie esperada no lugar (app/decisao.js)
+CORTE_APP = .20       # a menor nota que o app aceita de uma espécie esperada no lugar (apps/legacy/decisao.js)
 PERTO_KM = 300        # a menos que isto de uma gravação dela, a espécie pode estar
 SEM_AUTOR = (None, "", "você", "acervo próprio", "sem autor confirmado")
 

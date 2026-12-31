@@ -2,7 +2,7 @@
 """
 avaliar.py - vê quanto o app acerta nas gravações da base, espécie por espécie.
 
-Usa as mesmas regras do app (app/decisao.js) e só gravações de fonte revisada ou suas.
+Usa as mesmas regras do app (apps/legacy/decisao.js) e só gravações de fonte revisada ou suas.
 Cuidado ao ler: muitas gravações do iNaturalist e do Xeno-canto já foram usadas para treinar
 o modelo aberto, então o resultado aqui sai melhor do que na vida real. O teste de verdade é
 com gravações novas, suas ou de um laboratório: python3 treino/avaliar.py --so-minhas

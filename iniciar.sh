@@ -1,6 +1,6 @@
 #!/bin/bash
 # Liga o Coaxo neste computador. Para desligar: Ctrl+C.
-cd "$(dirname "$0")/app" || exit 1
+cd "$(dirname "$0")/apps/legacy" || exit 1
 porta=8000
 while (exec 3<>/dev/tcp/127.0.0.1/$porta) 2>/dev/null; do porta=$((porta + 1)); done
 echo

@@ -11,7 +11,7 @@ que o autor da gravação diga o tipo e que o som seja mesmo diferente do canto 
 
 Uso:  python3 treino/fazer_cantos.py            (precisa da base, com os sons originais)
       python3 treino/fazer_cantos.py --so "Boana faber;Rhinella ornata"
-Grava app/cantos/*.mp3 e app/dados/cantos.json. Depois, publique o app de novo.
+Grava apps/legacy/cantos/*.mp3 e apps/legacy/dados/cantos.json. Depois, publique o app de novo.
 """
 import argparse, csv, json, re, subprocess, sys, time
 from collections import defaultdict
@@ -81,7 +81,7 @@ def gravar_mp3(x, destino):
 class Notas:
     """As notas de uma espécie num conjunto de resumos: o modelo aberto e o que foi ensinado aqui."""
     def __init__(self):
-        c = self.c = Cerebro(com_extra=False); x = ler(RAIZ / "app/modelo/extra.json")["especies"]; self.extra = {e["sci"]: (abrir_pesos(e), e["vies"]) for e in x}
+        c = self.c = Cerebro(com_extra=False); x = ler(RAIZ / "apps/legacy/modelo/extra.json")["especies"]; self.extra = {e["sci"]: (abrir_pesos(e), e["vies"]) for e in x}
         self.base = defaultdict(list); [self.base[c.nomes[k] if k >= 0 else f"ruido{-1 - k}"].append(i) for i, k in enumerate(c.dono)]
         self.nomes = sorted({*c.nomes, *self.extra}); a = c._anuro; self.anuro = lambda x: sigmoide(normalizar(x, c.media) @ a[0] + a[1])
     def de(self, x, sci):
@@ -133,7 +133,7 @@ def lugar_curto(onde):
 
 
 def montar_lista(feitos, tipados):
-    """app/dados/cantos.json: por espécie, [arquivo, tipo, segundos, quem gravou, licença, página, onde] e, se houver, uma nota."""
+    """apps/legacy/dados/cantos.json: por espécie, [arquivo, tipo, segundos, quem gravou, licença, página, onde] e, se houver, uma nota."""
     d = {s: [[*c["linha"]] for c in l] for s, l in feitos.items()}
     for s, l in tipados.items(): novos = {c[0] for c in l}; d[s] = [c for c in l if c[1] == "anuncio"] + [c for c in d.get(s, []) if c[0] not in novos] + [c for c in l if c[1] != "anuncio"]
     d = {s: [[*c[:6], lugar_curto(c[6]), *c[7:]] for c in l] for s, l in d.items()}
@@ -141,7 +141,7 @@ def montar_lista(feitos, tipados):
 
 
 def main():
-    a = argparse.ArgumentParser(); a.add_argument("--base", type=Path, default=BASE); a.add_argument("--audios", type=Path, nargs="*", default=[]); a.add_argument("--so", default=""); a.add_argument("--saida", type=Path, default=RAIZ / "app/cantos"); o = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("--base", type=Path, default=BASE); a.add_argument("--audios", type=Path, nargs="*", default=[]); a.add_argument("--so", default=""); a.add_argument("--saida", type=Path, default=RAIZ / "apps/legacy/cantos"); o = a.parse_args()
     r = conferir(Cerebro(com_extra=False), base=o.base); pastas = [o.base / "originais", o.base, *o.audios]; f = fazer(r, o.base, pastas, o.saida, [s.strip() for s in o.so.split(";") if s.strip()])
     if o.so: return print(f"{len(f)} espécies refeitas em {o.saida}. Rode sem --so para atualizar a lista do app.")
     d = montar_lista(f, marcados(pastas, o.saida)); print(f"Pronto: {len(d)} espécies com canto, {sum(map(len, d.values()))} trechos.")

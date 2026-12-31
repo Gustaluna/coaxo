@@ -1,7 +1,7 @@
-// Testa as regras que decidem "ouvi esta espécie" (app/decisao.js), sem navegador: node testes/testar_regras.mjs
+// Testa as regras que decidem "ouvi esta espécie" (apps/legacy/decisao.js), sem navegador: node testes/testar_regras.mjs
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { Decisor, REGRAS, certeza } from '../app/decisao.js';
+import { Decisor, REGRAS, certeza } from '../apps/legacy/decisao.js';
 
 const ok = t => console.log('  ok ', t), total = 4;
 // situacoes: onde cada espécie vive; notas: a nota de cada uma, igual em todas as escutas
@@ -39,11 +39,11 @@ l = ouvir(['esperada', 'longe', 'fora', 'fora'], [REGRAS.tetoUma, REGRAS.tetoUma
 assert.deepEqual(l.map(a => a.i), [0]); assert.equal(certeza(l[0]).texto, 'talvez'); assert.equal(ouvir(null, [REGRAS.tetoUma, 0, 0, 0]).lista().length, 0); ok('espécie aprendida com uma gravação só: “talvez” no máximo, e só onde ela é esperada');
 const d = ouvir(['esperada', 'esperada', 'fora', 'fora'], [0.08, 0.05, 0, 0]); assert.equal(d.lista().length, 0); assert.deepEqual(d.palpites(), [0, 1]); ok('ouviu anuro sem certeza: só mostra palpites');
 // o lugar: o mapa do modelo não espera a Gastrotheca pulchra em Murici, AL, mas uma gravação conferida à mão foi feita lá
-globalThis.fetch = async u => ({ ok: true, json: async () => JSON.parse(await readFile(new URL(u), 'utf8')) }); const { situacoesEm } = await import('../app/catalogo.js');
+globalThis.fetch = async u => ({ ok: true, json: async () => JSON.parse(await readFile(new URL(u), 'utf8')) }); const { situacoesEm } = await import('../apps/legacy/catalogo.js');
 const sit = async (gravada, lat, lon) => (await situacoesEm([{ sci: 'Gastrotheca pulchra', pa: 'BR', gravada }], { lat, lon }, [0.12]))[0], murici = [[-9.2, -35.9]];
 assert.equal(await sit(undefined, -9.21, -35.88), 'rara'); assert.equal(await sit(murici, -9.21, -35.88), 'esperada'); assert.equal(await sit(murici, -8.05, -34.9), await sit(undefined, -8.05, -34.9)); ok('perto de uma gravação conferida à mão, a espécie é esperada; longe dela, nada muda');
-// quanto confiar: porcentagem, frase e o encontro da foto com o canto (app/juntar.js)
-const { abrirRegua, dizer, chanceDoCanto, pesoDoLugar, chancesDaFoto, cruzar, confirmarCanto } = await import('../app/juntar.js'); await abrirRegua();
+// quanto confiar: porcentagem, frase e o encontro da foto com o canto (apps/legacy/juntar.js)
+const { abrirRegua, dizer, chanceDoCanto, pesoDoLugar, chancesDaFoto, cruzar, confirmarCanto } = await import('../apps/legacy/juntar.js'); await abrirRegua();
 assert.deepEqual([.95, .9, .8, .7, .5, .4, .2].map(p => dizer(p).texto), ['muito provável', 'muito provável', 'provável', 'provável', 'talvez', 'talvez', 'pouco provável']); assert.equal(dizer(1).pct, 99); assert.equal(dizer(0).pct, 1); ok('as frases combinam com a porcentagem, e o app nunca diz 100%');
 const canto = (melhor, mais = {}) => chanceDoCanto({ melhor, vezes: 6, situacao: 'esperada', treinada: true, rivais: [], ...mais }).p;
 assert(canto(.9) > canto(.6) && canto(.6) > canto(.3)); assert(canto(.9) > canto(.9, { rivais: [1] }) && canto(.9) > canto(.9, { situacao: 'rara' }) && canto(.9, { situacao: 'rara' }) > canto(.9, { situacao: 'longe' }) && canto(.9, { situacao: 'longe' }) > canto(.9, { situacao: 'fora' })); assert.equal(chanceDoCanto({ melhor: .49, vezes: 30, situacao: 'esperada', treinada: true, rivais: [], uma: true }).texto, 'talvez'); ok('nota maior dá mais confiança; rival, espécie incomum e uma gravação só dão menos');

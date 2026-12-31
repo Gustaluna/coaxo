@@ -101,4 +101,4 @@ cd ~/coaxo && bash iniciar.sh
 
 O código do Coaxo é livre, sob a GNU GPL versão 3 (arquivo `LICENSE`): qualquer pessoa pode usar, estudar, mudar e redistribuir, desde que as versões modificadas continuem livres, com a mesma licença.
 
-A GPL vale só para o código. As fotos, os cantos, as fichas das espécies e o modelo têm as licenças dos seus autores, listadas ao lado de cada um e em `app/dados/LEIA.txt` e `app/modelo/LEIA.txt`. Muitas são de uso não comercial (CC BY-NC).
+A GPL vale só para o código. As fotos, os cantos, as fichas das espécies e o modelo têm as licenças dos seus autores, listadas ao lado de cada um e em `apps/legacy/dados/LEIA.txt` e `apps/legacy/modelo/LEIA.txt`. Muitas são de uso não comercial (CC BY-NC).

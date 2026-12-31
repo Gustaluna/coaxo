@@ -10,7 +10,7 @@ import { inventar } from './canto_inventado.mjs';
 process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = '1';
 const { chromium } = await import(process.env.PLAYWRIGHT || 'playwright');
 
-const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), app = path.join(raiz, 'app'), telas = path.resolve(process.argv[3] || path.join(raiz, 'testes', 'telas')); mkdirSync(telas, { recursive: true });
+const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), app = path.join(raiz, 'apps', 'legacy'), telas = path.resolve(process.argv[3] || path.join(raiz, 'testes', 'telas')); mkdirSync(telas, { recursive: true });
 let som = process.argv[2] && path.resolve(process.argv[2]);
 if (!som) { som = path.join(telas, 'microfone.wav'); if (!existsSync(som)) execFileSync('ffmpeg', ['-v', 'error', '-i', path.join(app, 'modelo/exemplo.mp3'), '-ar', '48000', '-ac', '1', som]); }
 

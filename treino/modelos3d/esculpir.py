@@ -3,7 +3,7 @@
 # As proporções seguem o que os artigos medem: sapo de pernas curtas e corpo largo; rã de pernas compridas; perereca de discos nas pontas dos dedos e olhos grandes.
 # Uso: pip install numpy scikit-image fast-simplification ; python esculpir.py [passo]      (passo menor = mais detalhe; .0065 é o do app)
 import numpy as np,json,gzip,sys,time; from pathlib import Path; from skimage.measure import marching_cubes; import fast_simplification as fs
-SAIDA=Path(__file__).resolve().parents[2]/'app/bichos3d'; F='f4'; v=lambda *a:np.array(a,F)
+SAIDA=Path(__file__).resolve().parents[2]/'apps/legacy/bichos3d'; F='f4'; v=lambda *a:np.array(a,F)
 # ------------------------------------------------------------------ formas
 def ell(P,c,r): q=P-v(*c); r=v(*r); a=np.linalg.norm(q/r,axis=1); b=np.linalg.norm(q/(r*r),axis=1); return a*(a-1)/np.maximum(b,1e-6)
 def cap(P,a,b,ra,rb): a,b=v(*a),v(*b); e=b-a; q=P-a; h=np.clip(q@e/(e@e),0,1); return np.linalg.norm(q-h[:,None]*e,axis=1)-(ra+h*(rb-ra))

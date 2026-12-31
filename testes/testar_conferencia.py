@@ -11,7 +11,7 @@ from cerebro import UMA, Cerebro
 from conferir import conferir
 from ensinar import nomes_trocados
 
-som = RAIZ / "app/modelo/exemplo.mp3"
+som = RAIZ / "apps/legacy/modelo/exemplo.mp3"
 CASOS = [   # pasta, nome dito, de onde corta o som, veredito esperado, espécie que deve sair
     ("minhas", "Boana_boans", 0, "confirmada", "Boana boans"), ("conferir", "sapo_cururu", 12, "rejeitada", "sapo cururu"), ("conferir", "Boana_faber", 20, "rejeitada", "Boana faber"),
     ("minhas", "XC1008699", 1, "duvidosa", "Boana semilineata"), ("minhas", "XC1162253", 13, "duvidosa", "Dendropsophus branneri"),      # nomes de arquivos do Xeno-canto com outro som dentro

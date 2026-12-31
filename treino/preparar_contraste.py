@@ -5,8 +5,8 @@ preparar_contraste.py - refaz os exemplos do que NÃO é a espécie que se quer 
 Quem aprende uma espécie nova precisa ver o resto do mundo também: aves, grilos, chuva, gente e, principalmente,
 cantos de muitos outros anuros. Este programa escolhe esses exemplos na base e grava duas versões:
   - treino/fundo.npz, para treinar no computador;
-  - app/modelo/contraste.bin e contraste.json, menores, para ensinar no celular.
-Também grava app/modelo/CREDITOS-cantos.txt, com quem gravou cada canto usado no treino do app.
+  - apps/legacy/modelo/contraste.bin e contraste.json, menores, para ensinar no celular.
+Também grava apps/legacy/modelo/CREDITOS-cantos.txt, com quem gravou cada canto usado no treino do app.
 
 Uso:  python3 treino/preparar_contraste.py            (precisa da base)
 """
