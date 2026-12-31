@@ -1,13 +1,15 @@
 // Writes testes/exemplos/backup-v1.zip: a small export with invented data, made by the same code
 // the app uses. The new app tests its import with it. Every person, place and record is made up.
 // Run: node testes/gerar_exemplo.mjs (only the export id changes from one run to the next)
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
-const { prepareExport } = await import(pathToFileURL(path.join(root, 'app', 'album-export.js')));
+const legacy = path.join(root, 'apps', 'legacy');
+const app = existsSync(legacy) ? legacy : path.join(root, 'app');
+const { prepareExport } = await import(pathToFileURL(path.join(app, 'album-export.js')));
 
 // 8 x 8 pixels of one colour each
 const GREEN =
@@ -65,7 +67,27 @@ const record = {
   duvida: [],
   anuro: true,
 };
-const found = { sci: 'Boana boans', melhor: 0.92, vezes: 2, momentos: [[0, 3]], rivais: [] };
+const found = {
+  sci: 'Boana boans',
+  melhor: 0.92,
+  vezes: 2,
+  momentos: [[0, 3]],
+  situacao: 'esperada',
+  treinada: false,
+  uma: false,
+  rivais: [],
+};
+const frame = { x: 0.5, y: 0.5, z: 1 };
+// what the photo model saw, as kept with a record's photo
+const seenInPhoto = {
+  versao: 1,
+  anuro: 0.97,
+  outros: {},
+  especies: [
+    ['Boana boans', 0.81],
+    ['Boana faber', 0.12],
+  ],
+};
 const seen = {
   lugar: place,
   como: 'canto',
@@ -97,10 +119,26 @@ const snapshot = {
         id: 1,
         titulo: '<b>Brejo</b> à noite',
         achados: [found],
-        fotos: [{ id: 1 }],
+        fotos: [{ id: 1, olhar: seenInPhoto }],
       },
     },
     { key: 2, value: { ...record, id: 2, quando: when + 60_000 } },
+    // a record with only a photo
+    {
+      key: 3,
+      value: {
+        id: 3,
+        quando: when + 120_000,
+        origem: 'foto',
+        titulo: '',
+        duracao: 0,
+        lugar: place,
+        achados: [],
+        fotos: [{ id: 2, olhar: seenInPhoto }],
+        resumo: 'Boana boans',
+        parece: 'Anuro sem nome certo',
+      },
+    },
   ],
   sons: [
     { key: 1, value: wav(1000) },
@@ -109,14 +147,15 @@ const snapshot = {
   fotos: [
     {
       key: 1,
-      value: { corte: jpeg(GREEN), inteira: jpeg(GOLD), quadro: { x: 0.5, y: 0.5, z: 1 } },
+      value: { corte: jpeg(GREEN), inteira: jpeg(GOLD), quadro: frame },
     },
     {
       key: 2,
       value: {
         corte: jpeg(GOLD),
         inteira: jpeg(GOLD),
-        de: 'Autora <b>inventada</b>, CC BY',
+        quadro: frame,
+        de: { id: 1, autor: 'Autora <b>inventada</b>', lic: 'cc-by' },
       },
     },
   ],

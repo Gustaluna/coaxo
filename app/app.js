@@ -1,6 +1,5 @@
 // O maestro do app: liga os botões, as telas, o microfone e os modelos.
 import { criarAlbum } from './album.js';
-import { createAlbumExport } from './album-export-ui.js';
 import { credito as creditoDoCanto, explicarTipos } from './cantos.js';
 import { dados, ondeFica, semAcento, situacoesEm } from './catalogo.js';
 import { Decisor, REGRAS, certeza, conferirNome } from './decisao.js';
@@ -379,7 +378,13 @@ const foto = criarFoto(Object.assign(comum, { aoIdentificar: async r => { const 
 const grupos = criarGrupos(Object.assign(comum, { creditoDoCanto, guardarEstado: s => { try { history.replaceState({ ...s, rolagem: undefined }, ''); } catch {} } }));
 const registro = criarRegistro(Object.assign(comum, { album, ensino, pedirFoto: para => abrir('foto', { para }), gravarCom: par => { abrir('ouvir', {}, true); comecar({ junto: par }); } }));
 
-const exportacao = createAlbumExport({ $, folha, recado, isListening: () => !!sessao, appVersion: VERSAO.split(',')[0] });
+// a tela de exportar só é baixada no primeiro toque: se ela falhar numa versão nova ainda não guardada, o resto do app abre do mesmo jeito
+let exportacao;
+async function exportar() {
+  try { exportacao ??= (await import('./album-export-ui.js')).createAlbumExport({ $, folha, recado, isListening: () => !!sessao, appVersion: VERSAO.split(',')[0] }); }
+  catch (e) { console.error(e); $('folha').close(); return recado('Não consegui abrir a exportação. Confira a internet, feche o app e abra de novo.'); }
+  exportacao.open();
+}
 
 function baixar(blob, nome) { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: nome }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
 
@@ -456,7 +461,7 @@ $('conteudo-folha').onclick = async e => {
   if ('conferirOuvir' in d) { $('folha').close(); comecar({ dito: ditoAgora }); }
   if ('conferirArquivo' in d) { $('arquivo').dataset.dito = 1; delete $('arquivo').dataset.aula; $('arquivo').click(); }
   if ('ensinadas' in d) ensino.mostrarEnsinadas();
-  if ('exportar' in d) exportacao.open();
+  if ('exportar' in d) exportar();
   if ('quemGravou' in d) quemGravou(); if ('quemFotografou' in d) quemFotografou();
   await ensino.toque(d, b);
   if ('instalar' in d) { instalar.prompt(); instalar = null; $('folha').close(); }
@@ -502,7 +507,7 @@ document.addEventListener('click', async e => {
   if (d.ensinar) sessao ? recado('Pare a escuta antes de ensinar.') : ensino.abrir(d.ensinar);
   if (d.filtro) { filtro = d.filtro; $('busca').value = ''; listarEspecies(); }
   if ('voltar' in d) voltar();
-  if ('exportar' in d) exportacao.open();
+  if ('exportar' in d && b.isConnected) exportar();      // o dos Ajustes é tratado pela folha, e a esta altura já saiu da página
   if ('abrirLugar' in d) folhaLugar();
   if ('lugarDaFoto' in d) folhaLugar(foto.mudarLugar);
 });

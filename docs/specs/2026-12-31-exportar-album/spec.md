@@ -32,7 +32,7 @@ Entregas:
 | --- | --- | --- | --- | --- |
 | `fichas` | `id` automático | os registros: data, lugar, origem, duração, achados, dúvidas, conferência, fotos com o olhar do modelo | `app/app.js:246-249`, `app/registro.js:153-158` | sim |
 | `sons` | o `id` da ficha | `Blob` WAV, mono, 16 bits | `app/gravacoes.js:20-24`, `app/som.js` (`fazerWav`) | sim |
-| `fotos` | número automático, fora do valor | `{ corte, inteira, quadro, de? }`; `corte` e `inteira` são `Blob`; `de` é o crédito de foto do iNaturalist | `app/gravacoes.js:33`, `app/foto.js:138-140`, `app/app.js:238`, `app/album.js:179` e `:184` | sim |
+| `fotos` | número automático, fora do valor | `{ corte, inteira, quadro, de? }`; `corte` e `inteira` são `Blob`; `de` é o crédito de foto do iNaturalist, um objeto `{ id, autor, lic }` | `app/gravacoes.js:33`, `app/foto.js:138-140`, `app/app.js:238`, `app/album.js:179` e `:184` | sim |
 | `encontros` | `id` automático | o álbum: `{ sci, quando, lugar, como, certeza, situacao, gravacao, foto }` | `app/album.js:43-51`, `app/registro.js` (`colar`) | sim |
 | `licoes` | `id` automático | o canto ensinado, resumido em números; `x` é `Float32Array` | `app/ensino.js:95` | sim |
 | `ensinadas` | `sci` | o que o app aprendeu; `pesos` é `Float32Array` e só existe no estado `sabe` | `app/ensino.js:111-113`, `app/aprender.js` | sim |
@@ -170,7 +170,8 @@ Exportar só lê. Nada é alterado nem apagado.
 | O banco não abre ou a leitura geral falha | "Não consegui ler o que está guardado. Feche as outras abas do Coaxo e tente de novo." Com "Fechar" |
 | Outro erro no preparo | "Não consegui preparar o arquivo.", com "Tentar de novo" e "Fechar". Nenhum arquivo incompleto é oferecido |
 | A pessoa fecha a folha de compartilhar do sistema (`AbortError`) | nada muda, e o botão continua lá |
-| Compartilhar falha por outro motivo | recado "Não consegui compartilhar. Use Salvar o arquivo." |
+| Compartilhar falha por outro motivo | aviso dentro da folha, abaixo do botão tocado e à vista: "Não consegui compartilhar. Use Salvar o arquivo." |
+| A tela de exportar não baixa (ela só é carregada no toque) | a folha fecha, com o recado "Não consegui abrir a exportação. Confira a internet, feche o app e abra de novo." O resto do app continua |
 
 Como montar o aviso do que não foi lido, a partir de `missing`:
 

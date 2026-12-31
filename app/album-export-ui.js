@@ -196,7 +196,9 @@ export function createAlbumExport({ $, folha, recado, isListening, appVersion })
       `<button class="cheio" data-retry>Tentar de novo</button>${CLOSE}`,
     );
     // read again: what could not be prepared may have changed
-    on('[data-retry]', async () => {
+    on('[data-retry]', async (button) => {
+      // a second tap would start a second preparation that "Cancelar" cannot stop
+      button.disabled = true;
       let content;
       try {
         content = await read();
@@ -245,7 +247,7 @@ export function createAlbumExport({ $, folha, recado, isListening, appVersion })
       ${CLOSE}`,
     );
     on('[data-save]', (button) => save(token, ready, Number(button.dataset.save)));
-    on('[data-share]', (button) => share(token, ready, Number(button.dataset.share)));
+    on('[data-share]', (button) => share(token, ready, button));
   }
 
   function save(token, ready, index) {
@@ -265,8 +267,8 @@ export function createAlbumExport({ $, folha, recado, isListening, appVersion })
   }
 
   // No await before navigator.share: the browser only allows it right after the tap.
-  async function share(token, ready, index) {
-    const part = ready.parts[index];
+  async function share(token, ready, button) {
+    const part = ready.parts[Number(button.dataset.share)];
     let file;
     try {
       file = new File([part.build()], part.name, { type: 'application/zip' });
@@ -274,12 +276,24 @@ export function createAlbumExport({ $, folha, recado, isListening, appVersion })
       console.error(error);
       return showPrepareError(token);
     }
+    $('conteudo-folha').querySelector('[role="alert"]')?.remove();
     try {
       await navigator.share({ files: [file] });
     } catch (error) {
       // AbortError: the person closed the system's share sheet
-      if (error.name !== 'AbortError') recado('Não consegui compartilhar. Use Salvar o arquivo.');
+      if (error.name !== 'AbortError' && current(token)) warnShare(button.closest('.acoes'));
     }
+  }
+
+  // The app's toast would be hidden behind the sheet, so this warning goes inside it
+  function warnShare(row) {
+    $('conteudo-folha').querySelector('[role="alert"]')?.remove();
+    const warning = document.createElement('p');
+    warning.className = 'alerta';
+    warning.setAttribute('role', 'alert');
+    warning.textContent = 'Não consegui compartilhar. Use Salvar o arquivo.';
+    row.after(warning);
+    warning.scrollIntoView({ block: 'nearest' });
   }
 
   return { open };

@@ -131,11 +131,13 @@ const types = {
 // A static server for one copy of the app. `root` may be swapped (a publication) and `stop` makes
 // it unreachable (no internet). `partBytes` lowers the size limit of each part of the export.
 async function serve({ partBytes } = {}) {
-  const state = { root: app, requests: [] };
+  const state = { root: app, requests: [], broken: new Set() };
   const server = createServer((request, response) => {
     let name = decodeURIComponent(new URL(request.url, 'http://x').pathname);
     if (name.endsWith('/')) name += 'index.html';
     state.requests.push(name);
+    // a network failure, not an error page
+    if (state.broken.has(name)) return request.socket.destroy();
     const file = path.join(state.root, name);
     if (!file.startsWith(state.root) || !existsSync(file) || !statSync(file).isFile()) {
       response.writeHead(404);
@@ -183,9 +185,10 @@ const ready = (page) =>
   page.waitForFunction(() => document.body.dataset.pronto, null, { timeout: 120_000 });
 
 // share: 'none' (no support), 'yes', 'abort' or 'error'
-async function open({ share = 'none', place = false, server, offlineCapable = false } = {}) {
+async function open(options = {}) {
+  const { share = 'none', place = false, server, offlineCapable = false } = options;
   const context = await newContext({
-    viewport: { width: 390, height: 844 },
+    viewport: options.viewport ?? { width: 390, height: 844 },
     serviceWorkers: offlineCapable ? 'allow' : 'block',
     permissions: chromium ? ['microphone'] : [],
   });
@@ -236,7 +239,9 @@ const seed = (page) =>
       db.guardarFoto({ corte: jpeg(i), inteira: jpeg(i), quadro: { x: 0.5, y: 0.5, z: 1 },
         ...extra });
     const inRecord = await addPhoto(0);
-    const cover = await addPhoto(1, { de: 'Autora inventada, CC BY' });
+    const cover = await addPhoto(1, {
+      de: { id: 1, autor: 'Autora inventada', lic: 'cc-by' },
+    });
     await addPhoto(2);
     const record = { quando: when, origem: 'microfone', titulo: '', taxa: 32000, duracao: 3,
       lugar: place, achados: [], duvida: [], anuro: true };
@@ -393,6 +398,14 @@ const closeSheet = async (page) => {
   await page.waitForTimeout(50);
 };
 const notice = (page) => page.locator('#recado').textContent();
+const SHARE_FAILED = 'Não consegui compartilhar. Use Salvar o arquivo.';
+// on screen and not covered by the sheet or cut off by its scrolling
+const inSight = (locator) =>
+  locator.evaluate((element) => {
+    const box = element.getBoundingClientRect();
+    const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+    return element.contains(hit) && box.top >= 0 && box.bottom <= innerHeight;
+  });
 const today = () => {
   const now = new Date();
   const two = (n) => String(n).padStart(2, '0');
@@ -417,8 +430,18 @@ try {
   await sheet(page).locator('li.ensinada').first().waitFor();
   assert.equal(await sheet(page).locator('li.ensinada').count(), 3);
   await closeSheet(page);
+  await page.evaluate(() => {
+    window.__snapshots = 0;
+    const transaction = IDBDatabase.prototype.transaction;
+    IDBDatabase.prototype.transaction = function (stores, ...rest) {
+      if (Array.isArray(stores) && stores.length === 6) window.__snapshots += 1;
+      return transaction.call(this, stores, ...rest);
+    };
+  });
   await fromSettings(page);
   await button(page, 'Preparar o arquivo').waitFor();
+  await page.waitForTimeout(200);
+  assert.equal(await page.evaluate(() => window.__snapshots), 1, 'one tap opens once');
   const first = await text(page);
   assert.equal(
     first,
@@ -567,13 +590,32 @@ try {
     await button(page, 'Preparar o arquivo').click();
     await button(page, 'Compartilhar').click();
     await page.waitForTimeout(200);
-    const expected = 'Não consegui compartilhar. Use Salvar o arquivo.';
-    assert.equal(await notice(page), share === 'error' ? expected : '');
+    const warning = sheet(page).getByRole('alert');
+    assert.equal(await warning.count(), share === 'error' ? 1 : 0);
+    if (share === 'error') {
+      assert.equal(await warning.textContent(), SHARE_FAILED);
+      assert.ok(await inSight(warning), 'the warning is in sight');
+      await shot(page, '4-compartilhar-falhou');
+    }
     assert.equal(await button(page, 'Compartilhar').count(), 1);
-    if (share === 'error') await shot(page, '4-compartilhar-falhou');
     await page.context().close();
   }
-  ok('sharing: closing the system sheet changes nothing; another failure warns');
+  // a short screen with three parts: the sheet scrolls
+  page = await open({ share: 'error', server: small, viewport: { width: 360, height: 640 } });
+  await seedSounds(page, 6, 1_300_000);
+  await fromSettings(page);
+  await button(page, 'Preparar o arquivo').click();
+  await button(page, 'Salvar a parte 1 de 3 (3 MB)').waitFor();
+  for (const index of [0, 2, 2]) {
+    await button(page, 'Compartilhar').nth(index).click();
+    await page.waitForTimeout(200);
+    const warning = sheet(page).getByRole('alert');
+    assert.equal(await warning.count(), 1);
+    assert.ok(await inSight(warning), `the warning of part ${index + 1} is in sight`);
+  }
+  await shot(page, '4b-compartilhar-falhou-pequena');
+  await page.context().close();
+  ok('sharing: closing the system sheet changes nothing; another failure warns in the sheet');
 
   /* ---------------------------------------------- errors, empty, cancel */
   page = await open();
@@ -656,9 +698,18 @@ try {
   assert.match(await text(page), /^Não consegui preparar o arquivo\./);
   await closesLast(page);
   assert.equal(await sheet(page).getByRole('button', { name: /Salvar/ }).count(), 0);
-  await page.evaluate(() => (crypto.randomUUID = window.__uuid));
-  await button(page, 'Tentar de novo').click();
+  await page.evaluate(() => {
+    crypto.randomUUID = window.__uuid;
+    window.__reads = 0;
+  });
+  await button(page, 'Tentar de novo').evaluate((element) => {
+    element.click();
+    element.click();
+  });
   await button(page, /^Salvar o arquivo/).waitFor();
+  await page.waitForTimeout(300);
+  // four sounds, backup.json and README.txt
+  assert.equal(await page.evaluate(() => window.__reads), 6, 'a double tap prepares once');
   await closeSheet(page);
   ok('preparing fails: no file offered, "Tentar de novo" works');
 
@@ -820,6 +871,35 @@ try {
   ok('from 10.1 to 10.2: nothing lost, models not downloaded again, exports offline too');
   await page.context().close();
   await small.stop();
+
+  /* ------------------------- the new screen fails to download on the first visit of 10.2 */
+  const flaky = await serve();
+  flaky.root = path.join(oldRoot, 'app');
+  page = await open({ server: flaky, offlineCapable: true });
+  await installed(page);
+  await page.reload();
+  await ready(page);
+  // still under the 10.1 service worker: the new one cannot install
+  flaky.root = app;
+  flaky.broken = new Set(['/sw.js', '/album-export-ui.js']);
+  await page.reload();
+  await ready(page);
+  await flaky.stop();
+  await page.reload();
+  await ready(page);
+  await page.click('#abrir-ajustes');
+  assert.match(await sheet(page).innerText(), /Versão 10\.2, de /);
+  await button(page, 'Exportar meu álbum').click();
+  await page.waitForFunction(() => document.getElementById('recado').textContent);
+  assert.equal(
+    await notice(page),
+    'Não consegui abrir a exportação. Confira a internet, feche o app e abra de novo.',
+  );
+  // the toast only shows with no sheet over it
+  assert.equal(await page.evaluate(() => document.getElementById('folha').open), false);
+  assert.ok(await page.locator('#recado.mostra').isVisible());
+  ok('a failed download of the export screen leaves the app opening, online and offline');
+  await page.context().close();
 
   assert.deepEqual(errors, []);
   ok('no errors on the page');

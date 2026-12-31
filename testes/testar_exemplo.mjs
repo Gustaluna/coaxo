@@ -92,6 +92,31 @@ assert.deepEqual(
   new Set(['sabe', 'sabia', 'ainda nao']),
 );
 
+// photos as the app writes them: always a frame; the credit of an iNaturalist photo is an object
+for (const { value } of backup.stores.fotos) {
+  if (value) assert.deepEqual(Object.keys(value.quadro), ['x', 'y', 'z']);
+}
+const credits = backup.stores.fotos.map((r) => r.value.de).filter(Boolean);
+assert.ok(credits.length > 0, 'a photo with a credit');
+for (const credit of credits) {
+  assert.deepEqual(Object.keys(credit).sort(), ['autor', 'id', 'lic']);
+  assert.equal(typeof credit.id, 'number');
+  assert.equal(typeof credit.autor, 'string');
+  assert.equal(typeof credit.lic, 'string');
+}
+
+// the other shapes of a record
+const fichas = backup.stores.fichas.map((r) => r.value);
+assert.ok(
+  fichas.some((f) => f.origem === 'foto' && f.duracao === 0 && f.fotos.length && f.parece),
+  'a record with only a photo',
+);
+assert.ok(fichas.some((f) => f.fotos?.some((p) => p.olhar?.especies.length)), 'what was seen');
+const finds = fichas.flatMap((f) => f.achados);
+for (const field of ['situacao', 'treinada', 'uma']) {
+  assert.ok(finds.length && finds.every((a) => field in a), `finds have ${field}`);
+}
+
 // text that an importer must treat as text, never as HTML
 assert.ok(text.includes('<b>'), 'has markup');
 assert.match(text, /[ãçéíó]/, 'has accents');

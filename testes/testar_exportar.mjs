@@ -20,59 +20,10 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const legacy = path.join(root, 'apps', 'legacy');
 const app = existsSync(legacy) ? legacy : path.join(root, 'app');
 
-// Stand-in for app/zip-writer.js, used only while that file does not exist.
-const ZIP_STAND_IN = `
-import { crc32 } from 'node:zlib';
-export async function crc32OfBlob(blob, { onBytes, signal } = {}) {
-  let crc = 0;
-  for (let at = 0; at < blob.size; at += 4_000_000) {
-    signal?.throwIfAborted();
-    const chunk = new Uint8Array(await blob.slice(at, at + 4_000_000).arrayBuffer());
-    crc = crc32(chunk, crc);
-    onBytes?.(chunk.length);
-  }
-  return crc;
-}
-export function buildZip(entries) {
-  const bytes = (...fields) => {
-    const view = new DataView(new ArrayBuffer(fields.reduce((n, [size]) => n + size, 0)));
-    let at = 0;
-    for (const [size, value] of fields) {
-      view[size === 2 ? 'setUint16' : 'setUint32'](at, value, true);
-      at += size;
-    }
-    return view.buffer;
-  };
-  const local = [];
-  const index = [];
-  let offset = 0;
-  for (const { path, blob, crc32 } of entries) {
-    const name = new TextEncoder().encode(path);
-    const shared = [[2, 20], [2, 0], [2, 0], [2, 0], [2, 33], [4, crc32], [4, blob.size],
-      [4, blob.size], [2, name.length], [2, 0]];
-    local.push(bytes([4, 0x04034b50], ...shared), name, blob);
-    index.push(bytes([4, 0x02014b50], [2, 20], ...shared, [2, 0], [2, 0], [2, 0], [4, 0],
-      [4, offset]), name);
-    offset += 30 + name.length + blob.size;
-  }
-  const size = entries.reduce((n, e) => n + 46 + new TextEncoder().encode(e.path).length, 0);
-  const end = bytes([4, 0x06054b50], [2, 0], [2, 0], [2, entries.length], [2, entries.length],
-    [4, size], [4, offset], [2, 0]);
-  return new Blob([...local, ...index, end], { type: 'application/zip' });
-}
-`;
-
 const work = mkdtempSync(path.join(tmpdir(), 'coaxo-export-'));
 writeFileSync(path.join(work, 'package.json'), '{"type":"module"}');
-for (const file of ['album-export.js', 'gravacoes.js']) {
+for (const file of ['album-export.js', 'gravacoes.js', 'zip-writer.js']) {
   copyFileSync(path.join(app, file), path.join(work, file));
-}
-const realZip = path.join(app, 'zip-writer.js');
-if (existsSync(realZip)) {
-  copyFileSync(realZip, path.join(work, 'zip-writer.js'));
-} else {
-  writeFileSync(path.join(work, 'zip-writer.js'), ZIP_STAND_IN);
-  console.log('  (app/zip-writer.js is not here yet: using the stand-in)');
 }
 const load = (file) => import(pathToFileURL(path.join(work, file)).href);
 const { prepareExport, readPreferences, summarize, MAX_PART_BYTES } =
