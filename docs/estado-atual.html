@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coaxo: estado atual do projeto</title>
+<style>
+:root{--fundo:#f7f8f4;--papel:#fff;--texto:#1c2620;--suave:#57665d;--linha:#d5dcd3;--realce:#1f6b45;--alto:#b4382a;--medio:#8a6100;--baixo:#3f6c52;--caixa:#eef2ea}
+@media (prefers-color-scheme:dark){:root{--fundo:#0c1510;--papel:#121f18;--texto:#e4eadf;--suave:#9fb0a4;--linha:#2a3b31;--realce:#7fd3a3;--alto:#ff8c7a;--medio:#e8bd55;--baixo:#9fcfb0;--caixa:#182a20}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+main{max-width:860px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 6px}
+h2{font-size:1.35rem;margin:42px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--linha)}
+h3{font-size:1.08rem;margin:22px 0 6px}
+a{color:var(--realce)}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--caixa);padding:1px 4px;border-radius:4px}
+.suave,.fonte{color:var(--suave)}
+.fonte{font-size:.85rem}
+.tabela{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{border:1px solid var(--linha);padding:7px 9px;text-align:left;vertical-align:top;overflow-wrap:normal}
+th{background:var(--caixa)}
+nav{background:var(--papel);border:1px solid var(--linha);border-radius:10px;padding:10px 16px;margin-top:18px}
+nav ol{margin:0;padding-left:20px}
+.destaque{background:var(--papel);border:1px solid var(--linha);border-left:5px solid var(--realce);border-radius:8px;padding:12px 16px;margin:16px 0}
+.fluxo{display:flex;flex-direction:column;align-items:stretch;margin:14px 0}
+.passo{background:var(--papel);border:1.5px solid var(--linha);border-radius:10px;padding:10px 14px}
+.passo b{color:var(--realce)}
+.seta{text-align:center;color:var(--suave);font-size:1.3rem;line-height:1.3}
+.lado{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.grupo{border:1.5px dashed var(--linha);border-radius:12px;padding:12px;margin:10px 0}
+.grupo>p{margin:0 0 8px;font-weight:600}
+.alto{color:var(--alto);font-weight:700}.medio{color:var(--medio);font-weight:700}.baixo{color:var(--baixo);font-weight:700}
+.risco{background:var(--papel);border:1px solid var(--linha);border-radius:8px;padding:10px 14px;margin:10px 0}
+dt{font-weight:700;margin-top:10px}dd{margin:0 0 0 14px}
+li{margin:3px 0}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Coaxo: estado atual do projeto</h1>
+<p class="suave">Retrato de 30/12/2026, no commit <code>afcbce9</code> do repositório <code>Gustaluna/coaxo</code>. A análise foi feita só lendo o repositório; este arquivo é um retrato daquela data e não se atualiza sozinho.</p>
+
+<div class="destaque">
+<b>Em poucas palavras:</b> o Coaxo é um app de celular, já no ar, que tenta dizer qual sapo, rã ou perereca está cantando ou aparece numa foto. Ele roda inteiro no aparelho, sem servidor próprio. O código está em um só ramo, sem pedidos de mudança nem problemas abertos, e a última publicação deu certo. Os maiores pontos de atenção: enviar para o ramo principal publica direto, sem testes automáticos; o que a pessoa guarda no app não tem cópia de segurança; e a base usada para treinar fica fora do repositório.
+</div>
+
+<nav><ol>
+<li><a href="#produto">O que é o produto</a></li>
+<li><a href="#stack">Tecnologias (stack)</a></li>
+<li><a href="#arquitetura">Arquitetura</a></li>
+<li><a href="#deploy">Como o app vai ao ar (deploy)</a></li>
+<li><a href="#fluxo">Fluxo de desenvolvimento</a></li>
+<li><a href="#estado">Estado atual</a></li>
+<li><a href="#riscos">Riscos, lacunas e inconsistências</a></li>
+<li><a href="#limites">O que não foi verificado</a></li>
+<li><a href="#glossario">Glossário</a></li>
+</ol></nav>
+
+<h2 id="produto">1. O que é o produto</h2>
+<p>A ideia é a do aplicativo Merlin, que reconhece aves, aplicada a <b>anuros</b> (sapos, rãs e pererecas) do mundo todo. A pessoa grava o canto ou tira uma foto, o app dá um palpite com uma porcentagem, e os encontros vão para um álbum de figurinhas.</p>
+<ul>
+<li>Endereço público: <a href="https://gustaluna.github.io/coaxo/">gustaluna.github.io/coaxo</a>.</li>
+<li>Livre, de graça e sem anúncios. O código usa a licença GPL 3. Fotos, gravações e modelos mantêm as licenças dos autores, muitas de uso não comercial.</li>
+<li>O som e as fotos da pessoa não saem do celular.</li>
+<li>O resultado é apresentado como palpite, não como identificação confirmada.</li>
+<li>Cada informação sobre um bicho deve ter fonte (artigo, livro ou base científica). Wikipédia não vale.</li>
+</ul>
+
+<div class="tabela"><table>
+<tr><th>O que reconhece</th><th>Mundo</th><th>Brasil</th></tr>
+<tr><td>Pelo canto</td><td>2.027 espécies</td><td>525</td></tr>
+<tr><td>Pela foto</td><td>2.521</td><td>589</td></tr>
+<tr><td>Por um dos dois</td><td>3.061</td><td>696</td></tr>
+</table></div>
+<p>Das 2.027 espécies reconhecidas pelo canto, 655 foram aprendidas com 10 amostras ou mais. As outras 1.372 aparecem como “em teste”, e em 156 (aprendidas com uma gravação só) o app nunca passa de “talvez”. Esses números foram recontados nos arquivos de dados e batem com a documentação.</p>
+<p class="fonte">Fontes: <code>LEIA-ME.md</code>, <code>CLAUDE.md</code>, <code>app/modelo/especies.json</code>, <code>app/modelo/extra.json</code>, <code>app/modelo/olho.json</code>, <code>app/dados/mundo.json</code>.</p>
+
+<h2 id="stack">2. Tecnologias (stack)</h2>
+<div class="tabela"><table>
+<tr><th>Parte</th><th>O que usa</th><th>Versão</th></tr>
+<tr><td>App</td><td>HTML, CSS e JavaScript puros, sem etapa de montagem e sem bibliotecas vindas de fora</td><td>app 10.1</td></tr>
+<tr><td>Recursos do navegador</td><td>Service Worker e Cache (sem internet), IndexedDB (dados), Web Worker e AudioWorklet (som), WebGL (modelos 3D)</td><td>IndexedDB na versão 3</td></tr>
+<tr><td>Motor dos modelos</td><td>ONNX Runtime Web, em WebAssembly, copiado para <code>app/vendor/ort/</code></td><td>1.31.1</td></tr>
+<tr><td>Modelo de som</td><td>BirdNET+ V3.0, adaptado (Apache 2.0)</td><td><code>especies.json</code> versão 6</td></tr>
+<tr><td>Modelo de lugar</td><td>BirdNET+ Geomodel V4.1, cortado para anuros</td><td>V4.1</td></tr>
+<tr><td>Modelo de foto</td><td>TinyViT-11M, da Microsoft, reajustado aqui (MIT)</td><td><code>olho.json</code> 2026-12-29</td></tr>
+<tr><td>Treino e dados</td><td>Python. <code>requirements.txt</code> lista só <code>numpy</code>, <code>requests</code> e <code>onnxruntime</code>; o resto está citado nos textos (pandas, torch, timm e outros). ffmpeg para o áudio</td><td>sem versões fixadas</td></tr>
+<tr><td>Testes</td><td>Node.js, Playwright (navegador automático) e Python</td><td>sem versões fixadas; não há <code>package.json</code></td></tr>
+<tr><td>Hospedagem e CI</td><td>GitHub Pages e GitHub Actions</td><td><code>checkout@v7</code>, <code>configure-pages@v6</code>, <code>upload-pages-artifact@v5</code>, <code>deploy-pages@v5</code></td></tr>
+</table></div>
+
+<h2 id="arquitetura">3. Arquitetura</h2>
+<p>Há duas metades. A <b>oficina</b> (no computador) junta dados e treina. O <b>app</b> (no celular) usa o que a oficina produziu. Não há servidor próprio, conta de usuário nem chave secreta.</p>
+
+<h3>Visão geral</h3>
+<div class="fluxo">
+<div class="grupo"><p>Fontes abertas</p><div class="passo">iNaturalist, Xeno-canto (baixado à mão), AnuraSet, artigos no Zenodo, AmphibiaWeb, GBIF, Natural Earth, GeoNames</div></div>
+<div class="seta">↓</div>
+<div class="grupo"><p>Oficina (computador): <code>dados/</code> e <code>treino/</code></p><div class="lado">
+<div class="passo"><b>Coletar</b><br>baixar gravações e montar fichas</div>
+<div class="passo"><b>Conferir</b><br>desconfiar de cada gravação</div>
+<div class="passo"><b>Treinar e medir</b><br>espécies novas, réguas e porcentagens</div>
+</div></div>
+<div class="seta">↓ arquivos gravados em <code>app/</code></div>
+<div class="grupo"><p>Repositório no GitHub → GitHub Pages</p><div class="passo">Publica a pasta <code>app/</code> como um site estático</div></div>
+<div class="seta">↓ baixado pelo navegador e guardado no celular</div>
+<div class="grupo"><p>Celular</p><div class="lado">
+<div class="passo"><b>Telas</b><br><code>app.js</code>, <code>registro.js</code>, <code>album.js</code>, <code>pagina.js</code>, <code>perto.js</code></div>
+<div class="passo"><b>Modelos</b><br>rodam em linha separada: <code>ouvido.js</code>, <code>olho.js</code></div>
+<div class="passo"><b>Guardado no aparelho</b><br>registros, fotos, álbum e lições (<code>gravacoes.js</code>)</div>
+</div></div>
+</div>
+
+<h3>Caminho do som</h3>
+<div class="fluxo">
+<div class="passo"><b>1. Microfone ou arquivo</b>: a cada segundo, os últimos 3 s de áudio</div><div class="seta">↓</div>
+<div class="passo"><b>2. <code>ouvido.onnx</code></b>: resume o som em 1.280 números</div><div class="seta">↓</div>
+<div class="passo"><b>3. <code>cabeca.bin</code> e <code>extra.json</code></b>: dão uma nota por espécie, acertada por uma régua própria</div><div class="seta">↓</div>
+<div class="passo"><b>4. “Tem anuro?”</b>: segura as notas quando o som não parece de anuro</div><div class="seta">↓</div>
+<div class="passo"><b>5. Lugar</b> (<code>catalogo.js</code> e <code>lugar.onnx</code>): a espécie é esperada ali?</div><div class="seta">↓</div>
+<div class="passo"><b>6. Regras</b> (<code>decisao.js</code>) e <b>porcentagem</b> (<code>juntar.js</code>)</div>
+</div>
+
+<h3>Caminho da foto</h3>
+<div class="fluxo">
+<div class="passo"><b>1. Foto</b> tirada ou escolhida</div><div class="seta">↓</div>
+<div class="passo"><b>2. <code>olho.onnx</code></b> procura o bicho, enquadra e olha duas vezes (o quadro e o meio dele)</div><div class="seta">↓</div>
+<div class="passo"><b>3. Lugar e época</b> pesam cada espécie</div><div class="seta">↓</div>
+<div class="passo"><b>4. Porcentagem</b>. Se houver canto junto, os dois são cruzados</div>
+</div>
+
+<h3>Ensinar no próprio celular</h3>
+<p>A pessoa pode ensinar um canto com 3 gravações diferentes. O app confere o som, treina, testa e guarda apenas números, sem o áudio. Só quem exporta o arquivo “O que eu ensinei” consegue levar isso ao computador (<code>licoes.js</code>, <code>aprender.js</code>, <code>ensino.js</code>).</p>
+
+<h3>Dados e integrações</h3>
+<div class="tabela"><table>
+<tr><th>Item</th><th>Detalhe</th></tr>
+<tr><td><code>app/modelo/</code> (cerca de 52 MB)</td><td>Modelos, pesos, contraexemplos e créditos</td></tr>
+<tr><td><code>app/cantos/</code> (cerca de 47 MB)</td><td>1.562 trechos em MP3, de 1.362 espécies</td></tr>
+<tr><td><code>app/fotos/</code> (cerca de 29 MB)</td><td>Fotos que vêm no app e pacotes de miniaturas</td></tr>
+<tr><td><code>app/dados/</code></td><td>Fichas, mapas, cidades, créditos, réguas e referências</td></tr>
+<tr><td><code>dados/*.csv</code>, <code>dados/notas.json</code></td><td>Anotações humanas: onde a espécie canta em cada gravação, nomes, fontes</td></tr>
+<tr><td>iNaturalist (API e arquivos)</td><td>Fotos maiores e exemplos extras de canto, só com licença aberta</td></tr>
+<tr><td>GBIF (API de mapas)</td><td>Camada de registros no mapa da espécie</td></tr>
+<tr><td>AmphibiaWeb</td><td>Links “Saber mais” e fonte de nomes e países</td></tr>
+</table></div>
+<p>Ouvir e reconhecer não dependem da internet depois que os arquivos foram baixados. A busca de cidade e o nome do ponto do GPS são feitos no próprio aparelho (<code>lugar.js</code>). Não encontrei envio de dados (POST ou análise de uso) no código de <code>app/</code>.</p>
+
+<h3 id="qualidade">Quanto o app acerta</h3>
+<p>Para saber isso, o projeto testou o app com gravações e fotos que não foram usadas para ensiná-lo, e das quais já se sabia a resposta certa. Os números abaixo são do próprio projeto. Só as contagens das frases do canto foram recalculadas nesta análise.</p>
+
+<h3>Canto (som)</h3>
+<div class="destaque">
+<b>O que quer dizer “84% das espécies marcadas”.</b> Gravadores foram deixados em 4 pontos da Mata Atlântica e do Cerrado. Especialistas ouviram as gravações e anotaram (“marcaram”) quais sapos, rãs e pererecas cantavam em cada uma. Na prova foram 425 gravações de 1 minuto, com 433 anotações. Uma mesma espécie anotada em várias gravações conta várias vezes (o conjunto todo tem só 42 espécies).<br><br>
+<b>De cada 100 vezes em que o especialista anotou uma espécie numa gravação, o app disse o nome dela em 84 e deixou passar 16.</b> Além disso, deu 23 nomes errados no total.<br><br>
+<b>Não quer dizer</b> que 84 de cada 100 respostas do app estejam certas, nem que ele reconheça 84% das espécies do Brasil.
+</div>
+<p>A conta vem de dois grupos: 179 de 204 anotações (88%), com 13 nomes errados, e 184 de 229 (80%), com 10. Juntos, 363 de 433. O segundo grupo também serviu para ajustar o quanto o app precisa ter certeza antes de falar, então o resultado pode estar um pouco favorecido. Os dias eram novos para o app, mas os 4 lugares não.</p>
+
+<div class="tabela"><table>
+<tr><th>Onde foi testado</th><th>Quanto foi testado</th><th>Resultado</th></tr>
+<tr><td>Gravadores no mato, Brasil (os mesmos 4 lugares do treino, outros dias)</td><td>425 gravações de 1 minuto, 433 anotações</td><td>Disse o nome em <b>84 de cada 100</b>; 23 nomes errados</td></tr>
+<tr><td>Gravações feitas por pessoas, no Brasil, de gente que não entrou no treino</td><td>190 gravações</td><td><b>77 de cada 100</b> (146)</td></tr>
+<tr><td>O mesmo, em outros países</td><td>260 gravações</td><td><b>70 de cada 100</b> (182)</td></tr>
+<tr><td>As duas linhas acima, sem dizer ao app onde a pessoa está</td><td>450 gravações</td><td><b>47 de cada 100</b> (210); 43 nomes errados</td></tr>
+<tr><td>Gravadores no mato, Colômbia (lugar onde nada foi ensinado)</td><td>165 gravações, 69 anotações</td><td><b>39 de cada 100</b> (27); 16 nomes errados e 5 alarmes falsos</td></tr>
+<tr><td>Gravadores no mato, Austrália</td><td>359 gravações, 856 anotações</td><td><b>55 de cada 100</b> (473)</td></tr>
+<tr><td>Sons do dia a dia, sem nenhum sapo</td><td>1.265 sons</td><td><b>1</b> alarme falso (um pássaro)</td></tr>
+</table></div>
+
+<h3>Quando o app diz “muito provável”, “provável” ou “talvez”</h3>
+<div class="tabela"><table>
+<tr><th>O app diz</th><th>De cada 100 vezes, acerta (texto do projeto)</th><th>Contagem recalculada nesta análise</th></tr>
+<tr><td>Muito provável</td><td>96</td><td>758 de 791 (96)</td></tr>
+<tr><td>Provável</td><td>85</td><td>533 de 629 (85)</td></tr>
+<tr><td>Talvez</td><td>70</td><td>100 de 152 (<b>66</b>, não 70)</td></tr>
+</table></div>
+<ul>
+<li>A fórmula da porcentagem foi ajustada nas mesmas gravações usadas nesta contagem. Isso tende a deixar o resultado melhor do que seria com gravações totalmente novas.</li>
+<li>O texto diz que os 96, 85 e 70 foram conferidos “com o código do próprio app”. A recontagem usou <code>treino/medir_confianca.py</code>. Não sei por que o “talvez” difere.</li>
+<li>Longe do Brasil a promessa é menor: na Austrália, “muito provável” acertou 80 de cada 100.</li>
+</ul>
+
+<h3>Foto</h3>
+<p>Foram 8.202 fotos, de pessoas cujas fotos nunca foram usadas para ensinar o app. <b>De cada 100 fotos de anuros:</b></p>
+<div class="tabela"><table>
+<tr><th>Situação</th><th>Mundo</th><th>Brasil</th></tr>
+<tr><td>A primeira resposta é a certa, olhando só a imagem</td><td>50</td><td>56</td></tr>
+<tr><td>A primeira resposta é a certa, sabendo também o lugar</td><td><b>72</b></td><td><b>75</b></td></tr>
+<tr><td>A certa aparece entre as três primeiras</td><td><b>86</b></td><td><b>88</b></td></tr>
+<tr><td>A primeira resposta acerta ao menos o gênero (o grupo de parentes próximos)</td><td>88</td><td>91</td></tr>
+</table></div>
+<p><b>Na prática, no Brasil e com o lugar escolhido:</b> de 100 fotos, em 75 a resposta certa vem em primeiro, em mais 13 ela é a segunda ou a terceira, e em 12 não está entre as três.</p>
+<p>Depende muito de quantas fotos o app teve para aprender cada espécie (primeira resposta certa, Brasil):</p>
+<div class="tabela"><table>
+<tr><th>Fotos usadas para ensinar a espécie</th><th>Acertos em cada 100</th></tr>
+<tr><td>80 ou mais</td><td>84</td></tr>
+<tr><td>30 a 79</td><td>77</td></tr>
+<tr><td>10 a 29</td><td>59</td></tr>
+<tr><td>Menos de 10</td><td>31</td></tr>
+</table></div>
+<ul>
+<li>De cada 100 fotos de coisas que não são anuro adulto (girino, lagarto, objeto...), quase 3 passaram por anuro (2,6).</li>
+<li>De cada 100 fotos de anuros, cerca de 1 foi recusada (1,4). Esse número foi escolhido pelo projeto ao ajustar o app.</li>
+</ul>
+
+<h3>Foto e canto juntos</h3>
+<p>Juntando uma foto e uma gravação da mesma espécie, os acertos foram de <b>79</b> (só a foto) para <b>91</b> em cada 100. As duplas foram montadas para o teste: não eram do mesmo bicho no mesmo momento. O texto não diz quantas duplas foram.</p>
+
+<h3>O que os textos não dizem, ou não fecham</h3>
+<ul>
+<li>Não dizem quantas das 8.202 fotos são do Brasil, nem se esse total inclui as fotos que não são de anuro.</li>
+<li>Não dizem se os acertos por quantidade de fotos (84, 77, 59, 31) contam o lugar.</li>
+<li>Nas gravações feitas por pessoas, não definem o que contou como acerto, nem se foram feitas com celular.</li>
+<li>Não explicam o que são as 104 da frase “5 alarmes falsos em 104”, na Colômbia.</li>
+<li>Há outra contagem das frases no mato brasileiro (253 de 257, 247 de 258 e 76 de 83). Ela soma 576 acertos, mais do que as 433 anotações das mesmas 425 gravações. Deve contar outra coisa, mas o texto não diz qual.</li>
+<li>Os testes usam um app de prova, ensinado sem o material testado. O app publicado aprendeu com tudo. O projeto ainda não mediu com gravações novas num celular de verdade.</li>
+</ul>
+<p class="fonte">Fontes: <code>LEIA-ME.md</code> (“O quanto dá para confiar”), <code>CLAUDE.md</code> (“O que já foi medido”; a soma 363 de 433 aparece escrita na versão do commit <code>16785f9</code>, para versões anteriores do app, e os grupos atuais somam o mesmo), <code>dados/juntar_anuraset.py</code>, <code>treino/medir_confianca.py</code>, <code>treino/provas_canto.json</code>, <code>treino/olho/montar.py</code> e <code>medir.py</code>.</p>
+
+<h2 id="deploy">4. Como o app vai ao ar (deploy)</h2>
+<div class="fluxo">
+<div class="passo"><b>1.</b> Fazer a mudança e rodar os testes no computador</div><div class="seta">↓</div>
+<div class="passo"><b>2.</b> Mudar à mão o nome do <code>CACHE</code> em <code>app/sw.js</code> (hoje <code>coaxo-10-1</code>) e a <code>VERSAO</code> em <code>app/app.js</code> (hoje 10.1)</div><div class="seta">↓</div>
+<div class="passo"><b>3.</b> Fazer o commit e <code>git push</code> para <code>main</code></div><div class="seta">↓</div>
+<div class="passo"><b>4.</b> O fluxo <code>Publicar</code> (<code>.github/workflows/publicar.yml</code>) roda se algo em <code>app/**</code> ou no próprio fluxo mudou. Também pode ser disparado à mão</div><div class="seta">↓</div>
+<div class="passo"><b>5.</b> Ele envia a pasta <code>app/</code> ao GitHub Pages. As execuções levaram de 35 a 52 segundos</div><div class="seta">↓</div>
+<div class="passo"><b>6.</b> No celular: abrir com internet, fechar e abrir de novo. A versão aparece no fim dos Ajustes</div>
+</div>
+<ul>
+<li>Não há ambiente de teste separado: o que entra em <code>main</code> vai para o público.</li>
+<li>Numa versão nova, o celular reaproveita os arquivos pesados que não mudaram. Se trocar um modelo, é preciso mudar também a <code>versao</code> no arquivo <code>.json</code> dele.</li>
+<li>Não há publicação em loja. Há um manifesto de app instalável (<code>app/manifest.webmanifest</code>). A Play Store é uma etapa opcional futura, com conta paga.</li>
+<li>Não há etiquetas (tags) nem “releases” no GitHub.</li>
+<li>Para voltar atrás, o caminho natural é reverter o commit e enviar de novo, com um nome de <code>CACHE</code> novo. Não há procedimento escrito para isso.</li>
+</ul>
+
+<h2 id="fluxo">5. Fluxo de desenvolvimento</h2>
+<h3>Ramos e commits</h3>
+<p>Existe um único ramo remoto, <code>main</code>, sem proteção. Os commits têm mensagem em português, um por etapa que funciona. A história começa em 28/12/2026 e já teve quatro commits.</p>
+<h3>Testes</h3>
+<div class="tabela"><table>
+<tr><th>Comando</th><th>O que prova</th><th>Nesta análise</th></tr>
+<tr><td><code>node testes/testar_regras.mjs</code></td><td>Regras que decidem “ouvi esta espécie”</td><td class="baixo">Passou (Node 25.9.0)</td></tr>
+<tr><td><code>node testes/testar_app.mjs</code></td><td>O app inteiro num navegador, inclusive sem internet</td><td class="medio">Não rodado (falta Playwright)</td></tr>
+<tr><td><code>python3 testes/testar_conferencia.py</code></td><td>Título errado não passa na conferência</td><td class="medio">Não rodado (falta onnxruntime)</td></tr>
+<tr><td><code>node --check</code> nos arquivos JavaScript</td><td>Erros de sintaxe (não é um teste do projeto)</td><td class="baixo">Sem erros</td></tr>
+</table></div>
+<p>O CI só publica: não roda teste, verificação de estilo nem checagem de licença.</p>
+<h3>Regras para agentes (<code>CLAUDE.md</code>)</h3>
+<p>É o único arquivo de instruções. Não há <code>AGENTS.md</code>, pasta <code>.claude/</code> nem “skills” no repositório. As regras principais:</p>
+<ul>
+<li>A responsável pela biologia nunca programou: falar português simples, uma etapa por vez, e rodar os comandos por ela.</li>
+<li>Perguntar antes de apagar, publicar ou gastar dinheiro.</li>
+<li>Toda afirmação sobre um animal precisa de fonte lida.</li>
+<li>Título de gravação não é prova; olhar o desenho do som antes de ensinar.</li>
+<li>Não usar robôs no xeno-canto, no YouTube nem em sites que os proíbem.</li>
+<li>Não publicar <code>dados/base_anuros/</code> nem o ponto exato de espécies ameaçadas.</li>
+<li>Manter o visual “mata de noite” descrito no arquivo.</li>
+</ul>
+<h3>Rodar no computador</h3>
+<p><code>bash iniciar.sh</code> sobe um servidor local na porta 8000 (ou na próxima livre).</p>
+
+<h2 id="estado">6. Estado atual</h2>
+<h3>Commits recentes</h3>
+<div class="tabela"><table>
+<tr><th>Commit</th><th>Data (UTC)</th><th>Assunto</th></tr>
+<tr><td><code>afcbce9</code></td><td>29/12 06:55</td><td>Base de cantos: aceita gravação sem a duração anotada (só <code>dados/</code>, por isso não publicou)</td></tr>
+<tr><td><code>c4ff890</code></td><td>29/12 06:38</td><td>Versão 10.1: foto com 2.521 espécies e atualização mais segura</td></tr>
+<tr><td><code>1e567ac</code></td><td>29/12 04:08</td><td>Versão 10: rolagem, página “Sapo, rã ou perereca?”, fontes de artigos</td></tr>
+<tr><td><code>16785f9</code></td><td>28/12 22:51</td><td>Primeira versão no git, com licença GPL 3</td></tr>
+</table></div>
+<h3>GitHub e checkout local</h3>
+<ul>
+<li>Repositório público. Nenhum pedido de mudança (PR), aberto ou fechado. Nenhum problema (issue). Nenhum fork.</li>
+<li>CI: as 4 execuções de <code>Publicar</code> terminaram com sucesso. A última publicou <code>c4ff890</code>, cujo conteúdo de <code>app/</code> é o mesmo do <code>main</code> atual.</li>
+<li>Na data da análise, o checkout principal estava limpo, em <code>main</code>, no commit <code>afcbce9</code>, igual ao <code>origin/main</code>. O GitHub confirma o mesmo commit.</li>
+</ul>
+<h3>Trabalho pendente (segundo a documentação)</h3>
+<ul>
+<li>Pedir gravações: Fonoteca da Unicamp (o que mais ajuda), Sapoteca do INPA, Unesp de Rio Claro, Fonoteca Zoológica de Madri.</li>
+<li>Tentar de novo o Instituto Humboldt (arquivos davam erro 404) e, para o Pantanal, criar conta no Kaggle.</li>
+<li>Ensinar as espécies do Parque Dois Irmãos que o app não conhece pelo canto.</li>
+<li>Medir com gravações novas de Pernambuco, feitas num celular de verdade.</li>
+<li>Juntar o que for ensinado nos celulares, ajustar os cortes e, se quiserem, levar à Play Store.</li>
+</ul>
+<p class="fonte">Fontes: <code>CLAUDE.md</code> (etapas), <code>dados/cantos_para_baixar.md</code>, comandos <code>git</code> e <code>gh</code> de leitura.</p>
+
+<h2 id="riscos">7. Riscos, lacunas e inconsistências</h2>
+<p class="suave">A classificação de gravidade é uma avaliação desta análise.</p>
+
+<div class="risco"><span class="alto">Alto · publicação sem trava.</span> Um envio para <code>main</code> vai direto ao público, o ramo não tem proteção e o CI não roda testes. <span class="fonte">(<code>publicar.yml</code>; API do GitHub)</span></div>
+<div class="risco"><span class="alto">Alto · dados da pessoa sem cópia de segurança.</span> Álbum e registros ficam só no navegador. Há como baixar um áudio, uma foto ou “o que ensinei”, mas não achei exportação nem restauração do conjunto, nem pedido de armazenamento permanente (<code>storage.persist</code>). O navegador pode apagar os dados, por limpeza ou falta de espaço. <span class="fonte">(<code>gravacoes.js</code>, <code>registro.js</code>, <code>ensino.js</code>)</span></div>
+<div class="risco"><span class="alto">Alto · base de treino fora do repositório.</span> Ela vem em <code>coaxo-base.zip</code>, e os textos não dizem onde obtê-lo (não há release). Sem ela, treinar de novo apaga o que foi aprendido antes. <span class="fonte">(<code>CLAUDE.md</code>, <code>.gitignore</code>)</span></div>
+<div class="risco"><span class="medio">Médio · crédito das fotos de treino.</span> A lista com autor e licença das 134.682 fotos está apenas dentro desse zip, e não no site publicado. Vale conferir se isso atende às licenças que exigem atribuição; não é um parecer jurídico. <span class="fonte">(<code>app/modelo/LEIA.txt</code>)</span></div>
+<div class="risco"><span class="medio">Médio · limite de tráfego.</span> <code>CLAUDE.md</code> cita 100 GB por mês no GitHub Pages e cerca de 60 MB por pessoa nova: algo como 1.600 pessoas novas por mês (conta aproximada).</div>
+<div class="risco"><span class="medio">Médio · repositório pesado.</span> Cerca de 150 MB já compactados em dois dias. Cada novo treino soma outra cópia dos modelos à história.</div>
+<div class="risco"><span class="medio">Médio · dependências sem versão fixa</span> e lista incompleta em <code>requirements.txt</code>. Um treino ou teste pode deixar de funcionar no futuro.</div>
+<div class="risco"><span class="medio">Médio · precisão desigual.</span> Cerca de dois terços das espécies por canto estão “em teste”, e o acerto cai longe dos lugares de treino.</div>
+<div class="risco"><span class="baixo">Baixo · caches compartilhados.</span> Ao atualizar, <code>sw.js</code> apaga todos os caches do endereço <code>gustaluna.github.io</code> que não sejam os dois atuais. Se a mesma conta publicar outro app ali, o Coaxo pode apagar o cache dele.</div>
+<div class="risco"><span class="baixo">Baixo · versão manual.</span> Nada confere se <code>CACHE</code> e <code>VERSAO</code> foram atualizados juntos. Hoje estão coerentes.</div>
+
+<h3>Documentação x código</h3>
+<ul>
+<li><code>LEIA-ME.md</code> diz “525 delas do Brasil. Destas, 655 foram aprendidas com 10 ou mais amostras”. Os 655 são do total mundial; entre as brasileiras são cerca de 177.</li>
+<li>Os textos e o <code>iniciar.sh</code> supõem Windows com Ubuntu (WSL). Num Mac, o servidor deve ligar, mas o navegador não abre sozinho (o script tenta <code>cmd.exe</code> e <code>xdg-open</code>). Os passos com <code>sudo apt</code> também não valem.</li>
+<li><code>CLAUDE.md</code> ainda diz “se ainda não houver git, crie”, o que já foi feito.</li>
+<li>A tabela “Mapa” do <code>CLAUDE.md</code> não lista <code>treino/cerebro.py</code>, parte central da conta de treino.</li>
+</ul>
+<p>Conferidos e coerentes: contagens de espécies e cantos, versão do cache e do app, 31 referências da página dos grupos e 58 fontes em <code>dados/notas.json</code>.</p>
+
+<h2 id="limites">8. O que não foi verificado</h2>
+<ul>
+<li>O site em produção não foi acessado. Sei da publicação apenas pelo GitHub.</li>
+<li>Dois testes não rodaram (falta de programas instalados).</li>
+<li>As medidas de acerto e as porcentagens não foram refeitas.</li>
+<li>Os programas de coleta e treino não foram executados, e <code>coaxo-base.zip</code> não foi visto.</li>
+<li>Os fatos biológicos, as referências e as licenças de cada arquivo não foram auditados.</li>
+<li>Não houve teste em celular, nem de funcionamento sem internet logo na primeira visita.</li>
+<li>Não foi uma auditoria de segurança completa. Uma busca simples não mostrou chaves ou senhas no código.</li>
+</ul>
+
+<h2 id="glossario">9. Glossário</h2>
+<dl>
+<dt>Anuro</dt><dd>Grupo dos sapos, rãs e pererecas.</dd>
+<dt>API</dt><dd>Forma de um programa pedir dados a outro pela internet.</dd>
+<dt>Cache</dt><dd>Cópia guardada no aparelho para não baixar de novo.</dd>
+<dt>CI (integração contínua)</dt><dd>Tarefas automáticas que o GitHub roda quando o código muda.</dd>
+<dt>Commit</dt><dd>Um ponto salvo na história do código, ao qual dá para voltar.</dd>
+<dt>Branch (ramo) e <code>main</code></dt><dd>Linha de trabalho do código. <code>main</code> é a principal.</dd>
+<dt>Checkout / worktree</dt><dd>Uma cópia do código aberta numa pasta do computador.</dd>
+<dt>Deploy</dt><dd>Publicar a versão nova para as pessoas usarem.</dd>
+<dt>Espectrograma</dt><dd>Desenho do som: tempo na horizontal, agudo e grave na vertical.</dd>
+<dt>GitHub Pages / Actions</dt><dd>Serviço que hospeda o site / serviço que roda as tarefas automáticas.</dd>
+<dt>IndexedDB</dt><dd>Banco de dados dentro do navegador.</dd>
+<dt>Modelo de aprendizado de máquina</dt><dd>Arquivo de números que, treinado com exemplos, dá notas a sons ou fotos.</dd>
+<dt>Resumo (embedding)</dt><dd>Lista de números que descreve um som de forma compacta.</dd>
+<dt>ONNX</dt><dd>Formato de arquivo para modelos, que o ONNX Runtime executa.</dd>
+<dt>PR (pull request) e issue</dt><dd>Proposta de mudança para revisão / registro de problema ou tarefa.</dd>
+<dt>PWA</dt><dd>Site que pode ser instalado como app e funcionar sem internet.</dd>
+<dt>Service Worker</dt><dd>Programa do navegador que guarda os arquivos e permite abrir sem internet.</dd>
+<dt>Web Worker</dt><dd>Linha de execução separada, para o cálculo não travar a tela.</dd>
+<dt>WSL</dt><dd>Um Ubuntu (Linux) rodando dentro do Windows.</dd>
+</dl>
+
+</main>
+</body>
+</html>
