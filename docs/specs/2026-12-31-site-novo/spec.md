@@ -134,7 +134,7 @@ Vai do que só lê para o que grava, e do leve para o que depende de modelo. Cad
 
 **O que anda ao mesmo tempo:**
 
-- **E1b e E2** correm juntas depois da E1: a E1b só mexe em `apps/legacy/`, e a E2, só em `apps/web/`. A E1b vem cedo para a correção já estar nos aparelhos quando a E6 chegar.
+- **E1b e E2** correm juntas depois da E1: os arquivos não se cruzam. A E1b muda `sw.js` e `app.js` do legado, cria `testes/testar_sw.mjs` e, em `apps/web/`, só toca em `e2e/legacy-coexistence.spec.ts`. A E2 trabalha no resto de `apps/web/`, põe os testes dela em arquivos próprios e não edita esse. Se a E2 fizer um teste de convivência falhar, o caso vai ao coordenador. A segunda a ser juntada atualiza o ramo com a `main` e roda de novo os testes das duas. A E1b vem cedo para a correção já estar nos aparelhos quando a E6 chegar.
 - **Entre as entregas do app novo, a E2 vai sozinha:** cria a moldura, que todas as outras usam.
 - **E3 e E4** correm juntas depois da E2, pelo contrato da moldura abaixo.
 - **E6 e E7** correm juntas depois da E5. A E6 mexe em service worker, montagem e no botão de guardar a região; a E7, em leitura do banco e nas telas dela.
@@ -207,7 +207,9 @@ Quem usa o mesmo navegador não precisa importar: o app novo já enxerga o mesmo
 - Arquivo cortado, comprimido, com CRC errado, caminho estranho ou outro `format` é recusado sem mudar o banco.
 - Interromper no meio não deixa dados pela metade.
 - Depois de importar, o app atual abre, lista os registros e mostra o álbum.
-- Um arquivo salvo num iPhone e outro num Android, de verdade, foram importados. Arthur decidiu publicar a exportação sem teste nesses aparelhos (EA-D5), então a E7b é a primeira prova. Se faltar um deles, dizer isso na entrega. Arquivo incompleto recebe uma mensagem que manda exportar de novo.
+- Arquivo incompleto recebe uma mensagem que manda exportar de novo.
+
+**Arquivos salvos em iPhone e Android de verdade** não são condição de aceite. A exportação será publicada sem teste nesses aparelhos (EA-D5), e ninguém foi indicado para fornecer os arquivos: é o ponto em aberto PA-1. Se eles existirem, são importados como prova a mais. Se ninguém fornecer, a E7b sai com as provas acima, a entrega registra "não testado com arquivo de iPhone nem de Android" e o risco continua aberto.
 
 ## Desenho técnico
 
@@ -362,14 +364,16 @@ apps/web/ ── next build ──► out/ ─► _site/novo/ → /coaxo/novo/
 
 #### E1b: correção do `sw.js` do site atual
 
-Um PR só, logo depois da E1 publicada, com spec curta própria. Muda dois arquivos de `apps/legacy/`, no jeito e no idioma deles:
+Um PR só, logo depois da E1 publicada, com spec curta própria. A lista completa do que ele toca (em `apps/legacy/`, no jeito e no idioma dos arquivos):
 
 | Arquivo | Mudança |
 | --- | --- |
-| `sw.js`, `activate` | Apagar só os caches antigos do próprio legado: o filtro passa a ser `/^coaxo-\d/.test(n) && n !== CACHE` |
-| `sw.js`, `fetch` (se SN-2 = a) | Não responder a `/coaxo/novo` nem ao que está abaixo. O caminho é calculado de `registration.scope`, para valer também no teste local: `new URL('novo', registration.scope).pathname`, igual ou seguido de `/` |
-| `sw.js`, `CACHE` | `coaxo-10-2` → `coaxo-10-3` |
-| `app.js`, `VERSAO` | `10.3, de <data da publicação>` |
+| `apps/legacy/sw.js`, `activate` | Apagar só os caches antigos do próprio legado: o filtro passa a ser `/^coaxo-\d/.test(n) && n !== CACHE` |
+| `apps/legacy/sw.js`, `fetch` (se SN-2 = a) | Não responder a `/coaxo/novo` nem ao que está abaixo. O caminho é calculado de `registration.scope`, para valer também no teste local: `new URL('novo', registration.scope).pathname`, igual ou seguido de `/` |
+| `apps/legacy/sw.js`, `CACHE` | `coaxo-10-2` → `coaxo-10-3` |
+| `apps/legacy/app.js`, `VERSAO` | `10.3, de <data da publicação>` |
+| `testes/testar_sw.mjs` | **Novo**: o teste da tabela abaixo. Usa o Playwright como `testar_app.mjs`, sem mudar o `package.json` de `apps/web` |
+| `apps/web/e2e/legacy-coexistence.spec.ts` (se SN-2 = a) | Tira o `test.fail` do teste 8, criado na E1 |
 
 - 10.3 supõe que a 10.2 foi a última. Se algum número já tiver sido usado (a spec irmã reserva `coaxo-10-3` para desfazer a 10.2), usar o próximo livre, igual nos dois lugares.
 - O nome novo casa com `/^coaxo-\d/`: `reaproveitar` traz os modelos já baixados, e o aparelho só baixa de novo os arquivos leves.
@@ -380,7 +384,7 @@ Um PR só, logo depois da E1 publicada, com spec curta própria. Muda dois arqui
 
 | Quando | Verificação | Passa se |
 | --- | --- | --- |
-| No PR | `git diff --name-only origin/main -- apps/legacy` | só `sw.js` e `app.js` |
+| No PR | `git diff --name-only origin/main -- apps/legacy` | só `sw.js` e `app.js`; fora de `apps/legacy`, só os arquivos de teste da lista acima |
 | No PR | `CACHE` e `VERSAO` | mesmo número, nunca usado antes |
 | Teste novo, `testes/testar_sw.mjs` | Instalar a versão da `main`, criar `coaxo-novo-teste`, `outro-app` e `coaxo-fotos`, trocar pela nova e esperar ativar | os três continuam; só fica um cache `coaxo-<número>`, o novo; os modelos vieram do aparelho |
 | Mesmo teste | Abrir `/coaxo/novo/` antes e `/coaxo/` depois, num navegador limpo | o cache do app novo continua |
@@ -537,7 +541,7 @@ Comandos do `package.json`:
 5. Num aparelho limpo, abrir só `/coaxo/novo/` não cria banco, `localStorage`, cache nem service worker.
 6. Convivência: com o app atual aberto antes e o service worker ativo, `/coaxo/novo/` abre, e depois `/coaxo/` abre e carrega o modelo.
 7. Convivência ao contrário: novo primeiro, atual depois; o atual guarda e lista um registro.
-8. `/coaxo/novo` sem barra, com o service worker do legado: marcado com `test.fail`. A E1b, se SN-2 = a, tira a marca; se SN-2 = b, ele fica.
+8. `/coaxo/novo` sem barra, com o service worker do legado: marcado com `test.fail`. Os testes 6 a 8 ficam juntos em `e2e/legacy-coexistence.spec.ts`, separados dos outros. A E1b, se SN-2 = a, tira a marca; se SN-2 = b, ele fica.
 
 ### Pronto quando
 
@@ -559,7 +563,7 @@ Comandos do `package.json`:
 | O formato mudar depois da E7b | A versão 1 é fixa; `backup-v1.zip` fica nos testes dos dois apps |
 | `por-ordem-na-casa` e a 10.2 se cruzarem | Seguir a ordem de SN-1 |
 | O legado apagar os caches do app novo (R8) | E1b antes da E6; nenhum cache do app novo até lá; ao desfazer, manter o filtro |
-| O arquivo exportado sair incompleto num iPhone ou Android (publicado sem teste neles, EA-D5) | A E7b confere tamanho e CRC, explica o erro e testa arquivos dos dois aparelhos |
+| O arquivo exportado sair incompleto num iPhone ou Android (publicado sem teste neles, EA-D5) | A E7b confere tamanho e CRC e explica o erro. Sem arquivos reais, o risco continua (PA-1) |
 | Alguém abrir `/coaxo/novo` sem barra | Divulgar com a barra; corrigir na E1b (SN-2) |
 | Copiar arquivos grandes sem perceber | Trava na montagem |
 | O app novo travar uma correção do atual | Reverter o PR do app novo; manter as entregas pequenas |
@@ -589,6 +593,13 @@ Comandos do `package.json`:
 SN-1 é necessária para publicar a E1; SN-3, para começar a E2; SN-4, antes da E8. SN-2, antes da E1b; se faltar resposta, a E1b sai só com o R8. O efeito de cada opção da SN-4 está em "Ordem das entregas".
 
 Mesmo com "exporta sempre tudo" (EA-D1), a importação precisa aceitar registro sem som: ele pode estar em outra parte ou em `missing`.
+
+### Ponto em aberto para Arthur
+
+**PA-1. Alguém vai fornecer um arquivo exportado num iPhone e outro num Android, para testar a importação (E7b)?** Ninguém foi indicado, e esta spec não supõe quem seria.
+
+- **Se sim:** Arthur diz quem. Os arquivos têm lugares, fotos e talvez vozes, então não vão para o repositório, que é público.
+- **Se ninguém fornecer:** nada trava. A E7b e a E8 seguem, com o registro de que isso não foi testado. Um defeito só desses aparelhos pode aparecer primeiro para quem for restaurar o álbum. A pergunta volta no plano da E13.
 
 ### Escolhas feitas aqui, que o validador pode mudar
 
