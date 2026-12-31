@@ -1,4 +1,4 @@
-# do mapa de 7 x 7 ao quadrado que enquadra o bicho: a mesma conta de quadradoDoMapa, em app/foto.js
+# do mapa de 7 x 7 ao quadrado que enquadra o bicho: a mesma conta de quadradoDoMapa, em apps/legacy/foto.js
 import cv2,numpy as np; MEAN=np.array([.485,.456,.406],'f4')*255; STD=np.array([.229,.224,.225],'f4')*255
 def inteira(im):         # a foto toda dentro do quadrado, com a cor média em volta, e onde ela ficou: x, y, largura e altura, de 0 a 1
     h,w=im.shape[:2]; k=224/max(h,w); a,b=round(h*k),round(w*k); y,x=(224-a)//2,(224-b)//2; t=np.zeros((224,224,3),'f4'); t[y:y+a,x:x+b]=(cv2.resize(im,(b,a),interpolation=cv2.INTER_AREA).astype('f4')-MEAN)/STD; return t.transpose(2,0,1),(x/224,y/224,b/224,a/224)

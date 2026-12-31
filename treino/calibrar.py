@@ -7,7 +7,7 @@ grilo tira 0,30. Com um corte só para todas, o app ficava mudo com a primeira e
 Este programa mede, para cada espécie, até onde vai a nota de sons em que ela NÃO está (os limites ficam
 em cerebro.py, em corte_seguro): barulhos e noites anotadas por especialistas, anuros de longe e anuros da
 região dela. O corte fica acima disso, com uma folga.
-O que muda é só a régua (o "ajuste" em app/modelo/especies.json): depois dela, nota 0,20 quer dizer
+O que muda é só a régua (o "ajuste" em apps/legacy/modelo/especies.json): depois dela, nota 0,20 quer dizer
 "passou do que o barulho e as outras espécies alcançam", seja qual for a espécie.
 
 Também ensina uma pergunta mais simples, "tem algum anuro cantando?" (o "anuro" do mesmo arquivo). É ela

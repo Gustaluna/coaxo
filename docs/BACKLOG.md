@@ -2,7 +2,7 @@
 
 Primeira versão: a lista do que há para fazer ou conferir. A organização será revista depois. O item 1 (migração) tem prioridade máxima; os demais não estão em ordem de fila. Não há prazos.
 
-Base: [`estado-atual.html`](estado-atual.html) (retrato de 30/12/2026, commit `afcbce9`), `CLAUDE.md` e `dados/cantos_para_baixar.md`.
+Base: [`estado-atual.html`](estado-atual.html) (retrato de 30/12/2026, commit `afcbce9`, anterior à mudança de pastas: o que lá é `app/` hoje é `apps/legacy/`), `CLAUDE.md` e `dados/cantos_para_baixar.md`.
 
 Grupos: [migração (prioridade máxima)](#1-migração-lado-a-lado-prioridade-máxima) · [riscos e lacunas](#2-riscos-e-lacunas) · [inconsistências](#3-inconsistências-entre-textos-e-código) · [números de qualidade](#4-ressalvas-sobre-os-números-de-qualidade) · [não verificado](#5-o-que-ainda-não-foi-verificado) · [pendências do projeto](#6-pendências-já-registradas-no-projeto)
 
@@ -10,11 +10,11 @@ Palavras usadas aqui: **deploy** é publicar o app; **cache** é a cópia de arq
 
 ## 1. Migração lado a lado (prioridade máxima)
 
-**Situação:** caminho decidido por Arthur. Nada foi criado nem movido ainda, e não é para começar sem um novo pedido.
+**Situação:** caminho decidido por Arthur. **Passo 1 feito** neste ramo (falta juntar e publicar): o site atual foi para `apps/legacy/`. O passo 2, a fábrica (`dados/` e `treino/`) entrar ao lado, espera um novo pedido. O app Next.js ainda não foi criado.
 
 ### A decisão
 
-- O site atual vai para `apps/legado` e **continua em `/coaxo/`**.
+- O site atual vai para `apps/legacy` e **continua em `/coaxo/`**.
 - O app novo, em Next.js (exportado como site estático, no GitHub Pages), fica em `apps/web` e é publicado em **`/coaxo/novo/`**.
 - O app novo recebe **uma funcionalidade por vez**.
 - Quando o novo fizer tudo o que o atual faz, **os dois trocam de lugar**.
@@ -27,12 +27,12 @@ Alternativas descartadas:
 
 - **Problema:** passar o app para Next.js sem tirar do ar nem mudar o que as pessoas usam hoje.
 - **Por que importa:** o site está no ar, e o álbum e os registros de cada pessoa só existem no navegador dela.
-- **Arquivos:** `app/` (futuro `apps/legado`), `apps/web` (ainda não existe), `.github/workflows/publicar.yml`, `app/sw.js`, `app/gravacoes.js`, e os programas de `treino/`, `dados/` e `testes/` que apontam para `app/`.
+- **Arquivos:** `apps/legacy/`, `apps/web` (ainda não existe), `apps/README.md`, `.github/workflows/publicar.yml`, `apps/legacy/sw.js`, `apps/legacy/gravacoes.js`, `docs/superpowers/specs/2026-12-30-monorepo-design.md`.
 
 ### Partes
 
-1. **Monorepo:** um só repositório com `apps/legado` e `apps/web`.
-2. **Legado no ar:** o site atual segue em `/coaxo/`, sem afetar a produção.
+1. **Monorepo, passo 1 (feito neste ramo):** site atual em `apps/legacy`, publicado como antes em `/coaxo/`.
+2. **Monorepo, passo 2 (a pedir):** a fábrica, `dados/` e `treino/`, entra ao lado como outro app ou como infraestrutura (ainda não decidido).
 3. **App novo:** as funcionalidades passam para `apps/web`, uma por vez.
 4. **Troca de lugar:** só quando o novo fizer tudo o que o atual faz.
 
@@ -42,10 +42,10 @@ Alternativas descartadas:
 
 Os marcados com (observação) são análise de quem escreveu o backlog, não decisão.
 
-- **Mover `app/` mexe no deploy.** `publicar.yml` só dispara com mudanças em `app/**` e envia só a pasta `app`. Ele terá de montar `/coaxo/` e `/coaxo/novo/` na mesma publicação. Os programas que apontam para `app/` precisam mudar junto.
+- **O deploy ainda publica só o legado.** `publicar.yml` dispara com mudanças em `apps/legacy/**` e envia só essa pasta. Quando o app novo existir, ele terá de montar `/coaxo/` e `/coaxo/novo/` na mesma publicação.
 - **O `sw.js` do legado apaga outros caches da mesma origem** (mesmo endereço `gustaluna.github.io`). Resolver R8 antes de o app novo guardar qualquer coisa.
 - **(observação) `/coaxo/novo/` fica dentro do alcance do service worker do legado,** que vale para tudo abaixo de `/coaxo/`. Ele pode interceptar os arquivos do app novo.
-- **Os dados da pessoa ficam no navegador, e o app novo deve aproveitá-los.** São o banco IndexedDB `coaxo` (versão 3, em `app/gravacoes.js`) e os caches. Nunca apagar o que já está guardado.
+- **Os dados da pessoa ficam no navegador, e o app novo deve aproveitá-los.** São o banco IndexedDB `coaxo` (versão 3, em `apps/legacy/gravacoes.js`) e os caches. Nunca apagar o que já está guardado.
 - **(observação) Os dois endereços têm a mesma origem,** então o app novo consegue ler o mesmo banco. Mudar de domínio quebraria isso.
 - **(observação) Se o app novo aumentar a versão do banco,** o legado, que abre a versão 3, deixa de conseguir abri-lo. Os dois precisam conviver.
 - **(observação) A troca de lugar precisa de plano próprio:** quem já instalou o app no celular aponta para `/coaxo/`. O endereço do legado depois da troca ainda não foi definido.
@@ -56,7 +56,7 @@ Os marcados com (observação) são análise de quem escreveu o backlog, não de
 ### R1. O que a pessoa guarda não tem cópia de segurança
 - **Problema:** álbum e registros ficam só no navegador. Dá para baixar um áudio, uma foto ou "o que ensinei", mas não se achou como salvar e restaurar tudo, nem pedido de armazenamento permanente.
 - **Por que importa:** limpeza do navegador ou falta de espaço pode apagar os encontros da pessoa.
-- **Arquivos:** `app/gravacoes.js`, `app/registro.js`, `app/ensino.js`, `app/album.js`.
+- **Arquivos:** `apps/legacy/gravacoes.js`, `apps/legacy/registro.js`, `apps/legacy/ensino.js`, `apps/legacy/album.js`.
 - **Feito quando:** a pessoa consegue salvar tudo num arquivo e restaurar em outro aparelho ou depois de uma limpeza, e isso foi testado.
 
 ### R2. A base de treino fica fora do repositório
@@ -68,19 +68,19 @@ Os marcados com (observação) são análise de quem escreveu o backlog, não de
 ### R3. Crédito das fotos usadas no treino
 - **Problema:** a lista com autor e licença das 134.682 fotos está só dentro do `coaxo-base.zip`, não no site.
 - **Por que importa:** várias licenças pedem o nome do autor. Não se sabe se isso basta (não é um parecer jurídico).
-- **Arquivos:** `app/modelo/LEIA.txt`, `treino/olho/LEIA.txt`.
+- **Arquivos:** `apps/legacy/modelo/LEIA.txt`, `treino/olho/LEIA.txt`.
 - **Feito quando:** alguém conferiu o que as licenças exigem e, se preciso, a lista está acessível a quem usa o app.
 
 ### R4. Limite de tráfego da hospedagem
 - **Problema:** o GitHub Pages dá 100 GB por mês, e cada pessoa nova baixa uns 60 MB (mais 12 MB na primeira foto).
 - **Por que importa:** é algo como 1.600 pessoas novas por mês (conta aproximada).
-- **Arquivos:** `CLAUDE.md`, `app/sw.js`, `app/modelo/`, `app/fotos/`.
+- **Arquivos:** `CLAUDE.md`, `apps/legacy/sw.js`, `apps/legacy/modelo/`, `apps/legacy/fotos/`.
 - **Feito quando:** há um jeito de acompanhar o uso e uma decisão sobre o que fazer se chegar perto do limite.
 
 ### R5. Repositório pesado
 - **Problema:** cerca de 150 MB já compactados em dois dias, e cada novo treino guarda outra cópia dos modelos na história.
 - **Por que importa:** baixar o projeto fica cada vez mais lento.
-- **Arquivos:** `app/modelo/`, `app/cantos/`, `app/fotos/`.
+- **Arquivos:** `apps/legacy/modelo/`, `apps/legacy/cantos/`, `apps/legacy/fotos/`.
 - **Feito quando:** há uma decisão sobre como guardar os arquivos grandes.
 
 ### R6. Programas auxiliares sem versão fixa
@@ -92,25 +92,25 @@ Os marcados com (observação) são análise de quem escreveu o backlog, não de
 ### R7. Acerto desigual
 - **Problema:** 1.372 das 2.027 espécies reconhecidas pelo canto estão "em teste". O acerto cai longe dos lugares de treino (Colômbia 39 e Austrália 55 de cada 100). Na foto, espécies com poucas fotos acertam menos.
 - **Por que importa:** quem está nesses casos recebe mais respostas erradas ou nenhuma.
-- **Arquivos:** `app/modelo/especies.json`, `app/modelo/extra.json`, `CLAUDE.md`.
+- **Arquivos:** `apps/legacy/modelo/especies.json`, `apps/legacy/modelo/extra.json`, `CLAUDE.md`.
 - **Feito quando:** há novas gravações e fotos para as espécies fracas, e as provas foram refeitas e anotadas. Ver as pendências P1 a P11.
 
 ### R8. A atualização apaga outros caches do mesmo endereço
 - **Problema:** ao atualizar, o `sw.js` apaga todos os caches de `gustaluna.github.io` que não sejam os dois atuais do Coaxo.
 - **Por que importa:** outro app publicado no mesmo endereço, inclusive um Coaxo novo, pode perder o que guardou.
-- **Arquivos:** `app/sw.js`.
+- **Arquivos:** `apps/legacy/sw.js`.
 - **Feito quando:** o `sw.js` só apaga caches antigos do próprio Coaxo antigo.
 
 ### R9. Versão mudada à mão
 - **Problema:** `CACHE` e `VERSAO` são mudados separadamente e nada confere. Hoje estão coerentes.
 - **Por que importa:** se esquecer, o celular continua com o arquivo velho.
-- **Arquivos:** `app/sw.js`, `app/app.js`.
+- **Arquivos:** `apps/legacy/sw.js`, `apps/legacy/app.js`.
 - **Feito quando:** um lugar só define a versão, ou uma verificação acusa a diferença.
 
 ### R10. Não há procedimento escrito para voltar atrás
 - **Problema:** não há etiquetas (tags), "releases" nem passo a passo para desfazer uma publicação com defeito.
 - **Por que importa:** na hora do problema, é preciso saber para qual versão voltar e como fazer o celular pegá-la.
-- **Arquivos:** `.github/workflows/publicar.yml`, `app/sw.js`, `CLAUDE.md`.
+- **Arquivos:** `.github/workflows/publicar.yml`, `apps/legacy/sw.js`, `CLAUDE.md`.
 - **Feito quando:** o procedimento está escrito, incluindo o nome novo de `CACHE`.
 
 ### R11. Publicação direta a partir da `main` (melhoria para depois, não é urgência)
@@ -198,22 +198,22 @@ Os marcados com (observação) são análise de quem escreveu o backlog, não de
 ### Q9. Foto e canto juntos: duplas montadas
 - **Problema:** o resultado (79 para 91) usa fotos e gravações da mesma espécie juntadas para o teste, e o número de duplas não é informado.
 - **Por que importa:** no uso real, o bicho fotografado pode não ser o que canta.
-- **Arquivos:** `CLAUDE.md`, `app/juntar.js`.
+- **Arquivos:** `CLAUDE.md`, `apps/legacy/juntar.js`.
 - **Feito quando:** o número de duplas está escrito e, se possível, há prova com foto e canto do mesmo momento.
 
 ## 5. O que ainda não foi verificado
 
 | Item | Problema | Por que importa | Arquivos | Feito quando |
 | --- | --- | --- | --- | --- |
-| V1. Site no ar | Só se sabe da publicação pelo GitHub | A página pode ter defeito mesmo com o deploy certo | `app/`, `publicar.yml` | O site foi aberto e a versão conferida |
+| V1. Site no ar | Só se sabe da publicação pelo GitHub | A página pode ter defeito mesmo com o deploy certo | `apps/legacy/`, `publicar.yml` | O site foi aberto e a versão conferida |
 | V2. Teste do app inteiro | Não rodou: faltava o Playwright | É o teste que abre o app de verdade | `testes/testar_app.mjs` | Rodou e o resultado foi anotado |
 | V3. Teste da conferência | Não rodou: faltava o `onnxruntime` | Prova que título errado não passa | `testes/testar_conferencia.py` | Rodou e o resultado foi anotado |
 | V4. Medidas de acerto | Não foram refeitas (só a contagem das frases do canto) | Os textos podem estar desatualizados | `treino/` | As provas foram refeitas e comparadas |
 | V5. Coleta e treino | Programas não executados; `coaxo-base.zip` não foi visto | Não se sabe se o treino se repete | `dados/`, `treino/` | Um treino completo foi repetido com a base |
-| V6. Biologia, referências e licenças | Não foram auditadas | O projeto promete fonte e crédito corretos | `app/dados/`, `dados/notas.json` | Uma revisão foi feita e anotada |
-| V7. Celular de verdade | Sem teste em aparelho | É onde o app é usado | `app/` | Gravação, foto e álbum testados num celular |
-| V8. Sem internet na primeira visita | O teste existente recarrega a página antes de desligar a rede | Quem abre uma vez e vai para o mato pode não ter tudo guardado | `app/sw.js`, `app/ouvido.js` | Testado abrindo uma única vez e desligando a rede |
-| V9. Segurança | Só uma busca simples por chaves e senhas | O repositório é público e o app mostra textos vindos de fora | `app/` | Uma revisão de segurança foi feita |
+| V6. Biologia, referências e licenças | Não foram auditadas | O projeto promete fonte e crédito corretos | `apps/legacy/dados/`, `dados/notas.json` | Uma revisão foi feita e anotada |
+| V7. Celular de verdade | Sem teste em aparelho | É onde o app é usado | `apps/legacy/` | Gravação, foto e álbum testados num celular |
+| V8. Sem internet na primeira visita | O teste existente recarrega a página antes de desligar a rede | Quem abre uma vez e vai para o mato pode não ter tudo guardado | `apps/legacy/sw.js`, `apps/legacy/ouvido.js` | Testado abrindo uma única vez e desligando a rede |
+| V9. Segurança | Só uma busca simples por chaves e senhas | O repositório é público e o app mostra textos vindos de fora | `apps/legacy/` | Uma revisão de segurança foi feita |
 
 ## 6. Pendências já registradas no projeto
 
@@ -228,6 +228,6 @@ Os pedidos de gravação quem faz é a responsável pelo projeto, não um agente
 - **P7. Parque Dois Irmãos:** ensinar os quatro anuros que faltam pelo canto, e reforçar os que têm uma gravação só (`CLAUDE.md`, etapa 5).
 - **P8. Medir com gravações novas de Pernambuco,** feitas num celular.
 - **P9. Juntar o que for ensinado nos celulares** (`CLAUDE.md`, etapa 7).
-- **P10. Ajustar os cortes** em `app/decisao.js` com o que aparecer (etapa 8).
+- **P10. Ajustar os cortes** em `apps/legacy/decisao.js` com o que aparecer (etapa 8).
 - **P11. Melhorar a identificação por foto,** onde faltam fotos (etapa 4).
 - **P12. Play Store (opcional),** se a responsável quiser; a conta de desenvolvedor é paga (etapa 9).

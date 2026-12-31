@@ -1,6 +1,6 @@
 # quanto confiar no olho do app: acerta a temperatura, o peso do lugar e a régua das porcentagens com as fotos de prova, que o treino
 # nunca viu, e mede os acertos. As fotos de uma mesma pessoa ficam sempre do mesmo lado. uso: medir.py olho_a_prova.npz [gravar]
-# gravar: põe os números em app/dados/regua.json (a parte "foto") e em resultado.json
+# gravar: põe os números em apps/legacy/dados/regua.json (a parte "foto") e em resultado.json
 from pathlib import Path; import os; RAIZ=Path(__file__).resolve().parents[2]; TRAB=Path(os.environ.get("FOTOS",RAIZ/"dados/fotos")); os.chdir(TRAB)
 import json,sys,zlib,numpy as np
 from scipy.optimize import minimize
@@ -48,4 +48,4 @@ x=ajustar(todas); p=abrir(x); P,an=olhar(p['T']); nao=np.flatnonzero(Y>=NS); cor
 tudo=Z.argmax(1); print('os outros grupos, um por um:',{C[c].get('grupo',c):f"{(tudo[Y==c]==c).mean():.0%} de {(Y==c).sum()}" for c in range(NS,len(C)) if (Y==c).any()})
 v=juntar(P,an,pesos(p)); s=juntar(P,an,np.ones_like(P)); r=regua(v.max(1)[todas],certo[np.arange(n),v.argmax(1)][todas]); r2=regua(s.max(1)[todas],certo[np.arange(n),s.argmax(1)][todas]); foto=dict(piso={k:float(f'{np.exp(p[k]):.3g}') for k in ('esperada','rara','longe','fora','semMapa')},forca=round(float(p['forca']),3),juntos=.7,corte=corte,regua=r,semLugar=r2); print('temperatura',round(float(p['T']),3),foto)
 if 'gravar' in sys.argv:
-    q=RAIZ/'app/dados/regua.json'; j=json.load(open(q)); j['foto']={**j.get('foto',{}),**foto}; json.dump(j,open(q,'w'),ensure_ascii=False,indent=1); json.dump(dict(temperatura=round(float(p['T']),4),solo=R['todas']['so_foto']['primeira'],lugar=R['todas']['com_lugar']['primeira'],lugar_br=R['Brasil']['com_lugar']['primeira'],genero=R['todas']['com_lugar']['genero'],tudo=R),open('resultado.json','w'),ensure_ascii=False,indent=1); print('gravado')
+    q=RAIZ/'apps/legacy/dados/regua.json'; j=json.load(open(q)); j['foto']={**j.get('foto',{}),**foto}; json.dump(j,open(q,'w'),ensure_ascii=False,indent=1); json.dump(dict(temperatura=round(float(p['T']),4),solo=R['todas']['so_foto']['primeira'],lugar=R['todas']['com_lugar']['primeira'],lugar_br=R['Brasil']['com_lugar']['primeira'],genero=R['todas']['com_lugar']['genero'],tudo=R),open('resultado.json','w'),ensure_ascii=False,indent=1); print('gravado')

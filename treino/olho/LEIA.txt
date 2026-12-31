@@ -1,6 +1,6 @@
 A identificação por foto: como refazer o treino
 
-O app usa app/modelo/olho.onnx, que já vem pronto. Estes programas são para treinar de novo, com mais fotos.
+O app usa apps/legacy/modelo/olho.onnx, que já vem pronto. Estes programas são para treinar de novo, com mais fotos.
 Precisa de: pip install torch torchvision timm opencv-python-headless onnx onnxruntime scipy numpy requests
 Tudo o que eles baixam e criam fica em dados/fotos/ (uns 8 GB). Para usar outra pasta: FOTOS=/outra/pasta.
 
@@ -19,13 +19,13 @@ Na ordem:
   7. equilibrar.py olho_d.pth olho.pth            tira a vantagem das espécies com mais fotos: quem diz se uma é comum é o mapa.
                                                   As cotas dentro dele têm de ser as mesmas da última rodada de treino
   8. exportar.py olho.pth olho.onnx               passa para o formato que o app abre
-  9. encolher.py olho.onnx ../../app/modelo/olho.onnx     pesos em 8 bits, menos as convoluções: de 47 MB para 13
+  9. encolher.py olho.onnx ../../apps/legacy/modelo/olho.onnx     pesos em 8 bits, menos as convoluções: de 47 MB para 13
  10. lugar.py e  node situacoes.mjs               o que o mapa espera em cada lugar e época das fotos de prova
  11. prova.py olho.pth olho_prova.npz VISTAS      olha as fotos de prova do mesmo jeito que o app: a foto inteira, o quadro do bicho e
-                                                  ele de perto. VISTAS é a lista "vistas" de app/modelo/olho.json, separada por vírgulas
- 12. medir.py olho_prova.npz gravar               acerta e grava as porcentagens (app/dados/regua.json)
+                                                  ele de perto. VISTAS é a lista "vistas" de apps/legacy/modelo/olho.json, separada por vírgulas
+ 12. medir.py olho_prova.npz gravar               acerta e grava as porcentagens (apps/legacy/dados/regua.json)
  13. escolher_capa.py olho.pth escolha.json       a foto que representa cada espécie. Olhe as novas: as trocadas à mão ficam em capas_a_mao.json
- 14. fotos_do_app.py escolha.json                 junta essas fotos em app/fotos/
+ 14. fotos_do_app.py escolha.json                 junta essas fotos em apps/legacy/fotos/
 
 A versão de agora foi treinada em quatro rodadas, cada uma a partir da anterior:
   olho_a: 4 voltas, a partir da TinyViT original
@@ -36,8 +36,8 @@ A versão de agora foi treinada em quatro rodadas, cada uma a partir da anterior
           "cotas":{"br":110,"viz":40,"resto":22,"nao":90}}'
           134.682 fotos de 2.521 espécies: 38 mil fotos a mais e 186 espécies novas, todas de fora do Brasil. Duas horas e meia
 
-Depois: em app/modelo/olho.json, mude "versao", "tamanho" (bytes do olho.onnx) e "temperatura" (a que medir.py mostrou);
-em app/sw.js, mude o nome do CACHE. E rode testes/testar_app.mjs.
+Depois: em apps/legacy/modelo/olho.json, mude "versao", "tamanho" (bytes do olho.onnx) e "temperatura" (a que medir.py mostrou);
+em apps/legacy/sw.js, mude o nome do CACHE. E rode testes/testar_app.mjs.
 
 A rede de partida é a TinyViT-11M, da Microsoft, já treinada com o ImageNet-22k (licença MIT):
   tiny_vit_11m_22k_distill.pth, de github.com/microsoft/Cream/tree/main/TinyViT. Vai em dados/fotos/pesos/. O passo 13 usa também

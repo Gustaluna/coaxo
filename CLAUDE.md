@@ -17,34 +17,36 @@ App de celular que diz que sapo, rã ou perereca está cantando (pelo microfone)
 
 ## Mapa
 
+O repositório é um monorepo (um só repositório para vários projetos). O app que está no ar fica em `apps/legacy/`; o app novo, quando for criado, vai para `apps/web/`. A oficina (`dados/` e `treino/`) e os testes continuam na raiz. Veja `apps/README.md`.
+
 | Onde | O quê |
 | --- | --- |
 | `iniciar.sh` | liga o app e abre o navegador em http://localhost:8000. Fica rodando: use `bash iniciar.sh` em segundo plano |
-| `app/` | o app inteiro: HTML, CSS e JavaScript puros, sem etapa de montagem |
-| `app/app.js` | telas, botões e listas |
-| `app/decisao.js` | regras que viram "ouvi esta espécie": os cortes ficam no topo |
-| `app/juntar.js`, `app/dados/regua.json` | quanto confiar: vira porcentagem e frase, conta o lugar na foto e cruza a foto com o canto |
-| `app/foto.js`, `olho.js` | tirar ou escolher a foto, enquadrar e olhar (o modelo roda numa linha separada); a câmera durante a gravação |
-| `app/registro.js` | a tela de cada registro (som, foto ou os dois) e "Comparar os cantos" |
-| `app/perto.js`, `album.js` | espécies da região; o álbum de figurinhas |
-| `app/grupos.js`, `figuras.js`, `app/dados/grupos.json` | a página "Sapo, rã ou perereca?": textos, desenhos e referências. No texto, `{chave}` vira o número da fonte |
-| `app/bicho3d.js`, `app/bichos3d/`, `treino/modelos3d/esculpir.py` | os três modelos em 3D (WebGL puro, sem biblioteca) e o programa que os esculpe. Aparecem naquela página e no "Tamanho" de cada espécie |
-| `app/vigia.js` | avisa quando um pedaço da tela está chegando, para fotos e listas entrarem antes do dedo |
-| `app/estilo.css`, `mata.js`, `olhos.js` | a cara do app; a mata e a perereca da primeira tela; os pares de olhos de quem ainda não foi encontrado |
-| `app/cantos.js`, `app/cantos/`, `dados/cantos.json`, `dados/tipos.json` | o canto limpo de cada espécie, os botões por tipo de canto e a explicação de cada tipo |
-| `app/catalogo.js` | situação de cada espécie no lugar (esperada, rara, longe, fora) e o que se sabe dela |
-| `app/pagina.js`, `mapa.js`, `fotos.js` | página da espécie, mapa, fotos e cantos de referência |
-| `app/ensino.js`, `licoes.js`, `aprender.js` | ensinar um canto no celular: a conversa, a conferência do som e a conta do treino |
-| `app/lugar.js` | busca de cidade e nome do ponto do GPS |
-| `app/ouvido.js` | roda o modelo numa linha separada (Web Worker, ONNX Runtime Web) |
-| `app/som.js`, `captura.worklet.js`, `espectrograma.js`, `gravacoes.js` | microfone e arquivos, desenho do som, gravações e fotos guardadas no aparelho |
-| `app/sw.js` | faz abrir sem internet |
-| `app/modelo/`, `app/dados/`, `app/fotos/` | modelo, informações e fotos, com as licenças em `LEIA.txt` |
+| `apps/legacy/` | o app que está no ar, inteiro: HTML, CSS e JavaScript puros, sem etapa de montagem |
+| `apps/legacy/app.js` | telas, botões e listas |
+| `apps/legacy/decisao.js` | regras que viram "ouvi esta espécie": os cortes ficam no topo |
+| `apps/legacy/juntar.js`, `apps/legacy/dados/regua.json` | quanto confiar: vira porcentagem e frase, conta o lugar na foto e cruza a foto com o canto |
+| `apps/legacy/foto.js`, `olho.js` | tirar ou escolher a foto, enquadrar e olhar (o modelo roda numa linha separada); a câmera durante a gravação |
+| `apps/legacy/registro.js` | a tela de cada registro (som, foto ou os dois) e "Comparar os cantos" |
+| `apps/legacy/perto.js`, `album.js` | espécies da região; o álbum de figurinhas |
+| `apps/legacy/grupos.js`, `figuras.js`, `apps/legacy/dados/grupos.json` | a página "Sapo, rã ou perereca?": textos, desenhos e referências. No texto, `{chave}` vira o número da fonte |
+| `apps/legacy/bicho3d.js`, `apps/legacy/bichos3d/`, `treino/modelos3d/esculpir.py` | os três modelos em 3D (WebGL puro, sem biblioteca) e o programa que os esculpe. Aparecem naquela página e no "Tamanho" de cada espécie |
+| `apps/legacy/vigia.js` | avisa quando um pedaço da tela está chegando, para fotos e listas entrarem antes do dedo |
+| `apps/legacy/estilo.css`, `mata.js`, `olhos.js` | a cara do app; a mata e a perereca da primeira tela; os pares de olhos de quem ainda não foi encontrado |
+| `apps/legacy/cantos.js`, `apps/legacy/cantos/`, `dados/cantos.json`, `dados/tipos.json` | o canto limpo de cada espécie, os botões por tipo de canto e a explicação de cada tipo |
+| `apps/legacy/catalogo.js` | situação de cada espécie no lugar (esperada, rara, longe, fora) e o que se sabe dela |
+| `apps/legacy/pagina.js`, `mapa.js`, `fotos.js` | página da espécie, mapa, fotos e cantos de referência |
+| `apps/legacy/ensino.js`, `licoes.js`, `aprender.js` | ensinar um canto no celular: a conversa, a conferência do som e a conta do treino |
+| `apps/legacy/lugar.js` | busca de cidade e nome do ponto do GPS |
+| `apps/legacy/ouvido.js` | roda o modelo numa linha separada (Web Worker, ONNX Runtime Web) |
+| `apps/legacy/som.js`, `captura.worklet.js`, `espectrograma.js`, `gravacoes.js` | microfone e arquivos, desenho do som, gravações e fotos guardadas no aparelho |
+| `apps/legacy/sw.js` | faz abrir sem internet |
+| `apps/legacy/modelo/`, `apps/legacy/dados/`, `apps/legacy/fotos/` | modelo, informações e fotos, com as licenças em `LEIA.txt` |
 | `dados/montar_base_anuros.py` | baixa gravações abertas e soma à base em `dados/base_anuros/` |
 | `dados/onde_canta.csv` | em que segundos a espécie do título canta, nas gravações já conferidas à mão, e as que não servem, com o motivo |
 | `dados/juntar_anuraset.py` | soma à base as noites de campo do AnuraSet, anotadas por especialistas (7,2 GB) |
 | `treino/conferir.py` | desconfia de cada gravação: confirmada, provável, duvidosa ou rejeitada |
-| `treino/ensinar.py` | ensina espécies com as aprovadas: grava `app/modelo/extra.json` |
+| `treino/ensinar.py` | ensina espécies com as aprovadas: grava `apps/legacy/modelo/extra.json` |
 | `treino/calibrar.py` | acerta a régua de cada espécie e a pergunta "tem anuro?" (raro, só com a base inteira) |
 | `treino/preparar_contraste.py` | refaz os contraexemplos (`fundo.npz`, `contraste.bin`) e a lista de quem gravou (raro) |
 | `treino/avaliar.py` | mede o acerto por espécie na base |
@@ -52,8 +54,8 @@ App de celular que diz que sapo, rã ou perereca está cantando (pelo microfone)
 | `treino/medir_confianca.py` | acerta as porcentagens do canto (`dados/regua.json`) com as gravações de prova em `provas_canto.json` |
 | `treino/fala.json` | reconhece gente falando num trecho; `conferir.py` e `fazer_cantos.py` o usam para não aprender nem mostrar a voz de quem gravou |
 | `treino/olho/` | tudo da identificação por foto, na ordem, em `treino/olho/LEIA.txt` |
-| `dados/montar_fichas.py`, `dados/notas.json` | refaz `app/dados/` (raro). Precisa de `pip install pandas pyreadr rdata shapely py7zz openpyxl`. Use `--mais`: traz do Zenodo os tamanhos de machos e fêmeas |
-| `treino/preparar_modelo.py` | refaz `app/modelo/` a partir do modelo aberto (raro) |
+| `dados/montar_fichas.py`, `dados/notas.json` | refaz `apps/legacy/dados/` (raro). Precisa de `pip install pandas pyreadr rdata shapely py7zz openpyxl`. Use `--mais`: traz do Zenodo os tamanhos de machos e fêmeas |
+| `treino/preparar_modelo.py` | refaz `apps/legacy/modelo/` a partir do modelo aberto (raro) |
 | `testes/` | `testar_app.mjs` abre o app num navegador; `testar_regras.mjs` testa `decisao.js`; `testar_conferencia.py` prova que título errado não passa |
 
 ## A cara do app
@@ -137,9 +139,9 @@ O que foi tentado e não ajudou, com números, para não repetir:
 ## Etapas do projeto
 
 1. **Rodar no computador.** `bash iniciar.sh`. Testar com "Ouvir um exemplo" (tem uma *Boana boans*) e tocando cantos do iNaturalist perto do microfone.
-2. **Atualizar no celular.** Está no ar, pelo GitHub Pages. Depois de mudar algo: rode os testes, mude o `CACHE` em `sw.js` e a `VERSAO` em `app.js`, faça o commit e `git push`. O `publicar.yml` põe a pasta `app/` no ar. No celular, ela abre o app com internet, fecha e abre de novo; a versão aparece no fim dos Ajustes.
+2. **Atualizar no celular.** Está no ar, pelo GitHub Pages. Depois de mudar algo: rode os testes, mude o `CACHE` em `sw.js` e a `VERSAO` em `app.js`, faça o commit e `git push`. O `publicar.yml` põe a pasta `apps/legacy/` no ar. No celular, ela abre o app com internet, fecha e abre de novo; a versão aparece no fim dos Ajustes.
    - Limite do Pages: 100 GB por mês; cada pessoa nova baixa uns 60 MB, mais 12 MB na primeira foto; os cantos e as fotos descem só quando alguém abre. Numa versão nova, `sw.js` reaproveita o que é pesado e não mudou.
-3. **Aumentar a base e treinar o que está fraco.** A primeira rodada já foi feita (dezembro de 2026): gravações abertas do iNaturalist das 734 espécies fracas do mundo que têm alguma (até 60 de cada) e de 146 já bem conhecidas que vivem no Brasil (até 25 de cada), mais o AnuraSet inteiro. O que ela ensinou já está em `app/modelo/extra.json`. Para continuar:
+3. **Aumentar a base e treinar o que está fraco.** A primeira rodada já foi feita (dezembro de 2026): gravações abertas do iNaturalist das 734 espécies fracas do mundo que têm alguma (até 60 de cada) e de 146 já bem conhecidas que vivem no Brasil (até 25 de cada), mais o AnuraSet inteiro. O que ela ensinou já está em `apps/legacy/modelo/extra.json`. Para continuar:
    - **Traga a base pronta antes de treinar.** Ela vem à parte, em `coaxo-base.zip`: descompacte em `dados/`, e aparece `dados/base_anuros/`. São os cantos já resumidos em números, com autor, licença e link de cada um, sem os áudios. Sem ela, `ensinar.py` refaz a espécie só com as gravações novas e joga fora o que as antigas ensinaram.
    - Criar `.venv`, `pip install -r requirements.txt`, ela instala o ffmpeg (`sudo apt install ffmpeg`).
    - **Gravações do Xeno-canto:** quem baixa é ela, no navegador. O site pede que robôs de IA não baixem nada de lá, e você é um: não abra nem baixe nada do xeno-canto.org, nem rode `--com-xeno-canto`. Os arquivos vão em `dados/minhas_gravacoes/` sem mudar de nome; a espécie, o autor, a licença e as outras espécies que cantam ao fundo saem de `dados/xeno_canto.csv`. Tudo o que ajudava já veio de lá (ela baixou 629). O que falta se pede por escrito, e o pedido pronto está em `dados/cantos_para_baixar.md`.
@@ -167,11 +169,11 @@ O que foi tentado e não ajudou, com números, para não repetir:
 - Se trocar `ouvido.onnx`, `lugar.onnx` ou `cabeca.bin`, mude `versao` em `especies.json`; se trocar `olho.onnx`, mude `versao` em `olho.json`. Nos dois casos, e quando mudar qualquer canto ou foto, mude também o nome do `CACHE` em `sw.js`; sem isso o celular continua com o arquivo velho.
 - Para olhar as telas sem ligar o celular, `testes/testar_app.mjs` guarda uma imagem de cada uma em `testes/telas/`. O que não cabe na primeira tela (abrir uma gravação, conferir um nome, ensinar, exemplo) fica no botão "Mais".
 - **Para trazer a versão nova ao computador dela:** `git pull`, na pasta do projeto. Se ela só tiver a pasta do zip, sem ligação com o GitHub, clone de novo e traga para lá `dados/base_anuros/`, `dados/minhas_gravacoes/` e `dados/aprendido/`.
-- Arquivo novo em `app/` que precise abrir sem internet entra na lista `BASICO` de `sw.js`.
+- Arquivo novo em `apps/legacy/` que precise abrir sem internet entra na lista `BASICO` de `sw.js`.
 - Os registros, as fotos dela e o álbum ficam só no aparelho (IndexedDB, `gravacoes.js`). Se mudar o formato, some um passo em `onupgradeneeded`: nunca apague o que já está guardado.
 - As fotos podem ter gente ou casa ao fundo: nada sai do aparelho, e o app não pode passar a mandar.
 - Mantenha o crédito e a licença ao lado de cada foto e de cada canto. Só use fotos com licença aberta (as de `LICENCAS`, em `fotos.js`).
-- A AmphibiaWeb e a maioria das fotos só permitem uso não comercial. Como o app é de graça, tudo bem; se alguém quiser vender ou pôr anúncio, precisa trocar as fontes. Veja `app/dados/LEIA.txt`. Obras "sem derivados" (ND) não entram no treino.
+- A AmphibiaWeb e a maioria das fotos só permitem uso não comercial. Como o app é de graça, tudo bem; se alguém quiser vender ou pôr anúncio, precisa trocar as fontes. Veja `apps/legacy/dados/LEIA.txt`. Obras "sem derivados" (ND) não entram no treino.
 - Não use o nome ou a marca BirdNET como nome do app.
 - Não publique `dados/base_anuros/`: a maioria das gravações é de uso não comercial. `CREDITOS.txt`, que o script cria, lista os autores.
 - O resultado é um palpite, não uma identificação confirmada. Não prometa o contrário nos textos do app.

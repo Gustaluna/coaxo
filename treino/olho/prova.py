@@ -1,5 +1,5 @@
 # olha as fotos de prova do mesmo jeito que o app: procura o bicho na foto inteira, enquadra, olha o quadro e depois só o meio dele, de perto, e tira a média.
-# uso: prova.py olho.pth olho_prova.npz [vistas]     vistas: quanto do quadro em cada olhada, como em app/modelo/olho.json; negativa é a imagem espelhada
+# uso: prova.py olho.pth olho_prova.npz [vistas]     vistas: quanto do quadro em cada olhada, como em apps/legacy/modelo/olho.json; negativa é a imagem espelhada
 import os,sys,json,time,cv2,numpy as np; A=sys.argv[1:]; sys.argv=sys.argv[:1]; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import torch; from treinar import Olho,C,NS,te,visao; from quadro import inteira,quadrado; from concurrent.futures import ThreadPoolExecutor
 VISTAS=[float(v) for v in A[2].split(',')] if len(A)>2 else [1.,.65]
 def abre(f): return cv2.cvtColor(cv2.imread(f'inteiras/{f["arq"]}.jpg'),cv2.COLOR_BGR2RGB)

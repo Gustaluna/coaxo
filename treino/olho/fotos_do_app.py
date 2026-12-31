@@ -1,8 +1,8 @@
-# junta uma foto quadrada de cada espécie em poucos arquivos (app/fotos/*.pac e app/dados/miniaturas.json). As de capas_a_mao.json foram
+# junta uma foto quadrada de cada espécie em poucos arquivos (apps/legacy/fotos/*.pac e apps/legacy/dados/miniaturas.json). As de capas_a_mao.json foram
 # escolhidas olhando, porque a automática escondia o bicho. uso: fotos_do_app.py escolha.json
 from pathlib import Path; import os; RAIZ=Path(__file__).resolve().parents[2]; TRAB=Path(os.environ.get("FOTOS",RAIZ/"dados/fotos")); os.chdir(TRAB); os.makedirs('capas',exist_ok=True)
 import json,sys,os,io,re,hashlib,cv2,numpy as np,urllib.request,concurrent.futures as cf
-D=json.load(open('conjunto.json')); C=D['classes']; E={**json.load(open(sys.argv[1])),**json.load(open(Path(__file__).parent/'capas_a_mao.json'))}; APP=str(RAIZ/'app')+'/'; LIC=lambda u: 'cc0' if 'publicdomain' in u else 'cc-'+re.search(r'licenses/([a-z-]+)/',u)[1]
+D=json.load(open('conjunto.json')); C=D['classes']; E={**json.load(open(sys.argv[1])),**json.load(open(Path(__file__).parent/'capas_a_mao.json'))}; APP=str(RAIZ/'apps/legacy')+'/'; LIC=lambda u: 'cc0' if 'publicdomain' in u else 'cc-'+re.search(r'licenses/([a-z-]+)/',u)[1]
 def busca(f,br):          # a foto inteira: grande para as do Brasil, que aparecem maiores no app
     a=f"capas/{f['arq']}_{'g' if br else 'm'}.jpg"
     if not os.path.exists(a):
