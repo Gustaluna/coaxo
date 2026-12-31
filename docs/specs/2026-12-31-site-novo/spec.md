@@ -3,7 +3,7 @@
 Situação: aguardando validação da revisão 2 (mudança de plano de 31/12/2026)
 Validada por: revisão 1, por Arthur em 31/12/2026; revisão 2, —
 
-Segue [`PROCESSO.md`](../../PROCESSO.md) e [`ESTILO.md`](../../ESTILO.md) e continua o [item 1 do backlog](../../BACKLOG.md#1-migração-lado-a-lado-prioridade-máxima). Descreve o estado de `por-ordem-na-casa` no commit `0caa2be`, que já tem a E1.
+Segue [`PROCESSO.md`](../../PROCESSO.md) e [`ESTILO.md`](../../ESTILO.md) e continua o [item 1 do backlog](../../BACKLOG.md#1-migração-lado-a-lado-prioridade-máxima). Descreve o estado de `por-ordem-na-casa` no commit `962d054`, que já tem a E1 (PR #8) e a versão 10.2 (PR #9).
 
 **O que mudou de plano.** Palavras de Arthur, em 31/12/2026: "tudo q for relacionado ao novo site deve estar enfileirado no por ordem na casa, eu so vou mergear quando tivermos todas as funcionalidade do legado no novo e ele nao vai ficar em /novo, vai ficar na raiz como site principal, mas nao agora, no momento tudo precisa ser desenvolvido localmente, feito o qa local, depois fazemos o deploy".
 
@@ -18,7 +18,7 @@ Segue [`PROCESSO.md`](../../PROCESSO.md) e [`ESTILO.md`](../../ESTILO.md) e cont
 
 **Numeração:** SN são decisões desta spec; EA-D, da spec irmã; PA, pontos em aberto. "F1 a F20" são os itens do inventário; as etapas F1 a F4 do backlog vêm sempre com "do backlog".
 
-**O que esta spec libera, depois de validada:** trazer a 10.2 para `por-ordem-na-casa` e a E1c (ajuste da E1). As entregas E2 em diante têm aqui a ordem e as regras comuns; cada uma ganha a própria spec curta antes de ser feita.
+**O que esta spec libera, depois de validada:** a E1c (ajuste da E1). As entregas E2 em diante têm aqui a ordem e as regras comuns; cada uma ganha a própria spec curta antes de ser feita.
 
 ## Objetivo
 
@@ -125,7 +125,7 @@ Provas que já existem: `testes/testar_app.mjs` (F1 a F19 no navegador) e `teste
 main ──────────── site no ar (app/), só correções do atual ──────────► troca (E13)
    │ git merge a cada mudança                                             ▲
    ▼                                                                      │
-por-ordem-na-casa ── 10.2 ── E1c ── E2 ── E3 ... E12 ── tudo pronto ──────┘
+por-ordem-na-casa ── E1, 10.2 ── E1c ── E2 ── E3 ... E12 ── tudo pronto ──────┘
 ```
 
 - Cada entrega sai de `por-ordem-na-casa` e volta para ele por PR, depois do QA local e dos 2 OKs. Foi assim com a E1 (PR #8).
@@ -134,10 +134,10 @@ por-ordem-na-casa ── 10.2 ── E1c ── E2 ── E3 ... E12 ── tudo
 
 ### Trazer o que mudar no site atual
 
-A 10.2 está na `main` e **ainda não está em `por-ordem-na-casa`**. Precisa vir antes da E1c. Vale para ela e para cada correção futura:
+A 10.2 já veio (PR #9): em `962d054`, `origin/main:app` e `HEAD:apps/legacy` são iguais. Para cada correção futura:
 
 1. Num ramo criado de `por-ordem-na-casa`: `git merge origin/main`. Não copiar à mão nem usar `cherry-pick`.
-2. O que a `main` tem em `app/` vai para `apps/legacy/`. No ensaio de hoje, o git parou em quatro arquivos: `CLAUDE.md` (juntar os dois textos) e `album-export-ui.js`, `album-export.js` e `zip-writer.js` (confirmar em `apps/legacy/`).
+2. O que a `main` tem em `app/` vai para `apps/legacy/`. O git para nos arquivos novos (confirmar em `apps/legacy/`) e pode parar no `CLAUDE.md` (juntar os dois textos).
 3. Conferir que `git rev-parse origin/main:app` e `HEAD:apps/legacy` dão o mesmo código e que `app/` não existe no ramo. Rodar `testar_regras.mjs` e `testar_app.mjs`.
 4. Se a mudança for de comportamento, anotar no inventário e avisar quem fez a entrega correspondente: a paridade é com o site no ar, não com o de hoje.
 
@@ -162,7 +162,7 @@ Vai do que só lê para o que grava, e do leve para o que depende de modelo. **"
 | Entrega | O que é | Itens | Precisa de | Dados que grava |
 | --- | --- | --- | --- | --- |
 | **E1** | Base do app. **Feita** (PR #8), ainda no plano antigo | — | — | nenhum |
-| **10.2** | Trazer a versão 10.2 da `main` | — | — | — |
+| **10.2** | Trazer a versão 10.2 da `main`. **Feita** (PR #9) | — | — | — |
 | **E1c** | Ajustar a E1 para a raiz e para não publicar | — | 10.2 | nenhum |
 | ~~E1b~~ | **Sai da fila.** Veja abaixo | — | — | — |
 | E2 | Moldura do app e "Sapo, rã ou perereca?" | F1, F15, visor 3D e tocador de canto | E1c | nenhum |
@@ -183,7 +183,7 @@ Vai do que só lê para o que grava, e do leve para o que depende de modelo. **"
 
 **O que anda ao mesmo tempo:**
 
-- **10.2 e E1c** vão uma depois da outra: as duas mexem no `CLAUDE.md`, e a E1c é testada contra a 10.2.
+- **A E1c vai primeiro, sozinha.**
 - **A E2 vai sozinha:** cria a moldura, que todas usam.
 - **E3 e E4** correm juntas depois da E2.
 - **E6 e E7** correm juntas depois da E5. A E6 mexe em service worker, montagem e no botão de guardar a região; a E7, em leitura do banco e nas telas dela. A E8 não espera mais a E6: sem ninguém de fora usando, ela não precisa funcionar sem internet no primeiro dia.
@@ -462,11 +462,11 @@ A E13 terá spec própria. O que já se sabe:
 
 ## Partes e contratos
 
-Partes da E1c, depois de a 10.2 entrar. P1 cria a base; P2, P3 e P4 correm em paralelo; P5 e P6 fecham.
+Partes da E1c. P1 cria a base; P2, P3 e P4 correm em paralelo; P5 e P6 fecham.
 
 | Parte | O que entrega | Contrato | Depende de |
 | --- | --- | --- | --- |
-| P1. Endereços | `site-paths.ts`, `next.config.ts` e testes | os blocos de código acima. `npm run build` cria `out/index.html` com tudo em `/coaxo/` | validação; 10.2 no ramo |
+| P1. Endereços | `site-paths.ts`, `next.config.ts` e testes | os blocos de código acima. `npm run build` cria `out/index.html` com tudo em `/coaxo/` | validação |
 | P2. Página | `page.tsx`, `layout.tsx` | "Comportamento esperado" | P1 |
 | P3. Montagem e servidor | `assemble-site.ts`, `serve-site.ts`, `check-live-site.ts` e testes | "Programas" | P1 |
 | P4. Publicação | `publicar.yml` | igual ao de `24278a4` | — |
@@ -505,7 +505,7 @@ Comandos do `package.json`, sem mudança de nome: `dev` (precisa de `bash inicia
 
 **Pronto quando:**
 
-- [ ] A 10.2 está em `por-ordem-na-casa`, e `origin/main:app` é igual a `HEAD:apps/legacy`.
+- [ ] `origin/main:app` é igual a `HEAD:apps/legacy`.
 - [ ] `npm ci`, `check`, `test`, `build`, `assemble` e `e2e` passam num clone limpo com Node 24.
 - [ ] `testar_regras.mjs` e `testar_app.mjs` passam.
 - [ ] Dois builds do mesmo commit saem iguais.

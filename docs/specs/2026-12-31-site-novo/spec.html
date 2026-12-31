@@ -83,11 +83,11 @@ th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-alig
 <h3>Os dois ramos até a troca</h3>
 <div class="branches" role="img" aria-label="A main segue com o site atual; o ramo por-ordem-na-casa recebe o app novo; na E13 ele é juntado na main">
 <div class="box ok"><b><code>main</code></b><br>Site no ar. Só correções do atual.</div>
-<div class="box hl"><b><code>por-ordem-na-casa</code></b><br>App novo. Já tem a E1.</div>
+<div class="box hl"><b><code>por-ordem-na-casa</code></b><br>App novo. Já tem a E1 e a 10.2.</div>
 <div class="box">Cada correção do atual</div>
-<div class="box"><b>→ é trazida para cá</b> (juntando os ramos, sem copiar à mão). Começa pela versão 10.2.</div>
+<div class="box"><b>→ é trazida para cá</b> (juntando os ramos, sem copiar à mão).</div>
 <div class="box">Continua publicando o atual</div>
-<div class="box">10.2 → E1c → E2, E3 ... E12<br>Nada disso publica.</div>
+<div class="box">E1c → E2, E3 ... E12<br>Nada disso publica.</div>
 <div class="box hl wide"><b>Troca (E13), com tudo pronto:</b> <code>por-ordem-na-casa</code> é juntado na <code>main</code>. É o único pedido desse ramo para a <code>main</code>, e quem junta é Arthur.</div>
 </div>
 <p class="soft">Cada entrega volta para <code>por-ordem-na-casa</code> por um <b>PR</b> (pedido para juntar o trabalho), depois do QA local e de 2 OKs de revisão. A E1 entrou assim (PR #8).</p>
@@ -110,7 +110,7 @@ th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-alig
 <ol class="tl">
 <li><div class="box ok"><b>E1 · Base do app</b> <span class="tag done">feita (PR #8)</span><br><span class="soft">Ainda no plano antigo.</span></div></li>
 <li><div class="box out"><s><b>E1b · Correção do app atual</b></s> <span class="tag">saiu da fila</span><br>Ela servia para os dois conviverem no ar: o atual apagava o que o novo guardava (o problema chamado <b>R8</b>) e <code>/coaxo/novo</code> sem a barra no fim não abria. Agora os dois nunca estarão no ar juntos, e esse endereço deixa de existir. Não haverá versão 10.3 por esse motivo. O atual ainda apaga o que outros apps do mesmo domínio guardam para usar sem internet, se houver, até ser trocado.</div></li>
-<li class="first"><div class="box hl"><b>10.2:</b> trazer para <code>por-ordem-na-casa</code> a versão com "Exportar meu álbum", já no ar <span class="tag a">liberada por esta spec, se validada</span></div></li>
+<li><div class="box ok"><b>10.2:</b> trazer para <code>por-ordem-na-casa</code> a versão com "Exportar meu álbum", já no ar <span class="tag done">feita (PR #9)</span></div></li>
 <li class="first"><div class="box hl"><b>E1c:</b> ajustar a E1 para a raiz e para não publicar <span class="tag a">liberada por esta spec, se validada</span></div></li>
 <li><div class="box"><b>E2:</b> a moldura do app (abas, telas, botão "voltar") e "Sapo, rã ou perereca?". Vai sozinha, porque todas usam a moldura.</div></li>
 <li><div class="box"><b>E3 e E4</b> (podem andar juntas)<br><b>E3:</b> lugar e Ajustes<br><b>E4:</b> lista, busca e página das espécies</div></li>
@@ -171,7 +171,7 @@ th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-alig
 <table><thead><tr><th>Risco</th><th>Cuidado</th></tr></thead><tbody><tr><td>Tudo vai ao ar de uma vez, e um defeito atinge todo mundo</td><td>QA por entrega, ensaio da troca e da volta, versão de volta pronta</td></tr><tr><td>O computador não mostra o que só acontece num celular de verdade</td><td>Decisão SN-6</td></tr><tr><td>Perder dados da pessoa na troca</td><td>Mesmo endereço, banco na versão 3, testes nos dois sentidos</td></tr><tr><td>O aparelho ficar preso ao app antigo</td><td>Service worker novo no mesmo endereço; a E13 exige</td></tr><tr><td>Uma aba antiga falhar durante a troca, até a pessoa recarregar</td><td>Ensaiar na E13</td></tr><tr><td>Baixar os modelos de novo</td><td>Aproveitar o que já está guardado</td></tr><tr><td>O ramo novo ir para a <code>main</code> antes da hora</td><td>Publicação só com o atual até a E13; só Arthur junta</td></tr><tr><td>O atual mudar, ou o ramo novo ficar meses longe dele</td><td>Trazer as mudanças cedo, em pedaços pequenos; SN-7</td></tr><tr><td>Importar um arquivo ruim ou malicioso (se houver E7b)</td><td>Conferir tudo antes de gravar; só acrescentar</td></tr><tr><td>Textos sobre os bichos perderem a fonte</td><td>Os dois leem os mesmos dados, com a fonte ao lado; na biologia, a pesquisadora decide</td></tr></tbody></table>
 
 <h2>6. O que você precisa decidir</h2>
-<p><b>Primeiro: validar a revisão 2.</b> Ela libera só duas coisas: trazer a 10.2 para <code>por-ordem-na-casa</code> e fazer a E1c. A E1c não espera nenhuma das decisões abaixo.</p>
+<p><b>Primeiro: validar a revisão 2.</b> Ela libera só uma coisa: fazer a E1c. A E1c não espera nenhuma das decisões abaixo.</p>
 <p class="soft">"SN" são as decisões desta spec. "PA" é um ponto em aberto.</p>
 
 <h3>O que aconteceu com as respostas anteriores</h3>
@@ -205,7 +205,7 @@ th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-alig
 
 <h3>E1c: pronto quando</h3>
 <ul class="check">
-<li>☐ A 10.2 está em <code>por-ordem-na-casa</code>, e a pasta do app atual é igual à que está na <code>main</code>.</li>
+<li>☐ A pasta do app atual é igual à que está na <code>main</code>.</li>
 <li>☐ A instalação, as conferências, os testes, a montagem e os testes no navegador passam numa cópia limpa, com Node 24 (o programa que roda as ferramentas).</li>
 <li>☐ Os testes do app atual passam.</li>
 <li>☐ Duas montagens do mesmo commit saem iguais.</li>
