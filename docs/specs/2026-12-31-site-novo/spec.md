@@ -161,13 +161,13 @@ Arthur decidiu (SN-6): testar em **Android e iPhone** de verdade, num endereço 
 
 **Quando:** obrigatório na E6, E7b, E8, E9, E10 e E12, que usam service worker, arquivos, microfone, câmera ou dados da pessoa, e no ensaio da E13. As telas da E2 à E5 são vistas nos celulares na primeira dessas sessões.
 
-**O que não pode acontecer, em qualquer opção:**
+**Regras:**
 
 - **Nada em `gustaluna.github.io`.** Outro repositório da mesma conta teria a mesma origem: enxergaria o álbum de verdade de quem testa e dividiria os caches com o site no ar. Outro ramo deste repositório também não serve: a publicação troca o site inteiro.
 - **Nada passa pela `main` nem pelo `publicar.yml`,** e nenhuma chave de serviço entra neste repositório.
 - **Só vai ao endereço de teste o que `assemble-site` monta em `_site/`,** ou `apps/legacy/`, que já é público, para ensaiar a troca. Nunca a raiz do projeto nem `apps/fabrica/`. O `CLAUDE.md` proíbe publicar `apps/fabrica/dados/base_anuros/`, porque a maioria das gravações é de uso não comercial.
 - O caminho continua `/coaxo/`, para testar o mesmo que irá ao ar.
-- Fora dos buscadores, pelo cabeçalho `X-Robots-Tag: noindex` do servidor, não por marca na página: a E1c tira a marca, e ela não volta.
+- Fora dos buscadores, pelo cabeçalho `X-Robots-Tag: noindex` do servidor, não por marca na página: a E1c tira a marca, e ela não volta. Na opção a, quem manda é o `serve-site.ts`; na b, o Cloudflare já manda nos [endereços de prévia](https://developers.cloudflare.com/pages/configuration/preview-deployments/), e usa-se um deles; a c não consegue cumprir esta regra.
 
 **Opções,** com limites lidos na documentação oficial em 31/12/2026. Nenhuma foi testada aqui.
 
@@ -177,7 +177,7 @@ Arthur decidiu (SN-6): testar em **Android e iPhone** de verdade, num endereço 
 | Fica no ar | Só enquanto o programa está ligado | Até apagar | Até apagar |
 | Endereço | [Sorteado, muda a cada vez](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/trycloudflare/) | Fixo | Fixo |
 | Conta | Nenhuma | Cloudflare | GitHub (organização) |
-| Custo | A documentação não cita preço e não pede conta nem cartão | Plano grátis: [20.000 arquivos, 25 MiB cada](https://developers.cloudflare.com/pages/platform/limits/). Cabe: são uns 1.800, e o maior tem 22,6 MiB | Grátis com repositório público, [até 1 GB e 100 GB de tráfego por mês](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) |
+| Custo | A documentação diz que não precisa de conta e não cita preço | Plano grátis: [20.000 arquivos, 25 MiB cada](https://developers.cloudflare.com/pages/platform/limits/). Cabe: são uns 1.800, e o maior tem 22,6 MiB | Grátis com repositório público, [até 1 GB e 100 GB de tráfego por mês](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) |
 | Quem consegue abrir | Quem tiver o endereço, enquanto estiver ligado | [Público, se não for fechado](https://developers.cloudflare.com/pages/configuration/preview-deployments/) com login | Qualquer pessoa |
 | Bom para | Cada sessão de QA, inclusive trocar do atual para o novo no mesmo endereço | Testes de vários dias: ícone instalado, atualização, dados que ficam | O mesmo, no serviço igual ao do site de verdade |
 | Limite | Sem garantia de funcionar; no máximo 200 pedidos ao mesmo tempo. Na sessão seguinte o endereço é outro, e o que ficou no celular não aparece | `ouvido.onnx` está perto do limite: um modelo pouco maior não entra | Não dá para mandar `X-Robots-Tag`, então pode aparecer em buscadores. Mais uma cópia pública |
@@ -195,7 +195,7 @@ Arthur decidiu (SN-6): testar em **Android e iPhone** de verdade, num endereço 
 
 Os dados criados no teste ficam no navegador do celular, naquele endereço. O álbum de verdade, do site no ar, não é visto nem alterado; para testar com ele, usa-se exportar e importar (E7b).
 
-**Preparação (entrega ET),** depois da E1c, da SN-8 e antes do QA da E6: `serve-site.ts` passa a mandar `X-Robots-Tag: noindex`; `assemble-site.ts` recusa qualquer caminho com `base_anuros`; o roteiro entra em `apps/web/README.md`. Tem spec curta. **A E1c não muda por causa disso.**
+**Preparação (entrega ET),** depois da E1c e da SN-8, antes do primeiro QA em celular (E6 ou E7b): `serve-site.ts` passa a mandar `X-Robots-Tag: noindex`; `assemble-site.ts` recusa qualquer caminho com `base_anuros`; o roteiro entra em `apps/web/README.md`. Tem spec curta. **A E1c não muda por causa disso.**
 
 **O que precisa da autorização de Arthur, antes de ligar qualquer coisa:**
 
@@ -221,7 +221,7 @@ Vai do que só lê para o que grava, e do leve para o que depende de modelo. **"
 | **ET** | Preparar o endereço de teste para celular. **Espera a SN-8** | — | E1c | nenhum |
 | E6 | Sem internet: service worker da raiz, que também recebe quem vem do atual | F19, F12 | E5; ET para o QA | caches |
 | E7 | Álbum e Registros, só para ver | leitura de F16, F17 e F18; F10; marcas do álbum em F11 e F13 | E5 | nenhum |
-| **E7b** | Importar o arquivo do álbum, a qualquer hora antes da troca (SN-5) | formato da spec irmã | E7, 10.2 | só acrescenta |
+| **E7b** | Importar o arquivo do álbum, a qualquer hora antes da troca (SN-5) | formato da spec irmã | E7, 10.2; ET para o QA | só acrescenta |
 | E8 | Ouvir, abrir gravação e exemplo; guardar o registro e contar no álbum | F2, F5, F6, escrita de F18 | E7 | registros |
 | E9 | Foto, foto junto com o canto e o modelo da foto em F12 | F9 | E6, E8 | registros |
 | E10 | Mexer no álbum e nos registros: colar, apagar, trocar foto, comparar; **exportar** | resto de F16 e F17 | E8, E9 | registros; apaga |
@@ -583,7 +583,7 @@ Comandos do `package.json`, sem mudança de nome: `dev` (precisa de `bash inicia
 | Baixar os modelos de novo na troca | Herança dos caches, com os mesmos endereços e `?v=` |
 | Aba antiga aberta durante a troca pedir um arquivo que não existe mais | Ensaiar na E13. O atual só busca `captura.worklet.js` ao ouvir, `olho.js` ao usar a foto e `album-export-ui.js` ao exportar: numa aba antiga, isso pode falhar até a pessoa recarregar |
 | Uma página cobrir uma pasta compartilhada | A montagem recusa |
-| Importar um arquivo ruim ou malicioso (se houver E7b) | Validar tudo antes de gravar; uma transação; só acrescentar |
+| Importar um arquivo ruim ou malicioso (E7b) | Validar tudo antes de gravar; uma transação; só acrescentar |
 | Copiar arquivos grandes sem perceber | Trava na montagem |
 | Regras duplicadas se separarem | Teste que compara as duas versões |
 | Textos sobre bichos perderem a fonte | Ler os mesmos `dados/*.json`, com fonte e crédito ao lado; na biologia, a pesquisadora decide |
@@ -621,11 +621,11 @@ Comandos do `package.json`, sem mudança de nome: `dev` (precisa de `bash inicia
 | **b)** Cloudflare Pages, projeto à parte | Endereço fixo; pede conta |
 | **c)** GitHub Pages de outra conta | Endereço fixo e serviço igual ao de verdade; pede organização nova e fica público |
 
-Recomendação: **a**, e **b** só no ensaio da E13, se precisar de vários dias. Necessária antes do QA da E6. A E1c não espera.
+Recomendação: **a**, e **b** só no ensaio da E13, se precisar de vários dias. Necessária antes do primeiro QA em celular (E6 ou E7b, o que vier antes). A E1c não espera.
 
 ### Ponto em aberto
 
-**PA-1. Quem vai testar com um Android e quem vai testar com um iPhone?** Ninguém foi indicado. É preciso saber antes do QA da E6. As mesmas pessoas testam a importação com o arquivo exportado no próprio celular. Sem um dos aparelhos, a entrega que exige o teste espera, ou Arthur aceita por escrito, no PR, seguir sem ele.
+**PA-1. Quem vai testar com um Android e quem vai testar com um iPhone?** Ninguém foi indicado. É preciso saber antes do primeiro QA em celular (E6 ou E7b, o que vier antes). As mesmas pessoas testam a importação com o arquivo exportado no próprio celular. Sem um dos aparelhos, a entrega que exige o teste espera, ou Arthur aceita por escrito, no PR, seguir sem ele.
 
 ### Escolhas feitas aqui, que o validador pode mudar
 
