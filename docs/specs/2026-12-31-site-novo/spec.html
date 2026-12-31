@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Coaxo: site novo em /coaxo/novo/ (resumo)</title>
+<title>Coaxo: site novo na raiz (resumo, revisão 2)</title>
 <style>
 :root{--bg:#f7f8f4;--card:#fff;--text:#16231b;--soft:#4f6156;--line:#cfd8cf;--accent:#8a6100;--accent-bg:#fdf1cf;--ok:#2f6b34;--ok-bg:#e5f2e1;--bad:#a32f20;--bad-bg:#fbe6e2}
 @media (prefers-color-scheme:dark){:root{--bg:#0c1611;--card:#132019;--text:#e8efe6;--soft:#a3b5a8;--line:#2e4236;--accent:#e8b84a;--accent-bg:#2c2610;--ok:#9fd68f;--ok-bg:#17301d;--bad:#f09a88;--bad-bg:#341b17}}
@@ -40,240 +40,181 @@ ol.tl>li.first::before{background:var(--accent)}
 .opt{margin:8px 0}
 ul.check li{margin:.3em 0}
 @media (max-width:620px){.row{grid-template-columns:1fr}h1{font-size:1.5rem}}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.93rem;margin:.6em 0;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere;hyphens:auto}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;font-size:.93rem}
+.branches .box{padding:8px 9px}
+.branches .wide{grid-column:1/-1}
+.branches .right{grid-column:2}
+.tag.done{color:var(--ok)}
+.out{opacity:.75;border-style:dashed}
 </style>
 </head>
 <body>
 <main>
 
-<p class="soft">Coaxo · resumo · 31/12/2026</p>
-<h1>Site novo em Next.js, ao lado do atual</h1>
-<p><span class="tag a">Validada por Arthur em 31/12/2026</span></p>
-<p class="soft">As decisões agora se chamam <b>SN-1 a SN-4</b> ("site novo"). As da spec de exportar o álbum aparecem como <b>EA-D1 a EA-D5</b>.</p>
-<p class="soft">Este é o resumo para pessoas. A versão completa e que vale é o <code>spec.md</code>, na mesma pasta. Se os dois discordarem, vale o <code>.md</code>.</p>
+<p class="soft">Coaxo · resumo · revisão 2 · 31/12/2026</p>
+<h1>O site novo vai ocupar o lugar do atual, de uma vez só</h1>
+<p><span class="tag w">Aguardando validação da revisão 2</span></p>
+<p class="soft">A revisão 1 foi validada por Arthur em 31/12/2026. A revisão 2, que muda o plano, ainda não foi validada.</p>
+<p class="soft">Este é o resumo para pessoas. A versão completa e que vale é o <code>spec.md</code> (o documento de especificação, na mesma pasta). Se os dois discordarem, vale o <code>.md</code>.</p>
+
+<div class="box hl">
+<p><b>Nada é publicado até o app novo ter todas as funcionalidades do atual.</b></p>
+<p>"Publicar" é colocar no ar, na internet. Até a troca, tudo é feito e testado no computador.</p>
+</div>
+
+<h3>O que mudou de plano</h3>
+<table><thead><tr><th></th><th>Antes (revisão 1)</th><th>Agora (revisão 2)</th></tr></thead><tbody><tr><td><b>Endereço do app novo</b></td><td><code>/coaxo/novo/</code>, ao lado do atual (plano antigo)</td><td><code>/coaxo/</code>, no lugar do atual</td></tr><tr><td><b>Quando publica</b></td><td>a cada entrega</td><td>uma vez só, com tudo pronto (E13)</td></tr><tr><td><b>Onde as entregas se juntam</b></td><td><code>main</code></td><td><code>por-ordem-na-casa</code></td></tr><tr><td><b>Onde se testa</b></td><td>no site no ar e no computador</td><td>no computador</td></tr></tbody></table>
+<p class="soft">"Entrega" é um pedaço de trabalho com começo e fim (E1, E2...). "Ramo" é uma linha separada do histórico do projeto: <code>main</code> é o ramo principal, o único que publica; <code>por-ordem-na-casa</code> é o ramo onde o app novo é montado.</p>
+<p>Palavras de Arthur, em 31/12/2026:</p>
+<div class="box">"tudo q for relacionado ao novo site deve estar enfileirado no por ordem na casa, eu so vou mergear quando tivermos todas as funcionalidade do legado no novo e ele nao vai ficar em /novo, vai ficar na raiz como site principal, mas nao agora, no momento tudo precisa ser desenvolvido localmente, feito o qa local, depois fazemos o deploy"</div>
+<p class="soft">"Mergear" é juntar um ramo em outro. "Legado" é o app atual. "Raiz" é o endereço principal, <code>/coaxo/</code>. "QA" é uma pessoa testar o app antes de ele ser aceito. "Deploy" é publicar.</p>
 
 <h2>1. Em uma frase</h2>
-<p class="lead">Na primeira entrega, nada muda para quem usa o Coaxo em <code>/coaxo/</code>: só aparece uma página nova e simples em <code>/coaxo/novo/</code>, dizendo que o novo está em construção.</p>
+<p class="lead">Para quem usa o Coaxo, nada muda até a troca; no dia dela, o mesmo endereço ou o mesmo ícone abre o app novo, com tudo o que a pessoa tinha.</p>
 
 <h2>2. Por que fazer</h2>
-<p>Criar a casa do app novo e publicá-la ao lado do atual. Depois, passar as funcionalidades uma a uma, até o novo fazer tudo o que o atual faz e os dois trocarem de lugar.</p>
+<p>Fazer o app novo por inteiro sem atrapalhar quem usa o atual. Quando ele fizer tudo o que o atual faz (é o que chamamos de <b>paridade</b>), ele ocupa <code>https://gustaluna.github.io/coaxo/</code>, sem que ninguém perca álbum, registros, preferências ou o ícone instalado.</p>
+<p class="soft">O app novo é feito com Next.js, uma ferramenta para montar sites, e sai como páginas prontas. O endereço continua no GitHub Pages, o serviço que hoje hospeda o site.</p>
 
-<h2>3. A primeira entrega (E1)</h2>
-<div class="box hl">
-<p><span class="tag a">É só isto que esta spec libera</span></p>
-<p>Ao fim dela:</p>
-<ul>
-<li><code>https://gustaluna.github.io/coaxo/</code> entrega os mesmos arquivos do app atual que já estavam no ar antes da E1, byte por byte;</li>
-<li><code>https://gustaluna.github.io/coaxo/novo/</code> mostra a página abaixo, com a cara do Coaxo;</li>
-<li>os dois saem da mesma publicação, e nenhum modelo, foto ou canto é copiado.</li>
-</ul>
+<h2>3. Como vai funcionar</h2>
+
+<h3>Os dois ramos até a troca</h3>
+<div class="branches" role="img" aria-label="A main segue com o site atual; o ramo por-ordem-na-casa recebe o app novo; na E13 ele é juntado na main">
+<div class="box ok"><b><code>main</code></b><br>Site no ar. Só correções do atual.</div>
+<div class="box hl"><b><code>por-ordem-na-casa</code></b><br>App novo. Já tem a E1.</div>
+<div class="box">Cada correção do atual</div>
+<div class="box"><b>→ é trazida para cá</b> (juntando os ramos, sem copiar à mão). Começa pela versão 10.2.</div>
+<div class="box">Continua publicando o atual</div>
+<div class="box">10.2 → E1c → E2, E3 ... E12<br>Nada disso publica.</div>
+<div class="box hl wide"><b>Troca (E13), com tudo pronto:</b> <code>por-ordem-na-casa</code> é juntado na <code>main</code>. É o único pedido desse ramo para a <code>main</code>, e quem junta é Arthur.</div>
 </div>
-<p class="soft">As entregas E2 em diante têm aqui só a ordem e as regras comuns. Cada uma ganha a própria spec curta antes de ser feita.</p>
+<p class="soft">Cada entrega volta para <code>por-ordem-na-casa</code> por um <b>PR</b> (pedido para juntar o trabalho), depois do QA local e de 2 OKs de revisão. A E1 entrou assim (PR #8).</p>
 
-<h3>Como a página vai parecer (esboço)</h3>
-<div class="screen" role="img" aria-label="Esboço da página nova">
+<h3>A troca na raiz</h3>
+<div class="row">
+<div class="box"><p><b>Antes</b></p><p><code>/coaxo/</code> abre o <b>app atual</b>.</p><p>Um <b>service worker</b> (o programinha que faz o site abrir sem internet) antigo, em <code>/coaxo/sw.js</code>.</p></div>
+<div class="box hl"><p><b>Depois</b></p><p>O <b>mesmo endereço</b> abre o <b>app novo</b>.</p><p>Um service worker novo, no mesmo <code>/coaxo/sw.js</code>, entra no lugar do antigo. É assim que o navegador recebe o app novo como uma atualização.</p></div>
+</div>
+<div class="arrow">▲ os dois usam os mesmos dados ▼</div>
+<div class="box ok"><p><b>Guardado no aparelho: continua lá</b></p><p>Álbum, registros, sons, fotos, o que foi ensinado e as preferências pertencem ao endereço, não ao app. Sem cópia, sem conversão e sem importar.</p></div>
+<div class="arrow">▼ se der errado: voltar atrás</div>
+<div class="box"><p>Publica-se de novo o app atual, com um número de versão nunca usado. Os dados continuam. Se nada for preparado, cada aparelho baixa os modelos (os arquivos grandes de reconhecimento) outra vez.</p></div>
+
+<p><b>Para os dados não se perderem:</b> o app novo abre o banco do navegador (<code>IndexedDB coaxo</code>) sempre na versão 3, a de hoje, sem criar, renomear ou apagar nada. O service worker novo aproveita os arquivos pesados já baixados e não apaga as fotos guardadas nem coisas de outros apps.</p>
+<p><b>Antes de publicar:</b> tudo pronto e testado no computador; o que mudou na <code>main</code> já trazido; conferido se há trabalho não enviado em outros computadores, sobretudo no da pesquisadora; ensaio completo da troca e da volta; versão de volta pronta. Sem o service worker novo, não se publica. A E13 ainda terá uma spec própria.</p>
+
+<h3>Linha do tempo das entregas</h3>
+<p class="soft">É uma ordem, sem datas. Vai do que só lê para o que grava. "Pronta" quer dizer juntada em <code>por-ordem-na-casa</code> com QA local.</p>
+<ol class="tl">
+<li><div class="box ok"><b>E1 · Base do app</b> <span class="tag done">feita (PR #8)</span><br><span class="soft">Ainda no plano antigo.</span></div></li>
+<li><div class="box out"><s><b>E1b · Correção do app atual</b></s> <span class="tag">saiu da fila</span><br>Ela servia para os dois conviverem no ar: o atual apagava o que o novo guardava (o problema chamado <b>R8</b>) e <code>/coaxo/novo</code> sem a barra no fim não abria. Agora os dois nunca estarão no ar juntos, e esse endereço deixa de existir. Não haverá versão 10.3 por esse motivo. O atual ainda apaga o que outros apps do mesmo domínio guardam para usar sem internet, se houver, até ser trocado.</div></li>
+<li class="first"><div class="box hl"><b>10.2:</b> trazer para <code>por-ordem-na-casa</code> a versão com "Exportar meu álbum", já no ar <span class="tag a">liberada por esta spec, se validada</span></div></li>
+<li class="first"><div class="box hl"><b>E1c:</b> ajustar a E1 para a raiz e para não publicar <span class="tag a">liberada por esta spec, se validada</span></div></li>
+<li><div class="box"><b>E2:</b> a moldura do app (abas, telas, botão "voltar") e "Sapo, rã ou perereca?". Vai sozinha, porque todas usam a moldura.</div></li>
+<li><div class="box"><b>E3 e E4</b> (podem andar juntas)<br><b>E3:</b> lugar e Ajustes<br><b>E4:</b> lista, busca e página das espécies</div></li>
+<li><div class="box"><b>E5:</b> "Por perto" (lugar, época e país)</div></li>
+<li><div class="box"><b>E6 e E7</b> (podem andar juntas)<br><b>E6:</b> abrir sem internet<br><b>E7:</b> álbum e registros, só para ver</div></li>
+<li><div class="box"><b>E7b:</b> importar o arquivo do álbum, depois da E7 <span class="tag a">depende da SN-5</span><br><span class="soft">Só acrescenta: nada é apagado nem substituído.</span></div></li>
+<li><div class="box"><b>E8:</b> ouvir pelo microfone, abrir gravação e exemplo; guardar o registro e contar no álbum<br><span class="soft">Depois da E7 (e da E7b, enquanto valer a SN-4). Não espera a E6.</span></div></li>
+<li><div class="box"><b>E9:</b> foto, e foto junto com o canto<br><b>E10:</b> mexer no álbum e nos registros, apagar e <b>exportar</b><br><b>E11:</b> conferir um nome<br><b>E12:</b> ensinar um canto<br><span class="soft">E9, E11 e E12 podem andar juntas depois da E8, se as specs delas separarem os arquivos.</span></div></li>
+<li><div class="box hl"><b>E13:</b> a troca na raiz e a <b>primeira publicação do app novo</b>, com a instalação no celular</div></li>
+</ol>
+<p>Uma funcionalidade só conta como passada quando faz o mesmo que a atual em celular e computador, tem testes e passou no QA local. São 20 no inventário do <code>spec.md</code>. Cada entrega da E2 em diante ganha a própria spec curta antes de ser feita.</p>
+
+<h3>E1c: o que muda na E1</h3>
+<p class="soft">A maior parte da E1 serve como está.</p>
+<div class="box ok"><p><b>Fica</b></p><ul><li>As ferramentas e o estilo base do projeto.</li><li>A página de "endereço não encontrado" (erro 404), que vira a do site inteiro na troca.</li><li>O programa que confere o site no ar fica guardado, para usar só na E13.</li></ul></div>
+<div class="arrow"> </div>
+<div class="box hl"><p><b>Muda</b></p><ul><li>O endereço do app novo passa a ser <code>/coaxo/</code>.</li><li>A página e a montagem (o passo que junta os arquivos prontos) passam a valer para a raiz, usando os arquivos pesados do atual sem copiar o código antigo.</li><li>O programa que publica volta a ser como antes da E1: publica só o app atual.</li><li>Os testes e os textos do projeto acompanham.</li><li>Sai o aviso <code>noindex</code> (que manda os buscadores ignorarem a página), para não ser esquecido na troca.</li></ul></div>
+<div class="arrow"> </div>
+<div class="box"><p><b>Sai</b></p><ul><li>O botão "Abrir o Coaxo", que apontaria para a própria página, e o aviso sobre o app atual.</li><li>Os testes da convivência dos dois. No lugar entra um teste da troca e da volta.</li></ul></div>
+
+<h3>A página ao fim da E1c (esboço)</h3>
+<div class="screen" role="img" aria-label="Esboço da página do app novo">
 <div class="brand">Coaxo</div>
 <div class="t">O novo Coaxo está em construção</div>
-<div>Aqui vai entrar, aos poucos, tudo o que o Coaxo já faz. Por enquanto, continue usando o app atual.</div>
-<div class="btn">Abrir o Coaxo</div>
-<div>Seu álbum e seus registros continuam no app atual. Esta página não mexe neles.</div>
-<small>Versão de construção: &lt;7 primeiros caracteres do commit&gt;</small>
+<div>Aqui vai entrar, aos poucos, tudo o que o Coaxo já faz.</div>
+<small>Versão de construção: local</small>
 </div>
-<p class="soft">"Commit" é um ponto salvo no histórico do projeto. O botão leva a <code>/coaxo/</code>.</p>
-<ul>
-<li>Funciona em celular e computador, só com o teclado, e sem animação.</li>
-<li>Não pede microfone, câmera nem lugar, e não guarda nada no aparelho.</li>
-<li>Não aparece em buscadores, e o site atual não aponta para ela. Quem tiver o endereço consegue abrir.</li>
-</ul>
+<p class="soft">Ela abre só no computador. "local" aparece no lugar do código do <b>commit</b> (um ponto salvo no histórico). A E2 troca essa página pela moldura.</p>
 
 <h3>Se algo der errado</h3>
-<ul>
-<li><b>A montagem do app novo falha:</b> nada é publicado; o site atual fica como estava.</li>
-<li><b>Endereço sem a barra no fim</b> (<code>/coaxo/novo</code>), em quem já usou o app atual: o navegador mostra erro de conexão. Divulgar sempre com a barra, até a entrega E1b, se a resposta à SN-2 for "sim".</li>
-<li><b>Endereço que não existe dentro de <code>/coaxo/novo/</code>:</b> aparece a página de erro padrão do GitHub.</li>
-<li><b>A letra Alegreya não carrega:</b> usa uma letra de reserva. <b>JavaScript desligado:</b> o texto e o botão aparecem assim mesmo.</li>
-</ul>
+<ul><li><b><code>por-ordem-na-casa</code> é juntado na <code>main</code> antes da hora:</b> depois da E1c, sai o site atual, igual. Antes da E1c, o app incompleto iria ao ar.</li><li><b>Uma página nova tem o nome de uma pasta compartilhada</b> (como <code>fotos</code> ou <code>dados</code>): a montagem falha e diz qual.</li><li><b>Endereço que não existe:</b> aparece a página de erro do app novo, com a cara do Coaxo.</li><li><b>A montagem falha na E13:</b> nada é publicado; o site atual continua no ar.</li></ul>
 
-<h2>4. Como vai funcionar</h2>
-
-<h3>Arquitetura: dois sites, um endereço base</h3>
-<div class="box"><p><b>Navegador da pessoa</b> (mesmo endereço, <code>gustaluna.github.io</code>)</p>
-<div class="row">
-<div class="box ok"><p><b><code>/coaxo/</code>: app atual</b></p><p>Pasta <code>apps/legacy/</code>. Não muda na E1.</p><p>É o único dono dos modelos, dados, cantos, fotos e letras (148 MB).</p></div>
-<div class="box hl"><p><b><code>/coaxo/novo/</code>: app novo</b></p><p>Pasta <code>apps/web/</code>. Next.js exportado como páginas prontas, sem servidor próprio.</p><p>Usa os arquivos pesados pelos endereços de <code>/coaxo/</code>, sem copiar.</p></div>
-</div>
-<div class="arrow">▲ o app novo busca os arquivos pesados no atual · ▼ os dois enxergam os mesmos dados</div>
-<div class="box"><p><b>Guardado no aparelho</b></p><p>Banco do navegador (<code>IndexedDB coaxo</code>, versão 3): registros, sons, fotos, álbum e o que foi ensinado. E as preferências.</p><p>Na E1 o app novo <b>não toca em nada disso</b>.</p></div>
-</div>
-<p class="soft">"Service worker" é o programinha que faz um site abrir sem internet; "cache" é onde ele guarda os arquivos. Na E1 o app novo não tem o dele. Quem já usa o atual terá a página nova servida pelo service worker do atual (cópias dela ficam no cache do atual e, em rede muito lenta, a primeira abertura pode falhar).</p>
-
-<h3>Publicação: os dois saem juntos</h3>
-<p>O GitHub Pages troca o site inteiro a cada publicação, por isso os dois vão num pacote só.</p>
-<div class="box"><b>Mudança chega na <code>main</code></b> (o ramo principal), em <code>apps/legacy</code>, <code>apps/web</code> ou no próprio programa de publicação. Também dá para disparar à mão.</div>
-<div class="arrow">▼</div>
-<div class="box"><p><b>Tarefa "montar"</b> (só pode ler o código)</p>
-<div class="row">
-<div class="box ok"><code>apps/legacy/</code><br>copiado como está para <code>_site/</code></div>
-<div class="box hl"><code>apps/web/</code><br>conferido, testado, montado e posto em <code>_site/novo/</code></div>
-</div>
-<p>Compara arquivo por arquivo o site atual com o original e recusa arquivos grandes no app novo.</p></div>
-<div class="arrow">▼ se passou</div>
-<div class="box"><p><b>Tarefa "publicar"</b> (a única com permissão de publicar)</p><p><code>_site/</code> vira <code>/coaxo/</code> e <code>_site/novo/</code> vira <code>/coaxo/novo/</code>.</p></div>
-<div class="arrow">▼ depois</div>
-<div class="box">Conferir o site no ar, abrir <code>/coaxo/</code> (mesma versão de antes nos Ajustes: 10.2 na ordem recomendada, 10.1 se ela ainda não saiu) e ouvir o exemplo; abrir as duas páginas num celular.</div>
-<p class="box bad"><b>Falhou em "montar": não publica nada.</b> O custo: um defeito no app novo segura também uma correção do atual. A saída é desfazer a mudança do app novo.</p>
-<p><b>Para voltar atrás:</b> desfazer a mudança da E1. A publicação seguinte tira <code>/coaxo/novo/</code>.</p>
-
-<h3>Ferramentas</h3>
-<p>Next.js 16.5.3, React 19.3.1, TypeScript 7.1.2 (modo rigoroso), Node 24, Biome (confere o estilo do código), Vitest e Playwright (testes), estilos em CSS Modules. As versões serão conferidas de novo na instalação.</p>
-
-<h3>O que já foi testado num protótipo</h3>
-<ul>
-<li>A página exportada funciona em <code>/coaxo/novo/</code>, e o modelo do app atual roda no novo sem cópia.</li>
-<li>O app atual <b>apaga caches de outros apps</b> do mesmo endereço quando atualiza (risco "R8").</li>
-<li>A correção proposta (E1b) <b>funcionou</b> no protótipo: depois de atualizar, os caches de outros apps continuaram, o endereço sem barra abriu e o app atual abriu sem internet.</li>
-<li>Se o app novo abrir o banco do jeito errado, <b>o app atual quebra</b>. Por isso há regras fixas: abrir sempre na versão 3, sem criar, renomear ou apagar nada.</li>
-</ul>
-
-<h2>5. A ordem de chegada: 10.2 → main → E1 → E1b</h2>
-<p>A "10.2" é a versão do app atual com "Exportar meu álbum". "main" é o ramo principal: o que entra nele é publicado. Esta é a ordem recomendada (opção a da SN-1):</p>
-<ol class="flow">
-<li class="box"><b>1. Publicar a versão 10.2</b> na <code>main</code><br><span class="soft">Spec de exportar o álbum.</span></li>
-<li class="box"><b>2. Levar a <code>main</code> para a arrumação de pastas</b> (<code>por-ordem-na-casa</code>)<br><span class="soft">Juntando os ramos (<code>git merge</code>), sem copiar à mão.</span></li>
-<li class="box"><b>3. Arrumação de pastas → <code>main</code>, sozinha</b><br><span class="soft">Publica o mesmo conteúdo, agora de outra pasta.</span></li>
-<li class="box hl"><b>4. E1</b> → <code>main</code>: aparece <code>/coaxo/novo/</code></li>
-<li class="box hl"><b>5. E1b</b> → <code>main</code>: versão 10.3, corrige o <code>sw.js</code></li>
+<h3>Como é o QA local</h3>
+<ol>
+<li><b>Testes automáticos</b>, numa cópia limpa do projeto, do app novo e do atual.</li>
+<li><b>Lado a lado:</b> o novo abre em <code>http://127.0.0.1:4173/coaxo/</code> e o atual em outra porta (<code>4174</code>). <code>127.0.0.1</code> quer dizer "este computador". Portas diferentes guardam dados separados.</li>
+<li><b>Mesmo endereço</b>, quando a entrega lê ou grava dados: o atual grava, o novo lê na mesma porta; e o contrário. É a troca em miniatura.</li>
+<li>Em largura de celular (390 px) e de computador (1280 px), só com o teclado e com "menos movimento".</li>
+<li>Quem testou anota no PR o que viu, com data.</li>
 </ol>
-<p>A E1 pode ser <b>escrita antes</b>, num ramo criado da arrumação de pastas, depois da validação. O pedido para a <code>main</code> só abre depois do passo 3. Assim, a espera pela 10.2 segura a publicação, não o trabalho.</p>
+<p class="box bad"><b>Limite:</b> no computador, o navegador libera microfone, câmera e service worker. Um celular que abre o computador pelo Wi-Fi, sem <b>HTTPS</b> (a conexão protegida), tem os três bloqueados. Daí a decisão SN-6.</p>
 
-<h3>E1b: a correção do app atual</h3>
-<div class="box hl">
-<p><b>É a única entrega do site novo que mexe em <code>apps/legacy</code></b>, num pedido só dela, com spec curta própria.</p>
-<ul>
-<li>O app atual passa a apagar <b>só os próprios caches antigos</b> (R8).</li>
-<li>Se a SN-2 for "sim", ele também deixa de cuidar de <code>/coaxo/novo</code>, e o endereço sem barra passa a abrir.</li>
-<li>Muda <code>sw.js</code> e <code>app.js</code> do app atual, cria o teste <code>testes/testar_sw.mjs</code> e, se a SN-2 for "sim", toca em um único arquivo do app novo, <code>apps/web/e2e/legacy-coexistence.spec.ts</code> (tira a marca de "falha esperada" do endereço sem barra). Na tela, só o número da versão (10.3, ou o próximo livre). Nenhum dado da pessoa é tocado.</li>
-<li>Vale em cada aparelho quando ele abre o app com internet e recebe a versão nova.</li>
-<li>Para desfazer: sempre com um nome de cache novo e, depois da E6, <b>mantendo a correção</b>.</li>
-</ul>
-<p>Até ela estar publicada ficam <b>bloqueadas</b> a E6 (e, por ela, E8 a E13) e qualquer cache ou promessa de uso sem internet no app novo. E2, E3, E4, E5, E7 e E7b não esperam.</p>
-</div>
+<h3>Testado e não testado</h3>
+<p class="soft">Com um protótipo descartável (um teste rápido), no Chrome, num servidor local que imita o GitHub Pages.</p>
+<div class="box ok"><p><b>Testado, e funcionou</b></p><ul><li>O app novo roda em <code>/coaxo/</code>.</li><li>Quem já usava o atual vê o novo na primeira abertura com internet.</li><li>O novo lê o banco e a preferência de lugar gravados pelo atual, sem importar.</li><li>O service worker novo assume, aproveita os 4 arquivos pesados guardados sem baixar de novo, e o app abre sem internet.</li><li>Dá para voltar ao atual, com os dados. Mas ele apagou o que o novo guardou (e o de outro app) e baixou arquivos pesados de novo.</li><li>Da revisão 1, ainda vale: o modelo roda no app novo sem cópia; abrir o banco do jeito errado quebra o app atual.</li></ul></div>
+<div class="arrow"> </div>
+<div class="box bad"><p><b>NÃO testado</b></p><ul><li>iPhone.</li><li>Safari e Firefox.</li><li>O ícone instalado.</li><li>Uma aba antiga aberta durante a troca.</li><li>Pouco espaço no aparelho.</li><li>Os modelos grandes já guardados.</li></ul><p>O <code>spec.md</code> deixa esses para o QA da E6 e da E13, no que os aparelhos da SN-6 permitirem. O que não for testado é anotado no PR.</p></div>
 
-<h2>6. Linha do tempo das entregas</h2>
-<p class="soft">É uma ordem, sem datas: a spec não marca prazos. Vai do que só lê para o que grava. A tabela segue a opção recomendada da SN-4.</p>
-<ol class="tl">
-<li class="first"><div class="box hl"><b>E1 · Base do app e publicação dos dois</b> <span class="tag a">primeira entrega</span></div></li>
-<li><div class="box"><b>E1b e E2</b> (ao mesmo tempo, depois da E1)<ul><li><b>E1b:</b> correção do app atual (10.3)</li><li><b>E2:</b> moldura do app (abas, telas, "voltar") e "Sapo, rã ou perereca?" (SN-3)</li></ul><span class="soft">Os arquivos não se cruzam: a E2 trabalha no resto de <code>apps/web</code>, com testes em arquivos próprios. Se ela fizer um teste de convivência falhar, o caso vai ao coordenador. A segunda a ser juntada atualiza o ramo com a <code>main</code> e roda de novo os testes das duas.</span></div></li>
-<li><div class="box"><b>E3 e E4</b> (juntas, depois da E2)<ul><li><b>E3:</b> lugar e Ajustes</li><li><b>E4:</b> lista, busca e página das espécies</li></ul></div></li>
-<li><div class="box"><b>E5:</b> "Por perto" (lugar, época e país), depois de E3 e E4</div></li>
-<li><div class="box"><b>E6 e E7</b> (juntas, depois da E5)<ul><li><b>E6:</b> abrir sem internet (precisa também da E1b publicada)</li><li><b>E7:</b> álbum e registros <b>só para ver</b></li></ul></div></li>
-<li><div class="box hl"><b>E7b:</b> importar o arquivo do álbum <span class="tag w">grava, só acrescenta</span><br><span class="soft">Depois da E7, com a 10.2 publicada e o arquivo de exemplo <code>backup-v1.zip</code>.</span></div></li>
-<li><div class="box"><b>E8:</b> ouvir pelo microfone, abrir gravação e exemplo; guarda o registro e conta no álbum <span class="tag w">grava</span><br><span class="soft">Depois de E6 e E7b.</span></div></li>
-<li><div class="box"><b>E9:</b> foto, e foto junto com o canto <span class="tag w">grava</span><br><b>E10:</b> mexer no álbum e nos registros, e exportar <span class="tag w">grava e apaga</span></div></li>
-<li><div class="box"><b>E11:</b> conferir um nome · <b>E12:</b> ensinar um canto, e treinar o que a importação deixou pendente <span class="tag w">grava</span><br><span class="soft">E9, E11 e E12 podem andar juntas depois da E8, se as specs separarem os arquivos.</span></div></li>
-<li><div class="box"><b>E13:</b> troca de lugar entre os dois apps, com instalação no celular. Terá plano próprio.</div></li>
-</ol>
-<p>Uma funcionalidade só conta como passada quando faz o mesmo que a atual em celular e computador, tem testes e foi conferida lado a lado.</p>
+<h3>Importar ainda é necessário?</h3>
+<div class="box"><p><b>Para a troca, não.</b> O endereço é o mesmo, então o álbum continua lá. Também não faz parte da paridade: o atual exporta, mas não importa.</p>
+<p><b>Continua útil para:</b></p><ul><li>passar o álbum para outro aparelho ou navegador;</li><li>recuperar o que se perdeu numa limpeza do navegador, ou por um defeito depois da troca;</li><li>juntar o app instalado com o navegador, onde os dois guardam separado (pode ocorrer no iPhone; não verificado);</li><li>testar no computador com um álbum de verdade, em vez de dados inventados.</li></ul></div>
+<p>Se for feita: em Ajustes, "Importar um álbum". A pessoa escolhe os arquivos, vê o que há de novo e confirma. O app confere o arquivo antes de gravar. Lições de uma espécie ensinada que já existe no aparelho só entram depois da E12, e o app avisa para guardar o arquivo.</p>
 
-<h3>E7b: importar o álbum</h3>
-<p>Em Ajustes, "Importar um álbum": a pessoa escolhe um ou mais arquivos, vê o que há neles e o que é novo, e confirma. No fim, o app conta o que entrou, o que já existia e o que faltou.</p>
-<ul>
-<li><b>Só acrescenta:</b> nada é apagado nem substituído.</li>
-<li>Confere o arquivo inteiro antes de gravar; se algo falhar, nada daquele arquivo entra. As preferências são gravadas em seguida.</li>
-<li>Quem usa o mesmo navegador não precisa importar. O arquivo serve para trocar de aparelho, juntar o app instalado com o navegador ou recuperar dados.</li>
-<li>Lições de uma espécie ensinada que já existe no aparelho só entram depois da E12. O app diz quais ficaram de fora e pede para guardar o arquivo.</li>
-<li>Um arquivo incompleto recebe uma mensagem que manda exportar de novo.</li>
-<li><b>Arquivos de um iPhone e de um Android de verdade não são condição para aceitar</b> a entrega (ponto em aberto PA-1). Se existirem, são importados como prova a mais; se ninguém fornecer, a E7b sai e registra "não testado com arquivo de iPhone nem de Android".</li>
-</ul>
+<h2>4. O que fica de fora</h2>
+<ul><li>Publicar qualquer parte do app novo antes da E13, em qualquer endereço.</li><li>Mudar o app atual por causa do novo. Ele só recebe o que vier da <code>main</code>. Única exceção possível: a versão de volta, preparada na E13 e publicada só se a troca for desfeita.</li><li>Os detalhes finais da troca (a E13 terá spec própria).</li><li>Mudar de hospedagem, endereço ou domínio.</li><li>Checagens automáticas completas em cada pedido de mudança (o chamado CI).</li><li>Retreinar ou converter modelos; mudar textos sobre os bichos.</li></ul>
 
-<h3>Relação com a spec de exportar o álbum</h3>
-<p>Ela fica na branch <code>spec/exportar-album</code>, cria a versão 10.2 e define o formato do arquivo que a E7b lê. Também está aguardando validação. Arthur já respondeu as decisões dela:</p>
-<div class="box">
-<ul>
-<li><b>EA-D1:</b> exporta sempre tudo, em partes se for grande.</li>
-<li><b>EA-D2:</b> o botão fica em Ajustes e no fim do Álbum.</li>
-<li><b>EA-D3:</b> o lugar vai como está guardado, com aviso.</li>
-<li><b>EA-D4:</b> o R8 não entra na 10.2; fica para o app novo. <b>Virou a E1b.</b></li>
-<li><b>EA-D5:</b> publicar sem teste em iPhone e Android.</li>
-</ul>
-</div>
+<h2>5. Riscos principais</h2>
+<table><thead><tr><th>Risco</th><th>Cuidado</th></tr></thead><tbody><tr><td>Tudo vai ao ar de uma vez, e um defeito atinge todo mundo</td><td>QA por entrega, ensaio da troca e da volta, versão de volta pronta</td></tr><tr><td>O computador não mostra o que só acontece num celular de verdade</td><td>Decisão SN-6</td></tr><tr><td>Perder dados da pessoa na troca</td><td>Mesmo endereço, banco na versão 3, testes nos dois sentidos</td></tr><tr><td>O aparelho ficar preso ao app antigo</td><td>Service worker novo no mesmo endereço; a E13 exige</td></tr><tr><td>Uma aba antiga falhar durante a troca, até a pessoa recarregar</td><td>Ensaiar na E13</td></tr><tr><td>Baixar os modelos de novo</td><td>Aproveitar o que já está guardado</td></tr><tr><td>O ramo novo ir para a <code>main</code> antes da hora</td><td>Publicação só com o atual até a E13; só Arthur junta</td></tr><tr><td>O atual mudar, ou o ramo novo ficar meses longe dele</td><td>Trazer as mudanças cedo, em pedaços pequenos; SN-7</td></tr><tr><td>Importar um arquivo ruim ou malicioso (se houver E7b)</td><td>Conferir tudo antes de gravar; só acrescentar</td></tr><tr><td>Textos sobre os bichos perderem a fonte</td><td>Os dois leem os mesmos dados, com a fonte ao lado; na biologia, a pesquisadora decide</td></tr></tbody></table>
 
-<h2>7. O que fica de fora</h2>
-<ul>
-<li>Mudanças no app atual nas entregas do app novo, inclusive um link para ele. A única exceção é a E1b; a versão 10.2 é da outra spec.</li>
-<li>Criar o arquivo de exportação ou mudar o formato dele (outra spec). Aqui entra só a importação.</li>
-<li>A troca de lugar entre os dois apps (spec própria, E13).</li>
-<li>Mudar de hospedagem, endereço ou domínio.</li>
-<li>Checagens automáticas completas em cada pedido de mudança.</li>
-<li>Retreinar ou converter modelos; mudar textos sobre os bichos.</li>
-<li>Instalar o app novo no celular como app separado.</li>
-</ul>
-<h2>8. Riscos</h2>
-<div class="row">
-<div class="box bad"><b>Estragar o banco da pessoa</b><p>Exportar (10.2) e importar (E7b) antes da E8; regras fixas; testes nos dois sentidos; SN-4.</p></div>
-<div class="box bad"><b>O app atual apagar os caches do novo (R8)</b><p>E1b antes da E6; nenhum cache do app novo até lá; ao desfazer, manter a correção.</p></div>
-<div class="box"><b>Alguém abrir o endereço sem a barra</b><p>Divulgar com a barra; corrigir na E1b (SN-2).</p></div>
-<div class="box"><b>Importar um arquivo ruim ou malicioso</b><p>Validar tudo antes; só acrescentar.</p></div>
-<div class="box"><b>Arquivo sair incompleto no iPhone ou Android</b><p>A E7b confere tamanho e integridade e explica o erro. Sem arquivos reais, o risco continua (PA-1).</p></div>
-<div class="box"><b>O formato do arquivo mudar depois</b><p>A versão 1 é fixa; o exemplo fica nos testes dos dois apps.</p></div>
-<div class="box"><b>A arrumação de pastas e a 10.2 se cruzarem</b><p>Seguir a ordem da SN-1.</p></div>
-<div class="box"><b>Copiar arquivos grandes sem perceber</b><p>A montagem tem uma trava que recusa.</p></div>
-<div class="box"><b>O app novo travar uma correção do atual</b><p>Desfazer a mudança do novo; entregas pequenas.</p></div>
-<div class="box"><b>Regras de decisão reescritas ficarem diferentes das antigas</b><p>Um teste compara as duas versões.</p></div>
-<div class="box"><b>Gastar o dobro de internet da hospedagem</b><p>Mesmos endereços nos dois apps; conferir em cada entrega.</p></div>
-<div class="box"><b>Textos sobre os bichos perderem a fonte</b><p>Os dois leem os mesmos dados, com fonte ao lado; na biologia, a pesquisadora decide.</p></div>
-<div class="box"><b>Versões das ferramentas mudarem até a hora de fazer</b><p>Conferir de novo ao instalar e anotar.</p></div>
-</div>
+<h2>6. O que você precisa decidir</h2>
+<p><b>Primeiro: validar a revisão 2.</b> Ela libera só duas coisas: trazer a 10.2 para <code>por-ordem-na-casa</code> e fazer a E1c. A E1c não espera nenhuma das decisões abaixo.</p>
+<p class="soft">"SN" são as decisões desta spec. "PA" é um ponto em aberto.</p>
 
-<h2>9. O que foi decidido</h2>
-<p class="box ok"><b>Arthur respondeu em 31/12/2026, sempre a opção a):</b> SN-1, a arrumação de pastas vai depois da 10.2 e antes da E1, sozinha; SN-2, a E1b também corrige o endereço sem barra; SN-3, a primeira funcionalidade é "Sapo, rã ou perereca?"; SN-4, exportar publicado e importar funcionando antes da E8. As opções abaixo ficam como registro. PA-1 continua em aberto.</p>
-<p class="box ok"><b>Quando cada uma é necessária:</b> SN-1 para publicar a E1; SN-3 para começar a E2; SN-2 antes da E1b (sem resposta, ela sai só com o R8); SN-4 antes da E8.</p>
+<h3>O que aconteceu com as respostas anteriores</h3>
+<table><thead><tr><th></th><th>Resposta de 31/12/2026</th><th>Agora</th></tr></thead><tbody><tr><td><b>SN-1</b></td><td>A arrumação de pastas ia à <code>main</code> depois da 10.2 e antes da E1</td><td><b>Sem efeito:</b> só vai à <code>main</code> na E13</td></tr><tr><td><b>SN-2</b></td><td>A E1b também corrigiria o endereço sem barra</td><td><b>Sem efeito:</b> o endereço e a E1b deixam de existir</td></tr><tr><td><b>SN-3</b></td><td>"Sapo, rã ou perereca?" primeiro</td><td><b>Continua</b></td></tr><tr><td><b>SN-4</b></td><td>Exportar publicado e importar pronto antes da E8</td><td><b>Vale até a resposta da SN-5</b></td></tr></tbody></table>
 
-<h3>SN-1. Em que ordem a arrumação de pastas chega à <code>main</code>?</h3>
-<div class="box opt ok"><b>a)</b> Depois da 10.2 e antes da E1, sozinha. <span class="tag rec">Recomendada</span><p>Segue a outra spec e, se algo falhar, a causa é clara. A espera ficou menor, porque a 10.2 sai sem o R8 e sem teste em aparelhos.</p>
-<div class="chain"><span>10.2</span><i>→</i><span>pastas na <code>main</code></span><i>→</i><span>E1</span><i>→</i><span>E1b</span></div></div>
-<div class="box opt"><b>b)</b> Já, antes da 10.2, ajustando a outra spec para a pasta nova.
-<div class="chain"><span>pastas na <code>main</code></span><i>→</i><span>10.2 (ajustada)</span></div></div>
-<div class="box opt"><b>c)</b> Junto com a E1.
-<div class="chain"><span>pastas + E1, num só passo</span></div></div>
+<h3>SN-5. O app novo vai importar o arquivo exportado? Quando?</h3>
+<p>A troca não precisa dele. Aqui não há recomendação, a pedido: a escolha é de Arthur.</p>
+<div class="box opt"><p><b>a)</b> Antes da E8, como na SN-4</p><p>Ganha: o teste de ouvir, foto e álbum já usa um álbum de verdade.</p><p>Custa: a E8 espera a E7b.</p></div>
+<div class="box opt"><p><b>b)</b> A qualquer hora antes da troca</p><p>Ganha: quem abrir o app novo já pode restaurar uma cópia; não segura a E8.</p><p>Custa: uma entrega a mais antes de publicar.</p></div>
+<div class="box opt"><p><b>c)</b> Depois da troca</p><p>Ganha: publica antes.</p><p>Custa: é uma segunda publicação, já do app novo no ar. Até lá, o arquivo exportado não pode ser restaurado, inclusive se a troca estragar algo.</p></div>
+<div class="box opt"><p><b>d)</b> Não fazer</p><p>Ganha: menos trabalho.</p><p>Custa: trocar de aparelho ou limpar o navegador continua sendo perder o álbum; o arquivo fica só como cópia.</p></div>
 
-<h3>SN-2. A E1b também corrige o endereço sem barra?</h3>
-<p class="soft">Hoje <code>/coaxo/novo</code> não abre para quem já usou o app atual.</p>
-<div class="box opt ok"><b>a)</b> Sim, junto. <span class="tag rec">Recomendada</span><p>Uma condição a mais no mesmo arquivo e na mesma publicação, já testada no protótipo.</p></div>
-<div class="box opt"><b>b)</b> Não, só o R8, e divulgar sempre com a barra.</div>
+<h3>SN-6. Testar num celular de verdade antes de publicar?</h3>
+<div class="box opt ok"><p><b>a)</b> Android pelo cabo; iPhone só depois de publicar <span class="tag rec">Recomendada</span></p><p>O Chrome do computador empresta o endereço local a um Android ligado por USB, e microfone, câmera e service worker devem funcionar (não testado). Precisa de alguém com um Android. Motivo: o Coaxo é um app de celular, e essa opção não publica nada.</p></div>
+<div class="box opt"><p><b>b)</b> Android e iPhone, num endereço de teste com HTTPS</p><p>Cobre os dois, mas põe o app na internet antes da hora e pede uma hospedagem à parte.</p></div>
+<div class="box opt"><p><b>c)</b> Só no computador</p><p>Mais simples. Defeitos de celular aparecem primeiro para quem usa.</p></div>
 
-<h3>SN-3. Qual a primeira funcionalidade depois da base?</h3>
-<div class="box opt ok"><b>a)</b> "Sapo, rã ou perereca?" <span class="tag rec">Recomendada</span><p>Não usa modelo nem dados da pessoa.</p></div>
-<div class="box opt"><b>b)</b> Lista e página das espécies.</div>
-<div class="box opt"><b>c)</b> Ouvir pelo microfone.</div>
-
-<h3>SN-4. O que precisa existir antes de o app novo criar registros e mexer no álbum (E8 em diante)?</h3>
-<div class="box opt ok"><b>a)</b> Exportar publicado e importar funcionando (E7b). <span class="tag rec">Recomendada</span><p>Uma cópia que não dá para restaurar não protege.</p></div>
-<div class="box opt"><b>b)</b> Só exportar publicado, com a importação depois.<p>Mudam: a E8 passa a depender de E6 e E7, sem esperar a E7b; a E7b pode ser feita a qualquer hora depois da E7 e antes da E13; a E12 depende só da E8, e o treino das lições importadas fica com a que vier por último.</p></div>
+<h3>SN-7. Enquanto o novo é feito, o que ainda pode mudar no site atual?</h3>
+<div class="box opt ok"><p><b>a)</b> Só correção de defeito <span class="tag rec">Recomendada</span></p><p>Cada novidade no atual precisa ser refeita no novo e adia a troca.</p></div>
+<div class="box opt"><p><b>b)</b> Também funcionalidades novas</p></div>
 
 <h3>PA-1. Ponto em aberto</h3>
-<div class="box opt"><p><b>Alguém vai fornecer um arquivo exportado num iPhone e outro num Android, para testar a importação (E7b)?</b> Ninguém foi indicado.</p>
-<ul>
-<li><b>Se sim:</b> Arthur diz quem. Os arquivos têm lugares, fotos e talvez vozes, então não vão para o repositório, que é público.</li>
-<li><b>Se ninguém fornecer:</b> nada trava. A E7b e a E8 seguem, com o registro de que isso não foi testado. Um defeito só desses aparelhos pode aparecer primeiro para quem for restaurar o álbum. A pergunta volta no plano da E13.</li>
-</ul></div>
+<div class="box"><p><b>Alguém vai fornecer um arquivo exportado num iPhone e outro num Android, para testar a importação?</b> Ninguém foi indicado.</p>
+<p>Só importa se a SN-5 for a, b ou c. Os arquivos têm lugares, fotos e talvez vozes, então não vão para o repositório (a pasta do projeto na internet), que é público. Se ninguém fornecer, a E7b segue, com o registro de que isso não foi testado.</p></div>
+
+<h3>Quando cada uma é necessária</h3>
+<table><thead><tr><th>Decisão</th><th>Até quando</th></tr></thead><tbody><tr><td>SN-5</td><td>Antes de começar a E8</td></tr><tr><td>SN-6</td><td>Antes do QA da E6, a primeira que usa service worker (depois vêm o microfone, na E8, e a câmera, na E9)</td></tr><tr><td>SN-7</td><td>Assim que alguém quiser mudar o site atual</td></tr><tr><td>PA-1</td><td>Só se houver importação; não trava nada</td></tr></tbody></table>
 
 <h3>Escolhas já feitas, que você pode mudar</h3>
-<ul>
-<li>A página da E1 é pública, mas sem link e fora dos buscadores.</li>
-<li>Os textos da página (acima).</li>
-<li>O app novo não se instala no celular até a troca.</li>
-<li>Se a montagem do app novo falhar, nada é publicado, nem do atual.</li>
-</ul>
+<ul><li>O ajuste da E1 é uma entrega própria (E1c), antes da E2.</li><li>Até a E13, a publicação volta a levar só o app atual.</li><li>O <code>noindex</code> sai já na E1c.</li><li>A E8 não espera mais a E6 (abrir sem internet).</li><li>A pasta do app atual continua no projeto depois da troca, como dona dos arquivos pesados e caminho de volta.</li></ul>
 
-<h3>Como saber que a E1 está pronta</h3>
+<h3>E1c: pronto quando</h3>
 <ul class="check">
-<li>☐ Os testes e a montagem passam numa cópia limpa do projeto.</li>
-<li>☐ Nada mudou em <code>apps/legacy</code>, e os testes do app atual passam.</li>
-<li>☐ Depois de publicar, os Ajustes mostram a mesma versão de antes da E1.</li>
-<li>☐ O app novo pesa menos de 2 MB, sem nenhum modelo, som ou foto.</li>
-<li>☐ Dois OKs de revisão.</li>
-<li>☐ Depois de publicar, o site no ar confere e as duas páginas abrem num celular. Uma pessoa junta o pedido.</li>
+<li>☐ A 10.2 está em <code>por-ordem-na-casa</code>, e a pasta do app atual é igual à que está na <code>main</code>.</li>
+<li>☐ A instalação, as conferências, os testes, a montagem e os testes no navegador passam numa cópia limpa, com Node 24 (o programa que roda as ferramentas).</li>
+<li>☐ Os testes do app atual passam.</li>
+<li>☐ Duas montagens do mesmo commit saem iguais.</li>
+<li>☐ O app novo montado tem menos de 2 MB, sem nenhum modelo, som ou foto.</li>
+<li>☐ O programa de publicação está igual ao de antes da E1.</li>
+<li>☐ Uma busca no código e nos textos do projeto não acha mais o endereço do plano antigo.</li>
+<li>☐ QA local anotado no PR, dois OKs, e o PR vai para <code>por-ordem-na-casa</code>.</li>
 </ul>
+<p>Para voltar atrás, desfaz-se o PR no próprio <code>por-ordem-na-casa</code>. Nada terá sido publicado.</p>
 
 </main>
 </body>

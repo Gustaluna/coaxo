@@ -27,7 +27,7 @@ Fazer o app novo por inteiro sem que nada mude para quem usa o Coaxo. Quando ele
 ## Fora do escopo
 
 - Publicar qualquer parte do app novo antes da E13, em qualquer endereço.
-- Mudar `apps/legacy/` por causa do app novo. Ele só recebe o que vier da `main`.
+- Mudar `apps/legacy/` por causa do app novo. Ele só recebe o que vier da `main`. Única exceção possível: a versão de volta, preparada na E13 e publicada só se a troca for desfeita.
 - Os detalhes finais da troca: a E13 terá spec própria. Aqui ficam as regras que as outras entregas precisam respeitar para ela dar certo.
 - Mudar de hospedagem, de endereço ou de domínio.
 - CI completo (F3 do backlog).
@@ -74,7 +74,7 @@ O servidor entregou o site atual (10.2, da `main`), depois o protótipo no mesmo
 | Abre sem internet depois? | Sim, a página e os arquivos pesados copiados |
 | Dá para voltar ao atual? | Sim. Ele abriu com a ficha e a preferência. Mas apagou os caches do novo e o `outro-app` (R8), e baixou arquivos pesados de novo |
 
-**Não foi testado:** iPhone, Safari, Firefox, ícone instalado, uma aba antiga aberta durante a troca, pouco espaço no aparelho e os modelos grandes já guardados (só havia 4 arquivos pesados no cache). Ficam para o QA da E6 e da E13.
+**Não foi testado:** iPhone, Safari, Firefox, ícone instalado, uma aba antiga aberta durante a troca, pouco espaço no aparelho e os modelos grandes já guardados (só havia 4 arquivos pesados no cache). Ficam para o QA da E6 e da E13, no que os aparelhos da SN-6 permitirem; o que não for testado é anotado no PR.
 
 ### Da revisão 1, ainda vale
 
@@ -177,7 +177,7 @@ Vai do que só lê para o que grava, e do leve para o que depende de modelo. **"
 | E10 | Mexer no álbum e nos registros: colar, apagar, trocar foto, comparar; **exportar** | resto de F16 e F17 | E8, E9 | registros; apaga |
 | E11 | Conferir um nome | F7 | E8 | nenhum |
 | E12 | Ensinar um canto | F8 | E8 | lições |
-| **E13** | Troca na raiz e a única publicação | F20 | todas, menos a E7b se a SN-5 deixar | todos, os mesmos |
+| **E13** | Troca na raiz: a primeira publicação do app novo | F20 | todas, menos a E7b se a SN-5 deixar | todos, os mesmos |
 
 **Por que a E1b sai.** Ela corrigia o `sw.js` do site atual para os dois conviverem no ar: ele apagava os caches do novo (R8), e `/coaxo/novo` sem barra não abria. Os dois nunca vão estar no ar juntos, e `/coaxo/novo` deixa de existir. Não haverá versão 10.3 por esse motivo. Do R8 sobra pouco: o site atual continua apagando caches de outros apps de `gustaluna.github.io`, se houver, até ser trocado; o service worker novo só apaga os próprios, e o R8 se resolve na troca. Se a troca for desfeita, veja "Voltar atrás".
 
@@ -563,14 +563,14 @@ Comandos do `package.json`, sem mudança de nome: `dev` (precisa de `bash inicia
 | --- | --- | --- |
 | **a)** Antes da E8, como na SN-4 | O QA de ouvir, foto e álbum já usa um álbum de verdade | A E8 espera a E7b |
 | **b)** A qualquer hora antes da troca | Quem abrir o app novo já pode restaurar uma cópia; não segura a E8 | Uma entrega a mais antes de publicar |
-| **c)** Depois da troca | Publica antes | Até lá, o arquivo exportado não pode ser restaurado, inclusive se a troca estragar algo |
+| **c)** Depois da troca | Publica antes | É uma segunda publicação, já do app novo no ar. Até lá, o arquivo exportado não pode ser restaurado, inclusive se a troca estragar algo |
 | **d)** Não fazer | Menos trabalho | Trocar de aparelho ou limpar o navegador continua sendo perder o álbum; o arquivo fica só como cópia |
 
 **SN-6. O app novo precisa ser testado num celular de verdade antes de publicar?**
 
 | Opção | O que é |
 | --- | --- |
-| **a)** Android pelo cabo; iPhone só depois de publicar | O Chrome do computador empresta o endereço local ao Android ligado por USB, e microfone e câmera devem funcionar (não testado aqui). Precisa de alguém com um Android |
+| **a)** Android pelo cabo; iPhone só depois de publicar | O Chrome do computador empresta o endereço local ao Android ligado por USB, e microfone, câmera e service worker devem funcionar (não testado aqui). Precisa de alguém com um Android |
 | **b)** Android e iPhone, num endereço de teste com HTTPS | Cobre os dois, mas põe o app em algum lugar da internet antes da hora e pede uma hospedagem à parte |
 | **c)** Só no computador | Mais simples. Defeitos de celular aparecem primeiro para quem usa |
 
@@ -578,7 +578,7 @@ Recomendação: **a**. O Coaxo é um app de celular, e essa opção não publica
 
 **SN-7. Enquanto o novo é feito, o que ainda pode mudar no site atual?** a) Só correção de defeito; b) também funcionalidades novas. Recomendação: **a**. Cada novidade no atual precisa ser refeita no novo e adia a troca.
 
-A E1c não espera nenhuma das três. A SN-5 é necessária antes de começar a E8; a SN-7, assim que alguém quiser mudar o site atual; a SN-6, antes do QA da E8, a primeira que usa o microfone.
+A E1c não espera nenhuma das três. A SN-5 é necessária antes de começar a E8; a SN-7, assim que alguém quiser mudar o site atual; a SN-6, antes do QA da E6, a primeira que usa service worker (depois vêm o microfone, na E8, e a câmera, na E9).
 
 ### Ponto em aberto
 
