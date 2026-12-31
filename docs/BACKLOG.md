@@ -228,8 +228,9 @@ Os pedidos de gravação quem faz é a responsável pelo projeto, não um agente
 
 ## 7. Processo de desenvolvimento de novas funcionalidades
 
-Pedido de Arthur. São as etapas que vêm depois da revisão, nesta ordem. Os detalhes ainda não foram definidos.
+Pedido de Arthur. O processo inteiro está em [`PROCESSO.md`](PROCESSO.md). F1 a F3 são as etapas que vêm depois da revisão, nesta ordem, e os detalhes ainda não foram definidos.
 
 - **F1. QA humano e feedbacks:** uma pessoa testa a funcionalidade e devolve o que achou.
 - **F2. Abertura do PR depois do QA.**
 - **F3. CI/CD:** testes e publicação automáticos. Junta o antigo risco "publicação direta a partir da `main`": hoje um envio para a `main` publica direto, o ramo não tem proteção, o CI não roda testes e não há ambiente de teste. **Arthur aceita isso por enquanto: é melhoria para depois, não urgência.** O que se quer no futuro: os testes rodam antes de publicar e há uma forma de ver a mudança antes de ela ir ao ar. Arquivos: `.github/workflows/publicar.yml`, `testes/`, `apps/fabrica/testes/`.
+- **F4. Regras de estilo de código:** ainda serão definidas, antes de migrar funcionalidades para o app novo.
