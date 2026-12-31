@@ -1,10 +1,10 @@
 import { execFile } from 'node:child_process';
-import { copyFile, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
 import { request, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { readOptions, type SiteServer, startSiteServer } from '../scripts/serve-site.ts';
 
 let root: string;
@@ -324,6 +324,71 @@ describe('base_anuros', () => {
     } finally {
       site.serveFrom(siteDir);
     }
+  });
+});
+
+describe('symbolic links', () => {
+  let linked: string;
+
+  // A site of its own, with links that lead out of it, into the recording base and nowhere odd.
+  beforeAll(async () => {
+    linked = join(root, 'linked');
+    const outside = join(root, 'outside');
+    for (const folder of [linked, join(linked, 'base_anuros'), join(outside, 'base_anuros')]) {
+      await mkdir(folder, { recursive: true });
+    }
+    await writeFile(join(linked, 'app.js'), 'js');
+    await writeFile(join(linked, 'base_anuros', 'a.wav'), 'private');
+    await writeFile(join(outside, 'base_anuros', 'a.wav'), 'private');
+    await writeFile(join(outside, 'index.html'), 'private');
+    const links = {
+      'file.wav': join(outside, 'base_anuros', 'a.wav'),
+      'other.html': join(outside, 'index.html'),
+      folder: outside,
+      'inner.wav': join(linked, 'base_anuros', 'a.wav'),
+      'inner-folder': join(linked, 'base_anuros'),
+      '404.html': join(outside, 'index.html'),
+      'alias.js': join(linked, 'app.js'),
+    };
+    for (const [name, target] of Object.entries(links)) {
+      await symlink(target, join(linked, name));
+    }
+  });
+
+  beforeEach(() => {
+    site.serveFrom(linked);
+  });
+
+  afterEach(() => {
+    site.serveFrom(siteDir);
+  });
+
+  it.each([
+    '/coaxo/file.wav',
+    '/coaxo/other.html',
+    '/coaxo/folder',
+    '/coaxo/folder/',
+    '/coaxo/folder/index.html',
+    '/coaxo/folder/base_anuro%C5%BF/a.wav',
+    '/coaxo/inner.wav',
+    '/coaxo/inner-folder/a.wav',
+    '/coaxo/nada.js',
+  ])('answers 404 to %s', async (path) => {
+    const reply = await get(path);
+
+    expect(reply).toMatchObject({ status: 404, body: '404 Not Found\n' });
+  });
+
+  it('still serves a link that stays inside the site', async () => {
+    expect(await get('/coaxo/alias.js')).toMatchObject({ status: 200, body: 'js' });
+  });
+
+  it('serves a site whose own folder is reached through a link', async () => {
+    const shortcut = join(root, 'shortcut');
+    await symlink(linked, shortcut);
+    site.serveFrom(shortcut);
+
+    expect(await get('/coaxo/app.js')).toMatchObject({ status: 200, body: 'js' });
   });
 });
 

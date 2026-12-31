@@ -2,9 +2,9 @@
 // Usage: serve-site.ts [--site new|legacy] [--port 4173].
 
 import { createReadStream, type Stats } from 'node:fs';
-import { stat } from 'node:fs/promises';
+import { realpath, stat } from 'node:fs/promises';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
-import { extname, join, resolve } from 'node:path';
+import { extname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { pipeline } from 'node:stream';
 import { parseArgs } from 'node:util';
 
@@ -33,6 +33,12 @@ const CONTENT_TYPES: Record<string, string> = {
   '.woff2': 'font/woff2',
 };
 
+/** The recording base is for non-commercial use and must never leave the computer. */
+function namesRecordingBase(path: string): boolean {
+  // Upper case also catches U+017F, which macOS reads as "s".
+  return path.toUpperCase().includes('BASE_ANUROS');
+}
+
 /** Turns a raw URL path into a path inside the site, or null if it must not be served. */
 function toSitePath(pathname: string): string | null {
   if (pathname !== BASE && !pathname.startsWith(`${BASE}/`)) {
@@ -46,10 +52,8 @@ function toSitePath(pathname: string): string | null {
     return null;
   }
   // Names starting with a dot are never published, which also rules out "..".
-  // The recording base is for non-commercial use and must never leave the computer. Upper case
-  // also catches U+017F, which macOS reads as "s".
   const unsafe =
-    decoded.toUpperCase().includes('BASE_ANUROS') ||
+    namesRecordingBase(decoded) ||
     decoded.includes('\0') ||
     decoded.includes('\\') ||
     decoded.split('/').some((segment) => segment.startsWith('.'));
@@ -97,11 +101,22 @@ function readRange(header: string | undefined, size: number): Piece | 'unsatisfi
   return { start, end };
 }
 
+/** Says whether an existing path, links resolved, is inside the site and may be served. */
+async function staysInSite(siteDir: string, path: string): Promise<boolean> {
+  const inside = relative(await realpath(siteDir), await realpath(path));
+  return (
+    inside !== '..' &&
+    !inside.startsWith(`..${sep}`) &&
+    !isAbsolute(inside) &&
+    !namesRecordingBase(inside)
+  );
+}
+
 /** Answers 404 with the 404.html at the root of the site, when it has one. */
 async function notFound(siteDir: string, response: ServerResponse): Promise<void> {
   const page = join(siteDir, '404.html');
   const info = await statOrNull(page);
-  if (!info?.isFile()) {
+  if (!info?.isFile() || !(await staysInSite(siteDir, page))) {
     response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
     response.end('404 Not Found\n');
     return;
@@ -140,7 +155,7 @@ async function handle(
   }
   let file = join(siteDir, sitePath);
   let info = await statOrNull(file);
-  if (info?.isDirectory()) {
+  if (info?.isDirectory() && (await staysInSite(siteDir, file))) {
     if (!pathname.endsWith('/')) {
       response.writeHead(301, { location: `${pathname}/${query}` });
       response.end();
@@ -149,7 +164,7 @@ async function handle(
     file = join(file, 'index.html');
     info = await statOrNull(file);
   }
-  if (!info?.isFile()) {
+  if (!info?.isFile() || !(await staysInSite(siteDir, file))) {
     await notFound(siteDir, response);
     return;
   }
