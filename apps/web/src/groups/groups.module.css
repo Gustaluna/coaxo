@@ -1,0 +1,266 @@
+/* The rules of the "Sapo, rã ou perereca?" section of estilo.css. The doubled classes and the
+   element in front win over the shared controls whatever the order of the CSS files. */
+@import "./groups.tokens.css";
+
+section.page {
+  gap: 18px;
+}
+
+.groupTabs.groupTabs button {
+  font-size: 20px;
+}
+
+.body[data-g="sapo"] {
+  --g: var(--sapo);
+}
+
+.body[data-g="ra"] {
+  --g: var(--ra);
+}
+
+.body[data-g="perereca"] {
+  --g: var(--perereca);
+}
+
+.lead {
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.trioNames {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+  margin: 0 0 6px;
+}
+
+.trioNames .trioName {
+  justify-self: center;
+  font-family: var(--serifa);
+  font-size: 21px;
+}
+
+.signs {
+  display: grid;
+  gap: 10px;
+}
+
+.signs.signs h3 {
+  margin-top: 14px;
+  font-size: 20px;
+  color: var(--musgo);
+}
+
+.signs ul,
+.signNames {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.signNames {
+  font: 500 21px var(--serifa);
+  text-align: center;
+  margin-bottom: -8px;
+}
+
+.signs li {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  align-content: start;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.2;
+  color: var(--luar);
+}
+
+.signs li svg {
+  max-width: 118px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.points li {
+  padding-left: 18px;
+  position: relative;
+}
+
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--iris);
+}
+
+.timeline {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 14px;
+  align-items: baseline;
+}
+
+.timeline b {
+  font: 500 18px / 1.2 var(--serifa);
+  color: var(--iris);
+}
+
+.figure {
+  margin: 0 calc(var(--lado) * -1 + 4px);
+}
+
+.cite {
+  position: relative;
+  min-width: 0;
+  padding: 0 1px;
+  font-size: 12.5px;
+  line-height: 1;
+  vertical-align: 5px;
+  color: var(--iris);
+  font-weight: 700;
+}
+
+/* A larger area to touch than the number itself. */
+.cite::after {
+  content: "";
+  position: absolute;
+  inset: -14px -9px;
+}
+
+.cite + .cite::before {
+  content: ",";
+}
+
+ol.numbered {
+  list-style: decimal;
+  padding-left: 26px;
+}
+
+.numbered li {
+  padding-left: 4px;
+  overflow-wrap: anywhere;
+}
+
+.numbered li::marker {
+  color: var(--iris);
+  font-weight: 700;
+}
+
+.counts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.counts li {
+  font-size: 16px;
+  color: var(--musgo);
+  line-height: 1.15;
+}
+
+.counts b {
+  display: block;
+  font-size: 42px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--iris);
+}
+
+.highlight b {
+  font-size: 34px;
+  font-weight: 500;
+  color: var(--iris);
+}
+
+.myths {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.myths dt {
+  font: 500 20px / 1.2 var(--serifa);
+  margin-top: 8px;
+}
+
+.myths dd {
+  margin: 0;
+}
+
+.parts.parts {
+  margin-top: -6px;
+}
+
+.partText {
+  min-height: 5.6em;
+  margin-top: 8px;
+}
+
+.families {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+
+.families li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 12px;
+  align-items: baseline;
+}
+
+.families li > span {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  height: 3px;
+  border-radius: 2px;
+  width: calc(var(--n) * 100%);
+  min-width: 3px;
+  background: var(--g, var(--iris));
+}
+
+.families b {
+  font-weight: 500;
+}
+
+.sheetText {
+  margin-top: 10px;
+}
+
+.sheetClose {
+  justify-self: start;
+}
