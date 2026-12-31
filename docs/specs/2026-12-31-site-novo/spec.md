@@ -7,7 +7,7 @@ Segue [`PROCESSO.md`](../../PROCESSO.md) e [`ESTILO.md`](../../ESTILO.md) e cont
 
 **O que mudou de plano.** Palavras de Arthur, em 31/12/2026: "tudo q for relacionado ao novo site deve estar enfileirado no por ordem na casa, eu so vou mergear quando tivermos todas as funcionalidade do legado no novo e ele nao vai ficar em /novo, vai ficar na raiz como site principal, mas nao agora, no momento tudo precisa ser desenvolvido localmente, feito o qa local, depois fazemos o deploy".
 
-| | Revisão 1 | Revisão 2 (esta) |
+| | Revisão 1 | Revisões 2 e 3 (esta) |
 | --- | --- | --- |
 | Endereço do app novo | `/coaxo/novo/`, ao lado do atual | `/coaxo/`, no lugar do atual |
 | Quando publica | a cada entrega | uma vez só, com tudo pronto (E13) |
@@ -38,7 +38,7 @@ Arthur, em 31/12/2026: "n quero a parada no meio, vou assumir esse risco prioriz
 
 1. risco de perder ou expor dados da pessoa;
 2. conta, gasto ou publicação;
-3. apagar algo que já existe (não vale para os botões de apagar que o site atual já tem);
+3. apagar algo que já existe (não vale para os botões de apagar que o site atual já tem, nem para o que esta spec manda tirar);
 4. algo impossível de manter igual, fora da lista abaixo;
 5. 5 tentativas sem os 2 OKs;
 6. informação sobre os bichos: quem decide é a pesquisadora.
@@ -354,7 +354,7 @@ A E3 é dona de `src/preferences/`, e a E4, de `src/species/`. Uma não importa 
 
 ## Importar o álbum (E7b)
 
-O app novo lê o arquivo criado por "Exportar meu álbum" no site atual. **O contrato é a seção "Formato do arquivo, versão 1" da spec irmã**, inclusive "Obrigações de quem importa"; se houver diferença, vale ela. Arthur decidiu (SN-5) fazer a importação **a qualquer hora antes da troca**. A E7b ainda terá spec curta própria.
+O app novo lê o arquivo criado por "Exportar meu álbum" no site atual. **O contrato é a seção "Formato do arquivo, versão 1" da spec irmã**, inclusive "Obrigações de quem importa"; se houver diferença, vale ela. Arthur decidiu (SN-5) fazer a importação **a qualquer hora antes da troca**. A E7b ainda terá spec própria.
 
 ### Para que serve
 
@@ -438,7 +438,7 @@ A E1 foi feita para `/coaxo/novo/`. A maior parte serve como está.
 | `next.config.ts` | Muda | `basePath: '/coaxo'`; `rewrites` só das pastas compartilhadas |
 | `src/lib/site-paths.ts` | Muda | `APP_BASE = '/coaxo/'`; `SHARED_FOLDERS`; `sharedUrl` recusa caminho fora delas |
 | `src/app/page.tsx`, `layout.tsx` | Muda | textos de "Comportamento esperado"; sai o botão; sai o `noindex`, porque a página só vai ao ar como site principal e ele tiraria o Coaxo dos buscadores |
-| `src/app/not-found.tsx` | **Fica** | passa a ser a 404 do site inteiro na troca |
+| `src/app/not-found.tsx` | **Fica** | serve no computador; a E13 tira o `404.html` do pacote, e no ar aparece a página do GitHub, como hoje |
 | `scripts/assemble-site.ts` | Muda | monta o app novo na raiz com as pastas compartilhadas. Sai a comparação "legado inteiro, igual byte por byte" |
 | `scripts/serve-site.ts` | Muda | ganha `--site legacy` |
 | `scripts/check-live-site.ts` | **Fica guardado** | sai a conferência de `novo/`. Só é usado na E13 |
