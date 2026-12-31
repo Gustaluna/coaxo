@@ -2,6 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SongCredit } from '@/songs/SongCredit';
+import type { Song } from '@/songs/song-data';
 import { readLegacy, sliceLegacy } from '../lib/legacy-source';
 
 const songs = JSON.parse(readLegacy('dados/cantos.json')) as Record<string, unknown[]>;
@@ -124,7 +125,7 @@ describe('SongCredit', () => {
   });
 
   it('joins what comes before into the first text node, as the current app writes one', () => {
-    const song = { author: 'Ana', license: 'cc0', link: 'https://example.org' } as data.Song;
+    const song = { author: 'Ana', license: 'cc0', link: 'https://example.org' } as Song;
     const markup = renderToStaticMarkup(createElement(SongCredit, { song, lead: 'Rococó. ' }));
     expect(markup).toMatch(/^Rococó\. Gravado por Ana, <a /);
   });
