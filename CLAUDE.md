@@ -2,6 +2,10 @@
 
 App de celular que diz que sapo, rã ou perereca está cantando (pelo microfone) ou aparece numa foto, e guarda os encontros num álbum. A ideia é a do Merlin (aves), feita do zero para anuros do mundo todo.
 
+## Processo de desenvolvimento (obrigatório)
+
+Todo desenvolvimento segue `docs/PROCESSO.md`: leia antes de começar. Em resumo: toda feature tem spec, um humano valida antes de implementar, e a tarefa precisa de 2 OKs na revisão.
+
 ## Como trabalhar com a pessoa deste projeto
 
 - Ela nunca programou. Fale português simples, uma etapa por vez, e explique qualquer termo técnico na primeira vez que usar.
