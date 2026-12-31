@@ -462,6 +462,19 @@ No navegador (Playwright), com um banco preparado (T3 e T5):
 - Uma exportação de umas 500 MB e uma de mais de uma parte, com sons inventados, no Chrome: a aba não fecha, e os arquivos abrem com o número certo de sons e fotos. Anotar o tempo e o tamanho.
 - Se der, o mesmo teste do navegador no WebKit do Playwright, o motor do Safari. Ajuda a achar defeitos, mas **não** substitui um iPhone. Falha ali é anotada e levada ao Arthur.
 
+#### Resultado (31/12/2026)
+
+Chrome 159 sem janela, num Mac com M1 Pro e 16 GB, perfil novo em disco. Sons inventados de 15 minutos (57,6 MB cada) e 40 fotos (80 arquivos, 20 MB).
+
+| Caso | Arquivos | Preparar | Salvar cada um | Conferido |
+| --- | --- | --- | --- | --- |
+| 8 gravações | 1, de 481 MB | 6 s | 1 s | 8 sons e 80 arquivos de foto |
+| 20 gravações | 3, de 461, 461 e 250 MB | 14 s | 1 s | 20 sons e 80 arquivos de foto |
+
+A aba não fechou, e `unzip -t` e o `zipfile` do Python abriram todos. Como sobra, por um erro no gerador (sons com o dobro do tamanho), 2,3 GB em 5 arquivos também passaram, preparados em 29 s. O tempo de salvar é o de um download local no computador; não diz nada sobre celular.
+
+O teste do navegador passou também no WebKit do Playwright, menos a escuta em andamento, que ele não simula. Lá o banco só guarda `Blob` com perfil em disco.
+
 ### Não verificado, por decisão (D5)
 
 A versão sai **sem teste em iPhone e Android**. Fica sem confirmação:
@@ -538,3 +551,12 @@ Dúvidas técnicas da implementação, respondidas pelo autor da spec em 31/12/2
 | T1 | T1, T2 e T3 escrevem no mesmo arquivo de testes? | Não: um arquivo para cada uma, na seção "Automáticos" |
 | T1 | De que tipo são `modifiedAt` e `crc32`? | Milissegundos ou `Date`; número sem sinal |
 | T3 | "O arquivo está pronto" e as folhas de erro têm "Fechar"? | Sim, em todas, menos na do preparo, que tem "Cancelar" |
+
+### Observações da implementação (T4 e T5, 31/12/2026)
+
+Sem mudança de comportamento; ficam registradas.
+
+- **`NaN` e `Infinity`:** um número assim dentro de um registro vira `null` no `backup.json`, sem aviso e sem entrar em `missing`. A regra 9 não cobre esse caso. Não achamos caminho no app atual que grave um.
+- **Primeira visita:** os modelos só ficam guardados a partir da segunda visita (já era assim na 10.1). Logo depois de instalar, sem internet, o app avisa que não abriu o modelo, mas exportar funciona.
+- **Tela estreita:** com 390 px de largura, "Compartilhar" fica embaixo de "Salvar", e não ao lado, como no desenho.
+- **`VERSAO`** diz 31 de dezembro de 2026. Se a publicação for em outro dia, ajustar a data.
