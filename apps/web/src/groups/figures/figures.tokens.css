@@ -1,0 +1,40 @@
+/* Colors of the drawings in estilo.css and of the three groups. */
+:root {
+  /* Checked there: also told apart by people who cannot see red and green. */
+  --sapo: #be6438;
+  --ra: #3a9ec8;
+  --perereca: #83a730;
+  --drawing-science: #cfdcc4;
+  --drawing-line: #e9ecdbb0;
+  --drawing-faint: #e9ecdb59;
+  --wart-light: #fff0c8;
+  --wart-edge: #0a1a1299;
+  --wart-shine: #fff6dcb3;
+  --wet-shine: #ffffff59;
+  --skin-spot: #0a1a1266;
+  --lens-ring: #e9ecdb80;
+  --lens-link: #e9ecdb40;
+  --mini-cell: #dcdc9a;
+  --mucus: #3c93a8;
+  --toe-cell: #8fae49;
+  --toe-peg: #c4d67f;
+  --toe-dimple: #5d7a24;
+  --leaf: #1f4530;
+  --venom-pouch: #3a2114;
+  --venom-wall: #d9a27e;
+  --venom: #efe2b4;
+  --venom-plug: #8a4a2c;
+  --venom-jet: #fff3c4;
+  --tooth: #e9ecdb;
+  --pond: #0d2f38;
+  --water-line: #5f97a4;
+  --foam: #f3f3e42e;
+  --foam-edge: #f3f3e4a6;
+  --egg-jelly: #f6efcf;
+  --egg: #241c12;
+  --tadpole: #6fb3c6;
+  --tree-branch: #b9c6b1;
+  --tree-band: #e9ecdb0a;
+  --tree-node: #e9ecdb;
+  --tree-tip: #7d8c7b;
+}

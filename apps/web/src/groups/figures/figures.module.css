@@ -1,0 +1,290 @@
+/* The rules of the drawings in estilo.css, same values and same order. */
+
+.toad {
+  --g: var(--sapo);
+}
+
+.frog {
+  --g: var(--ra);
+}
+
+.treeFrog {
+  --g: var(--perereca);
+}
+
+.drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  stroke-width: 1.5;
+  overflow: visible;
+}
+
+.drawing text {
+  font:
+    500 12.5px "Alegreya Sans",
+    sans-serif;
+  fill: var(--luar);
+  stroke: none;
+}
+
+.drawing .measure,
+.drawing .era {
+  font-size: 11.5px;
+  fill: var(--musgo);
+}
+
+.drawing .era.light {
+  fill: var(--iris);
+}
+
+.drawing .sci {
+  font: italic 500 14px var(--serifa);
+}
+
+.drawing .era .sci {
+  font-size: 12.5px;
+  fill: var(--drawing-science);
+}
+
+.drawing .people {
+  font-size: 12px;
+  fill: var(--musgo);
+}
+
+.drawing .color {
+  fill: color-mix(in srgb, var(--g) 62%, var(--mata));
+  stroke: var(--g);
+  stroke-width: 1.8;
+}
+
+.drawing .line {
+  stroke: var(--drawing-line);
+  stroke-width: 1.4;
+}
+
+.drawing .faint {
+  stroke: var(--drawing-faint);
+}
+
+.hop {
+  stroke: var(--luar);
+  stroke-width: 1.6;
+  stroke-dasharray: 1 5;
+}
+
+.eyeDot {
+  fill: var(--iris);
+  stroke: none;
+}
+
+.leaf {
+  fill: var(--leaf);
+  stroke: none;
+}
+
+.bump {
+  fill: color-mix(in srgb, var(--g) 82%, var(--wart-light));
+  stroke: var(--wart-edge);
+  stroke-width: 1;
+}
+
+.shine {
+  stroke: var(--wart-shine);
+  stroke-width: 1.3;
+}
+
+.water {
+  fill: var(--wet-shine);
+  stroke: none;
+}
+
+.spot {
+  fill: var(--skin-spot);
+  stroke: none;
+}
+
+.lens {
+  fill: var(--sombra);
+  stroke: none;
+}
+
+.lensRing {
+  stroke: var(--lens-ring);
+  stroke-width: 1.3;
+}
+
+.connector {
+  stroke: var(--lens-link);
+  stroke-width: 1;
+}
+
+.lensTarget {
+  stroke: var(--iris);
+  stroke-width: 1.4;
+}
+
+.miniHex {
+  fill: var(--mini-cell);
+  stroke: none;
+  opacity: 0.7;
+}
+
+.mucus {
+  fill: var(--mucus);
+  stroke: none;
+}
+
+.cell {
+  fill: var(--toe-cell);
+  stroke: none;
+}
+
+.peg {
+  fill: var(--toe-peg);
+  stroke: none;
+}
+
+.dimple {
+  fill: var(--toe-dimple);
+  stroke: none;
+}
+
+.scaleLine {
+  stroke: var(--musgo);
+  stroke-width: 1.2;
+}
+
+.glandBody {
+  fill: color-mix(in srgb, var(--g) 42%, var(--mata));
+  stroke: none;
+}
+
+.glandSkin {
+  stroke: var(--g);
+  stroke-width: 4;
+}
+
+.alveolus {
+  fill: var(--venom-pouch);
+  stroke: var(--venom-wall);
+  stroke-width: 1.6;
+}
+
+.venom {
+  fill: var(--venom);
+  stroke: none;
+}
+
+.outlet {
+  stroke: var(--venom-wall);
+  stroke-width: 1.2;
+}
+
+.plug {
+  fill: var(--venom-plug);
+  stroke: none;
+}
+
+.jet {
+  stroke: var(--venom-jet);
+  stroke-width: 2.4;
+}
+
+.tooth {
+  fill: var(--tooth);
+  stroke: none;
+  opacity: 0.92;
+}
+
+.guide {
+  stroke: var(--musgo);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.pond {
+  fill: var(--pond);
+  stroke: none;
+}
+
+.waterLine {
+  stroke: var(--water-line);
+  stroke-width: 1.4;
+}
+
+.bubble {
+  fill: var(--foam);
+  stroke: var(--foam-edge);
+  stroke-width: 0.9;
+}
+
+.jelly {
+  fill: var(--egg-jelly);
+  stroke: none;
+  opacity: 0.92;
+}
+
+.egg {
+  fill: var(--egg);
+  stroke: none;
+}
+
+.tadpole {
+  fill: var(--tadpole);
+  stroke: none;
+}
+
+.tail {
+  stroke: var(--tadpole);
+  stroke-width: 2.2;
+}
+
+.branch {
+  stroke: var(--tree-branch);
+  stroke-width: 1.7;
+}
+
+.branch.grouped {
+  stroke: var(--g);
+  stroke-width: 2.1;
+}
+
+.branch.rest {
+  stroke: var(--tree-branch);
+  opacity: 0.35;
+  stroke-width: 1.2;
+}
+
+.band {
+  fill: var(--tree-band);
+  stroke: none;
+}
+
+.impact {
+  stroke: var(--iris);
+  stroke-width: 1.3;
+  stroke-dasharray: 3 4;
+}
+
+.node {
+  fill: var(--mata);
+  stroke: var(--tree-node);
+  stroke-width: 1.5;
+}
+
+.tip {
+  fill: var(--g, var(--tree-tip));
+  stroke: none;
+}
+
+.fossil {
+  stroke: var(--drawing-science);
+  stroke-width: 1;
+  stroke-dasharray: 1.5 3;
+}
+
+.bone circle {
+  fill: var(--drawing-science);
+  stroke: none;
+}
