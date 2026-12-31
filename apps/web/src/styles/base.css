@@ -40,26 +40,54 @@
   min-width: 0;
 }
 
+[hidden] {
+  /* biome-ignore lint/complexity/noImportantStyles: hidden wins over any display, as in estilo.css */
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+}
+
 body {
   margin: 0;
-  min-height: 100dvh;
-  background: radial-gradient(130% 60% at 50% -8%, var(--clareira), transparent 72%), var(--mata);
+  background:
+    radial-gradient(130% 60% at 50% -8%, var(--clareira), var(--glow-end) 72%), var(--mata);
   color: var(--luar);
   font:
     400 18px / 1.42 "Alegreya Sans",
     system-ui,
     sans-serif;
   font-variant-numeric: lining-nums;
+  height: 100dvh;
+  overflow: hidden;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--serifa);
+  font-weight: 500;
+  line-height: 1.06;
+  text-wrap: balance;
 }
 
 h1 {
-  margin: 0;
-  font-family: var(--serifa);
   font-size: clamp(34px, 9.4vw, 42px);
-  font-weight: 500;
-  line-height: 1.06;
   letter-spacing: -0.005em;
-  text-wrap: balance;
+}
+
+h2 {
+  font-size: 27px;
+}
+
+h3 {
+  font-size: 21px;
+  line-height: 1.2;
 }
 
 p {
@@ -71,10 +99,27 @@ i {
   font-style: italic;
 }
 
-a {
+b {
+  font-weight: 700;
+}
+
+button,
+input,
+select {
+  font: inherit;
   color: inherit;
-  text-decoration-color: var(--iris);
-  text-underline-offset: 4px;
+  font-variant-numeric: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
 }
 
 :focus-visible {
@@ -83,7 +128,59 @@ a {
   border-radius: 6px;
 }
 
-/* The button keeps its pill shape when it receives the keyboard focus. */
-a:focus-visible {
-  border-radius: 26px;
+::selection {
+  background: var(--iris);
+  color: var(--tinta);
+}
+
+* {
+  scrollbar-color: var(--scrollbar-idle) transparent;
+  scrollbar-width: thin;
+}
+
+:is(main > section, dialog):hover {
+  scrollbar-color: var(--scrollbar) transparent;
+}
+
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--iris);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 900px) {
+  h1 {
+    font-size: 46px;
+  }
+
+  h2 {
+    font-size: 31px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: beats every animation, as in estilo.css */
+    animation: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: beats every transition, as in estilo.css */
+    transition: none !important;
+  }
+}
+
+/* Browsers older than 2023, without dvh. */
+@supports not (height: 1dvh) {
+  body {
+    height: 100vh;
+  }
 }

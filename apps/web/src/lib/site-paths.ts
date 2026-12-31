@@ -20,8 +20,15 @@ export function sharedUrl(path: string): string {
   if (path.includes('..')) {
     throw new Error(`Shared path must not contain "..": ${path}`);
   }
-  if (!SHARED_FOLDERS.some((folder) => path.startsWith(`${folder}/`))) {
+  const folder = SHARED_FOLDERS.find((name) => path.startsWith(`${name}/`));
+  if (!folder) {
     throw new Error(`Shared path must be inside a shared folder: ${path}`);
   }
-  return `${APP_BASE}${path}`;
+  // Resolved as a browser would: "%2e%2e" or a tab between two dots also climb out of the
+  // folder. The host is a placeholder, only the path matters.
+  const url = `${APP_BASE}${path}`;
+  if (!new URL(url, 'http://localhost').pathname.startsWith(`${APP_BASE}${folder}/`)) {
+    throw new Error(`Shared path must not contain "..": ${path}`);
+  }
+  return url;
 }

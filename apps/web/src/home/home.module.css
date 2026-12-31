@@ -1,0 +1,45 @@
+/* Only what the first version needs to be usable: P3 brings the first screen of estilo.css. */
+.home {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.forest {
+  order: 2;
+}
+
+.frog {
+  color: var(--musgo);
+}
+
+.frog svg {
+  display: block;
+  width: 80px;
+}
+
+.invite {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.corner {
+  display: grid;
+  justify-items: center;
+  min-height: 58px;
+}
+
+.corner svg {
+  width: 29px;
+  color: var(--iris);
+}
+
+.left {
+  align-self: flex-start;
+}
+
+.right {
+  align-self: flex-end;
+}

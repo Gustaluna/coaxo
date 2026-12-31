@@ -46,7 +46,7 @@
       "linter": { "rules": { "style": { "noDefaultExport": "off" } } }
     },
     {
-      "includes": ["src/styles/tokens.css"],
+      "includes": ["src/styles/tokens.css", "src/**/*.tokens.css"],
       "linter": { "rules": { "style": { "noHexColors": "off" } } }
     }
   ]
