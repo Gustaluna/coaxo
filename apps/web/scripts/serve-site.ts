@@ -46,7 +46,10 @@ function toSitePath(pathname: string): string | null {
     return null;
   }
   // Names starting with a dot are never published, which also rules out "..".
+  // The recording base is for non-commercial use and must never leave the computer. Upper case
+  // also catches U+017F, which macOS reads as "s".
   const unsafe =
+    decoded.toUpperCase().includes('BASE_ANUROS') ||
     decoded.includes('\0') ||
     decoded.includes('\\') ||
     decoded.split('/').some((segment) => segment.startsWith('.'));
@@ -60,6 +63,38 @@ async function statOrNull(path: string): Promise<Stats | null> {
     // Missing, too long or below a file: all of them are a 404 to the visitor.
     return null;
   }
+}
+
+type Piece = { start: number; end: number };
+
+/**
+ * Reads a Range header against a file of the given size. Returns the inclusive piece to send,
+ * 'unsatisfiable' for a 416, or null to send the whole file: no header, several pieces, another
+ * unit or malformed text.
+ */
+function readRange(header: string | undefined, size: number): Piece | 'unsatisfiable' | null {
+  const match = header?.match(/^bytes=(\d*)-(\d*)$/);
+  if (!match) {
+    return null;
+  }
+  const [, first = '', last = ''] = match;
+  if (first === '') {
+    if (last === '') {
+      return null;
+    }
+    // "-n" asks for the last n bytes.
+    const length = Math.min(Number(last), size);
+    return length === 0 ? 'unsatisfiable' : { start: size - length, end: size - 1 };
+  }
+  const start = Number(first);
+  if (last !== '' && Number(last) < start) {
+    return null;
+  }
+  if (start >= size) {
+    return 'unsatisfiable';
+  }
+  const end = last === '' ? size - 1 : Math.min(Number(last), size - 1);
+  return { start, end };
 }
 
 /** Answers 404 with the 404.html at the root of the site, when it has one. */
@@ -118,16 +153,32 @@ async function handle(
     await notFound(siteDir, response);
     return;
   }
-  response.writeHead(200, {
+  // Safari on the iPhone asks for audio in pieces, and GitHub Pages serves them.
+  const range = request.method === 'GET' ? readRange(request.headers.range, info.size) : null;
+  if (range === 'unsatisfiable') {
+    response.writeHead(416, { 'content-range': `bytes */${info.size}` });
+    response.end();
+    return;
+  }
+  const headers = {
     'content-type': CONTENT_TYPES[extname(file).toLowerCase()] ?? 'application/octet-stream',
-    'content-length': info.size,
-  });
+    'accept-ranges': 'bytes',
+  };
+  if (range) {
+    response.writeHead(206, {
+      ...headers,
+      'content-range': `bytes ${range.start}-${range.end}/${info.size}`,
+      'content-length': range.end - range.start + 1,
+    });
+  } else {
+    response.writeHead(200, { ...headers, 'content-length': info.size });
+  }
   if (request.method === 'HEAD') {
     response.end();
     return;
   }
   // pipeline closes the file if the browser gives up halfway; nothing else is left to do.
-  pipeline(createReadStream(file), response, () => undefined);
+  pipeline(createReadStream(file, range ?? {}), response, () => undefined);
 }
 
 export type SiteServer = {
@@ -140,6 +191,8 @@ export type SiteServer = {
 export function startSiteServer(options: { siteDir: string; port: number }): Promise<SiteServer> {
   let { siteDir } = options;
   const server = createServer((request, response) => {
+    // Set here so that every answer carries it: the test address must stay out of search engines.
+    response.setHeader('x-robots-tag', 'noindex');
     handle(siteDir, request, response).catch((error: unknown) => {
       console.error(error);
       response.destroy();
@@ -178,7 +231,11 @@ if (import.meta.main) {
   try {
     const { siteDir, port } = readOptions(process.argv.slice(2));
     if (!(await statOrNull(siteDir))?.isDirectory()) {
-      throw new Error('There is no _site/ folder yet. Run "npm run assemble" first.');
+      throw new Error(
+        siteDir === SITE_DIRS.legacy
+          ? 'There is no apps/legacy/ folder.'
+          : 'There is no _site/ folder yet. Run "npm run assemble" first.',
+      );
     }
     await startSiteServer({ siteDir, port });
     console.log(`Serving ${siteDir} at http://${HOST}:${port}${BASE}/`);

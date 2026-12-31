@@ -1,4 +1,5 @@
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { execFile } from 'node:child_process';
+import { copyFile, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { request, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
@@ -17,25 +18,41 @@ type Reply = {
   status: number;
   headers: Record<string, string | string[] | undefined>;
   body: string;
+  bytes: Buffer;
 };
 
 /** Sends the path exactly as written; fetch() would resolve ".." before sending it. */
-function get(path: string, method = 'GET'): Promise<Reply> {
+function get(
+  path: string,
+  method = 'GET',
+  headers: Record<string, string> = {},
+  target = port,
+): Promise<Reply> {
   return new Promise((resolve, reject) => {
-    const outgoing = request({ host: '127.0.0.1', port, path, method }, (response) => {
-      let body = '';
-      response.setEncoding('utf8');
-      response.on('data', (chunk: string) => {
-        body += chunk;
+    const options = { host: '127.0.0.1', port: target, path, method, headers };
+    const outgoing = request(options, (response) => {
+      const chunks: Buffer[] = [];
+      response.on('data', (chunk: Buffer) => {
+        chunks.push(chunk);
       });
       response.on('end', () => {
-        resolve({ status: response.statusCode ?? 0, headers: response.headers, body });
+        const bytes = Buffer.concat(chunks);
+        resolve({
+          status: response.statusCode ?? 0,
+          headers: response.headers,
+          body: bytes.toString('utf8'),
+          bytes,
+        });
       });
     });
     outgoing.on('error', reject);
     outgoing.end();
   });
 }
+
+const DIGITS = '0123456789';
+// Over 1 MB, with a period that is not a power of two, so a shifted slice cannot match.
+const BIG = Buffer.from(Array.from({ length: 1_500_000 }, (_, i) => i % 251));
 
 beforeAll(async () => {
   root = await mkdtemp(join(tmpdir(), 'serve-site-'));
@@ -55,14 +72,20 @@ beforeAll(async () => {
     'icones/icone.svg': '<svg/>',
     'modelo/ouvido.onnx': 'model',
     'vazio/a.txt': 'text',
+    'cantos/digits.mp3': DIGITS,
+    'base_anuros/a.wav': 'private',
+    'dados/Base_Anuros.csv': 'private',
   };
   for (const [path, content] of Object.entries(files)) {
     await mkdir(dirname(join(siteDir, path)), { recursive: true });
     await writeFile(join(siteDir, path), content);
   }
+  await writeFile(join(siteDir, 'cantos/big.mp3'), BIG);
   await writeFile(join(root, 'secret.txt'), 'secret');
   await mkdir(legacyDir);
   await writeFile(join(legacyDir, 'index.html'), 'legacy home');
+  await mkdir(join(legacyDir, 'base_anuros'));
+  await writeFile(join(legacyDir, 'base_anuros', 'a.wav'), 'private');
   site = await startSiteServer({ siteDir, port: 0 });
   server = site.server;
   port = (server.address() as AddressInfo).port;
@@ -168,7 +191,159 @@ describe('serve-site', () => {
   });
 });
 
+describe('X-Robots-Tag', () => {
+  it.each([
+    [200, '/coaxo/', 'GET', {}],
+    [206, '/coaxo/cantos/digits.mp3', 'GET', { range: 'bytes=0-3' }],
+    [301, '/coaxo/sobre', 'GET', {}],
+    [404, '/coaxo/nada.js', 'GET', {}],
+    [405, '/coaxo/', 'POST', {}],
+    [416, '/coaxo/cantos/digits.mp3', 'GET', { range: 'bytes=10-' }],
+  ])('is noindex on %i', async (status, path, method, headers) => {
+    const reply = await get(path, method, headers as Record<string, string>);
+
+    expect(reply.status).toBe(status);
+    expect(reply.headers['x-robots-tag']).toBe('noindex');
+  });
+
+  it('is noindex on a 404 without 404.html', async () => {
+    site.serveFrom(legacyDir);
+    try {
+      const reply = await get('/coaxo/nada.js');
+
+      expect(reply).toMatchObject({ status: 404, body: '404 Not Found\n' });
+      expect(reply.headers['x-robots-tag']).toBe('noindex');
+    } finally {
+      site.serveFrom(siteDir);
+    }
+  });
+
+  it('is noindex on the current app, served with --site legacy', async () => {
+    const { server: legacy } = await startSiteServer({
+      siteDir: readOptions(['--site', 'legacy']).siteDir,
+      port: 0,
+    });
+    try {
+      const target = (legacy.address() as AddressInfo).port;
+      const reply = await get('/coaxo/', 'GET', {}, target);
+
+      expect(reply.status).toBe(200);
+      expect(reply.headers['x-robots-tag']).toBe('noindex');
+    } finally {
+      legacy.close();
+    }
+  });
+});
+
+describe('Range', () => {
+  const path = '/coaxo/cantos/digits.mp3';
+
+  it('serves the whole file and says it accepts pieces', async () => {
+    const reply = await get(path);
+
+    expect(reply).toMatchObject({ status: 200, body: DIGITS });
+    expect(reply.headers['accept-ranges']).toBe('bytes');
+  });
+
+  it.each([
+    ['bytes=0-3', '0123', 'bytes 0-3/10'],
+    ['bytes=4-4', '4', 'bytes 4-4/10'],
+    ['bytes=7-', '789', 'bytes 7-9/10'],
+    ['bytes=-4', '6789', 'bytes 6-9/10'],
+    ['bytes=8-100', '89', 'bytes 8-9/10'],
+    ['bytes=-100', DIGITS, 'bytes 0-9/10'],
+  ])('answers 206 to %s', async (range, piece, contentRange) => {
+    const reply = await get(path, 'GET', { range });
+
+    expect(reply).toMatchObject({ status: 206, body: piece });
+    expect(reply.headers['content-range']).toBe(contentRange);
+    expect(reply.headers['content-length']).toBe(String(piece.length));
+    expect(reply.headers['content-type']).toBe('audio/mpeg');
+  });
+
+  it.each(['bytes=10-', 'bytes=50-60', 'bytes=-0'])('answers 416 to %s', async (range) => {
+    const reply = await get(path, 'GET', { range });
+
+    expect(reply).toMatchObject({ status: 416, body: '' });
+    expect(reply.headers['content-range']).toBe('bytes */10');
+  });
+
+  it.each([
+    'bytes=0-1,4-5',
+    'items=0-3',
+    'bytes=10-5',
+    'bytes=5-2',
+    'bytes=-',
+    'bytes=a-b',
+    'bytes 0-3',
+  ])('ignores %s and serves the whole file', async (range) => {
+    const reply = await get(path, 'GET', { range });
+
+    expect(reply).toMatchObject({ status: 200, body: DIGITS });
+    expect(reply.headers['content-range']).toBeUndefined();
+  });
+
+  it('ignores Range on HEAD', async () => {
+    const reply = await get(path, 'HEAD', { range: 'bytes=0-3' });
+
+    expect(reply).toMatchObject({ status: 200, body: '' });
+    expect(reply.headers['content-length']).toBe('10');
+    expect(reply.headers['accept-ranges']).toBe('bytes');
+    expect(reply.headers['content-range']).toBeUndefined();
+  });
+
+  it('sends the right piece of a file over 1 MB', async () => {
+    const reply = await get('/coaxo/cantos/big.mp3', 'GET', { range: 'bytes=1000001-1400000' });
+
+    expect(reply.status).toBe(206);
+    expect(reply.headers['content-range']).toBe('bytes 1000001-1400000/1500000');
+    expect(reply.bytes.equals(BIG.subarray(1_000_001, 1_400_001))).toBe(true);
+  });
+});
+
+describe('base_anuros', () => {
+  it.each([
+    '/coaxo/base_anuros/a.wav',
+    '/coaxo/base_anuros',
+    '/coaxo/BASE_ANUROS/a.wav',
+    '/coaxo/dados/Base_Anuros.csv',
+    '/coaxo/base%5fanuros/a.wav',
+    // U+017F, which macOS treats as an "s" in file names.
+    '/coaxo/base_anuro%C5%BF/a.wav',
+  ])('is never served: %s', async (path) => {
+    const reply = await get(path);
+
+    expect(reply.status).toBe(404);
+    expect(reply.body).not.toContain('private');
+  });
+
+  it('is never served from the current app either', async () => {
+    site.serveFrom(legacyDir);
+    try {
+      expect((await get('/coaxo/base_anuros/a.wav')).status).toBe(404);
+    } finally {
+      site.serveFrom(siteDir);
+    }
+  });
+});
+
 describe('command line', () => {
+  // A copy of the program in an empty tree, where neither site exists.
+  it.each([
+    [[], 'There is no _site/ folder yet. Run "npm run assemble" first.'],
+    [['--site', 'legacy'], 'There is no apps/legacy/ folder.'],
+  ])('says which folder is missing with %j', async (args, message) => {
+    const script = join(root, 'empty', 'apps', 'web', 'scripts', 'serve-site.ts');
+    await mkdir(dirname(script), { recursive: true });
+    await copyFile(join(import.meta.dirname, '../scripts/serve-site.ts'), script);
+
+    const stderr = await new Promise<string>((resolve) => {
+      execFile(process.execPath, [script, ...args], (_error, _stdout, output) => resolve(output));
+    });
+
+    expect(stderr.trim()).toBe(message);
+  });
+
   it('serves _site/ on port 4173 by default', () => {
     expect(readOptions([])).toEqual({ siteDir: expect.stringMatching(/_site$/), port: 4173 });
   });
