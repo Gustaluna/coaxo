@@ -1,7 +1,7 @@
 # Site novo em Next.js (`apps/web`), publicado em `/coaxo/novo/`
 
-Situação: aguardando validação
-Validada por: —
+Situação: validada
+Validada por: Arthur em 31/12/2026
 
 Escrita em 31/12/2026, sobre o ramo `por-ordem-na-casa` (commit `24278a4`). Segue [`PROCESSO.md`](../../PROCESSO.md) e [`ESTILO.md`](../../ESTILO.md) e continua o [item 1 do backlog](../../BACKLOG.md#1-migração-lado-a-lado-prioridade-máxima) e o [documento do monorepo](../../superpowers/specs/2026-12-30-monorepo-design.md).
 
@@ -227,6 +227,7 @@ Conferidas em 31/12/2026 no registro do npm, nas publicações oficiais e na doc
 | Biome | 2.6.12 | Usar `"preset": "recommended"`: o campo `recommended` está obsoleto |
 | Vitest | 5.1.2 | Pede Node 22.12+, 24 ou 26+ |
 | Playwright (`@playwright/test`) | 1.66.1 | |
+| `@types/node` | 24.19.5 | Tipos do Node, para as configurações e os programas de `scripts/`; acrescentado na P1 |
 | Gerenciador | npm, com `package-lock.json` | Um projeto só; não há ganho em pnpm ou workspaces agora |
 | Ações do GitHub | `checkout@v7`, `setup-node@v7`, `configure-pages@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5` | Quatro delas já são usadas |
 
@@ -267,6 +268,7 @@ const base: NextConfig = {
   basePath: '/coaxo/novo',
   trailingSlash: true,
   agentRules: false,
+  experimental: { agentUpgrade: false },
   turbopack: { root: import.meta.dirname },
 };
 
@@ -288,7 +290,7 @@ Por quê:
 
 - **`trailingSlash: true` é obrigatório.** Sem ele, o link para o início vira `/coaxo/novo`, fora do alcance do futuro service worker e no caso que falha com o do legado.
 - **`turbopack.root` fixo:** `npm i playwright` na raiz, como o `CLAUDE.md` ensina, cria lá outro `package-lock.json`, que confundiria o Next.js.
-- **`agentRules: false`:** sem isso, `next dev` cria um `AGENTS.md`.
+- **`agentRules: false` e `experimental.agentUpgrade: false`:** sem os dois, `next dev` cria um `AGENTS.md` (visto na implementação da P1, com a 16.5.3).
 - **`rewrites` só no desenvolvimento:** o export não aceita. Como o modo de desenvolvimento não aponta tudo o que o export proíbe, vale o `npm run build`.
 - Não usar `static_site_generator: next` na ação `configure-pages`: ela mexeria no `basePath`.
 
@@ -484,7 +486,7 @@ Partes da E1. A primeira cria a base; as outras correm em paralelo a partir dela
 
 | Parte | O que entrega | Contrato (o que recebe e o que devolve) | Depende de |
 | --- | --- | --- | --- |
-| P1. Base | `package.json`, lockfile, configurações, `.nvmrc`, `site-paths.ts`, página mínima, `.gitignore` (`apps/web/.next/`, `apps/web/out/`, `apps/web/next-env.d.ts`, `_site/`) | Comandos abaixo. `npm run build` cria `apps/web/out/index.html` com tudo em `/coaxo/novo/` | validação da spec |
+| P1. Base | `package.json`, lockfile, configurações, `.nvmrc`, `site-paths.ts`, página mínima, `.gitignore` (`apps/web/.next/`, `apps/web/out/`, `apps/web/next-env.d.ts`, `apps/web/test-results/`, `apps/web/playwright-report/`, `_site/`) | Comandos abaixo. `npm run build` cria `apps/web/out/index.html` com tudo em `/coaxo/novo/` | validação da spec |
 | P2. Página | `layout.tsx`, `page.tsx`, estilos | Recebe `sharedUrl()` e `NEXT_PUBLIC_BUILD_ID`. Devolve a página de "Comportamento esperado". Fontes por `@font-face` com `/coaxo/fontes/...`, ícone `/coaxo/icones/icone.svg` | P1 |
 | P3. Montagem e servidor local | `assemble-site.ts`, `serve-site.ts` e testes | Ver "Programas". Os testes usam pastas de mentira, sem esperar P2 | P1 |
 | P4. Conferência do site no ar | `check-live-site.ts` e testes | Ver "Programas". Testado contra um servidor local | P1 |
@@ -583,6 +585,8 @@ Comandos do `package.json`:
 
 ### Só Arthur pode decidir
 
+As quatro foram respondidas em 31/12/2026, todas com a opção recomendada (veja o "Registro").
+
 | Nº | Pergunta | Opções | Recomendação |
 | --- | --- | --- | --- |
 | SN-1 | Em que ordem a mudança de pastas (`por-ordem-na-casa`) chega à `main`? | **a)** depois da 10.2 e antes da E1, sozinha; **b)** já, antes da 10.2, ajustando a spec irmã para `apps/legacy/`; **c)** junto com a E1 | **a**: segue a spec irmã e, se algo falhar, a causa é clara. A espera ficou menor, porque a 10.2 sai sem o R8 e sem teste em aparelhos |
@@ -612,6 +616,10 @@ Mesmo com "exporta sempre tudo" (EA-D1), a importação precisa aceitar registro
 
 | Data | Pergunta | Resposta | Quem decidiu |
 | --- | --- | --- | --- |
+| 31/12/2026 | SN-1: em que ordem `por-ordem-na-casa` chega à `main`? | a) Depois da 10.2 e antes da E1, sozinha | Arthur |
+| 31/12/2026 | SN-2: a E1b também corrige `/coaxo/novo` sem barra? | a) Sim, junto | Arthur |
+| 31/12/2026 | SN-3: qual a primeira funcionalidade depois da base? | a) "Sapo, rã ou perereca?" | Arthur |
+| 31/12/2026 | SN-4: o que precisa existir antes da E8? | a) Exportar publicado e importar funcionando (E7b) | Arthur |
 | 31/12/2026 | Exportar o álbum continua adiado? | Não: foi retomado, com spec própria | Arthur |
 | 31/12/2026 | O R8 é corrigido na versão de exportar (EA-D4)? | Não: fica para a entrega do app novo. Virou a E1b | Arthur |
 | 31/12/2026 | Com SN-4 = b, a E8 ainda depende da E7b? | Não. A tabela em "Ordem das entregas" mostra o que muda | Agente da spec |

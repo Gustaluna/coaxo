@@ -20,3 +20,11 @@ dados/para_conferir/
 treino/baixados/
 dados/aprendido/
 dados/fotos/
+
+# app novo (gerado)
+apps/web/.next/
+apps/web/out/
+apps/web/next-env.d.ts
+apps/web/test-results/
+apps/web/playwright-report/
+_site/
