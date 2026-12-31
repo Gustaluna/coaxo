@@ -244,6 +244,9 @@ const fromSettings = async (page) => {
   await page.click('#abrir-ajustes');
   await button(page, 'Exportar meu álbum').click();
 };
+// "Fechar" is the last button of every export sheet but the progress one
+const closesLast = async (page) =>
+  assert.equal((await sheet(page).locator('button').allTextContents()).at(-1), 'Fechar');
 const closeSheet = async (page) => {
   await page.evaluate(() => document.getElementById('folha').close());
   await page.waitForTimeout(50);
@@ -306,6 +309,23 @@ try {
   assert.deepEqual(await page.evaluate(() => window.__fake.built), [onePart[0][0]]);
   await shot(page, '2-pronto');
   ok('one file: built only on tap, downloads, label changes, hint appears');
+
+  await closesLast(page);
+  await page.evaluate(() => {
+    window.__revoked = 0;
+    const revoke = URL.revokeObjectURL.bind(URL);
+    URL.revokeObjectURL = (address) => {
+      window.__revoked += 1;
+      revoke(address);
+    };
+  });
+  await button(page, 'Fechar').click();
+  await page.waitForTimeout(100);
+  await fromSettings(page);
+  await button(page, 'Preparar o arquivo').waitFor();
+  assert.equal(await text(page), first);
+  assert.equal(await page.evaluate(() => window.__revoked), 0);
+  ok('closing the ready sheet keeps the download; opening again starts at the first sheet');
   await page.context().close();
 
   /* ---------------------------------------------- several parts and sharing */
@@ -330,6 +350,7 @@ try {
   const filled = () => sheet(page).locator('.cheio').allTextContents();
   assert.deepEqual(await filled(), ['Salvar a parte 1 de 3 (498 MB)']);
   await shot(page, '3-partes');
+  await closesLast(page);
   waiting = page.waitForEvent('download');
   await button(page, 'Salvar a parte 2 de 3 (487 MB)').click();
   download = await waiting;
@@ -382,6 +403,7 @@ try {
   await sheet(page).getByText('Não consegui ler o que está guardado.').waitFor();
   assert.match(await text(page), /Feche as outras abas do Coaxo e tente de novo\./);
   assert.equal(await button(page, 'Preparar o arquivo').count(), 0);
+  await closesLast(page);
   await closeSheet(page);
   ok('reading fails: message, no file offered');
 
@@ -410,6 +432,7 @@ try {
   await button(page, 'Preparar o arquivo').click();
   await button(page, 'Tentar de novo').waitFor();
   assert.match(await text(page), /^Não consegui preparar o arquivo\./);
+  await closesLast(page);
   assert.equal(await sheet(page).getByRole('button', { name: /Salvar/ }).count(), 0);
   await page.evaluate(() => (window.__fake.mode = 'ok'));
   await button(page, 'Tentar de novo').click();
