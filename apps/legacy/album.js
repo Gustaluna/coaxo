@@ -124,11 +124,13 @@ export function criarAlbum(app) {
       ${familias.size || deFora.length ? '' : `<p class="vazio" style="padding-inline:0">${mostrar === 'faltam' ? 'Não falta nenhuma. O álbum está completo!' : qual === 'minhas' || mostrar === 'coladas' ? 'Grave um canto ou tire uma foto. Quando o app reconhecer a espécie, toque em “Colar no álbum”.' : 'Preparando a lista da sua região…'}</p>`}`;
     // as famílias entram aos poucos: num país inteiro são centenas de figurinhas
     if (deFora.length) t.insertAdjacentHTML('beforeend', `<section class="folha-album"><header><h2>De outros lugares</h2><span class="tanto">${deFora.length}</span></header><p class="suave">Você encontrou, mas não ${deFora.length === 1 ? 'é esperada' : 'são esperadas'} por aqui.</p><div class="figurinhas">${deFora.map(x => figurinha(x)).join('')}</div></section>`), retratos(t);
+    // o convite para guardar uma cópia só entra depois da última família: antes disso ele fugiria do dedo
+    const convidar = () => t.insertAdjacentHTML('beforeend', '<div class="guardar-copia"><p class="suave">Seu álbum fica só neste aparelho.<br>Guarde uma cópia dele num arquivo.</p><button class="quieto" data-exportar>Exportar meu álbum</button></div>');
     const fila = [...familias]; const mais = () => {
-      if (minha !== vez) return; const g = fila.shift(); if (!g) return; const [fam, xs] = g, generos = new Map(); for (const x of xs) generos.set(x.sci.split(' ')[0], [...(generos.get(x.sci.split(' ')[0]) || []), x]);
+      if (minha !== vez) return; const g = fila.shift(); if (!g) return convidar(); const [fam, xs] = g, generos = new Map(); for (const x of xs) generos.set(x.sci.split(' ')[0], [...(generos.get(x.sci.split(' ')[0]) || []), x]);
       const titulo = `<h2>${limpo(fam)}</h2><span class="tanto">${totais[fam][0]} de ${totais[fam][1]}</span>`;
       t.insertAdjacentHTML('beforeend', `<section class="folha-album" data-familia="${limpo(fam)}"><header>${familias.size > 2 ? `<button data-familias aria-label="${limpo(fam)}, ${totais[fam][0]} de ${totais[fam][1]}. Ir para outra família">${titulo}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>` : titulo}</header>${textos[fam] ? `<p class="suave">${limpo(textos[fam][0])}</p>` : ''}${[...generos].map(([g, ys]) => `<h3><i>${limpo(g)}</i></h3><div class="figurinhas">${ys.map(x => figurinha(x, { noGenero: true })).join('')}</div>`).join('')}</section>`);
-      retratos(t); prender(t, t.lastElementChild.firstElementChild); fila.length && setTimeout(mais, 0);
+      retratos(t); prender(t, t.lastElementChild.firstElementChild); fila.length ? setTimeout(mais, 0) : convidar();
     }; soltar(); mais();
   }
 
