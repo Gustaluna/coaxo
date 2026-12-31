@@ -1,0 +1,21 @@
+/* Color and font variables, with the names used in apps/legacy/estilo.css. */
+:root {
+  --mata: #0a1a12;
+  --sombra: #050d08;
+  --folha: #10271b;
+  --folha2: #1a3b2a;
+  --veio: #e9ecdb1f;
+  --luar: #e9ecdb;
+  --musgo: #a0ba9e;
+  --iris: #e3ae4c;
+  --tinta: #1a1003;
+  --broto: #aed37e;
+  --urucum: #f28a5e;
+  /* Literal values in the legacy sheet, named here: page glow and button hover. */
+  --clareira: #123222;
+  --iris-clara: #f0c063;
+  --serifa: Alegreya, Georgia, serif;
+  --lado: 20px;
+  color-scheme: dark;
+  accent-color: var(--iris);
+}

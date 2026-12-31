@@ -1,0 +1,31 @@
+{
+  "name": "coaxo-web",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.15"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "check": "next typegen && biome check . && tsc --noEmit",
+    "test": "vitest run",
+    "build": "next build",
+    "assemble": "node scripts/assemble-site.ts",
+    "serve": "node scripts/serve-site.ts",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}
