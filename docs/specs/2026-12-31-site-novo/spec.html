@@ -114,7 +114,7 @@ th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-alig
 <li><div class="box out"><s><b>E1b · Correção do app atual</b></s> <span class="tag">saiu da fila</span><br>Ela servia para os dois conviverem no ar: o atual apagava o que o novo guardava (o problema chamado <b>R8</b>) e <code>/coaxo/novo</code> sem a barra no fim não abria. Agora os dois nunca estarão no ar juntos, e esse endereço deixa de existir. Não haverá versão 10.3 por esse motivo. O atual ainda apaga o que outros apps do mesmo domínio guardam para usar sem internet, se houver, até ser trocado.</div></li>
 <li><div class="box ok"><b>10.2:</b> trazer para <code>por-ordem-na-casa</code> a versão com "Exportar meu álbum", já no ar <span class="tag done">feita (PR #9)</span></div></li>
 <li class="first"><div class="box hl"><b>E1c:</b> ajustar a E1 para a raiz e para não publicar <span class="tag a">liberada por esta spec</span></div></li>
-<li><div class="box"><b>ET:</b> preparar o endereço de teste para celular <span class="tag a">espera a SN-8</span><br><span class="soft">Depois da E1c e da SN-8, antes do primeiro QA em celular (E6 ou E7b). Corre ao lado da E2 à E5.</span></div></li>
+<li><div class="box"><b>ET:</b> preparar o endereço de teste para celular (túnel, SN-8)<br><span class="soft">Instalar e pôr no ar pedem o sim de Arthur. Depois da E1c, antes do primeiro QA em celular (E6 ou E7b). Corre ao lado da E2 à E5.</span></div></li>
 <li><div class="box"><b>E2:</b> a moldura do app (abas, telas, botão "voltar") e "Sapo, rã ou perereca?". Vai sozinha, porque todas usam a moldura.</div></li>
 <li><div class="box"><b>E3 e E4</b> (podem andar juntas)<br><b>E3:</b> lugar e Ajustes<br><b>E4:</b> lista, busca e página das espécies</div></li>
 <li><div class="box"><b>E5:</b> "Por perto" (lugar, época e país)</div></li>
@@ -157,8 +157,8 @@ th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-alig
 <p class="box bad"><b>Limite:</b> no computador, o navegador libera microfone, câmera e service worker. Um celular que abre o computador pelo Wi-Fi, sem <b>HTTPS</b> (a conexão protegida), tem os três bloqueados. Por isso o QA em celular usa um endereço de teste.</p>
 
 <h3 id="teste">QA em celular de verdade: o endereço de teste</h3>
-<p>Arthur decidiu (SN-6): testar em <b>Android e iPhone</b> de verdade, num endereço de teste na internet.</p>
-<div class="box hl"><p><b>Nada foi criado nem publicado ainda.</b> Falta autorizar o serviço (decisão SN-8).</p></div>
+<p>Arthur decidiu (SN-6): testar em <b>Android e iPhone</b> de verdade, num endereço de teste na internet. O endereço é um <b>túnel temporário do computador de Arthur, sem conta</b> (SN-8, opção a), e é Arthur quem testa nos dois celulares (PA-1).</p>
+<div class="box hl"><p><b>Nada foi instalado nem posto no ar ainda.</b> As duas coisas esperam o sim de Arthur.</p></div>
 <p><b>Por que precisa:</b> um celular só libera microfone, câmera e service worker num endereço com HTTPS, e o computador aberto pelo Wi-Fi não tem.</p>
 <p><b>Quando:</b> obrigatório na E6, E7b, E8, E9, E10 e E12, que usam service worker, arquivos, microfone, câmera ou dados da pessoa, e no ensaio da E13. As telas da E2 à E5 são vistas nos celulares na primeira dessas sessões.</p>
 
@@ -179,9 +179,9 @@ th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-alig
 <li>Fora dos buscadores, por um aviso que o servidor manda junto com a página (o cabeçalho <code>X-Robots-Tag: noindex</code>), não por marca dentro dela: a E1c tira a marca, e ela não volta. Na opção a, quem manda é o <code>serve-site.ts</code>; na b, o Cloudflare já manda nos <a href="https://developers.cloudflare.com/pages/configuration/preview-deployments/">endereços de prévia</a>, e usa-se um deles; a c não consegue cumprir esta regra.</li>
 </ul></div>
 
-<h3>As três opções</h3>
+<h3>As opções comparadas (escolhida: a)</h3>
 <p class="soft">Limites lidos na documentação oficial em 31/12/2026. Nenhuma foi testada aqui. Um <b>túnel</b> é um endereço na internet que leva ao computador; <code>cloudflared</code> é o programa que o cria. MiB, GB e MB são medidas de tamanho de arquivo.</p>
-<table class="opts"><thead><tr><th></th><th>a) Túnel temporário</th><th>b) Cloudflare Pages, projeto à parte</th><th>c) GitHub Pages de outra conta</th></tr></thead><tbody>
+<table class="opts"><thead><tr><th></th><th>a) Túnel temporário <span class="tag done">Escolhida</span></th><th>b) Cloudflare Pages, projeto à parte</th><th>c) GitHub Pages de outra conta</th></tr></thead><tbody>
 <tr><td><b>Como é</b></td><td data-l="a) Túnel">O app fica no computador de quem faz o QA; o <code>cloudflared</code> cria um endereço HTTPS para ele</td><td data-l="b) Cloudflare">A pasta montada é enviada pelo computador, sem ligar ao GitHub</td><td data-l="c) GitHub">Uma organização (conta de grupo) nova no GitHub, com um repositório <code>coaxo</code> só com a pasta montada</td></tr>
 <tr><td><b>Fica no ar</b></td><td data-l="a) Túnel">Só com o programa ligado</td><td data-l="b) Cloudflare">Até apagar</td><td data-l="c) GitHub">Até apagar</td></tr>
 <tr><td><b>Endereço</b></td><td data-l="a) Túnel"><a href="https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/trycloudflare/">Sorteado, muda a cada vez</a></td><td data-l="b) Cloudflare">Fixo</td><td data-l="c) GitHub">Fixo (<code>&lt;organização&gt;.github.io/coaxo/</code>)</td></tr>
@@ -191,10 +191,11 @@ th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-alig
 <tr><td><b>Bom para</b></td><td data-l="a) Túnel">Cada sessão de QA, inclusive trocar do atual para o novo no mesmo endereço</td><td data-l="b) Cloudflare">Testes de vários dias: ícone instalado, atualização, dados que ficam</td><td data-l="c) GitHub">O mesmo, no serviço igual ao do site de verdade</td></tr>
 <tr><td><b>Limites</b></td><td data-l="a) Túnel">Sem garantia de funcionar; no máximo 200 pedidos ao mesmo tempo. Na sessão seguinte o endereço é outro, e o que ficou no celular não aparece</td><td data-l="b) Cloudflare"><a href="https://developers.cloudflare.com/pages/platform/limits/">20.000 arquivos, 25 MiB cada</a>. Cabe: são uns 1.800, e o maior tem 22,6 MiB. O modelo de som (<code>ouvido.onnx</code>) está perto do limite: um pouco maior não entra</td><td data-l="c) GitHub"><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits">Até 1 GB e 100 GB de tráfego por mês</a>. Não dá para mandar o <code>X-Robots-Tag</code>, então pode aparecer em buscadores. É mais uma cópia pública</td></tr>
 </tbody></table>
-<p><span class="tag rec">Recomendada</span> <b>a)</b>, e <b>b)</b> só no ensaio da E13, se for preciso testar por vários dias. O túnel não deixa nada publicado: desligou, sumiu.</p>
+<p><span class="tag done">Escolha de Arthur</span> <b>a)</b>. O túnel não deixa nada publicado: desligou, sumiu.</p>
+<div class="box hl"><p><b>O que o túnel não cobre:</b> o teste de vários dias (ícone instalado, atualização de um dia para o outro), porque o endereço muda a cada sessão. Se a E13 precisar disso, a spec dela pergunta de novo; <b>b e c não estão autorizadas</b>.</p></div>
 <p><b>Fechar com login?</b> Dá, mas o login pode atrapalhar o que se quer testar (ícone instalado e abrir sem internet). Como o código e os dados do app já são públicos, a sugestão é deixar aberto, ligado só durante o teste e com o endereço passado só a quem testa.</p>
 
-<h3>Como é uma sessão (opção a)</h3>
+<h3>Como é uma sessão</h3>
 <ol>
 <li>No ramo da entrega, montar e ligar o app no computador: <code>npm run build</code>, <code>npm run assemble</code>, <code>npm run serve</code>.</li>
 <li>Ligar o túnel para a porta <code>4173</code> (a "entrada" do computador onde o app responde) e abrir o endereço, com <code>/coaxo/</code> no fim, nos dois celulares.</li>
@@ -202,15 +203,15 @@ th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-alig
 <li>Desligar o túnel, conferir que o endereço não abre mais e anotar no PR: aparelhos, versões, data e o que falhou.</li>
 </ol>
 <p>O que se cria no teste fica no navegador do celular, naquele endereço. O álbum de verdade, do site no ar, não é visto nem alterado; para testar com ele, usa-se exportar e importar (E7b).</p>
-<p><b>Preparação (entrega ET),</b> depois da E1c e da SN-8, antes do primeiro QA em celular (E6 ou E7b): o programa que serve o app (<code>serve-site.ts</code>) passa a mandar o <code>X-Robots-Tag: noindex</code>; a montagem (<code>assemble-site.ts</code>) recusa qualquer caminho com <code>base_anuros</code>; o roteiro entra em <code>apps/web/README.md</code>. Tem spec curta. A E1c não muda por causa disso.</p>
+<p><b>Preparação (entrega ET),</b> depois da E1c, antes do primeiro QA em celular (E6 ou E7b): o programa que serve o app (<code>serve-site.ts</code>) passa a mandar o <code>X-Robots-Tag: noindex</code>; a montagem (<code>assemble-site.ts</code>) recusa qualquer caminho com <code>base_anuros</code>; o roteiro entra em <code>apps/web/README.md</code>. Tem spec curta. A E1c não muda por causa disso.</p>
 
-<h3>O que precisa da autorização de Arthur, antes de ligar qualquer coisa</h3>
+<h3>O que ainda precisa do sim de Arthur, cada um na sua hora</h3>
 <ul>
-<li>Qual opção usar e, na a, instalar o <code>cloudflared</code> no computador de quem testa.</li>
-<li>Nas opções b e c, criar conta ou organização, e em nome de quem.</li>
-<li>Pôr no ar pela primeira vez, mesmo que por minutos.</li>
-<li>Qualquer gasto. Nenhuma opção prevê gasto; se um serviço pedir cartão, parar e perguntar.</li>
+<li>Instalar o <code>cloudflared</code> no computador.</li>
+<li>Pôr o teste no ar pela primeira vez, mesmo que por minutos.</li>
+<li>Qualquer conta ou gasto. Nenhum está previsto; se algo pedir conta ou cartão, parar e perguntar.</li>
 </ul>
+<p>A ET pode ser escrita e testada só no computador antes disso.</p>
 
 <h3>Testado e não testado</h3>
 <p class="soft">Com um protótipo descartável (um teste rápido), no Chrome, num servidor local que imita o GitHub Pages.</p>
@@ -231,21 +232,11 @@ th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-alig
 <h2>5. Riscos principais</h2>
 <table><thead><tr><th>Risco</th><th>Cuidado</th></tr></thead><tbody><tr><td>Tudo vai ao ar de uma vez, e um defeito atinge todo mundo</td><td>QA por entrega, ensaio da troca e da volta, versão de volta pronta</td></tr><tr><td>O computador não mostra o que só acontece num celular de verdade</td><td>QA em Android e iPhone, no endereço de teste (SN-6)</td></tr><tr><td>O endereço de teste vazar algo ou se misturar com o site no ar</td><td>Outra origem; só <code>_site/</code> ou <code>apps/legacy/</code>; nunca <code>apps/fabrica/</code>; desligar no fim</td></tr><tr><td>Perder dados da pessoa na troca</td><td>Mesmo endereço, banco na versão 3, testes nos dois sentidos</td></tr><tr><td>O aparelho ficar preso ao app antigo</td><td>Service worker novo no mesmo endereço; a E13 exige</td></tr><tr><td>Uma aba antiga falhar durante a troca, até a pessoa recarregar</td><td>Ensaiar na E13</td></tr><tr><td>Baixar os modelos de novo</td><td>Aproveitar o que já está guardado</td></tr><tr><td>O ramo novo ir para a <code>main</code> antes da hora</td><td>Publicação só com o atual até a E13; só Arthur junta</td></tr><tr><td>O atual mudar, ou o ramo novo ficar meses longe dele</td><td>Trazer as mudanças cedo, em pedaços pequenos; só correção de defeito no atual (SN-7)</td></tr><tr><td>Importar um arquivo ruim ou malicioso (E7b)</td><td>Conferir tudo antes de gravar; só acrescentar</td></tr><tr><td>Textos sobre os bichos perderem a fonte</td><td>Os dois leem os mesmos dados, com a fonte ao lado; na biologia, a pesquisadora decide</td></tr></tbody></table>
 
-<h2>6. O que falta decidir</h2>
-<p>A revisão 2 está validada e libera a E1c, que não espera nenhuma das decisões abaixo. O endereço de teste só é criado depois da resposta à SN-8.</p>
-<p class="soft">"SN" são as decisões desta spec. "PA" é um ponto em aberto.</p>
-
-<h3>SN-8. Qual endereço de teste usar nos celulares?</h3>
-<p>Custo e limites estão na <a href="#teste">seção do endereço de teste</a>.</p>
-<div class="box opt ok"><p><b>a)</b> Túnel temporário <span class="tag rec">Recomendada</span></p><p>Só existe durante o teste; sem conta; endereço novo a cada vez.</p></div>
-<div class="box opt"><p><b>b)</b> Cloudflare Pages, projeto à parte</p><p>Endereço fixo; pede conta. Recomendada só no ensaio da E13, se precisar de vários dias.</p></div>
-<div class="box opt"><p><b>c)</b> GitHub Pages de outra conta</p><p>Endereço fixo e serviço igual ao de verdade; pede organização nova e fica público.</p></div>
-<p><b>Até quando:</b> antes do primeiro QA em celular (E6 ou E7b, o que vier antes). A ET espera por essa resposta.</p>
-
-<h3>PA-1. Ponto em aberto</h3>
-<div class="box"><p><b>Quem vai testar com um Android e quem vai testar com um iPhone?</b> Ninguém foi indicado.</p>
-<p>As mesmas pessoas testam a importação com o arquivo exportado no próprio celular. Sem um dos aparelhos, a entrega que exige o teste espera, ou Arthur aceita por escrito, no PR, seguir sem ele.</p>
-<p><b>Até quando:</b> antes do primeiro QA em celular (E6 ou E7b, o que vier antes).</p></div>
+<h2>6. O que ainda depende de Arthur</h2>
+<div class="box hl"><p><b>Não há decisão em aberto.</b> Faltam só duas autorizações, antes do primeiro QA em celular (E6 ou E7b, o que vier antes):</p>
+<ul><li>instalar o <code>cloudflared</code>;</li><li>pôr o teste no ar pela primeira vez.</li></ul>
+<p>A E1c não espera nenhuma delas.</p></div>
+<p class="soft">"SN" são as decisões desta spec. "PA" é a sigla dos pontos que estavam em aberto.</p>
 
 <h3>O que já foi decidido</h3>
 <p class="soft">Respostas de 31/12/2026.</p>
@@ -256,6 +247,8 @@ th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-alig
 <li><b>SN-5:</b> importar o arquivo exportado a qualquer hora antes da troca.</li>
 <li><b>SN-6:</b> QA em Android e iPhone de verdade, num endereço de teste na internet.</li>
 <li><b>SN-7:</b> só correção de defeito no site atual até a troca. Funcionalidade nova espera o app novo.</li>
+<li><b>SN-8:</b> endereço de teste por túnel temporário do computador de Arthur, sem conta (opção a).</li>
+<li><b>PA-1:</b> Arthur testa no Android e no iPhone.</li>
 </ul>
 <table><thead><tr><th></th><th>Resposta anterior</th><th>Agora</th></tr></thead><tbody><tr><td><b>SN-1</b></td><td>A arrumação de pastas ia à <code>main</code> depois da 10.2 e antes da E1</td><td><b>Substituída:</b> só vai à <code>main</code> na E13</td></tr><tr><td><b>SN-2</b></td><td>A E1b também corrigiria o endereço sem barra</td><td><b>Sem efeito:</b> o endereço e a E1b deixam de existir</td></tr><tr><td><b>SN-4</b></td><td>Exportar publicado e importar pronto antes da E8</td><td><b>Substituída pela SN-5:</b> importar antes da troca; a E8 não espera</td></tr></tbody></table>
 
