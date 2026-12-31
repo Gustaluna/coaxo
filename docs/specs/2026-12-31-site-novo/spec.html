@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Coaxo: site novo em /coaxo/novo/ (resumo para validar)</title>
+<style>
+:root{--bg:#f7f8f4;--card:#fff;--text:#16231b;--soft:#4f6156;--line:#cfd8cf;--accent:#8a6100;--accent-bg:#fdf1cf;--ok:#2f6b34;--ok-bg:#e5f2e1;--bad:#a32f20;--bad-bg:#fbe6e2}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1611;--card:#132019;--text:#e8efe6;--soft:#a3b5a8;--line:#2e4236;--accent:#e8b84a;--accent-bg:#2c2610;--ok:#9fd68f;--ok-bg:#17301d;--bad:#f09a88;--bad-bg:#341b17}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:break-word}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font:700 1.8rem/1.2 Georgia,serif;margin:.2em 0}
+h2{font:700 1.35rem/1.25 Georgia,serif;margin:2.2em 0 .6em;padding-top:.8em;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:1.4em 0 .4em}
+code{font-size:.88em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
+.soft{color:var(--soft);font-size:.93rem}
+.lead{font-size:1.15rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.hl{border:2px solid var(--accent);background:var(--accent-bg)}
+.ok{border-color:var(--ok);background:var(--ok-bg)}
+.bad{border-color:var(--bad);background:var(--bad-bg)}
+.box p{margin:.35em 0}.box ul{margin:.35em 0;padding-left:1.2em}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.arrow{text-align:center;color:var(--soft);padding:4px 0;font-size:.95rem}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;border:1px solid currentColor;border-radius:99px;padding:0 9px}
+.tag.rec{color:var(--ok)}.tag.w{color:var(--bad)}.tag.a{color:var(--accent)}
+.screen{max-width:340px;margin:12px auto;background:#0b1712;color:#e8efe6;border:1px solid #3a5244;border-radius:22px;padding:22px 18px;text-align:center}
+.screen .brand{font:700 1rem Georgia,serif;color:#a9bfae}
+.screen .t{font:700 1.3rem/1.25 Georgia,serif;margin:.7em 0}
+.screen .btn{display:inline-block;background:#e8b84a;color:#1b1503;font-weight:700;border-radius:99px;padding:9px 22px;margin:8px 0}
+.screen small{display:block;color:#a9bfae;margin-top:10px;font-size:.8rem}
+ol.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--line)}
+ol.tl li{position:relative;margin:0 0 10px}
+ol.tl li::before{content:"";position:absolute;left:-26px;top:16px;width:13px;height:13px;border-radius:50%;background:var(--soft)}
+ol.tl li.first::before{background:var(--accent)}
+.opt{margin:8px 0}
+ul.check li{margin:.3em 0}
+@media (max-width:620px){.row{grid-template-columns:1fr}h1{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<main>
+
+<p class="soft">Coaxo · resumo para validação · 31/12/2026</p>
+<h1>Site novo em Next.js, ao lado do atual</h1>
+<p><span class="tag a">Aguardando validação</span></p>
+<p class="soft">Este é o resumo para pessoas. A versão completa e que vale é o <code>spec.md</code>, na mesma pasta. Se os dois discordarem, vale o <code>.md</code>.</p>
+
+<h2>1. Em uma frase</h2>
+<p class="lead">Na primeira entrega, nada muda para quem usa o Coaxo em <code>/coaxo/</code>: só aparece uma página nova e simples em <code>/coaxo/novo/</code>, dizendo que o novo está em construção.</p>
+
+<h2>2. Por que fazer</h2>
+<p>Criar a casa do app novo e publicá-la ao lado do atual. Depois, passar as funcionalidades uma a uma, até o novo fazer tudo o que o atual faz e os dois trocarem de lugar.</p>
+
+<h2>3. A primeira entrega (E1)</h2>
+<div class="box hl">
+<p><span class="tag a">É só isto que esta spec libera</span></p>
+<p>Ao fim dela:</p>
+<ul>
+<li><code>https://gustaluna.github.io/coaxo/</code> entrega os mesmos arquivos de hoje, byte por byte;</li>
+<li><code>https://gustaluna.github.io/coaxo/novo/</code> mostra a página abaixo, com a cara do Coaxo;</li>
+<li>os dois saem da mesma publicação, e nenhum modelo, foto ou canto é copiado.</li>
+</ul>
+</div>
+<p class="soft">As entregas E2 em diante têm aqui só a ordem e as regras comuns. Cada uma ganha a própria spec curta antes de ser feita.</p>
+
+<h3>Como a página vai parecer (esboço)</h3>
+<div class="screen" role="img" aria-label="Esboço da página nova">
+<div class="brand">Coaxo</div>
+<div class="t">O novo Coaxo está em construção</div>
+<div>Aqui vai entrar, aos poucos, tudo o que o Coaxo já faz. Por enquanto, continue usando o app atual.</div>
+<div class="btn">Abrir o Coaxo</div>
+<div>Seu álbum e seus registros continuam no app atual. Esta página não mexe neles.</div>
+<small>Versão de construção: &lt;7 primeiros caracteres do commit&gt;</small>
+</div>
+<p class="soft">"Commit" é um ponto salvo no histórico do projeto. O botão leva a <code>/coaxo/</code>.</p>
+<ul>
+<li>Funciona em celular e computador, só com o teclado, e sem animação.</li>
+<li>Não pede microfone, câmera nem lugar, e não guarda nada no aparelho.</li>
+<li>Não aparece em buscadores, e o site atual não aponta para ela. Quem tiver o endereço consegue abrir.</li>
+</ul>
+
+<h3>Se algo der errado</h3>
+<ul>
+<li><b>A montagem do app novo falha:</b> nada é publicado; o site atual fica como estava.</li>
+<li><b>Endereço sem a barra no fim</b> (<code>/coaxo/novo</code>), em quem já usou o app atual: o navegador mostra erro de conexão. Divulgar sempre com a barra, até a correção da decisão D2.</li>
+<li><b>Endereço que não existe dentro de <code>/coaxo/novo/</code>:</b> aparece a página de erro padrão do GitHub.</li>
+<li><b>A letra Alegreya não carrega:</b> usa uma letra de reserva. <b>JavaScript desligado:</b> o texto e o botão aparecem assim mesmo.</li>
+</ul>
+
+<h2>4. Como vai funcionar</h2>
+
+<h3>Arquitetura: dois sites, um endereço base</h3>
+<div class="box"><p><b>Navegador da pessoa</b> (mesmo endereço, <code>gustaluna.github.io</code>)</p>
+<div class="row">
+<div class="box ok"><p><b><code>/coaxo/</code>: app atual</b></p><p>Pasta <code>apps/legacy/</code>. Não muda.</p><p>É o único dono dos modelos, dados, cantos, fotos e letras (148 MB).</p></div>
+<div class="box hl"><p><b><code>/coaxo/novo/</code>: app novo</b></p><p>Pasta <code>apps/web/</code>. Next.js exportado como páginas prontas, sem servidor próprio.</p><p>Usa os arquivos pesados pelos endereços de <code>/coaxo/</code>, sem copiar.</p></div>
+</div>
+<div class="arrow">▲ o app novo busca os arquivos pesados no atual · ▼ os dois enxergam os mesmos dados</div>
+<div class="box"><p><b>Guardado no aparelho</b></p><p>Banco do navegador (<code>IndexedDB coaxo</code>, versão 3): registros, sons, fotos, álbum e o que foi ensinado. E as preferências.</p><p>Na E1 o app novo <b>não toca em nada disso</b>.</p></div>
+</div>
+<p class="soft">"Service worker" é o programinha que faz um site abrir sem internet; "cache" é onde ele guarda os arquivos. Na E1 o app novo não tem o dele. Quem já usa o atual terá a página nova servida pelo service worker do atual (cópias dela ficam no cache do atual e, em rede muito lenta, a primeira abertura pode falhar).</p>
+
+<h3>Publicação: os dois saem juntos</h3>
+<p>O GitHub Pages troca o site inteiro a cada publicação, por isso os dois vão num pacote só.</p>
+<div class="box"><b>Mudança chega na <code>main</code></b> (o ramo principal), em <code>apps/legacy</code>, <code>apps/web</code> ou no próprio programa de publicação. Também dá para disparar à mão.</div>
+<div class="arrow">▼</div>
+<div class="box"><p><b>Tarefa "montar"</b> (só pode ler o código)</p>
+<div class="row">
+<div class="box ok"><code>apps/legacy/</code><br>copiado como está para <code>_site/</code></div>
+<div class="box hl"><code>apps/web/</code><br>conferido, testado, montado e posto em <code>_site/novo/</code></div>
+</div>
+<p>Compara arquivo por arquivo o site atual com o original e recusa arquivos grandes no app novo.</p></div>
+<div class="arrow">▼ se passou</div>
+<div class="box"><p><b>Tarefa "publicar"</b> (a única com permissão de publicar)</p><p><code>_site/</code> vira <code>/coaxo/</code> e <code>_site/novo/</code> vira <code>/coaxo/novo/</code>.</p></div>
+<div class="arrow">▼ depois</div>
+<div class="box">Conferir o site no ar, abrir <code>/coaxo/</code> (Versão 10.1 nos Ajustes) e ouvir o exemplo; abrir as duas páginas num celular.</div>
+<p class="box bad"><b>Falhou em "montar": não publica nada.</b> O custo: um defeito no app novo segura também uma correção do atual. A saída é desfazer a mudança do app novo.</p>
+<p><b>Para voltar atrás:</b> desfazer a mudança da E1. A publicação seguinte tira <code>/coaxo/novo/</code>.</p>
+
+<h3>Ferramentas</h3>
+<p>Next.js 16.5.3, React 19.3.1, TypeScript 7.1.2 (modo rigoroso), Node 24, Biome (confere o estilo do código), Vitest e Playwright (testes), estilos em CSS Modules. As versões serão conferidas de novo na instalação.</p>
+
+<h3>O que já foi testado num protótipo</h3>
+<ul>
+<li>A página exportada funciona em <code>/coaxo/novo/</code>, e o modelo do app atual roda no novo sem cópia.</li>
+<li>O app atual <b>apaga caches de outros apps</b> do mesmo endereço quando atualiza (risco "R8").</li>
+<li>Se o app novo abrir o banco do jeito errado, <b>o app atual quebra</b>. Por isso há regras fixas: abrir sempre na versão 3, sem criar, renomear ou apagar nada.</li>
+</ul>
+
+<h2>5. Linha do tempo das entregas</h2>
+<p class="soft">É uma ordem, sem datas: a spec não marca prazos. Vai do que só lê para o que grava.</p>
+<ol class="tl">
+<li><div class="box"><b>Antes:</b> a arrumação de pastas (<code>por-ordem-na-casa</code>) vai para a <code>main</code> (decisão D1).</div></li>
+<li class="first"><div class="box hl"><b>E1 · Base do app e publicação dos dois</b> <span class="tag a">primeira entrega</span></div></li>
+<li><div class="box"><b>E2, E3 e E4</b> (podem andar ao mesmo tempo)<ul><li><b>E2:</b> "Sapo, rã ou perereca?" (decisão D3)</li><li><b>E3:</b> lugar e Ajustes</li><li><b>E4:</b> lista, busca e página das espécies</li></ul></div></li>
+<li><div class="box"><b>E5:</b> "Por perto" (lugar, época e país), depois de E3 e E4<br><b>E6:</b> abrir sem internet, depois de E4 e da correção D2<br><b>E7:</b> álbum e registros <b>só para ver</b>, depois de E4</div></li>
+<li><div class="box"><b>E8:</b> ouvir pelo microfone, abrir gravação e exemplo; guarda o registro e conta no álbum <span class="tag w">grava</span><br><span class="soft">Depende de E5, E6, E7 e da decisão D4.</span></div></li>
+<li><div class="box"><b>E9:</b> foto, e foto junto com o canto <span class="tag w">grava</span><br><b>E10:</b> mexer no álbum e nos registros <span class="tag w">grava e apaga</span></div></li>
+<li><div class="box"><b>E11:</b> conferir um nome · <b>E12:</b> ensinar um canto <span class="tag w">grava</span><br><span class="soft">Depois da E8, podem andar ao mesmo tempo.</span></div></li>
+<li><div class="box"><b>E13:</b> troca de lugar entre os dois apps, com instalação no celular. Terá plano próprio.</div></li>
+</ol>
+<p>Uma funcionalidade só conta como passada quando faz o mesmo que a atual em celular e computador, tem testes e foi conferida lado a lado.</p>
+
+<h2>6. O que fica de fora</h2>
+<ul>
+<li>Qualquer mudança no app atual, inclusive um link para o novo (a correção D2 seria um pedido à parte).</li>
+<li>A troca de lugar entre os dois apps (spec própria, E13).</li>
+<li>Mudar de hospedagem, endereço ou domínio.</li>
+<li>Checagens automáticas completas em cada pedido de mudança.</li>
+<li>Retreinar ou converter modelos; mudar textos sobre os bichos.</li>
+<li>Instalar o app novo no celular como app separado.</li>
+</ul>
+<div class="box hl">
+<p><b>Exportar e importar o álbum</b> não faz parte desta spec. Está numa <b>spec separada, em andamento na branch <code>spec/exportar-album</code></b>.</p>
+<p>O <code>spec.md</code> do site novo ainda diz que o assunto foi "adiado por Arthur". A outra spec também trata da correção do <code>sw.js</code> (R8): vale olhar as duas juntas antes de decidir D2 e D4.</p>
+</div>
+
+<h2>7. Riscos</h2>
+<div class="row">
+<div class="box bad"><b>Estragar o banco da pessoa,</b> que não tem cópia de segurança<p>A E1 não toca nele; regras fixas; testes nos dois sentidos; D4 antes da E8.</p></div>
+<div class="box bad"><b>O app atual apagar os caches do novo (R8)</b><p>O novo não cria cache antes da correção D2.</p></div>
+<div class="box"><b>Alguém abrir o endereço sem a barra</b><p>Divulgar com a barra; corrigir em D2.</p></div>
+<div class="box"><b>Copiar arquivos grandes sem perceber</b><p>A montagem tem uma trava que recusa.</p></div>
+<div class="box"><b>O app novo travar uma correção do atual</b><p>Desfazer a mudança do novo; entregas pequenas.</p></div>
+<div class="box"><b>Regras de decisão reescritas ficarem diferentes das antigas</b><p>Um teste compara as duas versões.</p></div>
+<div class="box"><b>Gastar o dobro de internet da hospedagem</b><p>Mesmos endereços nos dois apps; conferir em cada entrega.</p></div>
+<div class="box"><b>Textos sobre os bichos perderem a fonte</b><p>Os dois leem os mesmos dados, com fonte ao lado; na biologia, a pesquisadora decide.</p></div>
+<div class="box"><b>Versões das ferramentas mudarem até a hora de fazer</b><p>Conferir de novo ao instalar e anotar.</p></div>
+</div>
+
+<h2>8. O que você precisa decidir</h2>
+<p class="box ok"><b>Para validar e começar a E1, só a D1 é necessária.</b></p>
+
+<h3>D1. Quando a arrumação de pastas vai para a <code>main</code>?</h3>
+<div class="box opt ok"><b>a)</b> Agora, sozinha, antes da E1. <span class="tag rec">Recomendada</span><p>Se algo falhar, a causa é clara.</p></div>
+<div class="box opt"><b>b)</b> Junto com a E1.</div>
+<p class="soft">Juntar na <code>main</code> já dispara uma publicação: o mesmo conteúdo sai de outra pasta.</p>
+
+<h3>D2. Pode haver uma correção pequena no <code>sw.js</code> do app atual?</h3>
+<p class="soft">Ela resolve o apagamento de caches (R8) e o endereço sem barra. A tela não muda.</p>
+<div class="box opt ok"><b>a)</b> Sim, num pedido próprio, depois da E1 e antes da E6. <span class="tag rec">Recomendada</span><p>Sem isso, o app atual apaga o que o novo guardar.</p></div>
+<div class="box opt"><b>b)</b> Não mexer. O app novo fica sem uso garantido sem internet até a troca.</div>
+
+<h3>D3. Qual a primeira funcionalidade depois da base?</h3>
+<div class="box opt ok"><b>a)</b> "Sapo, rã ou perereca?" <span class="tag rec">Recomendada</span><p>Não usa modelo nem dados da pessoa.</p></div>
+<div class="box opt"><b>b)</b> Lista e página das espécies.</div>
+<div class="box opt"><b>c)</b> Ouvir pelo microfone.</div>
+
+<h3>D4. O app novo pode gravar no álbum e nos registros sem existir cópia de segurança?</h3>
+<div class="box opt ok"><b>a)</b> Não: exportar o álbum volta à fila antes da E8. <span class="tag rec">Recomendada</span><p>Esses dados só existem no aparelho da pessoa. Não trava E1 a E7.</p></div>
+<div class="box opt"><b>b)</b> Sim, só com os testes de convivência entre os dois apps.</div>
+
+<h3>Escolhas já feitas, que você pode mudar</h3>
+<ul>
+<li>A página da E1 é pública, mas sem link e fora dos buscadores.</li>
+<li>Os textos da página (acima).</li>
+<li>O app novo não se instala no celular até a troca.</li>
+<li>Se a montagem do app novo falhar, nada é publicado, nem do atual.</li>
+</ul>
+
+<h3>Como saber que a E1 está pronta</h3>
+<ul class="check">
+<li>☐ Os testes e a montagem passam numa cópia limpa do projeto.</li>
+<li>☐ Nada mudou em <code>apps/legacy</code>, e os testes do app atual passam.</li>
+<li>☐ O app novo pesa menos de 2 MB, sem nenhum modelo, som ou foto.</li>
+<li>☐ Dois OKs de revisão.</li>
+<li>☐ Depois de publicar, o site no ar confere e as duas páginas abrem num celular. Uma pessoa junta o pedido.</li>
+</ul>
+
+</main>
+</body>
+</html>
