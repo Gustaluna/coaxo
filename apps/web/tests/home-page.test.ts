@@ -15,6 +15,8 @@ const texts = (markup: string) =>
     .map((text) => text.trim())
     .filter(Boolean);
 
+const HIDDEN = ['6 kHz', '4', '2', '0:00'];
+
 /** The same, for the parts of index.html that are on screen when the app opens. */
 function legacyTexts(): string[] {
   const page = readLegacy('index.html');
@@ -23,14 +25,14 @@ function legacyTexts(): string[] {
     ...texts(part('<header', '</header>')),
     ...texts(part('<section id="tela-ouvir"', '<section id="tela-foto"'))
       // The clock and the scale of the spectrogram belong to the listening, which is hidden.
-      .filter((text) => !['6 kHz', '4', '2', '0:00'].includes(text)),
+      .filter((text) => !HIDDEN.includes(text)),
     ...texts(part('<nav', '</nav>')),
   ];
 }
 
 describe('home page', () => {
   it('shows the texts and buttons of index.html, in its order', () => {
-    expect(texts(html)).toEqual(legacyTexts());
+    expect(texts(html).filter((text) => !HIDDEN.includes(text))).toEqual(legacyTexts());
     expect(legacyTexts()).toContain('Quem está cantando?');
   });
 
