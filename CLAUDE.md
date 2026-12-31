@@ -46,6 +46,7 @@ O repositório é um monorepo (um só repositório para vários projetos). O app
 | `apps/legacy/lugar.js` | busca de cidade e nome do ponto do GPS |
 | `apps/legacy/ouvido.js` | roda o modelo numa linha separada (Web Worker, ONNX Runtime Web) |
 | `apps/legacy/som.js`, `captura.worklet.js`, `espectrograma.js`, `gravacoes.js` | microfone e arquivos, desenho do som, gravações e fotos guardadas no aparelho |
+| `apps/legacy/album-export.js`, `album-export-ui.js`, `zip-writer.js` | "Exportar meu álbum" (Ajustes e fim do Álbum): tudo o que está no aparelho num .zip. O formato não muda depois de publicado; está em `docs/specs/2026-12-31-exportar-album/spec.md`. Só lê |
 | `apps/legacy/sw.js` | faz abrir sem internet |
 | `apps/legacy/modelo/`, `apps/legacy/dados/`, `apps/legacy/fotos/` | modelo, informações e fotos, com as licenças em `LEIA.txt` |
 | `apps/fabrica/dados/montar_base_anuros.py` | baixa gravações abertas e soma à base em `apps/fabrica/dados/base_anuros/` |
@@ -66,7 +67,7 @@ O repositório é um monorepo (um só repositório para vários projetos). O app
 | `apps/web/scripts/` | montam os dois apps em `_site/` (`assemble-site.ts`), servem no computador (`serve-site.ts`) e comparam o site no ar (`check-live-site.ts`) |
 | `apps/web/tests/`, `apps/web/e2e/` | testes do app novo: de unidade e no navegador, inclusive a convivência com o atual |
 | `.github/workflows/publicar.yml` | publica os dois apps juntos no GitHub Pages |
-| `testes/` | `testar_app.mjs` abre o app num navegador; `testar_regras.mjs` testa `decisao.js` |
+| `testes/` | `testar_app.mjs` abre o app num navegador; `testar_regras.mjs` testa `decisao.js`; `testar_zip.mjs`, `testar_exportar.mjs` e `testar_exportar_tela.mjs` testam a exportação (o último num navegador, com internet cortada e vindo da 10.1); `testar_exemplo.mjs` confere `exemplos/backup-v1.zip`, que `gerar_exemplo.mjs` cria |
 | `apps/fabrica/testes/testar_conferencia.py` | prova que título errado não passa |
 | `apps/fabrica/requirements.txt` | os pacotes de Python da fábrica |
 
