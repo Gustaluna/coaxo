@@ -1,14 +1,57 @@
 # Backlog do Coaxo
 
-Primeira versão: a lista do que há para fazer ou conferir. A organização será revista depois. A ordem não é uma fila, e não há prazos.
+Primeira versão: a lista do que há para fazer ou conferir. A organização será revista depois. O item 1 (migração) tem prioridade máxima; os demais não estão em ordem de fila. Não há prazos.
 
 Base: [`estado-atual.html`](estado-atual.html) (retrato de 30/12/2026, commit `afcbce9`), `CLAUDE.md` e `dados/cantos_para_baixar.md`.
 
-Grupos: [riscos e lacunas](#1-riscos-e-lacunas) · [inconsistências](#2-inconsistências-entre-textos-e-código) · [números de qualidade](#3-ressalvas-sobre-os-números-de-qualidade) · [não verificado](#4-o-que-ainda-não-foi-verificado) · [pendências do projeto](#5-pendências-já-registradas-no-projeto) · [evolução](#6-evolução-planejada-ainda-não-desenhada)
+Grupos: [migração (prioridade máxima)](#1-migração-lado-a-lado-prioridade-máxima) · [riscos e lacunas](#2-riscos-e-lacunas) · [inconsistências](#3-inconsistências-entre-textos-e-código) · [números de qualidade](#4-ressalvas-sobre-os-números-de-qualidade) · [não verificado](#5-o-que-ainda-não-foi-verificado) · [pendências do projeto](#6-pendências-já-registradas-no-projeto)
 
 Palavras usadas aqui: **deploy** é publicar o app; **cache** é a cópia de arquivos guardada no aparelho; **IndexedDB** é o banco de dados do navegador; **CI** são as tarefas automáticas do GitHub; **service worker** (`sw.js`) é o programa do navegador que faz o app abrir sem internet.
 
-## 1. Riscos e lacunas
+## 1. Migração lado a lado (prioridade máxima)
+
+**Situação:** caminho decidido por Arthur. Nada foi criado nem movido ainda, e não é para começar sem um novo pedido.
+
+### A decisão
+
+- O site atual vai para `apps/legado` e **continua em `/coaxo/`**.
+- O app novo, em Next.js (exportado como site estático, no GitHub Pages), fica em `apps/web` e é publicado em **`/coaxo/novo/`**.
+- O app novo recebe **uma funcionalidade por vez**.
+- Quando o novo fizer tudo o que o atual faz, **os dois trocam de lugar**.
+
+Alternativas descartadas:
+- reescrever tudo e trocar de uma vez;
+- substituir tela por tela no mesmo endereço.
+
+### Problema, por que importa e arquivos
+
+- **Problema:** passar o app para Next.js sem tirar do ar nem mudar o que as pessoas usam hoje.
+- **Por que importa:** o site está no ar, e o álbum e os registros de cada pessoa só existem no navegador dela.
+- **Arquivos:** `app/` (futuro `apps/legado`), `apps/web` (ainda não existe), `.github/workflows/publicar.yml`, `app/sw.js`, `app/gravacoes.js`, e os programas de `treino/`, `dados/` e `testes/` que apontam para `app/`.
+
+### Partes
+
+1. **Monorepo:** um só repositório com `apps/legado` e `apps/web`.
+2. **Legado no ar:** o site atual segue em `/coaxo/`, sem afetar a produção.
+3. **App novo:** as funcionalidades passam para `apps/web`, uma por vez.
+4. **Troca de lugar:** só quando o novo fizer tudo o que o atual faz.
+
+**Feito quando:** o app novo faz tudo o que o atual faz, inclusive sem internet, ocupa o lugar dele e ninguém perdeu dados.
+
+### Cuidados
+
+Os marcados com (observação) são análise de quem escreveu o backlog, não decisão.
+
+- **Mover `app/` mexe no deploy.** `publicar.yml` só dispara com mudanças em `app/**` e envia só a pasta `app`. Ele terá de montar `/coaxo/` e `/coaxo/novo/` na mesma publicação. Os programas que apontam para `app/` precisam mudar junto.
+- **O `sw.js` do legado apaga outros caches da mesma origem** (mesmo endereço `gustaluna.github.io`). Resolver R8 antes de o app novo guardar qualquer coisa.
+- **(observação) `/coaxo/novo/` fica dentro do alcance do service worker do legado,** que vale para tudo abaixo de `/coaxo/`. Ele pode interceptar os arquivos do app novo.
+- **Os dados da pessoa ficam no navegador, e o app novo deve aproveitá-los.** São o banco IndexedDB `coaxo` (versão 3, em `app/gravacoes.js`) e os caches. Nunca apagar o que já está guardado.
+- **(observação) Os dois endereços têm a mesma origem,** então o app novo consegue ler o mesmo banco. Mudar de domínio quebraria isso.
+- **(observação) Se o app novo aumentar a versão do banco,** o legado, que abre a versão 3, deixa de conseguir abri-lo. Os dois precisam conviver.
+- **(observação) A troca de lugar precisa de plano próprio:** quem já instalou o app no celular aponta para `/coaxo/`. O endereço do legado depois da troca ainda não foi definido.
+- Antes de migrar, convém resolver R1 (cópia de segurança), para haver como recuperar os dados se algo der errado.
+
+## 2. Riscos e lacunas
 
 ### R1. O que a pessoa guarda não tem cópia de segurança
 - **Problema:** álbum e registros ficam só no navegador. Dá para baixar um áudio, uma foto ou "o que ensinei", mas não se achou como salvar e restaurar tudo, nem pedido de armazenamento permanente.
@@ -76,7 +119,7 @@ Palavras usadas aqui: **deploy** é publicar o app; **cache** é a cópia de arq
 - **Arquivos:** `.github/workflows/publicar.yml`, `testes/`.
 - **Feito quando:** (no futuro) os testes rodam antes de publicar e há uma forma de ver a mudança antes de ela ir ao ar.
 
-## 2. Inconsistências entre textos e código
+## 3. Inconsistências entre textos e código
 
 ### I1. "Destas, 655" no `LEIA-ME.md`
 - **Problema:** o texto diz "525 delas do Brasil. Destas, 655 foram aprendidas com 10 ou mais amostras". Os 655 são do total mundial; no Brasil são cerca de 177.
@@ -102,7 +145,7 @@ Palavras usadas aqui: **deploy** é publicar o app; **cache** é a cópia de arq
 - **Arquivos:** `CLAUDE.md`, `treino/cerebro.py`.
 - **Feito quando:** o arquivo está no mapa.
 
-## 3. Ressalvas sobre os números de qualidade
+## 4. Ressalvas sobre os números de qualidade
 
 ### Q1. "Talvez": 70 ou 66?
 - **Problema:** os textos dizem que "talvez" acerta 70 em cada 100. A recontagem deu 66 (100 de 152). "Muito provável" (96) e "provável" (85) bateram.
@@ -158,7 +201,7 @@ Palavras usadas aqui: **deploy** é publicar o app; **cache** é a cópia de arq
 - **Arquivos:** `CLAUDE.md`, `app/juntar.js`.
 - **Feito quando:** o número de duplas está escrito e, se possível, há prova com foto e canto do mesmo momento.
 
-## 4. O que ainda não foi verificado
+## 5. O que ainda não foi verificado
 
 | Item | Problema | Por que importa | Arquivos | Feito quando |
 | --- | --- | --- | --- | --- |
@@ -172,7 +215,7 @@ Palavras usadas aqui: **deploy** é publicar o app; **cache** é a cópia de arq
 | V8. Sem internet na primeira visita | O teste existente recarrega a página antes de desligar a rede | Quem abre uma vez e vai para o mato pode não ter tudo guardado | `app/sw.js`, `app/ouvido.js` | Testado abrindo uma única vez e desligando a rede |
 | V9. Segurança | Só uma busca simples por chaves e senhas | O repositório é público e o app mostra textos vindos de fora | `app/` | Uma revisão de segurança foi feita |
 
-## 5. Pendências já registradas no projeto
+## 6. Pendências já registradas no projeto
 
 Os pedidos de gravação quem faz é a responsável pelo projeto, não um agente. Os textos prontos estão em `dados/cantos_para_baixar.md`.
 
@@ -188,26 +231,3 @@ Os pedidos de gravação quem faz é a responsável pelo projeto, não um agente
 - **P10. Ajustar os cortes** em `app/decisao.js` com o que aparecer (etapa 8).
 - **P11. Melhorar a identificação por foto,** onde faltam fotos (etapa 4).
 - **P12. Play Store (opcional),** se a responsável quiser; a conta de desenvolvedor é paga (etapa 9).
-
-## 6. Evolução planejada (ainda não desenhada)
-
-Só a direção está definida. Nada aqui tem desenho, ordem ou prazo.
-
-- **E1. Monorepo:** um só repositório com o site atual e o app novo em pastas separadas.
-  *Feito quando:* a estrutura foi desenhada e aplicada, com a produção funcionando igual.
-- **E2. Site atual como legado:** continua no ar, sem afetar a produção, enquanto o novo é construído.
-  *Feito quando:* quem usa o endereço atual não percebe mudança nem perde dados.
-- **E3. App novo em Next.js,** exportado como site estático no GitHub Pages, recebendo as funcionalidades aos poucos.
-  *Feito quando:* cada funcionalidade migrada funciona no app novo, inclusive sem internet, com os dados da pessoa preservados.
-
-### Cuidados para a evolução
-
-Não são tarefas à parte: valem para E1, E2 e E3. Os marcados com (observação) são desta análise.
-
-- **Mover `app/` mexe no deploy.** `publicar.yml` só dispara com mudanças em `app/**` e envia a pasta `app`. Programas em `treino/`, `dados/` e `testes/` também apontam para `app/`. Mudar tudo junto e conferir a publicação.
-- **O `sw.js` do legado apaga outros caches da mesma origem** (mesmo endereço `gustaluna.github.io`). Resolver R8 antes de o app novo guardar qualquer coisa.
-- **(observação) O service worker do legado vale para tudo abaixo do endereço dele.** Um app novo publicado numa subpasta pode ser interceptado por ele.
-- **Os dados da pessoa ficam no navegador, e o app novo deve aproveitá-los.** São o banco IndexedDB `coaxo` (versão 3, em `app/gravacoes.js`) e os caches. Nunca apagar o que já está guardado.
-- **(observação) O banco só é visível no mesmo endereço.** Mudar de domínio faz o app novo não enxergar os dados.
-- **(observação) Se o app novo aumentar a versão do banco,** o legado, que abre a versão 3, deixa de conseguir abri-lo. Os dois precisam conviver.
-- Antes de migrar, convém resolver R1 (cópia de segurança), para haver como recuperar os dados se algo der errado.
