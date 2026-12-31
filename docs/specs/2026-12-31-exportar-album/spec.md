@@ -130,6 +130,8 @@ Uma ligação pode estar **quebrada**, e isso é normal:
 
 5. Depois do toque em Salvar, aparece embaixo: "Confira se o arquivo apareceu nos seus downloads antes de apagar qualquer coisa daqui." O app **não** diz "salvo": o navegador não informa se o download terminou.
 
+**Fechar.** Toda folha da exportação termina com o botão "Fechar" (`quieto`, o último), como as outras folhas do app: a primeira, "O arquivo está pronto", a das partes, a do álbum vazio e as de erro. A única exceção é a do preparo, que tem "Cancelar". Fechar a folha pronta não interrompe um download já começado; abrir de novo volta à primeira folha.
+
 Rótulos dos botões:
 
 | Momento | Um arquivo | Parte `n` de `t` |
@@ -165,8 +167,8 @@ Exportar só lê. Nada é alterado nem apagado.
 | Nada guardado nas seis lojas nem em `capas` | "Ainda não há nada para exportar. Grave um canto ou tire uma foto primeiro." Só com o botão "Fechar" |
 | Escuta em andamento | recado "Pare a escuta antes de exportar." |
 | Um som, uma foto ou um canto ensinado não pôde ser lido | a exportação continua, e o final diz o que faltou: "Não consegui ler 1 gravação, 2 fotos e 1 canto ensinado. O resto está no arquivo." |
-| O banco não abre ou a leitura geral falha | "Não consegui ler o que está guardado. Feche as outras abas do Coaxo e tente de novo." |
-| Outro erro no preparo | "Não consegui preparar o arquivo." e "Tentar de novo". Nenhum arquivo incompleto é oferecido |
+| O banco não abre ou a leitura geral falha | "Não consegui ler o que está guardado. Feche as outras abas do Coaxo e tente de novo." Com "Fechar" |
+| Outro erro no preparo | "Não consegui preparar o arquivo.", com "Tentar de novo" e "Fechar". Nenhum arquivo incompleto é oferecido |
 | A pessoa fecha a folha de compartilhar do sistema (`AbortError`) | nada muda, e o botão continua lá |
 | Compartilhar falha por outro motivo | recado "Não consegui compartilhar. Use Salvar o arquivo." |
 
@@ -535,3 +537,4 @@ Dúvidas técnicas da implementação, respondidas pelo autor da spec em 31/12/2
 | T1 | `onBytes` recebe o incremento ou o total já lido? | O incremento |
 | T1 | T1, T2 e T3 escrevem no mesmo arquivo de testes? | Não: um arquivo para cada uma, na seção "Automáticos" |
 | T1 | De que tipo são `modifiedAt` e `crc32`? | Milissegundos ou `Date`; número sem sinal |
+| T3 | "O arquivo está pronto" e as folhas de erro têm "Fechar"? | Sim, em todas, menos na do preparo, que tem "Cancelar" |
