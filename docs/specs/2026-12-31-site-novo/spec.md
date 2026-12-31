@@ -341,7 +341,7 @@ O que a igualdade de arquivos não cobre é o navegador de quem abre os dois app
 Situação em 31/12/2026: a `main` (`afcbce9`) é ancestral do ramo, então não há conflito; a árvore do site é idêntica; o ramo `main` não tem proteção; só a `main` pode publicar no ambiente `github-pages`.
 
 1. Arthur decide o momento (D1). A recomendação é ir antes da E1 e sozinho: se algo falhar, a causa é só a mudança de pastas.
-2. Refazer as conferências no último commit: ancestral, árvore igual, `testar_regras`, `testar_app` e `testar_conferencia`.
+2. Refazer as conferências no último commit: ancestral, árvore igual, `testar_regras`, `testar_app` e `testar_conferencia`. Nesta data, `testar_regras` e `testar_app` (com `CANAL=chrome`) passaram no ramo; `testar_conferencia` não foi rodado, por falta do `onnxruntime` do Python na máquina.
 3. Conferir se há trabalho não enviado em `app/`, `dados/` ou `treino/` em outros computadores, sobretudo no da pesquisadora. Depois do `git pull`, os arquivos locais ignorados pelo git ficam no lugar antigo; `apps/fabrica/treino/lugar_antigo.py` avisa e mostra como mover.
 4. Abrir o PR de `por-ordem-na-casa` para a `main`. Juntar **dispara a publicação**, porque muda `apps/legacy/**` e `publicar.yml`: o mesmo conteúdo sai de outra pasta.
 5. Esperar uns 10 minutos (tempo de cache do Pages) e conferir o site no ar.
