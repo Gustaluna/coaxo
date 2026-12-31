@@ -1,13 +1,11 @@
-// The new app on its own, at /coaxo/novo/ (tests 1 to 5 of the spec).
+// The new app on its own, at /coaxo/ (tests 1 to 5 of the spec).
 
 import { expect, type Page, test } from '@playwright/test';
 
-const NEW_APP = '/coaxo/novo/';
-const LEGACY_APP = '/coaxo/';
+const NEW_APP = '/coaxo/';
 
 const heading = (page: Page) =>
   page.getByRole('heading', { name: 'O novo Coaxo está em construção' });
-const openButton = (page: Page) => page.getByRole('link', { name: 'Abrir o Coaxo' });
 
 /** Opens the new app and waits for its fonts and any late request. */
 async function openNewApp(page: Page): Promise<void> {
@@ -45,40 +43,20 @@ for (const [width, height] of [
   });
 }
 
-test('the button leads to the current app and "back" returns', async ({ page }) => {
-  await openNewApp(page);
-  await openButton(page).click();
-  await expect(page).toHaveURL(LEGACY_APP);
-  await expect(page.locator('#botao')).toBeVisible();
-
-  await page.goBack();
-  await expect(page).toHaveURL(NEW_APP);
-  await expect(heading(page)).toBeVisible();
-});
-
-test('is in Portuguese and hidden from search engines', async ({ page }) => {
+test('is in Portuguese and open to search engines', async ({ page }) => {
   await openNewApp(page);
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
-});
-
-test('the button takes focus and opens with the keyboard', async ({ page }) => {
-  await openNewApp(page);
-  await page.keyboard.press('Tab');
-  await expect(openButton(page)).toBeFocused();
-  await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(LEGACY_APP);
+  await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
 });
 
 test.describe('with JavaScript off', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('the text and the button still appear', async ({ page }) => {
+  test('the text still appears', async ({ page }) => {
     await page.goto(NEW_APP);
     await expect(heading(page)).toBeVisible();
     await expect(page.getByText('Aqui vai entrar, aos poucos')).toBeVisible();
-    await expect(openButton(page)).toHaveAttribute('href', LEGACY_APP);
-    await expect(openButton(page)).toBeVisible();
+    await expect(page.getByText('Versão de construção:')).toBeVisible();
   });
 });
 
@@ -112,4 +90,18 @@ test('on a clean device, leaves nothing stored', async ({ page, context }) => {
     serviceWorkers: [],
   });
   expect(await context.cookies()).toEqual([]);
+});
+
+test('an address that does not exist shows the 404 of Coaxo', async ({ page }) => {
+  const response = await page.goto(`${NEW_APP}nao-existe/`);
+
+  expect(response?.status()).toBe(404);
+  await expect(page).toHaveTitle('Página não encontrada · Coaxo');
+  await expect(page.getByRole('heading', { name: 'Página não encontrada' })).toBeVisible();
+  // Reachable and usable with the keyboard alone.
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Ir para o começo' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(NEW_APP);
+  await expect(heading(page)).toBeVisible();
 });

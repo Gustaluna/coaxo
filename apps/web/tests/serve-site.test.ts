@@ -4,10 +4,13 @@ import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { startSiteServer } from '../scripts/serve-site.ts';
+import { readOptions, type SiteServer, startSiteServer } from '../scripts/serve-site.ts';
 
 let root: string;
+let site: SiteServer;
 let server: Server;
+let siteDir: string;
+let legacyDir: string;
 let port: number;
 
 type Reply = {
@@ -36,10 +39,12 @@ function get(path: string, method = 'GET'): Promise<Reply> {
 
 beforeAll(async () => {
   root = await mkdtemp(join(tmpdir(), 'serve-site-'));
-  const siteDir = join(root, '_site');
+  siteDir = join(root, '_site');
+  legacyDir = join(root, 'legacy');
   const files: Record<string, string> = {
     'index.html': 'home',
-    'novo/index.html': 'new home',
+    '404.html': 'not here',
+    'sobre/index.html': 'about',
     'app.js': 'js',
     'vendor/ort/ort.mjs': 'mjs',
     'vendor/ort/ort.wasm': 'wasm',
@@ -56,7 +61,10 @@ beforeAll(async () => {
     await writeFile(join(siteDir, path), content);
   }
   await writeFile(join(root, 'secret.txt'), 'secret');
-  server = await startSiteServer({ siteDir, port: 0 });
+  await mkdir(legacyDir);
+  await writeFile(join(legacyDir, 'index.html'), 'legacy home');
+  site = await startSiteServer({ siteDir, port: 0 });
+  server = site.server;
   port = (server.address() as AddressInfo).port;
 });
 
@@ -72,7 +80,7 @@ describe('serve-site', () => {
 
   it('serves the index of a folder', async () => {
     expect(await get('/coaxo/')).toMatchObject({ status: 200, body: 'home' });
-    expect(await get('/coaxo/novo/')).toMatchObject({ status: 200, body: 'new home' });
+    expect(await get('/coaxo/sobre/')).toMatchObject({ status: 200, body: 'about' });
   });
 
   it.each([
@@ -109,8 +117,8 @@ describe('serve-site', () => {
 
   it.each([
     ['/coaxo', '/coaxo/'],
-    ['/coaxo/novo', '/coaxo/novo/'],
-    ['/coaxo/novo?a=1', '/coaxo/novo/?a=1'],
+    ['/coaxo/sobre', '/coaxo/sobre/'],
+    ['/coaxo/sobre?a=1', '/coaxo/sobre/?a=1'],
   ])('redirects the folder %s to %s', async (from, to) => {
     const reply = await get(from);
 
@@ -136,10 +144,47 @@ describe('serve-site', () => {
     const reply = await get(path);
 
     expect(reply.status).toBe(404);
-    expect(reply.body).not.toContain('secret');
+    expect(reply.body).toBe('not here');
+    expect(reply.headers['content-type']).toBe('text/html; charset=utf-8');
+  });
+
+  it('answers HEAD of a missing file with 404 and no body', async () => {
+    expect(await get('/coaxo/nada.js', 'HEAD')).toMatchObject({ status: 404, body: '' });
+  });
+
+  it('swaps the folder on the same port, with a plain 404 when there is no 404.html', async () => {
+    site.serveFrom(legacyDir);
+    try {
+      expect(await get('/coaxo/')).toMatchObject({ status: 200, body: 'legacy home' });
+      expect(await get('/coaxo/app.js')).toMatchObject({ status: 404, body: '404 Not Found\n' });
+    } finally {
+      site.serveFrom(siteDir);
+    }
+    expect(await get('/coaxo/')).toMatchObject({ status: 200, body: 'home' });
   });
 
   it('refuses methods other than GET and HEAD', async () => {
     expect((await get('/coaxo/', 'POST')).status).toBe(405);
+  });
+});
+
+describe('command line', () => {
+  it('serves _site/ on port 4173 by default', () => {
+    expect(readOptions([])).toEqual({ siteDir: expect.stringMatching(/_site$/), port: 4173 });
+  });
+
+  it('serves the current app with --site legacy, on the port asked for', () => {
+    expect(readOptions(['--site', 'legacy', '--port', '4174'])).toEqual({
+      siteDir: expect.stringMatching(/apps[/\\]legacy$/),
+      port: 4174,
+    });
+  });
+
+  it.each([
+    [['--site', 'old'], 'Invalid site'],
+    [['--port', '70000'], 'Invalid port'],
+    [['--port', 'abc'], 'Invalid port'],
+  ])('refuses %j', (args, message) => {
+    expect(() => readOptions(args)).toThrow(message);
   });
 });

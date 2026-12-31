@@ -2,7 +2,8 @@ import { mkdir, mkdtemp, readFile, rm, truncate, writeFile } from 'node:fs/promi
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { assembleSite, compareWithLegacy } from '../scripts/assemble-site.ts';
+import { assembleSite, compareShared } from '../scripts/assemble-site.ts';
+import { SHARED_FOLDERS } from '../src/lib/site-paths.ts';
 
 let root: string;
 let legacyDir: string;
@@ -27,7 +28,13 @@ beforeEach(async () => {
   legacyDir = join(root, 'legacy');
   webDir = join(root, 'web');
   destDir = join(root, '_site');
+  for (const folder of SHARED_FOLDERS) {
+    await mkdir(join(legacyDir, folder), { recursive: true });
+  }
   await put(join(legacyDir, 'index.html'), 'legacy home');
+  await put(join(legacyDir, 'app.js'), 'legacy code');
+  await put(join(legacyDir, 'sw.js'), 'legacy worker');
+  await put(join(legacyDir, 'manifest.webmanifest'), 'manifest');
   await put(join(legacyDir, 'modelo', 'ouvido.onnx'), new Uint8Array([0, 1, 2, 255]));
   await put(join(webDir, 'out', 'index.html'), 'new home');
   await put(join(webDir, 'out', '_next', 'static', 'app.js'), 'script');
@@ -38,15 +45,21 @@ afterEach(async () => {
 });
 
 describe('assembleSite', () => {
-  it('copies the legacy app to the root and the new app to novo/', async () => {
+  it('copies the new app to the root, beside the shared folders and the manifest', async () => {
     await assemble();
 
-    expect(await readFile(join(destDir, 'index.html'), 'utf8')).toBe('legacy home');
+    expect(await readFile(join(destDir, 'index.html'), 'utf8')).toBe('new home');
+    expect(await readFile(join(destDir, '_next', 'static', 'app.js'), 'utf8')).toBe('script');
+    expect(await readFile(join(destDir, 'manifest.webmanifest'), 'utf8')).toBe('manifest');
     expect([...(await readFile(join(destDir, 'modelo', 'ouvido.onnx')))]).toEqual([0, 1, 2, 255]);
-    expect(await readFile(join(destDir, 'novo', 'index.html'), 'utf8')).toBe('new home');
-    expect(await readFile(join(destDir, 'novo', '_next', 'static', 'app.js'), 'utf8')).toBe(
-      'script',
-    );
+  });
+
+  it('takes no code from the legacy app', async () => {
+    await assemble();
+
+    for (const name of ['app.js', 'sw.js']) {
+      await expect(readFile(join(destDir, name))).rejects.toThrow('ENOENT');
+    }
   });
 
   it('recreates the destination, dropping what was there before', async () => {
@@ -58,26 +71,28 @@ describe('assembleSite', () => {
   });
 
   it('ignores files and folders whose name starts with a dot', async () => {
-    await put(join(legacyDir, '.DS_Store'));
-    await put(join(legacyDir, '.cache', 'a.txt'));
+    await put(join(legacyDir, 'dados', '.DS_Store'));
+    await put(join(legacyDir, 'dados', '.cache', 'a.txt'));
     await put(join(webDir, 'out', '.hidden'));
 
     const summary = await assemble();
 
     expect(summary.files).toBe(2);
-    await expect(readFile(join(destDir, '.DS_Store'))).rejects.toThrow('ENOENT');
-    await expect(readFile(join(destDir, '.cache', 'a.txt'))).rejects.toThrow('ENOENT');
-    await expect(readFile(join(destDir, 'novo', '.hidden'))).rejects.toThrow('ENOENT');
+    await expect(readFile(join(destDir, 'dados', '.DS_Store'))).rejects.toThrow('ENOENT');
+    await expect(readFile(join(destDir, 'dados', '.cache', 'a.txt'))).rejects.toThrow('ENOENT');
+    await expect(readFile(join(destDir, '.hidden'))).rejects.toThrow('ENOENT');
   });
 
-  it('reports the number of files, bytes and a sha256 of the legacy set', async () => {
+  it('reports the number of files, bytes and a sha256 of the shared set', async () => {
     const first = await assemble();
+    await put(join(legacyDir, 'app.js'), 'changed code');
+    await put(join(webDir, 'out', 'index.html'), 'another home');
     const again = await assemble();
-    await put(join(legacyDir, 'index.html'), 'legacy homf');
+    await put(join(legacyDir, 'manifest.webmanifest'), 'manifesT');
     const changed = await assemble();
 
     expect(first.files).toBe(2);
-    expect(first.bytes).toBe('legacy home'.length + 4);
+    expect(first.bytes).toBe('manifest'.length + 4);
     expect(first.sha256).toMatch(/^[0-9a-f]{64}$/);
     expect(again.sha256).toBe(first.sha256);
     expect(changed.sha256).not.toBe(first.sha256);
@@ -89,11 +104,26 @@ describe('assembleSite', () => {
     await expect(assemble()).rejects.toThrow('out/index.html');
   });
 
-  it('fails when the legacy app already has a "novo" entry', async () => {
-    await put(join(legacyDir, 'novo', 'a.txt'));
+  it.each(SHARED_FOLDERS)('fails when the legacy app has no %s/ folder', async (folder) => {
+    await rm(join(legacyDir, folder), { recursive: true });
 
-    await expect(assemble()).rejects.toThrow('"novo"');
+    await expect(assemble()).rejects.toThrow(`${folder}/`);
   });
+
+  it('fails when the legacy app has no manifest', async () => {
+    await rm(join(legacyDir, 'manifest.webmanifest'));
+
+    await expect(assemble()).rejects.toThrow('manifest.webmanifest');
+  });
+
+  it.each([...SHARED_FOLDERS, 'manifest.webmanifest', 'Fotos'])(
+    'fails when the new app output has its own "%s"',
+    async (name) => {
+      await put(join(webDir, 'out', name, 'index.html'));
+
+      await expect(assemble()).rejects.toThrow(`belong to the legacy app: ${name}`);
+    },
+  );
 
   it.each(['onnx', 'wasm', 'bin', 'pac', 'mp3', 'MP3'])(
     'fails when the new app output has a .%s file',
@@ -125,19 +155,19 @@ describe('assembleSite', () => {
   });
 });
 
-describe('compareWithLegacy', () => {
+describe('compareShared', () => {
   beforeEach(async () => {
     await assemble();
   });
 
-  it('finds no difference right after assembling, novo/ aside', async () => {
-    expect(await compareWithLegacy(legacyDir, destDir)).toEqual([]);
+  it('finds no difference right after assembling, the new app aside', async () => {
+    expect(await compareShared(legacyDir, destDir)).toEqual([]);
   });
 
   it('notices a single changed byte', async () => {
     await put(join(destDir, 'modelo', 'ouvido.onnx'), new Uint8Array([0, 1, 2, 254]));
 
-    expect(await compareWithLegacy(legacyDir, destDir)).toEqual([
+    expect(await compareShared(legacyDir, destDir)).toEqual([
       'different content: modelo/ouvido.onnx',
     ]);
   });
@@ -145,12 +175,12 @@ describe('compareWithLegacy', () => {
   it('notices an extra file', async () => {
     await put(join(destDir, 'modelo', 'extra.txt'));
 
-    expect(await compareWithLegacy(legacyDir, destDir)).toEqual(['extra file: modelo/extra.txt']);
+    expect(await compareShared(legacyDir, destDir)).toEqual(['extra file: modelo/extra.txt']);
   });
 
   it('notices a missing file', async () => {
-    await rm(join(destDir, 'index.html'));
+    await rm(join(destDir, 'manifest.webmanifest'));
 
-    expect(await compareWithLegacy(legacyDir, destDir)).toEqual(['missing file: index.html']);
+    expect(await compareShared(legacyDir, destDir)).toEqual(['missing file: manifest.webmanifest']);
   });
 });

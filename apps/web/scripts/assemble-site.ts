@@ -1,9 +1,11 @@
-// Joins apps/legacy and the exported new app into _site/. See "Programas" in the spec.
+// Builds _site/: the exported new app at the root, plus the shared folders and the manifest of
+// apps/legacy. See "Programas" in the spec.
 
 import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import { copyFile, lstat, mkdir, readdir, rm } from 'node:fs/promises';
 import { dirname, extname, join, resolve } from 'node:path';
+import { SHARED_FOLDERS } from '../src/lib/site-paths.ts';
 
 export type AssembleOptions = {
   legacyDir: string;
@@ -15,11 +17,11 @@ export type AssembleOptions = {
 export type AssembleSummary = {
   files: number;
   bytes: number;
-  /** Hash of the sorted "sha256  path" lines of every legacy file. */
+  /** Hash of the sorted "sha256  path" lines of every shared file. */
   sha256: string;
 };
 
-const NEW_APP_FOLDER = 'novo';
+const MANIFEST = 'manifest.webmanifest';
 // The new app must use the models and sounds of the legacy app, never ship copies of them.
 const HEAVY_EXTENSIONS = new Set(['.onnx', '.wasm', '.bin', '.pac', '.mp3']);
 // The spec says "1 MB" and "10 MB"; decimal megabytes were chosen, the stricter reading.
@@ -46,6 +48,15 @@ async function listFiles(root: string, folder = ''): Promise<string[]> {
   return files.sort();
 }
 
+/** The files of the legacy app that go into the site, as paths relative to it. */
+async function listSharedFiles(root: string): Promise<string[]> {
+  const files: string[] = [MANIFEST];
+  for (const folder of SHARED_FOLDERS) {
+    files.push(...(await listFiles(root, folder)));
+  }
+  return files.sort();
+}
+
 async function hashFile(path: string): Promise<string> {
   const hash = createHash('sha256');
   for await (const chunk of createReadStream(path)) {
@@ -54,22 +65,44 @@ async function hashFile(path: string): Promise<string> {
   return hash.digest('hex');
 }
 
-async function exists(path: string): Promise<boolean> {
+async function statOrNull(path: string) {
   try {
-    await lstat(path);
-    return true;
+    return await lstat(path);
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
-      return false;
+      return null;
     }
     throw error;
   }
 }
 
-async function copyTree(from: string, to: string): Promise<void> {
-  for (const path of await listFiles(from)) {
+async function copyFiles(from: string, to: string, paths: string[]): Promise<void> {
+  for (const path of paths) {
     await mkdir(dirname(join(to, path)), { recursive: true });
     await copyFile(join(from, path), join(to, path));
+  }
+}
+
+async function checkLegacy(legacyDir: string): Promise<void> {
+  for (const folder of SHARED_FOLDERS) {
+    if (!(await statOrNull(join(legacyDir, folder)))?.isDirectory()) {
+      throw new Error(`Missing shared folder in ${legacyDir}: ${folder}/`);
+    }
+  }
+  if (!(await statOrNull(join(legacyDir, MANIFEST)))?.isFile()) {
+    throw new Error(`Missing ${MANIFEST} in ${legacyDir}`);
+  }
+}
+
+/** A page or file of the new app must not take the place of something shared. */
+async function checkCollisions(outDir: string): Promise<void> {
+  const reserved = new Set<string>([...SHARED_FOLDERS, MANIFEST]);
+  // Compared in lower case: on macOS "Fotos" and "fotos" are the same folder.
+  const clashes = (await readdir(outDir)).filter((name) => reserved.has(name.toLowerCase()));
+  if (clashes.length > 0) {
+    throw new Error(
+      `The new app output uses names that belong to the legacy app: ${clashes.sort().join(', ')}`,
+    );
   }
 }
 
@@ -94,12 +127,20 @@ async function checkHeavyFiles(outDir: string): Promise<void> {
 }
 
 /**
- * Compares every file of destDir, except novo/, with legacyDir.
+ * Compares the shared folders and the manifest of destDir with those of legacyDir.
  * Returns one line per difference; an empty list means they are identical.
  */
-export async function compareWithLegacy(legacyDir: string, destDir: string): Promise<string[]> {
-  const expected = await listFiles(legacyDir);
-  const found = (await listFiles(destDir)).filter((path) => !path.startsWith(`${NEW_APP_FOLDER}/`));
+export async function compareShared(legacyDir: string, destDir: string): Promise<string[]> {
+  const expected = await listSharedFiles(legacyDir);
+  const found: string[] = [];
+  if (await statOrNull(join(destDir, MANIFEST))) {
+    found.push(MANIFEST);
+  }
+  for (const folder of SHARED_FOLDERS) {
+    if (await statOrNull(join(destDir, folder))) {
+      found.push(...(await listFiles(destDir, folder)));
+    }
+  }
   const expectedSet = new Set(expected);
   const foundSet = new Set(found);
   const differences = found
@@ -115,8 +156,7 @@ export async function compareWithLegacy(legacyDir: string, destDir: string): Pro
   return differences;
 }
 
-async function summarize(root: string): Promise<AssembleSummary> {
-  const files = await listFiles(root);
+async function summarize(root: string, files: string[]): Promise<AssembleSummary> {
   const hash = createHash('sha256');
   let bytes = 0;
   for (const path of files) {
@@ -126,26 +166,26 @@ async function summarize(root: string): Promise<AssembleSummary> {
   return { files: files.length, bytes, sha256: hash.digest('hex') };
 }
 
-/** Recreates destDir with the legacy app at its root and webDir/out in destDir/novo. */
+/** Recreates destDir with webDir/out at its root, beside what is shared with the legacy app. */
 export async function assembleSite(options: AssembleOptions): Promise<AssembleSummary> {
   const { legacyDir, webDir, destDir } = options;
   const outDir = join(webDir, 'out');
   // Removed first so that a failed run does not leave an older site behind.
   await rm(destDir, { recursive: true, force: true });
-  if (!(await exists(join(outDir, 'index.html')))) {
+  if (!(await statOrNull(join(outDir, 'index.html')))) {
     throw new Error(`Missing out/index.html in ${webDir}. Run "npm run build" first.`);
   }
-  if (await exists(join(legacyDir, NEW_APP_FOLDER))) {
-    throw new Error(`The legacy app has a "novo" entry, which the new app would overwrite.`);
-  }
+  await checkLegacy(legacyDir);
+  await checkCollisions(outDir);
   await checkHeavyFiles(outDir);
-  await copyTree(legacyDir, destDir);
-  await copyTree(outDir, join(destDir, NEW_APP_FOLDER));
-  const differences = await compareWithLegacy(legacyDir, destDir);
+  const shared = await listSharedFiles(legacyDir);
+  await copyFiles(outDir, destDir, await listFiles(outDir));
+  await copyFiles(legacyDir, destDir, shared);
+  const differences = await compareShared(legacyDir, destDir);
   if (differences.length > 0) {
     throw new Error(`The assembled site differs from the legacy app:\n${differences.join('\n')}`);
   }
-  return summarize(legacyDir);
+  return summarize(legacyDir, shared);
 }
 
 if (import.meta.main) {
@@ -157,7 +197,7 @@ if (import.meta.main) {
       destDir: resolve(webDir, '../../_site'),
     });
     console.log(
-      `_site/ ready. Legacy app: ${summary.files} files, ${summary.bytes} bytes, sha256 ${summary.sha256}`,
+      `_site/ ready. Shared with the legacy app: ${summary.files} files, ${summary.bytes} bytes, sha256 ${summary.sha256}`,
     );
   } catch (error) {
     console.error(error instanceof Error ? error.message : error);

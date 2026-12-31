@@ -10,11 +10,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { checkLiveSite, main } from '../scripts/check-live-site.ts';
 
 const SITE: Record<string, string> = {
-  'index.html': '<h1>legacy</h1>',
+  'index.html': '<h1>new</h1>',
   'app.js': 'const version = 1;',
   'modelo/ouvido.onnx': 'heavy-model-bytes',
   'cantos/Boana x#1.mp3': 'song',
-  'novo/index.html': '<h1>new</h1>',
 };
 
 type Request = { method: string; path: string; headers: IncomingHttpHeaders };
@@ -144,22 +143,15 @@ describe('check live site', () => {
     expect(requests.every((r) => r.method === 'GET')).toBe(true);
   });
 
-  it('also checks the two addresses that people open', async () => {
+  it('also checks the address that people open', async () => {
     await check();
     expect(methodOf('')).toBe('GET');
-    expect(methodOf('novo/')).toBe('GET');
   });
 
-  it('reports the new app when it was not published', async () => {
-    live.delete('novo/index.html');
+  it('reports a site with no page at the root', async () => {
+    await rm(join(siteDir, 'index.html'));
     const result = await check();
-    expect(result.differences.map((d) => d.path)).toEqual(['novo/', 'novo/index.html']);
-  });
-
-  it('reports the new app when it was not assembled', async () => {
-    await rm(join(siteDir, 'novo'), { recursive: true });
-    const result = await check();
-    expect(result.differences).toEqual([{ path: 'novo/', problem: 'missing in the local site' }]);
+    expect(result.differences).toEqual([{ path: './', problem: 'missing in the local site' }]);
   });
 
   it('ignores files that start with a dot, which are not published', async () => {

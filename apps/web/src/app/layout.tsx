@@ -7,8 +7,6 @@ import { sharedUrl } from '@/lib/site-paths';
 export const metadata: Metadata = {
   title: 'Coaxo',
   description: 'O novo Coaxo, em construção.',
-  // Public for whoever has the address, but not listed by search engines.
-  robots: { index: false, follow: false },
   icons: { icon: sharedUrl('icones/icone.svg') },
 };
 

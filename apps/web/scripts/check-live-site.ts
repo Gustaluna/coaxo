@@ -130,14 +130,11 @@ export async function checkLiveSite(options: CheckOptions): Promise<CheckResult>
     file,
     byContent: options.full || TEXT_FILE.test(file),
   }));
-  // The two addresses that people open: the current app and the new one.
-  for (const path of ['', 'novo/']) {
-    const file = `${path}index.html`;
-    if (files.includes(file)) {
-      targets.push({ path, file, byContent: true });
-    } else {
-      differences.push({ path: path || './', problem: 'missing in the local site' });
-    }
+  // The address that people open.
+  if (files.includes('index.html')) {
+    targets.push({ path: '', file: 'index.html', byContent: true });
+  } else {
+    differences.push({ path: './', problem: 'missing in the local site' });
   }
 
   const queue = targets.values();
