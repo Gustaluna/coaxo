@@ -2,7 +2,7 @@
 # Assim a rede treina com o mesmo recorte que o app faz, e nítido. Pode parar e rodar de novo: continua de onde estava. As fotos de prova são guardadas também inteiras, em inteiras/
 from pathlib import Path; import os; RAIZ=Path(__file__).resolve().parents[2]; TRAB=Path(os.environ.get("FOTOS",RAIZ/"dados/fotos")); TRAB.mkdir(parents=True,exist_ok=True); os.chdir(TRAB)      # as fotos e os arquivos do caminho ficam em dados/fotos
 import sys,json,time,cv2,numpy as np,urllib.request,threading,queue,hashlib,onnxruntime as ort,concurrent.futures as cf; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from quadro import inteira,quadrado; cv2.setNumThreads(1)
-M=RAIZ/'apps/legacy/modelo'; info=json.load(open(M/'olho.json')); olho=ort.InferenceSession(str(M/'olho.onnx'),providers=['CPUExecutionProvider']); LADO,FOLGA=384,1.25; os.makedirs('q384',exist_ok=True); os.makedirs('inteiras',exist_ok=True); teste=lambda p:int(hashlib.sha256(('foto'+(p or '?')).encode()).hexdigest(),16)%100<12
+M=RAIZ.parent/'legacy/modelo'; info=json.load(open(M/'olho.json')); olho=ort.InferenceSession(str(M/'olho.onnx'),providers=['CPUExecutionProvider']); LADO,FOLGA=384,1.25; os.makedirs('q384',exist_ok=True); os.makedirs('inteiras',exist_ok=True); teste=lambda p:int(hashlib.sha256(('foto'+(p or '?')).encode()).hexdigest(),16)%100<12
 def pega(u):
     for q in ('/large.','/medium.'):
         for k in range(4):

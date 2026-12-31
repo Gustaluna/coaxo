@@ -15,7 +15,7 @@ import json, sys
 from pathlib import Path
 import numpy as np
 
-RAIZ = Path(__file__).resolve().parent.parent; REGUA = RAIZ / "apps/legacy/dados/regua.json"
+RAIZ = Path(__file__).resolve().parent.parent; REGUA = RAIZ.parent / "legacy/dados/regua.json"
 PESO = {"anuraset": .28, "silencio": .07, "inat_br": .20, "inat_ou": .15, "novas": .20, "sem_lugar": .10}      # quanto cada prova pesa: a do AnuraSet é grande, mas são só quatro lugares
 DESCONTOS = {"esperada": 0, "rara": -.9, "longe": -2, "fora": -3.2}; TESTE, TETO_UMA = -.2, .65
 FRASES = [(.9, "muito provável"), (.7, "provável"), (.4, "talvez"), (0, "pouco provável")]

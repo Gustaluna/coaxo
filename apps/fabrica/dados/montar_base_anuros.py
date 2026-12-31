@@ -601,6 +601,7 @@ def main():
         sys.exit("Diga seu e-mail: --contato seu@email.com (os sites pedem para saber quem está baixando)")
     if not args.so_catalogo and not shutil.which("ffmpeg"):
         sys.exit("Falta o ffmpeg. No Ubuntu/WSL: sudo apt install ffmpeg")
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "treino")); from lugar_antigo import conferir_lugar_antigo; conferir_lugar_antigo()
     destino = Path(args.destino)
     destino.mkdir(parents=True, exist_ok=True)
     rede = Rede(args.contato, args.pausa)

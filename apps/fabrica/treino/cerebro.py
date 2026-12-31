@@ -3,8 +3,11 @@ import base64, json, subprocess
 from pathlib import Path
 import numpy as np, onnxruntime as ort
 
+from lugar_antigo import conferir_lugar_antigo
+
+conferir_lugar_antigo()
 RAIZ = Path(__file__).resolve().parent.parent
-MODELO, DADOS = RAIZ / "apps" / "legacy" / "modelo", RAIZ / "apps" / "legacy" / "dados"
+MODELO, DADOS = RAIZ.parent / "legacy" / "modelo", RAIZ.parent / "legacy" / "dados"
 TAXA, JANELA = 32000, 96000            # 3 segundos a 32 mil amostras por segundo
 UMA = .49                              # a maior nota de uma espécie ensinada com uma gravação só: o app só diz "talvez"
 POUCAS = 10                            # com menos amostras que isto, a espécie está "em teste"

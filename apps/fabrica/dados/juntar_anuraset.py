@@ -97,6 +97,7 @@ def baixar(nome, pasta):
 
 
 def main():
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "treino")); from lugar_antigo import conferir_lugar_antigo; conferir_lugar_antigo()
     base = Path(__file__).resolve().parent / "base_anuros"; pasta = base / "anuraset"; pasta.mkdir(parents=True, exist_ok=True)
     especies, forte, som = [baixar(n, pasta) for n in ("species.csv", "strong_labels.zip", "raw_data.zip")]
     marcas, ouvir = ler_marcas(forte, especies), Ouvir(som, pasta / "resumos"); linhas = juntar(marcas, ouvir, sorted(n for n in marcas if n in ouvir.onde), base / "anuraset.npz")

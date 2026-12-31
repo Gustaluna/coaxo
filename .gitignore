@@ -1,11 +1,22 @@
 __pycache__/
 .venv/
+testes/telas/
+node_modules/
+
+# a fábrica
+apps/fabrica/dados/base_anuros/
+apps/fabrica/dados/baixados/
+apps/fabrica/dados/minhas_gravacoes/
+apps/fabrica/dados/para_conferir/
+apps/fabrica/treino/baixados/
+apps/fabrica/dados/aprendido/
+apps/fabrica/dados/fotos/
+
+# lugar antigo: continua ignorado, para não subir sem querer o que ficou lá
 dados/base_anuros/
 dados/baixados/
 dados/minhas_gravacoes/
 dados/para_conferir/
 treino/baixados/
-testes/telas/
-node_modules/
 dados/aprendido/
 dados/fotos/
