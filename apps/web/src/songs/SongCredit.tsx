@@ -1,6 +1,23 @@
 import type { Song } from './song-data';
 
-/** credito() of cantos.js. First version, made by P1. */
+// LICENCAS in fotos.js.
+const LICENSES: Record<string, string> = {
+  cc0: 'domínio público',
+  'cc-by': 'CC BY',
+  'cc-by-nc': 'CC BY-NC',
+  'cc-by-sa': 'CC BY-SA',
+  'cc-by-nc-sa': 'CC BY-NC-SA',
+};
+
+/** credito() of cantos.js: who recorded the song, where, and under which license. */
 export function SongCredit({ song }: { song: Song }) {
-  return <>Gravado por {song.author}</>;
+  return (
+    <>
+      {`Gravado por ${song.author}${song.place ? ` em ${song.place}` : ''}, `}
+      <a target="_blank" rel="noopener" href={song.link}>
+        {LICENSES[song.license] || song.license}
+      </a>
+      . Trecho cortado e limpo.
+    </>
+  );
 }
