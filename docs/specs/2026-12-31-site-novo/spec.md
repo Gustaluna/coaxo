@@ -247,7 +247,7 @@ apps/web/
     serve-site.ts            serve _site/ em /coaxo/, como o GitHub Pages
     check-live-site.ts       compara o site no ar com _site/
   src/
-    app/layout.tsx, page.tsx, page.module.css
+    app/layout.tsx, page.tsx, not-found.tsx, page.module.css
     styles/tokens.css        variáveis de cor e fontes, com os nomes atuais
     styles/base.css          regras gerais mínimas
     lib/site-paths.ts        os dois endereços: do app e do que é compartilhado
@@ -291,6 +291,7 @@ Por quê:
 
 - **`trailingSlash: true` é obrigatório.** Sem ele, o link para o início vira `/coaxo/novo`, fora do alcance do futuro service worker e no caso que falha com o do legado.
 - **`generateBuildId` é obrigatório.** Sem ele, o Next.js sorteia um identificador a cada build, que vira nome de pasta e entra no HTML: dois builds do mesmo commit saem diferentes, e `check-live-site` nunca passa (achado na revisão da E1).
+- **`src/app/not-found.tsx` é obrigatório,** com o título em `metadata` e sem `<title>` no JSX. Na 404 padrão do Next.js 16.5.3, o `<title>` sai ora antes, ora depois das outras tags, e `check-live-site` acusa diferenças falsas (achado na revisão da E1). Como o GitHub Pages só usa o `404.html` da raiz, essa página só aparece em `/coaxo/novo/404.html`.
 - **`turbopack.root` fixo:** `npm i playwright` na raiz, como o `CLAUDE.md` ensina, cria lá outro `package-lock.json`, que confundiria o Next.js.
 - **`agentRules: false` e `experimental.agentUpgrade: false`:** sem os dois, `next dev` cria um `AGENTS.md` (visto na implementação da P1, com a 16.5.3).
 - **`rewrites` só no desenvolvimento:** o export não aceita. Como o modo de desenvolvimento não aponta tudo o que o export proíbe, vale o `npm run build`.
@@ -314,7 +315,7 @@ Regras para as entregas seguintes:
 - `complexity/noImportantStyles`
 - `security/noDangerouslySetInnerHtml`
 
-Exceções: `noDefaultExport` desligada em `page.tsx`, `layout.tsx` e `*.config.ts`; `noHexColors` desligada só em `src/styles/tokens.css`. O Biome só olha `apps/web`, sem `.next`, `out` e `next-env.d.ts`.
+Exceções: `noDefaultExport` desligada em `page.tsx`, `layout.tsx`, `not-found.tsx` e `*.config.ts`; `noHexColors` desligada só em `src/styles/tokens.css`. O Biome só olha `apps/web`, sem `.next`, `out` e `next-env.d.ts`.
 
 ### Modelos e arquivos grandes, sem duplicar
 

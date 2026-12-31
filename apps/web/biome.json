@@ -42,7 +42,7 @@
   },
   "overrides": [
     {
-      "includes": ["**/page.tsx", "**/layout.tsx", "**/*.config.ts"],
+      "includes": ["**/page.tsx", "**/layout.tsx", "**/not-found.tsx", "**/*.config.ts"],
       "linter": { "rules": { "style": { "noDefaultExport": "off" } } }
     },
     {
