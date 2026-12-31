@@ -10,7 +10,7 @@ Palavras usadas aqui: **deploy** é publicar o app; **cache** é a cópia de arq
 
 ## 1. Migração lado a lado (prioridade máxima)
 
-**Situação:** caminho decidido por Arthur. **Passos 1 e 2 feitos** e juntados em `por-ordem-na-casa` (falta ir para a `main`): o site atual foi para `apps/legacy/` e a fábrica para `apps/fabrica/`. O app Next.js ainda não foi criado; a [spec do site novo](specs/2026-12-31-site-novo/spec.md) aguarda validação.
+**Situação:** caminho decidido por Arthur. **Passos 1 e 2 feitos** e juntados em `por-ordem-na-casa` (falta ir para a `main`): o site atual foi para `apps/legacy/` e a fábrica para `apps/fabrica/`. A [spec do site novo](specs/2026-12-31-site-novo/spec.md) foi validada por Arthur em 31/12/2026. A entrega E1 (base do app em `apps/web` e publicação dos dois) está escrita no ramo `feat/site-novo-e1`: **falta a revisão, o PR e publicar.** O app novo ainda é só uma página "em construção"; as funcionalidades começam na E2.
 
 ### A decisão
 
@@ -27,7 +27,7 @@ Alternativas descartadas:
 
 - **Problema:** passar o app para Next.js sem tirar do ar nem mudar o que as pessoas usam hoje.
 - **Por que importa:** o site está no ar, e o álbum e os registros de cada pessoa só existem no navegador dela.
-- **Arquivos:** `apps/legacy/`, `apps/web` (ainda não existe), `apps/README.md`, `.github/workflows/publicar.yml`, `apps/legacy/sw.js`, `apps/legacy/gravacoes.js`, `docs/superpowers/specs/2026-12-30-monorepo-design.md`.
+- **Arquivos:** `apps/legacy/`, `apps/web/`, `apps/README.md`, `.github/workflows/publicar.yml`, `apps/legacy/sw.js`, `apps/legacy/gravacoes.js`, `docs/superpowers/specs/2026-12-30-monorepo-design.md`.
 
 ### Partes
 
@@ -42,7 +42,8 @@ Alternativas descartadas:
 
 Os marcados com (observação) são análise de quem escreveu o backlog, não decisão.
 
-- **O deploy ainda publica só o legado.** `publicar.yml` dispara com mudanças em `apps/legacy/**` e envia só essa pasta. Quando o app novo existir, ele terá de montar `/coaxo/` e `/coaxo/novo/` na mesma publicação.
+- **Os dois saem da mesma publicação.** `publicar.yml` monta `/coaxo/` e `/coaxo/novo/` juntos; um defeito no app novo segura também uma correção do atual. Saída: reverter o PR do app novo.
+- **`/coaxo/novo` sem a barra no fim** não abre para quem já usou o app atual, até a E1b. Divulgar sempre com a barra.
 - **O `sw.js` do legado apaga outros caches da mesma origem** (mesmo endereço `gustaluna.github.io`). O R8 é corrigido na entrega E1b da spec do site novo (versão 10.3 do legado); até lá, o app novo não cria cache.
 - **(observação) `/coaxo/novo/` fica dentro do alcance do service worker do legado,** que vale para tudo abaixo de `/coaxo/`. Ele pode interceptar os arquivos do app novo.
 - **Os dados da pessoa ficam no navegador, e o app novo deve aproveitá-los.** São o banco IndexedDB `coaxo` (versão 3, em `apps/legacy/gravacoes.js`) e os caches. Nunca apagar o que já está guardado.
@@ -85,7 +86,7 @@ Os marcados com (observação) são análise de quem escreveu o backlog, não de
 - **Feito quando:** há uma decisão sobre como guardar os arquivos grandes.
 
 ### R6. Programas auxiliares sem versão fixa
-- **Problema:** `requirements.txt` lista só três pacotes, sem versões; os outros estão citados nos textos; não há `package.json`.
+- **Problema:** `requirements.txt` lista só três pacotes, sem versões; os outros estão citados nos textos; só o app novo tem `package.json` com versões fixas (`apps/web/`).
 - **Por que importa:** um treino ou teste que funciona hoje pode parar de funcionar.
 - **Arquivos:** `apps/fabrica/requirements.txt`, `apps/fabrica/treino/olho/LEIA.txt`, `CLAUDE.md`, `testes/testar_app.mjs`.
 - **Feito quando:** um computador novo consegue instalar tudo, com versões anotadas, e rodar os testes.
@@ -234,5 +235,5 @@ Pedido de Arthur. O processo inteiro está em [`PROCESSO.md`](PROCESSO.md). F1 a
 
 - **F1. QA humano e feedbacks:** uma pessoa testa a funcionalidade e devolve o que achou.
 - **F2. Abertura do PR depois do QA.**
-- **F3. CI/CD:** testes e publicação automáticos. Junta o antigo risco "publicação direta a partir da `main`": hoje um envio para a `main` publica direto, o ramo não tem proteção, o CI não roda testes e não há ambiente de teste. **Arthur aceita isso por enquanto: é melhoria para depois, não urgência.** O que se quer no futuro: os testes rodam antes de publicar e há uma forma de ver a mudança antes de ela ir ao ar. Arquivos: `.github/workflows/publicar.yml`, `testes/`, `apps/fabrica/testes/`.
-- **F4. Regras de estilo de código:** **definidas e aprovadas** em [`ESTILO.md`](ESTILO.md). Falta configurar o Biome quando o app novo for criado e ligar as checagens no CI (F3).
+- **F3. CI/CD:** testes e publicação automáticos. Junta o antigo risco "publicação direta a partir da `main`": hoje um envio para a `main` publica direto, o ramo não tem proteção, não há checagem no PR nem ambiente de teste. A publicação roda `check` e os testes de unidade do app novo, mas não os de navegador nem os de `testes/`. **Arthur aceita isso por enquanto: é melhoria para depois, não urgência.** O que se quer no futuro: os testes rodam antes de publicar e há uma forma de ver a mudança antes de ela ir ao ar. Arquivos: `.github/workflows/publicar.yml`, `testes/`, `apps/fabrica/testes/`.
+- **F4. Regras de estilo de código:** **definidas e aprovadas** em [`ESTILO.md`](ESTILO.md). O Biome está configurado em `apps/web/` e roda na publicação. Falta ligar as checagens no PR (F3).
