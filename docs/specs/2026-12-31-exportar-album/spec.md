@@ -150,9 +150,9 @@ Rótulos dos botões:
 | gravações | itens de `sons` |
 | fotos | itens de `fotos`: as dos registros, as escolhidas para figurinhas e as que nada usa mais |
 | cantos ensinados | itens de `licoes` |
-| de N espécies | nomes diferentes em `licoes` e `ensinadas` juntas |
+| de N espécies | nomes diferentes (`sci`) em `licoes` |
 
-- **"Espécies" conta todas as que a pessoa ensinou, em qualquer estado:** `sabe` (aprendeu), `sabia` (o app já reconhecia), `ainda nao` (tentou e não aprendeu) e as que ainda não têm gravações suficientes, que só existem em `licoes`. É a mesma lista de "O que eu ensinei" (`resumo`, em `app/ensino.js:137-140`). O texto não diz "aprendidas", porque nem todas foram.
+- **"Espécies" conta todas as que a pessoa ensinou, em qualquer estado:** `sabe` (aprendeu), `sabia` (o app já reconhecia), `ainda nao` (tentou e não aprendeu) e as que ainda não têm gravações suficientes. É a mesma lista de "O que eu ensinei" (`resumo`, em `app/ensino.js:137-140`): as espécies saem só de `licoes`, e `ensinadas` só diz o estado de cada uma. A loja `ensinadas` vai inteira no arquivo de qualquer jeito. O texto não diz "aprendidas", porque nem todas foram.
 - Linha com zero não aparece. Um só: "1 encontro no álbum", "1 registro", "1 gravação", "1 foto", "1 canto ensinado", "de 1 espécie".
 - Se só houver fotos de figurinha escolhidas (`capas`), a folha mostra a linha das fotos; se nem isso, "As fotos escolhidas das suas figurinhas".
 
@@ -164,11 +164,22 @@ Exportar só lê. Nada é alterado nem apagado.
 | --- | --- |
 | Nada guardado nas seis lojas nem em `capas` | "Ainda não há nada para exportar. Grave um canto ou tire uma foto primeiro." Só com o botão "Fechar" |
 | Escuta em andamento | recado "Pare a escuta antes de exportar." |
-| Um som ou foto não pôde ser lido | a exportação continua, e o final diz "Não consegui ler 1 gravação e 2 fotos. O resto está no arquivo." |
+| Um som, uma foto ou um canto ensinado não pôde ser lido | a exportação continua, e o final diz o que faltou: "Não consegui ler 1 gravação, 2 fotos e 1 canto ensinado. O resto está no arquivo." |
 | O banco não abre ou a leitura geral falha | "Não consegui ler o que está guardado. Feche as outras abas do Coaxo e tente de novo." |
 | Outro erro no preparo | "Não consegui preparar o arquivo." e "Tentar de novo". Nenhum arquivo incompleto é oferecido |
 | A pessoa fecha a folha de compartilhar do sistema (`AbortError`) | nada muda, e o botão continua lá |
 | Compartilhar falha por outro motivo | recado "Não consegui compartilhar. Use Salvar o arquivo." |
+
+Como montar o aviso do que não foi lido, a partir de `missing`:
+
+| Loja | Texto (um; vários) |
+| --- | --- |
+| `sons` | "1 gravação"; "2 gravações" |
+| `fotos` | "1 foto"; "2 fotos". Conta uma vez, mesmo que falhem `corte` e `inteira` |
+| `licoes` | "1 canto ensinado"; "2 cantos ensinados" |
+| `ensinadas` | "o que o app aprendeu de 1 espécie"; "o que o app aprendeu de 2 espécies" |
+
+Só entram as lojas em que algo faltou, nesta ordem, com vírgulas e "e" antes da última. As duas últimas devem ser raras: os números de `licoes` e `ensinadas` vêm junto com o registro, então uma falha ali costuma derrubar a leitura inteira e mostrar o aviso de "Não consegui ler o que está guardado".
 
 ## Formato do arquivo, versão 1
 
@@ -311,7 +322,7 @@ Para o app novo. Não descreve telas.
 | `ensinadas` | `sci` |
 | `fotos` | tamanho e CRC-32 de `corte` e de `inteira`; se a ficha dona já existe, a foto dela não entra outra vez |
 
-- `counts` é o número de itens de cada loja, para conferir a leitura. Não é o texto da folha: lá, "espécies" junta `licoes` e `ensinadas`.
+- `counts` é o número de itens de cada loja, para conferir a leitura. Não é o texto da folha: lá, "espécies" são os nomes diferentes em `licoes`, e não o número de itens de `ensinadas`.
 - O que já existe no aparelho vence; a importação completa o que falta, como um som que estava em outra parte.
 - `ensinadas` é um resultado calculado a partir das `licoes`. Se a espécie já existe e entraram lições novas, o certo é treinar de novo.
 - Preferência só entra se estiver vazia no destino. `capas` se junta por espécie.
@@ -410,9 +421,9 @@ Sem navegador:
 - `unzip -t` e o `zipfile` do Python abrem o ZIP, e os bytes de cada entrada são iguais aos originais.
 - `Float32Array` vai e volta sem mudar um bit; as cinco ligações, a chave `'solta…'` e a ligação quebrada são preservadas.
 - Com um limite pequeno, as partes se dividem, cada uma leva o `backup.json` completo e nenhuma mídia falta ou se repete.
-- As contagens: cantos vêm de `licoes`; espécies juntam `sabe`, `sabia`, `ainda nao` e as que só têm lições, sem repetir; o singular sai certo.
+- As contagens: cantos vêm de `licoes`; espécies são os nomes diferentes em `licoes`, sem repetir, com `sabe`, `sabia`, `ainda nao` ou sem estado, e batem com a lista de "O que eu ensinei"; o singular sai certo.
 - A `README.txt` sai igual ao texto da spec, com e sem o trecho das partes.
-- `Blob` que falha vai para `missing`, e o resto sai. Cancelar rejeita e não entrega arquivo.
+- `Blob` que falha vai para `missing`, e o resto sai. O aviso sai certo para cada loja, no singular, no plural e com várias juntas. Cancelar rejeita e não entrega arquivo.
 
 No navegador (Playwright), com um banco preparado:
 
@@ -441,7 +452,12 @@ A versão sai **sem teste em iPhone e Android**. Fica sem confirmação:
 - se um arquivo de 500 MB cabe na memória de um celular;
 - salvar no Android, no navegador e instalado.
 
-Quem publicar anota isso no PR. Não se diz a ninguém que funciona no iPhone até alguém testar. O que as pessoas relatarem depois entra aqui.
+Onde fica anotado:
+
+- **No PR do ramo da implementação para a `main`**, cuja junção é a publicação. Quem abre o PR põe na descrição: "iPhone e Android não verificados, por decisão do Arthur (D5)", com a lista acima.
+- **Nesta seção**, que é o registro permanente. O PR posterior para `por-ordem-na-casa` só aponta para cá.
+
+Não se diz a ninguém que funciona no iPhone até alguém testar. O que as pessoas relatarem depois entra aqui.
 
 ### Está pronto quando
 
@@ -451,7 +467,7 @@ Quem publicar anota isso no PR. Não se diz a ninguém que funciona no iPhone at
 4. `CACHE` e `VERSAO` dizem 10.2, e os arquivos novos estão em `BASICO`.
 5. `backup-v1.zip` está no repositório.
 6. Há 2 OKs da revisão, como pede o processo.
-7. O PR diz que iPhone e Android não foram verificados.
+7. O PR do ramo da implementação para a `main` diz que iPhone e Android não foram verificados.
 8. Depois de publicado, o site mostra a versão 10.2 num navegador que tinha a 10.1.
 
 ## Publicar e levar para `por-ordem-na-casa`
@@ -459,7 +475,7 @@ Quem publicar anota isso no PR. Não se diz a ninguém que funciona no iPhone at
 **Juntar na `main` publica na hora:** `publicar.yml` dispara com mudança em `app/**`. Só com autorização do Arthur, depois do QA.
 
 1. Implementar num ramo criado da `main` e passar por testes, revisão e QA.
-2. Com a autorização, juntar na `main` e conferir o site.
+2. Abrir o PR desse ramo para a `main`, com a nota do que não foi verificado (D5). Com a autorização, juntar, o que publica, e conferir o site.
 3. Logo depois, num ramo criado de `por-ordem-na-casa`: `git merge origin/main`. **Não** copiar à mão nem usar `cherry-pick`: o merge registra que a mudança já entrou.
 4. Resolver a pasta. Um ensaio desse merge, com o Git 2.55 e mudanças de mentira, deu isto:
    - `app.js` e `sw.js` foram sozinhos para `apps/legacy/`.
