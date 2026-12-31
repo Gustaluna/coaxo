@@ -1,0 +1,18 @@
+/* Colors of olhos.js and of the little eyes of mata.js. */
+:root {
+  --eyes-gold: #d9a441;
+  --eyes-copper: #c98236;
+  --eyes-olive: #b99a4c;
+  --eyes-straw: #d2b25c;
+  --eyes-moss: #a9a55c;
+  --eyes-rust: #c56f3b;
+  --eyes-red: #c0452f;
+  --eyes-pupil: #050c08;
+  --eyes-glint: #fffbe9;
+
+  --peek-gold: #d9a441;
+  --peek-copper: #c9703a;
+  --peek-pale: #b9c08a;
+  --peek-straw: #e0b765;
+  --peek-moss: #a8b46a;
+}

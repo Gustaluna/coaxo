@@ -1,38 +1,72 @@
 'use client';
 
-// First version, made by P1: texts and buttons of index.html, without the forest.
+// The first screen: #tela-ouvir of index.html, as it stays while the model loads. Listening, the
+// spectrogram and "Mais" come with E8 and E9.
 
+import { type CSSProperties, useRef } from 'react';
 import { useNavigation } from '@/frame/navigation';
 import { Screen } from '@/frame/Screen';
 import { useToast } from '@/frame/toast';
 import { Forest } from './Forest';
 import styles from './home.module.css';
+import './home.global.css';
 import { TreeFrog } from './TreeFrog';
+import { useFrogGaze } from './use-frog-gaze';
+
+// The eyes of the button are closed while the model loads.
+const CLOSED_EYES = { '--ar': -1 } as CSSProperties;
 
 export function HomeScreen() {
-  const { open } = useNavigation();
+  const { current, open } = useNavigation();
   const toast = useToast();
+  const frog = useRef<HTMLButtonElement>(null);
+  // The frog only looks around once there is a model, which marks the body (E8).
+  useFrogGaze(frog, () => current.tela !== 'ouvir' || !document.body.dataset.pronto);
   return (
     <Screen name="ouvir" className={styles.home} data-estado="carregando">
       <Forest albumCount={0}>
         <button
+          ref={frog}
           type="button"
           className={`${styles.frog} sapo`}
+          style={CLOSED_EYES}
           id="botao"
           disabled
           aria-label="Ouvir"
         >
-          <span className="toca">
+          <span className={`${styles.den} toca`}>
             <TreeFrog />
           </span>
-          <span id="rotulo">Ouvir</span>
+          <span id="rotulo" className={styles.label}>
+            Ouvir
+          </span>
         </button>
       </Forest>
+      <div className={`${styles.visor} visor`} hidden>
+        <canvas id="espectro" role="img" aria-label="Espectrograma do som ao vivo" />
+        <span className={`${styles.hertz} hz`} style={{ '--f': 0.25 } as CSSProperties}>
+          6 kHz
+        </span>
+        <span className={`${styles.hertz} hz`} style={{ '--f': 0.5 } as CSSProperties}>
+          4
+        </span>
+        <span className={`${styles.hertz} hz`} style={{ '--f': 0.75 } as CSSProperties}>
+          2
+        </span>
+        <span className={`${styles.clock} relogio`} id="relogio">
+          0:00
+        </span>
+      </div>
       <div className={`${styles.invite} convite`}>
         <h1>Quem está cantando?</h1>
         <p id="dica">Preparando o ouvido do app…</p>
-        <button type="button" className="saber" data-grupos="" onClick={() => open('grupos')}>
-          <span className="tres" aria-hidden="true">
+        <button
+          type="button"
+          className={`${styles.learn} saber`}
+          data-grupos=""
+          onClick={() => open('grupos', { grupo: 'geral' })}
+        >
+          <span className={`${styles.dots} tres`} aria-hidden="true">
             <i />
             <i />
             <i />
@@ -40,7 +74,7 @@ export function HomeScreen() {
           Sapo, rã ou perereca?
         </button>
       </div>
-      <ol className="achados" id="achados" aria-live="polite" />
+      <ol className={`${styles.found} achados`} id="achados" aria-live="polite" />
       <button
         type="button"
         className={`${styles.corner} ${styles.left} ponta esquerda`}
@@ -66,7 +100,7 @@ export function HomeScreen() {
         </svg>
         Mais
       </button>
-      <div className="fotos-da-sessao" id="fotos-da-sessao" />
+      <div className={`${styles.sessionPhotos} fotos-da-sessao`} id="fotos-da-sessao" />
       <input
         type="file"
         id="arquivo"
