@@ -1,13 +1,13 @@
 # Site novo em Next.js (`apps/web`), que vai ocupar `/coaxo/`
 
-Situação: validada (revisão 2)
+Situação: validada (revisão 2); a revisão 3 registra ordens de Arthur do mesmo dia
 Validada por: Arthur em 31/12/2026
 
 Segue [`PROCESSO.md`](../../PROCESSO.md) e [`ESTILO.md`](../../ESTILO.md) e continua o [item 1 do backlog](../../BACKLOG.md#1-migração-lado-a-lado-prioridade-máxima). Descreve o estado de `por-ordem-na-casa` no commit `962d054`, que já tem a E1 (PR #8) e a versão 10.2 (PR #9).
 
 **O que mudou de plano.** Palavras de Arthur, em 31/12/2026: "tudo q for relacionado ao novo site deve estar enfileirado no por ordem na casa, eu so vou mergear quando tivermos todas as funcionalidade do legado no novo e ele nao vai ficar em /novo, vai ficar na raiz como site principal, mas nao agora, no momento tudo precisa ser desenvolvido localmente, feito o qa local, depois fazemos o deploy".
 
-| | Revisão 1 | Revisão 2 (esta) |
+| | Revisão 1 | Revisões 2 e 3 (esta) |
 | --- | --- | --- |
 | Endereço do app novo | `/coaxo/novo/`, ao lado do atual | `/coaxo/`, no lugar do atual |
 | Quando publica | a cada entrega | uma vez só, com tudo pronto (E13) |
@@ -18,7 +18,83 @@ Segue [`PROCESSO.md`](../../PROCESSO.md) e [`ESTILO.md`](../../ESTILO.md) e cont
 
 **Numeração:** SN são decisões desta spec; EA-D, da spec irmã; PA, pontos que estavam em aberto. "F1 a F20" são os itens do inventário; as etapas F1 a F4 do backlog vêm sempre com "do backlog".
 
-**O que esta spec libera:** a E1c (ajuste da E1). O endereço de teste está descrito aqui, mas só vai ao ar com o sim de Arthur. As entregas E2 em diante têm aqui a ordem e as regras comuns; cada uma ganha a própria spec curta antes de ser feita.
+**O que esta spec libera:** a E1c e, pela autorização única de Arthur (SN-10), as entregas E2 a E12 e a ET, cada uma com spec própria que siga esta. A E13 tem spec e validação à parte.
+
+## Modo autônomo e fidelidade ao site atual
+
+Arthur, em 31/12/2026: "n quero a parada no meio, vou assumir esse risco priorizando a autonomia, mas vamos focar em migrar mantendo design e comportamento exatamente como no legado". À pergunta "Aprova de uma vez as specs curtas da E2 a E12 e da ET, para eu nao parar em cada uma?", respondeu: "Sim, e gere o HTML para eu ler depois".
+
+### Como o trabalho corre
+
+- **Sem parada no meio.** Arthur testa uma vez, no fim, no computador e nos dois celulares.
+- **Cada entrega tem `spec.md` e `spec.html`.** Nada espera a leitura de Arthur.
+- **A autorização vale com duas condições:** seguir esta spec e fazer igual ao site atual. O que sair disso não está autorizado.
+- **Dúvida de design, texto ou comportamento:** abrir `apps/legacy/`, fazer igual e anotar em [`revisao-final.md`](revisao-final.md). Ninguém melhora, simplifica nem corrige por conta própria.
+- **Defeito do site atual:** copiar e anotar. Se puder perder ou expor dados, parar.
+
+**Exceção ao [`PROCESSO.md`](../../PROCESSO.md), só para esta migração:** a validação humana das specs de E2 a E12 e da ET já foi dada em conjunto, e o QA por entrega é feito por um agente que não a implementou. O QA humano é um só, no fim. Os 2 OKs e o limite de 5 tentativas continuam.
+
+**O que ainda para o trabalho e vai a Arthur:**
+
+1. risco de perder ou expor dados da pessoa;
+2. conta, gasto ou publicação;
+3. apagar algo que já existe (não vale para os botões de apagar que o site atual já tem, nem para o que esta spec manda tirar);
+4. algo impossível de manter igual, fora da lista abaixo;
+5. 5 tentativas sem os 2 OKs;
+6. informação sobre os bichos: quem decide é a pesquisadora.
+
+**Risco assumido por Arthur:** um defeito que só aparece em celular, ou uma diferença que os testes não veem, pode ser descoberto só no fim, com outras entregas já feitas em cima.
+
+### O que é "igual"
+
+Mesmo desenho, textos, ordem, animações, sons, avisos, tempos de espera escritos no código, dados gravados e resposta a cada toque, em todos os tamanhos de tela. O modelo é a versão que está em `apps/legacy/`. O código por dentro é novo e segue o `ESTILO.md`.
+
+O que a revisão 2 mudaria sem querer, e como fica:
+
+| A revisão 2 previa | O site atual | Agora |
+| --- | --- | --- |
+| Páginas com endereço próprio (`/coaxo/especie/?sci=...`) | Uma página só: o endereço é sempre `/coaxo/`, e recarregar volta à primeira tela | Uma rota só, `/coaxo/`. As telas trocam pelo histórico, como em `app.js` |
+| Abas só do que já existe; botões do alto só na E3 | Quatro abas, lugar e Ajustes sempre à vista | A E2 faz a moldura inteira. O que falta abre um aviso provisório, que não pode sobrar na E13 |
+| Primeira tela só na E8 | O caminho para "Sapo, rã ou perereca?" está nela | A E2 já traz o desenho da primeira tela; a escuta entra na E8 |
+| "Voltar" fecha a folha antes de sair da tela | O "voltar" fecha a folha **e** volta a tela, na mesma vez (`popstate`, em `app.js`) | Igual ao atual |
+| Página 404 com a cara do Coaxo | Não tem: aparece a do GitHub | A E13 tira o `404.html` do pacote. A E1c fica como está |
+| Título e descrição próprios da construção | `<title>` e etiquetas de `index.html` | A E2 copia todas as etiquetas do `<head>`, inclusive o `viewport` |
+
+### O que não dá para manter igual
+
+| Diferença | Por quê |
+| --- | --- |
+| Número e data da versão, em Ajustes e dentro do arquivo exportado | Precisa ser um número novo; é como se sabe qual app está aberto |
+| "Importar um álbum", em Ajustes | O site atual não importa. Arthur pediu (SN-5). Usa os mesmos botões e folhas que já existem |
+| Tempo exato de abertura e a ordem em que fotos e listas terminam de carregar | O código é montado de outro jeito. Não pode ficar visivelmente mais lento |
+| A primeira abertura depois da troca | É uma atualização: acontece uma vez por aparelho |
+
+Por dentro também mudam os nomes dos arquivos de código e dos caches, e o app novo deixa de apagar caches de outros apps (R8). Nada disso aparece na tela. Qualquer outra diferença impossível de evitar para o trabalho (item 4 acima).
+
+### Como os revisores conferem
+
+**1. Comparação automática, `npm run fidelity`** (criada na E2, em `apps/web/e2e/fidelity/`; cada entrega acrescenta as suas telas). Abre o atual (`--site legacy`, porta 4174) e o novo (porta 4173) no mesmo navegador, faz os mesmos toques e compara:
+
+| O quê | Passa se |
+| --- | --- |
+| Captura de tela | nenhum pixel com diferença maior que 8, de 255, em qualquer cor |
+| Texto da tela (`innerText`) | idêntico |
+| Leitura para leitor de tela (`ariaSnapshot`) | idêntica |
+| Animações (`getAnimations()`: propriedades, duração, atraso e repetição) | iguais, com o movimento ligado |
+| Banco, `localStorage` e arquivos baixados depois da ação | iguais, fora horários, números automáticos e versão |
+| Endereço, "voltar", rolagem ao voltar e recarregar | iguais |
+
+- **Condições fixas nos dois:** relógio parado, sorteio (`Math.random`) com a mesma semente, português, fuso de Recife, internet trocada por respostas de mentira, mesmos dados no banco e "menos movimento" nas capturas.
+- **Tamanhos:** 390×844, 1280×800 e, por entrega, ao menos uma tela em 320×568, 700×900 e 844×390, porque o `estilo.css` muda em 620 e 900 px de largura e em 620 e 480 px de altura. Também com "Luz vermelha".
+- **Estados, não só telas:** vazio, carregando, com dados, erro, sem internet, folha aberta, botão com foco e com o mouse em cima.
+- **De onde vem o 8:** em 31/12/2026, o site atual foi comparado com ele mesmo, em duas aberturas, em 9 telas e 2 tamanhos, no Chrome de um Mac. Em 16 das 18 capturas, nenhum pixel mudou; na página da espécie, a diferença foi de até 8. Os textos foram iguais em todas.
+- **Não se aumenta a tolerância nem se esconde um pedaço da tela para passar.** O que se mexe sozinho (espectrograma ao vivo, câmera) é comparado com um som e uma imagem fixos; se ainda assim não der, a spec da entrega diz o pedaço, e o revisor olha.
+
+**2. O roteiro do site atual.** `testes/testar_app.mjs` é a prova de comportamento. Cada entrega roda no app novo os trechos que lhe cabem; depois da E12, ele roda inteiro no app novo, mudando só o endereço. Para isso, o app novo mantém os `id`, `data-*` e nomes de classe que o roteiro usa, como marcas. São tratados como formato que já existe, que o `ESTILO.md` manda manter; as classes de estilo continuam em CSS Modules, com nome em inglês.
+
+**3. Olho.** O comando grava cada par lado a lado, com a diferença pintada, em `apps/web/test-results/fidelity/`. O revisor de funcionalidade abre todos os pares da entrega, usa as duas versões e percorre o arquivo do legado linha por linha, procurando estado que o teste não cobriu. O OK dele lista telas, estados e tamanhos conferidos.
+
+**4. Regras de decisão:** as mesmas entradas nas versões antiga e nova, com a mesma saída (veja "Modelos e arquivos grandes").
 
 ## Objetivo
 
@@ -29,6 +105,7 @@ Fazer o app novo por inteiro sem que nada mude para quem usa o Coaxo. Quando ele
 - Publicar o app novo no endereço do Coaxo antes da E13. O endereço de teste é só para o QA e não é publicação.
 - Mudar `apps/legacy/` por causa do app novo. Ele só recebe o que vier da `main`. Única exceção possível: a versão de volta, preparada na E13 e publicada só se a troca for desfeita.
 - Os detalhes finais da troca: a E13 terá spec própria. Aqui ficam as regras que as outras entregas precisam respeitar para ela dar certo.
+- Melhorar, simplificar ou corrigir design, textos ou comportamento do site atual.
 - Mudar de hospedagem, de endereço ou de domínio.
 - CI completo (F3 do backlog).
 - Retreinar ou converter modelos; mudar textos sobre os bichos.
@@ -54,7 +131,7 @@ Saem o botão "Abrir o Coaxo", que apontaria para a própria página, e o aviso 
 | --- | --- |
 | `por-ordem-na-casa` é juntado na `main` antes da hora | Depois da E1c, sai o site atual, igual, a partir de `apps/legacy/`; o app novo não aparece. Antes da E1c, `/coaxo/novo/` iria ao ar |
 | Uma página do app novo tem o nome de uma pasta compartilhada (`fotos`, `dados`...) | A montagem falha e diz qual |
-| Endereço que não existe | A página 404 do app novo, já com a cara do Coaxo: na raiz, o GitHub Pages usa o `404.html` dele |
+| Endereço que não existe | No computador, a 404 do app novo. No ar, a página padrão do GitHub, como hoje: a E13 tira o `404.html` |
 | A montagem falha na E13 | Nada é publicado. O site atual continua no ar |
 
 ## O que foi conferido antes de escrever
@@ -74,7 +151,7 @@ O servidor entregou o site atual (10.2, da `main`), depois o protótipo no mesmo
 | Abre sem internet depois? | Sim, a página e os arquivos pesados copiados |
 | Dá para voltar ao atual? | Sim. Ele abriu com a ficha e a preferência. Mas apagou os caches do novo e o `outro-app` (R8), e baixou arquivos pesados de novo |
 
-**Não foi testado:** iPhone, Safari, Firefox, ícone instalado, uma aba antiga aberta durante a troca, pouco espaço no aparelho e os modelos grandes já guardados (só havia 4 arquivos pesados no cache). Ficam para o QA da E6 e da E13, agora também em iPhone e Android de verdade (SN-6); o que não for testado é anotado no PR.
+**Não foi testado:** iPhone, Safari, Firefox, ícone instalado, uma aba antiga aberta durante a troca, pouco espaço no aparelho e os modelos grandes já guardados (só havia 4 arquivos pesados no cache). Ficam para o QA da E6 e da E13, no computador, e para o teste final, em iPhone e Android de verdade.
 
 ### Da revisão 1, ainda vale
 
@@ -145,21 +222,21 @@ A 10.2 já veio (PR #9): em `962d054`, `origin/main:app` e `HEAD:apps/legacy` s�
 
 ### QA local de cada entrega
 
-QA é uma pessoa testar o app antes de ele ser aceito.
+QA é testar o app antes de ele ser aceito. Entre a E1c e a E12, quem testa é **um agente que não implementou a entrega**; Arthur testa tudo no fim.
 
 1. **Automático**, num clone limpo: `npm ci`, `check`, `test`, `build`, `assemble`, `e2e`; mais `testar_regras.mjs` e `testar_app.mjs`.
-2. **Lado a lado:** `npm run serve` abre o novo em `http://127.0.0.1:4173/coaxo/`, e `npm run serve -- --site legacy --port 4174` abre o atual. As portas são endereços diferentes para o navegador, então cada um tem os próprios dados e um não atrapalha o outro. A lista de `ok` de `testar_app.mjs` é o roteiro.
+2. **Lado a lado:** `npm run serve` abre o novo em `http://127.0.0.1:4173/coaxo/`, e `npm run serve -- --site legacy --port 4174` abre o atual. As portas são endereços diferentes para o navegador, então cada um tem os próprios dados e um não atrapalha o outro. Rodar `npm run fidelity` (da E2 em diante) e seguir "Como os revisores conferem".
 3. **Mesmo endereço**, para entregas que leem ou gravam dados: abrir o atual na porta 4173, guardar registros, parar, abrir o novo na mesma porta. E o contrário. É a troca em miniatura.
 4. Em 390 px e 1280 px, só com o teclado e com "menos movimento".
-5. A pessoa que testou anota no PR o que viu, com data.
+5. Quem testou anota no PR o que viu, com data, e as dúvidas resolvidas em `revisao-final.md`.
 
 **Limite do teste local:** no computador, `127.0.0.1` permite microfone, câmera e service worker. Num celular que abre o computador pelo Wi-Fi, sem HTTPS, o navegador bloqueia os três. Por isso o QA em celular usa um endereço de teste.
 
 ### QA em celular de verdade: o endereço de teste
 
-Arthur decidiu (SN-6): testar em **Android e iPhone** de verdade, num endereço de teste na internet. O endereço é um **túnel temporário do computador de Arthur, sem conta** (SN-8, opção a), e é Arthur quem testa nos dois celulares (PA-1). **Nada foi instalado nem posto no ar ainda:** as duas coisas esperam o sim de Arthur.
+Arthur decidiu (SN-6): testar em **Android e iPhone** de verdade, num endereço de teste na internet. O endereço é um **túnel temporário do computador de Arthur, sem conta** (SN-8, opção a), e é Arthur quem testa nos dois celulares (PA-1). **Nada foi instalado nem posto no ar ainda:** as duas coisas ficam para o fim e pedem o sim de Arthur. Nenhuma entrega espera por elas.
 
-**Quando:** obrigatório na E6, E7b, E8, E9, E10 e E12, que usam service worker, arquivos, microfone, câmera ou dados da pessoa, e no ensaio da E13. As telas da E2 à E5 são vistas nos celulares na primeira dessas sessões.
+**Quando:** uma vez, no fim, com a E1c à E12 prontas, antes de publicar a E13. Cobre o app inteiro nos dois celulares: escuta, foto, câmera, álbum, importar, sem internet, ícone instalado e o ensaio da troca.
 
 **Regras:**
 
@@ -188,16 +265,16 @@ Arthur decidiu (SN-6): testar em **Android e iPhone** de verdade, num endereço 
 
 **Como é uma sessão:**
 
-1. No ramo da entrega: `npm run build`, `npm run assemble`, `npm run serve`.
+1. Em `por-ordem-na-casa`, com tudo pronto: `npm run build`, `npm run assemble`, `npm run serve`.
 2. Ligar o túnel para a porta 4173 e abrir o endereço, com `/coaxo/` no fim, nos dois celulares.
-3. Seguir o roteiro da entrega. Para ensaiar a troca, começar com `--site legacy`, guardar registros, parar só o servidor e ligar o novo na mesma porta, sem desligar o túnel.
+3. Seguir o roteiro do teste final e a lista de `revisao-final.md`. Para ensaiar a troca, começar com `--site legacy`, guardar registros, parar só o servidor e ligar o novo na mesma porta, sem desligar o túnel.
 4. Desligar o túnel, conferir que o endereço não abre mais e anotar no PR: aparelhos, versões, data e o que falhou.
 
 Os dados criados no teste ficam no navegador do celular, naquele endereço. O álbum de verdade, do site no ar, não é visto nem alterado; para testar com ele, usa-se exportar e importar (E7b).
 
-**Preparação (entrega ET),** depois da E1c, antes do primeiro QA em celular (E6 ou E7b): `serve-site.ts` passa a mandar `X-Robots-Tag: noindex`; `assemble-site.ts` recusa qualquer caminho com `base_anuros`; o roteiro entra em `apps/web/README.md`. Tem spec curta. **A E1c não muda por causa disso.**
+**Preparação (entrega ET),** a qualquer hora entre a E1c e o teste final: `serve-site.ts` passa a mandar `X-Robots-Tag: noindex`; `assemble-site.ts` recusa qualquer caminho com `base_anuros`; o roteiro entra em `apps/web/README.md`. Tem spec própria. **A E1c não muda por causa disso.**
 
-**O que ainda precisa do sim de Arthur, cada um na sua hora:**
+**O que ainda precisa do sim de Arthur, no fim:**
 
 - instalar o `cloudflared` no computador;
 - pôr o teste no ar pela primeira vez, mesmo que por minutos;
@@ -215,20 +292,20 @@ Vai do que só lê para o que grava, e do leve para o que depende de modelo. **"
 | **10.2** | Trazer a versão 10.2 da `main`. **Feita** (PR #9) | — | — | — |
 | **E1c** | Ajustar a E1 para a raiz e para não publicar | — | 10.2 | nenhum |
 | ~~E1b~~ | **Sai da fila.** Veja abaixo | — | — | — |
-| E2 | Moldura do app e "Sapo, rã ou perereca?" | F1, F15, visor 3D e tocador de canto | E1c | nenhum |
-| E3 | Lugar e Ajustes | F3, F4 | E2 | preferências |
+| E2 | Moldura inteira, desenho da primeira tela, "Sapo, rã ou perereca?" e o comando `fidelity` | F1, desenho de F2, F15, visor 3D e tocador de canto | E1c | nenhum |
+| E3 | Lugar e Ajustes, com todos os botões do atual | F3, F4 | E2 | preferências |
 | E4 | Lista e busca de todas as espécies; página da espécie | F13, F14, "Todas" de F11 | E2 | nenhum |
 | E5 | Por perto: lugar, época e país | resto de F11, menos o que depende do álbum | E3, E4 | preferências |
 | **ET** | Preparar o endereço de teste para celular (túnel, SN-8). Instalar e pôr no ar pedem o sim de Arthur | — | E1c | nenhum |
-| E6 | Sem internet: service worker da raiz, que também recebe quem vem do atual | F19, F12 | E5; ET para o QA | caches |
-| E7 | Álbum e Registros, só para ver | leitura de F16, F17 e F18; F10; marcas do álbum em F11 e F13 | E5 | nenhum |
-| **E7b** | Importar o arquivo do álbum, a qualquer hora antes da troca (SN-5) | formato da spec irmã | E7, 10.2; ET para o QA | só acrescenta |
-| E8 | Ouvir, abrir gravação e exemplo; guardar o registro e contar no álbum | F2, F5, F6, escrita de F18 | E7 | registros |
+| E6 | Sem internet: service worker da raiz, que também recebe quem vem do atual | F19, F12 | E5 | caches |
+| E7 | Álbum e Registros, só para ver | leitura de F16, F17 e F18; F10; marcas do álbum em F2 (olhos), F11 e F13 | E5 | nenhum |
+| **E7b** | Importar o arquivo do álbum, a qualquer hora antes da troca (SN-5) | formato da spec irmã | E7, 10.2 | só acrescenta |
+| E8 | Ouvir, abrir gravação e exemplo; guardar o registro e contar no álbum | estados de F2, F5, F6, escrita de F18 | E7 | registros |
 | E9 | Foto, foto junto com o canto e o modelo da foto em F12 | F9 | E6, E8 | registros |
 | E10 | Mexer no álbum e nos registros: colar, apagar, trocar foto, comparar; **exportar** | resto de F16 e F17 | E8, E9 | registros; apaga |
 | E11 | Conferir um nome | F7 | E8 | nenhum |
 | E12 | Ensinar um canto | F8 | E8 | lições |
-| **E13** | Troca na raiz: a primeira publicação do app novo | F20 | todas, inclusive a E7b | todos, os mesmos |
+| **E13** | Troca na raiz: a primeira publicação do app novo | F20 | todas, inclusive a E7b e a ET; teste final de Arthur | todos, os mesmos |
 
 **Por que a E1b sai.** Ela corrigia o `sw.js` do site atual para os dois conviverem no ar: ele apagava os caches do novo (R8), e `/coaxo/novo` sem barra não abria. Os dois nunca vão estar no ar juntos, e `/coaxo/novo` deixa de existir. Não haverá versão 10.3 por esse motivo. Do R8 sobra pouco: o site atual continua apagando caches de outros apps de `gustaluna.github.io`, se houver, até ser trocado; o service worker novo só apaga os próprios, e o R8 se resolve na troca. Se a troca for desfeita, veja "Voltar atrás".
 
@@ -239,8 +316,15 @@ Vai do que só lê para o que grava, e do leve para o que depende de modelo. **"
 - **E3 e E4** correm juntas depois da E2.
 - **E6 e E7** correm juntas depois da E5. A E6 mexe em service worker, montagem e no botão de guardar a região; a E7, em leitura do banco e nas telas dela. A E8 não espera mais a E6: sem ninguém de fora usando, ela não precisa funcionar sem internet no primeiro dia.
 - **E7b** corre em qualquer momento entre a E7 e a E13, ao lado das outras. A E8 não espera por ela.
-- **ET** corre ao lado da E2 à E5.
+- **ET** corre a qualquer hora depois da E1c. Só é usada no teste final.
 - **E9, E11 e E12** podem correr juntas depois da E8, se as specs delas separarem os arquivos.
+
+**Onde as entregas se cruzam** (as specs delas separam os arquivos):
+
+- **E6 e E7** mexem na tela Por perto: a E6 no botão de guardar, a E7 nas marcas do álbum.
+- **E7** cria `src/storage/`, único lugar que abre o banco. Já define as funções de gravar que E7b, E8, E9, E10 e E12 usam.
+- **E8** entrega o contrato do modelo do canto para E9, E11 e E12. A E9 mexe na tela de ouvir (E8) e no botão de guardar (E6).
+- `package.json` e o lockfile: uma entrega por vez.
 
 **Por que E6 depende da E5:** "Guardar tudo daqui" (F12) usa a lista de espécies do lugar e da época. O modelo da foto entra nesse botão na E9.
 
@@ -253,22 +337,24 @@ Quem faz a E2 é dono de `src/frame/`. Depois dela, cada entrega só mexe no que
 | Peça | Contrato | Quem mexe depois |
 | --- | --- | --- |
 | `AppFrame` | `({ children })`. Faixa de cima, área da tela e abas. Fica no `layout.tsx` | ninguém |
-| `NAV_ITEMS` (`nav-items.ts`) | lista de `{ href, label, icon }`. Só mostra o que já existe no app novo | E4, E7 e E8: uma linha cada |
-| `HeaderActions` (`header-actions.tsx`) | `() => ReactNode`; vazio na E2 | só a E3: botões de lugar e Ajustes |
-| `Screen` | `({ title, backHref?, children })`. A tela rola por dentro e volta para onde estava | ninguém |
-| `useSheet()` | `{ open(content: ReactNode, label: string): void; close(): void }`. O "voltar" fecha a folha antes de sair da tela | ninguém |
-| `useToast()` | `(message: string) => void` | ninguém |
+| `useNavigation()` | `{ current, open(screen, params?, replace?), back() }`, com as regras de `abrir`, `voltar` e `mostrar` (`app.js`): endereço fixo, estado no histórico, aba tocada de novo volta ao alto, aviso ao sair durante a escuta, rolagem lembrada | ninguém |
+| `NAV_ITEMS` (`nav-items.ts`) | as quatro abas do atual: Descobrir, Por perto, Álbum, Registros, com os mesmos desenhos | ninguém |
+| `SCREENS` (`screens.ts`) | nome da tela → componente. O que não foi migrado usa `NotMigrated`, um aviso provisório | cada entrega troca as suas linhas |
+| `HeaderActions` (`header-actions.tsx`) | `() => ReactNode`; os botões de lugar e Ajustes do atual, com aviso provisório ao tocar | só a E3: liga os dois |
+| `Screen` | `({ name, children })`. Uma `<section id="tela-...">` que rola por dentro. Fica montada e escondida quando outra abre, para a lista continuar onde estava | ninguém |
+| `useSheet()` | `{ open(content: ReactNode, label: string): void; close(): void }`. Um `<dialog>`, como o atual. O `popstate` fecha a folha e troca a tela na mesma vez | ninguém |
+| `useToast()` | `(message: string) => void`; some em 4,2 s | ninguém |
 | `useNearViewport` | `(ref, onNear, margin = 700)`; usa a `Screen` como raiz, como `vigia.js` | ninguém |
 | `Viewer3d` (`src/viewer3d/`) | `({ items, label })`; mostra a imagem parada sem WebGL | ninguém |
 | `SongPlayer` (`src/songs/`) | `play(url)`, `stop()`; toca um canto por vez | E4 acrescenta tipos de canto e sonograma |
 
 A E3 é dona de `src/preferences/`, e a E4, de `src/species/`. Uma não importa a outra: na E4, a página da espécie sai sem o que depende do lugar, e a E5 liga as duas.
 
-**Uma funcionalidade só conta como passada** quando faz o mesmo que a atual em celular e computador, tem testes e passou no QA local. O que falta não aparece na tela: ninguém de fora usa o app novo antes da paridade, então não é preciso apontar para o atual.
+**Uma funcionalidade só conta como passada** quando passa em "Como os revisores conferem". O que falta aparece na moldura e abre `NotMigrated`; na E13, uma busca por `NotMigrated` não pode achar nada.
 
 ## Importar o álbum (E7b)
 
-O app novo lê o arquivo criado por "Exportar meu álbum" no site atual. **O contrato é a seção "Formato do arquivo, versão 1" da spec irmã**, inclusive "Obrigações de quem importa"; se houver diferença, vale ela. Arthur decidiu (SN-5) fazer a importação **a qualquer hora antes da troca**. A E7b ainda terá spec curta própria.
+O app novo lê o arquivo criado por "Exportar meu álbum" no site atual. **O contrato é a seção "Formato do arquivo, versão 1" da spec irmã**, inclusive "Obrigações de quem importa"; se houver diferença, vale ela. Arthur decidiu (SN-5) fazer a importação **a qualquer hora antes da troca**. A E7b ainda terá spec própria.
 
 ### Para que serve
 
@@ -314,7 +400,9 @@ A tela explica que quem continua no mesmo navegador não precisa importar.
 - Depois de importar, o app atual abre, lista os registros e mostra o álbum.
 - Arquivo incompleto recebe uma mensagem que manda exportar de novo.
 
-**Arquivos de iPhone e Android de verdade.** A exportação foi publicada sem teste nesses aparelhos (EA-D5). O QA em celular da E7b cobre isso: no próprio aparelho, exportar no site no ar e importar no endereço de teste. O arquivo não sai do celular de quem testa e nunca vai para o repositório, que é público. Quem testa é Arthur (PA-1).
+**Arquivos de iPhone e Android de verdade.** A exportação foi publicada sem teste nesses aparelhos (EA-D5). O teste final cobre isso: no próprio aparelho, exportar no site no ar e importar no endereço de teste. O arquivo não sai do celular de Arthur e nunca vai para o repositório, que é público. A E7b não espera por ele.
+
+**Desenho da tela:** é a única sem modelo no site atual. Usa a folha, os botões e os avisos de "Exportar meu álbum" (`album-export-ui.js`), e os textos novos vão para `revisao-final.md`.
 
 Lições que a importação deixar pendentes (regra 5) são treinadas pela que vier por último, E7b ou E12.
 
@@ -350,7 +438,7 @@ A E1 foi feita para `/coaxo/novo/`. A maior parte serve como está.
 | `next.config.ts` | Muda | `basePath: '/coaxo'`; `rewrites` só das pastas compartilhadas |
 | `src/lib/site-paths.ts` | Muda | `APP_BASE = '/coaxo/'`; `SHARED_FOLDERS`; `sharedUrl` recusa caminho fora delas |
 | `src/app/page.tsx`, `layout.tsx` | Muda | textos de "Comportamento esperado"; sai o botão; sai o `noindex`, porque a página só vai ao ar como site principal e ele tiraria o Coaxo dos buscadores |
-| `src/app/not-found.tsx` | **Fica** | passa a ser a 404 do site inteiro na troca |
+| `src/app/not-found.tsx` | **Fica** | serve no computador; a E13 tira o `404.html` do pacote, e no ar aparece a página do GitHub, como hoje |
 | `scripts/assemble-site.ts` | Muda | monta o app novo na raiz com as pastas compartilhadas. Sai a comparação "legado inteiro, igual byte por byte" |
 | `scripts/serve-site.ts` | Muda | ganha `--site legacy` |
 | `scripts/check-live-site.ts` | **Fica guardado** | sai a conferência de `novo/`. Só é usado na E13 |
@@ -410,8 +498,9 @@ Este bloco foi montado e aberto no protótipo: o build passa, as pastas comparti
 
 Regras para as entregas seguintes:
 
-- **Nenhuma página pode se chamar** `modelo`, `dados`, `cantos`, `fotos`, `fontes`, `icones`, `bichos3d`, `vendor` ou `sw.js`.
-- Páginas por espécie usam um endereço com parâmetro (`/coaxo/especie/?sci=Boana%20boans`), numa página só: são 7.897 espécies em `dados/mundo.json`.
+- **Uma rota só:** `src/app/page.tsx`. Nenhuma entrega cria outra página, nem usa `<Link>` ou o roteador do Next.js. As telas pesadas são carregadas com `import()`, sem mudar o que aparece.
+- Nada na saída do app pode se chamar `modelo`, `dados`, `cantos`, `fotos`, `fontes`, `icones`, `bichos3d` ou `vendor`.
+- **CSS:** cada regra de `estilo.css` é passada com os mesmos valores para o módulo do componente. Um `!important` ou um `style` do atual vira classe com o mesmo efeito.
 - Sem `next/image` com otimização, rotas de servidor, cookies ou cabeçalhos: [o export não aceita](https://nextjs.org/docs/app/guides/static-exports).
 
 ### TypeScript e Biome
@@ -489,7 +578,8 @@ Até a E6, o app novo não registra service worker nem cria cache. **Contrato da
 | Lista de arquivos | Gerada na montagem a partir de `out/`, com o commit como versão. Nada escrito à mão (R9 do backlog) |
 | `coaxo-fotos` | As mesmas chaves de `fotos.js` |
 | Dados e modelo | `especies.json` e `cabeca.bin?v=` precisam ser da mesma versão; se não forem, não abrir o modelo |
-| Navegação | Internet primeiro, como hoje. Nunca devolver resposta com redirecionamento |
+| Navegação | Internet primeiro e, depois de 5 s, o que está guardado, como hoje. Nunca devolver resposta com redirecionamento |
+| O que guarda ao instalar | O mesmo que o atual: páginas, dados, fontes, desenhos em 3D, contraexemplos e as fotos que vêm no app |
 
 O teste da E6 instala o atual com dados e caches, troca pelo novo na mesma porta e repete a tabela "a troca na raiz".
 
@@ -504,10 +594,12 @@ A E13 terá spec própria. O que já se sabe:
 1. Todos os itens do inventário prontos, com QA local, e a paridade conferida contra a versão que estiver no ar.
 2. `main` já trazida para `por-ordem-na-casa`; `origin/main:app` igual a `HEAD:apps/legacy`.
 3. Conferir se há trabalho não enviado em `app/`, `dados/` ou `treino/` em outros computadores, sobretudo no da pesquisadora. Depois do `git pull`, `apps/fabrica/treino/lugar_antigo.py` avisa e mostra como mover o que o git ignora. Rodar também `testar_conferencia.py`, que ainda não foi rodado por falta do `onnxruntime` do Python na máquina.
-4. Ensaio da troca completa na mesma porta, com álbum, registros, espécies ensinadas, modelos guardados e uma aba antiga aberta. Depois, ensaio da volta.
+4. Ensaio da troca completa na mesma porta, com álbum, registros, espécies ensinadas, modelos guardados e uma aba antiga aberta. Depois, ensaio da volta. `testar_app.mjs` inteiro no app novo.
 5. A versão de volta preparada e testada (abaixo).
 6. `publicar.yml` com as tarefas `montar` (sem permissão de publicar; confere, testa e monta `_site/`) e `publicar`.
-7. `_site/` tem `index.html`, `sw.js`, `manifest.webmanifest` e `404.html`, e nenhuma página com `noindex`. **Sem `sw.js` novo não se publica:** os aparelhos ficariam presos ao antigo.
+7. `_site/` tem `index.html`, `sw.js` e `manifest.webmanifest`; não tem `404.html`, `noindex` nem `NotMigrated`. **Sem `sw.js` novo não se publica:** os aparelhos ficariam presos ao antigo.
+
+8. O teste final de Arthur, no computador, no Android e no iPhone, e a leitura de `revisao-final.md`.
 
 **Publicar:** Arthur junta `por-ordem-na-casa` na `main`. Isso dispara a publicação. Esperar uns 10 minutos (cache do Pages), rodar `check-live-site.ts` e abrir num aparelho que já usava o Coaxo.
 
@@ -573,8 +665,9 @@ Comandos do `package.json`, sem mudança de nome: `dev` (precisa de `bash inicia
 
 | Risco | Cuidado |
 | --- | --- |
+| Diferença do site atual descoberta só no fim | `npm run fidelity` em cada entrega; dúvidas anotadas em `revisao-final.md`; risco assumido por Arthur |
 | Tudo vai ao ar de uma vez, e um defeito atinge todo mundo | QA local por entrega, ensaio da troca e da volta, versão de volta pronta |
-| O teste local não mostra o que só acontece em celular de verdade | QA em Android e iPhone, no endereço de teste (SN-6) |
+| O teste local não mostra o que só acontece em celular de verdade | Teste final em Android e iPhone, no endereço de teste (SN-6). Até lá, o defeito pode ficar escondido |
 | O endereço de teste vazar algo ou se misturar com o site no ar | Outra origem; só `_site/` ou `apps/legacy/`; nunca `apps/fabrica/`; desligar no fim |
 | `por-ordem-na-casa` ir para a `main` antes da hora | `publicar.yml` só com o legado até a E13; só Arthur junta |
 | O site atual mudar enquanto o novo é feito | Trazer a `main` a cada mudança; paridade com o que está no ar; só correção de defeito (SN-7) |
@@ -603,6 +696,8 @@ Comandos do `package.json`, sem mudança de nome: `dev` (precisa de `bash inicia
 - **Só correção de defeito no site atual até a troca** (SN-7, 31/12/2026).
 - **Endereço de teste: túnel temporário do computador de Arthur, sem conta** (SN-8, 31/12/2026).
 - **Arthur testa no Android e no iPhone** (PA-1, 31/12/2026).
+- **Sem parada no meio; design e comportamento exatamente como no site atual** (SN-9, 31/12/2026).
+- **Specs de E2 a E12 e da ET aprovadas de uma vez,** com `spec.html` para ler depois (SN-10, 31/12/2026).
 - Da spec irmã: exporta sempre tudo (EA-D1); botão em Ajustes e no fim do Álbum (EA-D2); publicar sem teste em iPhone e Android (EA-D5).
 
 ### O que aconteceu com as respostas anteriores
@@ -616,7 +711,7 @@ Comandos do `package.json`, sem mudança de nome: `dev` (precisa de `bash inicia
 
 ### O que ainda depende de Arthur
 
-Não há decisão em aberto. Faltam duas autorizações, antes do primeiro QA em celular (E6 ou E7b, o que vier antes): instalar o `cloudflared` e pôr o teste no ar pela primeira vez. A E1c não espera nenhuma delas.
+Não há decisão em aberto, e nada segura a E1c, a E2 à E12 nem a ET. No fim, Arthur: autoriza instalar o `cloudflared` e pôr o teste no ar; testa; lê `revisao-final.md`; valida a spec da E13; e junta na `main`.
 
 ### Escolhas feitas aqui, que o validador pode mudar
 
@@ -624,7 +719,8 @@ Não há decisão em aberto. Faltam duas autorizações, antes do primeiro QA em
 - `publicar.yml` volta a publicar só o site atual até a E13.
 - O `noindex` sai já na E1c, para não ser esquecido na troca.
 - A E8 não espera mais a E6.
-- O QA em celular é obrigatório a partir da E6, não em cada tela da E2 à E5.
+- A tolerância de 8 em 255 nas capturas, e os tamanhos de tela comparados.
+- Os `id`, `data-*` e classes que o roteiro de testes usa ficam com o nome atual.
 - `apps/legacy/` continua no repositório depois da troca, como dono dos arquivos pesados e caminho de volta.
 
 ### Registro
@@ -641,3 +737,5 @@ Não há decisão em aberto. Faltam duas autorizações, antes do primeiro QA em
 | 31/12/2026 | SN-7: o que ainda muda no site atual? | a) Só correção de defeito, até a troca | Arthur |
 | 31/12/2026 | SN-8: qual endereço de teste? | a) Túnel temporário do computador de Arthur, sem conta. Instalar e pôr no ar pela primeira vez ainda pedem autorização | Arthur |
 | 31/12/2026 | PA-1: quem testa no Android e no iPhone? | Arthur, nos dois | Arthur |
+| 31/12/2026 | SN-9: haverá parada no meio? | Não. QA de Arthur e celulares só no fim; design e comportamento iguais ao site atual | Arthur |
+| 31/12/2026 | SN-10: as specs de E2 a E12 e da ET precisam de validação uma a uma? | Não: "Sim, e gere o HTML para eu ler depois". A E13 continua à parte | Arthur |

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Coaxo: site novo na raiz (resumo, revisão 2)</title>
+<title>Coaxo: site novo na raiz (resumo, revisão 3)</title>
 <style>
 :root{--bg:#f7f8f4;--card:#fff;--text:#16231b;--soft:#4f6156;--line:#cfd8cf;--accent:#8a6100;--accent-bg:#fdf1cf;--ok:#2f6b34;--ok-bg:#e5f2e1;--bad:#a32f20;--bad-bg:#fbe6e2}
 @media (prefers-color-scheme:dark){:root{--bg:#0c1611;--card:#132019;--text:#e8efe6;--soft:#a3b5a8;--line:#2e4236;--accent:#e8b84a;--accent-bg:#2c2610;--ok:#9fd68f;--ok-bg:#17301d;--bad:#f09a88;--bad-bg:#341b17}}
@@ -55,23 +55,29 @@ th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-alig
 <body>
 <main>
 
-<p class="soft">Coaxo · resumo · revisão 2 · 31/12/2026</p>
+<p class="soft">Coaxo · resumo · revisão 3 · 31/12/2026</p>
 <h1>O site novo vai ocupar o lugar do atual, de uma vez só</h1>
-<p><span class="tag done">Validada (revisão 2)</span></p>
+<p><span class="tag done">Validada (revisão 2)</span> <span class="tag a">Revisão 3: ordens de Arthur do mesmo dia</span></p>
 <p class="soft">Validada por Arthur em 31/12/2026.</p>
 <p class="soft">Este é o resumo para pessoas. A versão completa e que vale é o <code>spec.md</code> (o documento de especificação, na mesma pasta). Se os dois discordarem, vale o <code>.md</code>.</p>
 
 <div class="box hl">
-<p><b>Nada é publicado até o app novo ter todas as funcionalidades do atual.</b></p>
-<p>"Publicar" é colocar no ar, na internet. Até a troca, tudo é feito no computador e testado nele e, em celulares de verdade, num <a href="#teste">endereço de teste à parte</a>, que não é publicação.</p>
+<p><b>Novo na revisão 3: nada espera Arthur até o fim.</b></p>
+<ul>
+<li>O trabalho corre em <a href="#autonomo">modo autônomo</a>, sem parada no meio.</li>
+<li>Design e comportamento ficam <a href="#igual">exatamente como no site atual</a>.</li>
+<li>As specs das entregas E2 a E12 e da ET já estão aprovadas, todas de uma vez.</li>
+<li>Arthur testa uma vez só, no fim, no computador e nos dois celulares.</li>
+</ul>
+<p><b>Continua valendo:</b> nada é publicado (posto no ar, na internet) até o app novo ter todas as funcionalidades do atual.</p>
 </div>
 
-<h3>O que mudou de plano</h3>
-<table><thead><tr><th></th><th>Antes (revisão 1)</th><th>Agora (revisão 2)</th></tr></thead><tbody><tr><td><b>Endereço do app novo</b></td><td><code>/coaxo/novo/</code>, ao lado do atual (plano antigo)</td><td><code>/coaxo/</code>, no lugar do atual</td></tr><tr><td><b>Quando publica</b></td><td>a cada entrega</td><td>uma vez só, com tudo pronto (E13)</td></tr><tr><td><b>Onde as entregas se juntam</b></td><td><code>main</code></td><td><code>por-ordem-na-casa</code></td></tr><tr><td><b>Onde se testa</b></td><td>no site no ar e no computador</td><td>no computador e, em celulares de verdade, num endereço de teste à parte</td></tr></tbody></table>
+<h3>A mudança de plano da revisão 2</h3>
+<table><thead><tr><th></th><th>Antes (revisão 1)</th><th>Desde a revisão 2</th></tr></thead><tbody><tr><td><b>Endereço do app novo</b></td><td><code>/coaxo/novo/</code>, ao lado do atual (plano antigo)</td><td><code>/coaxo/</code>, no lugar do atual</td></tr><tr><td><b>Quando publica</b></td><td>a cada entrega</td><td>uma vez só, com tudo pronto (E13)</td></tr><tr><td><b>Onde as entregas se juntam</b></td><td><code>main</code></td><td><code>por-ordem-na-casa</code></td></tr><tr><td><b>Onde se testa</b></td><td>no site no ar e no computador</td><td>no computador e, em celulares de verdade, num endereço de teste à parte</td></tr></tbody></table>
 <p class="soft">"Entrega" é um pedaço de trabalho com começo e fim (E1, E2...). "Ramo" é uma linha separada do histórico do projeto: <code>main</code> é o ramo principal, o único que publica; <code>por-ordem-na-casa</code> é o ramo onde o app novo é montado.</p>
 <p>Palavras de Arthur, em 31/12/2026:</p>
 <div class="box">"tudo q for relacionado ao novo site deve estar enfileirado no por ordem na casa, eu so vou mergear quando tivermos todas as funcionalidade do legado no novo e ele nao vai ficar em /novo, vai ficar na raiz como site principal, mas nao agora, no momento tudo precisa ser desenvolvido localmente, feito o qa local, depois fazemos o deploy"</div>
-<p class="soft">"Mergear" é juntar um ramo em outro. "Legado" é o app atual. "Raiz" é o endereço principal, <code>/coaxo/</code>. "QA" é uma pessoa testar o app antes de ele ser aceito. "Deploy" é publicar.</p>
+<p class="soft">"Mergear" é juntar um ramo em outro. "Legado" é o app atual. "Raiz" é o endereço principal, <code>/coaxo/</code>. "QA" é testar o app antes de ele ser aceito. "Deploy" é publicar.</p>
 
 <h2>1. Em uma frase</h2>
 <p class="lead">Para quem usa o Coaxo, nada muda até a troca; no dia dela, o mesmo endereço ou o mesmo ícone abre o app novo, com tudo o que a pessoa tinha.</p>
@@ -81,6 +87,78 @@ th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-alig
 <p class="soft">O app novo é feito com Next.js, uma ferramenta para montar sites, e sai como páginas prontas. O endereço continua no GitHub Pages, o serviço que hoje hospeda o site.</p>
 
 <h2>3. Como vai funcionar</h2>
+
+<h3 id="autonomo">Modo autônomo: sem parada no meio</h3>
+<p>Palavras de Arthur, em 31/12/2026:</p>
+<div class="box">"n quero a parada no meio, vou assumir esse risco priorizando a autonomia, mas vamos focar em migrar mantendo design e comportamento exatamente como no legado"</div>
+<p>À pergunta "Aprova de uma vez as specs curtas da E2 a E12 e da ET, para eu nao parar em cada uma?", a resposta foi:</p>
+<div class="box">"Sim, e gere o HTML para eu ler depois"</div>
+<p class="soft">"Spec" é o documento que diz o que será feito. "Agente" é um programa de inteligência artificial que faz uma parte do trabalho.</p>
+<ul>
+<li>Cada entrega tem a sua spec, em <code>spec.md</code> e <code>spec.html</code> (a página para ler). Nada espera essa leitura.</li>
+<li>A aprovação vale com <b>duas condições</b>: seguir esta spec e fazer igual ao site atual. O que sair disso não está autorizado.</li>
+<li>Dúvida de design, texto ou comportamento: abrir o código do atual (<code>apps/legacy/</code>), fazer igual e anotar. Ninguém melhora, simplifica nem corrige por conta própria.</li>
+<li>Defeito do site atual: copiar e anotar. Se puder perder ou expor dados, parar.</li>
+</ul>
+<p><b><code>revisao-final.md</code></b> é a lista, na mesma pasta, para Arthur rever no fim. Cada entrega anota ali as dúvidas resolvidas, as diferenças inevitáveis, os defeitos copiados e os textos novos. Nada nela espera resposta.</p>
+
+<div class="box bad">
+<p><b>O que ainda para o trabalho e vai a Arthur</b></p>
+<ol>
+<li>Risco de perder ou expor dados da pessoa.</li>
+<li>Conta, gasto ou publicação.</li>
+<li>Apagar algo que já existe (não contam os botões de apagar que o site atual já tem, nem o que esta spec manda tirar).</li>
+<li>Algo impossível de manter igual, fora da <a href="#diferente">lista do que muda</a>.</li>
+<li>5 tentativas sem os 2 OKs da revisão.</li>
+<li>Informação sobre os bichos: quem decide é a pesquisadora.</li>
+</ol>
+</div>
+<p><b>Exceção ao processo do projeto</b> (<code>PROCESSO.md</code>), só nesta migração: a validação humana das specs de E2 a E12 e da ET já foi dada em conjunto, e o QA de cada entrega é feito por <b>um agente que não a implementou</b>. O QA humano é um só, no fim. Os 2 OKs e o limite de 5 tentativas continuam. A E13 tem spec e validação à parte.</p>
+<p class="box bad"><b>Risco assumido por Arthur:</b> um defeito que só aparece em celular, ou uma diferença que os testes não veem, pode ser descoberto só no fim, com outras entregas já feitas em cima.</p>
+
+<h3 id="igual">O que é "igual"</h3>
+<p>Mesmo desenho, textos, ordem, animações, sons, avisos, tempos de espera escritos no código, dados gravados e resposta a cada toque, em todos os tamanhos de tela. O modelo é o que está em <code>apps/legacy/</code>. Só o código por dentro é novo.</p>
+<p>A revisão 2 mudaria estas coisas sem querer:</p>
+<table class="opts"><thead><tr><th>A revisão 2 previa</th><th>O site atual</th><th>Agora</th></tr></thead><tbody>
+<tr><td data-l="Revisão 2">Uma página para cada assunto, cada uma com o seu endereço</td><td data-l="Site atual">O endereço é sempre <code>/coaxo/</code>; recarregar volta à primeira tela</td><td data-l="Agora">Uma rota (endereço) só; as telas trocam pelo histórico do navegador</td></tr>
+<tr><td data-l="Revisão 2">Abas só do que já existe; botões do alto só na E3</td><td data-l="Site atual">Quatro abas, lugar e Ajustes sempre à vista</td><td data-l="Agora">A E2 faz a moldura inteira. O que falta abre um aviso provisório, que não pode sobrar na E13</td></tr>
+<tr><td data-l="Revisão 2">Primeira tela só na E8</td><td data-l="Site atual">O caminho para "Sapo, rã ou perereca?" está nela</td><td data-l="Agora">A E2 já traz o desenho da primeira tela; a escuta entra na E8</td></tr>
+<tr><td data-l="Revisão 2">"Voltar" fecha a folha (janela que abre por cima) antes de sair da tela</td><td data-l="Site atual">Fecha a folha <b>e</b> volta a tela, na mesma vez</td><td data-l="Agora">Igual ao atual</td></tr>
+<tr><td data-l="Revisão 2">Página de erro 404 ("não encontrado") com a cara do Coaxo</td><td data-l="Site atual">Não tem: aparece a do GitHub</td><td data-l="Agora">A E13 tira a página de erro do app novo do que vai ao ar</td></tr>
+<tr><td data-l="Revisão 2">Título e descrição próprios da construção</td><td data-l="Site atual">Título e etiquetas do <code>index.html</code></td><td data-l="Agora">A E2 copia todas as etiquetas do cabeçalho da página</td></tr>
+</tbody></table>
+<h3 id="diferente">O que não dá para manter igual</h3>
+<table><thead><tr><th>Diferença</th><th>Por quê</th></tr></thead><tbody>
+<tr><td>Número e data da versão, em Ajustes e no arquivo exportado</td><td>Precisa ser novo; é como se sabe qual app está aberto</td></tr>
+<tr><td>"Importar um álbum", em Ajustes</td><td>O atual não importa; Arthur pediu. Usa os botões e folhas que já existem</td></tr>
+<tr><td>Tempo exato de abertura e ordem em que fotos e listas terminam de carregar</td><td>O código é montado de outro jeito. Não pode ficar visivelmente mais lento</td></tr>
+<tr><td>A primeira abertura depois da troca</td><td>É uma atualização, uma vez por aparelho</td></tr>
+</tbody></table>
+<p class="soft">Por dentro também mudam nomes de arquivos de código e dos caches (cópias guardadas no aparelho), e o app novo deixa de apagar as de outros apps. Nada disso aparece na tela.</p>
+
+<h3>Como os revisores conferem a fidelidade</h3>
+<div class="row" role="img" aria-label="O site atual e o app novo recebem os mesmos toques; depois se comparam captura, texto e dados">
+<div class="box"><b>Site atual</b><br><span class="soft">no computador, porta 4174</span></div>
+<div class="box"><b>App novo</b><br><span class="soft">no computador, porta 4173</span></div>
+</div>
+<div class="arrow">▼ os mesmos toques nos dois ▼</div>
+<div class="box hl"><b>Comparar:</b> captura de tela, texto e dados</div>
+<p><b>1. Comando automático</b>, <code>npm run fidelity</code> ("fidelidade"), criado na E2; cada entrega acrescenta as suas telas.</p>
+<table><thead><tr><th>O que compara</th><th>Passa se</th></tr></thead><tbody>
+<tr><td>Captura de tela</td><td>nenhum pixel (ponto da imagem) difere mais que 8, numa escala de 255</td></tr>
+<tr><td>Texto da tela</td><td>idêntico</td></tr>
+<tr><td>O que o leitor de tela (que lê em voz alta) recebe</td><td>idêntico</td></tr>
+<tr><td>Animações: o que mexe, duração, atraso e repetição</td><td>iguais, com o movimento ligado</td></tr>
+<tr><td>Dados guardados no navegador e arquivos baixados</td><td>iguais, fora horários, números automáticos e versão</td></tr>
+<tr><td>Endereço, "voltar", rolagem ao voltar e recarregar</td><td>iguais</td></tr>
+</tbody></table>
+<ul>
+<li>Condições fixas nos dois: relógio parado, mesmo sorteio, português, fuso de Recife, internet trocada por respostas de mentira, mesmos dados e "menos movimento" nas capturas.</li>
+<li>Vários tamanhos de tela, de 320 a 1280 px de largura (px é o ponto da tela), também com "Luz vermelha". Estados: vazio, carregando, com dados, erro, sem internet, folha aberta, botão com foco e com o mouse em cima.</li>
+<li>Não se aumenta a tolerância nem se esconde pedaço da tela para passar. O que se mexe sozinho (desenho do som, câmera) usa som e imagem fixos; se não der, a spec da entrega diz o pedaço e o revisor olha.</li>
+</ul>
+<div class="box ok"><p><b>De onde vem o 8 (medido em 31/12/2026):</b> o site atual foi comparado com ele mesmo, em duas aberturas, em 9 telas e 2 tamanhos, no Chrome de um Mac. Em 16 das 18 capturas nenhum pixel mudou; na página da espécie, a diferença foi de até 8. Os textos foram iguais em todas.</p></div>
+<p><b>2. O roteiro do atual</b> (<code>testes/testar_app.mjs</code>): cada entrega roda no app novo os trechos que lhe cabem; depois da E12, ele roda inteiro. <b>3. Olho:</b> o revisor abre cada par de capturas, usa as duas versões e lê o código do atual atrás do que o teste não cobriu. <b>4. Regras de decisão</b> (as que dizem qual espécie é): mesmas entradas nas duas versões, mesma saída.</p>
 
 <h3>Os dois ramos até a troca</h3>
 <div class="branches" role="img" aria-label="A main segue com o site atual; o ramo por-ordem-na-casa recebe o app novo; na E13 ele é juntado na main">
@@ -92,7 +170,7 @@ th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-alig
 <div class="box">E1c → E2, E3 ... E12<br>Nada disso publica.</div>
 <div class="box hl wide"><b>Troca (E13), com tudo pronto:</b> <code>por-ordem-na-casa</code> é juntado na <code>main</code>. É o único pedido desse ramo para a <code>main</code>, e quem junta é Arthur.</div>
 </div>
-<p class="soft">Cada entrega volta para <code>por-ordem-na-casa</code> por um <b>PR</b> (pedido para juntar o trabalho), depois do QA local e de 2 OKs de revisão. A E1 entrou assim (PR #8).</p>
+<p class="soft">Cada entrega volta para <code>por-ordem-na-casa</code> por um <b>PR</b> (pedido para juntar o trabalho), depois do QA local (por um agente que não implementou) e de 2 OKs de revisão. A E1 entrou assim (PR #8).</p>
 
 <h3>A troca na raiz</h3>
 <div class="row">
@@ -108,27 +186,28 @@ th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-alig
 <p><b>Antes de publicar:</b> tudo pronto e testado no computador; o que mudou na <code>main</code> já trazido; conferido se há trabalho não enviado em outros computadores, sobretudo no da pesquisadora; ensaio completo da troca e da volta; versão de volta pronta. Sem o service worker novo, não se publica. A E13 ainda terá uma spec própria.</p>
 
 <h3>Linha do tempo das entregas</h3>
-<p class="soft">É uma ordem, sem datas. Vai do que só lê para o que grava. "Pronta" quer dizer juntada em <code>por-ordem-na-casa</code> com QA local.</p>
+<p class="soft">É uma ordem, sem datas. Vai do que só lê para o que grava. "Pronta" quer dizer juntada em <code>por-ordem-na-casa</code> com QA local. Nenhuma parada para Arthur no meio.</p>
 <ol class="tl">
 <li><div class="box ok"><b>E1 · Base do app</b> <span class="tag done">feita (PR #8)</span><br><span class="soft">Ainda no plano antigo.</span></div></li>
 <li><div class="box out"><s><b>E1b · Correção do app atual</b></s> <span class="tag">saiu da fila</span><br>Ela servia para os dois conviverem no ar: o atual apagava o que o novo guardava (o problema chamado <b>R8</b>) e <code>/coaxo/novo</code> sem a barra no fim não abria. Agora os dois nunca estarão no ar juntos, e esse endereço deixa de existir. Não haverá versão 10.3 por esse motivo. O atual ainda apaga o que outros apps do mesmo domínio guardam para usar sem internet, se houver, até ser trocado.</div></li>
 <li><div class="box ok"><b>10.2:</b> trazer para <code>por-ordem-na-casa</code> a versão com "Exportar meu álbum", já no ar <span class="tag done">feita (PR #9)</span></div></li>
 <li class="first"><div class="box hl"><b>E1c:</b> ajustar a E1 para a raiz e para não publicar <span class="tag a">liberada por esta spec</span></div></li>
-<li><div class="box"><b>ET:</b> preparar o endereço de teste para celular (túnel, SN-8)<br><span class="soft">Instalar e pôr no ar pedem o sim de Arthur. Depois da E1c, antes do primeiro QA em celular (E6 ou E7b). Corre ao lado da E2 à E5.</span></div></li>
-<li><div class="box"><b>E2:</b> a moldura do app (abas, telas, botão "voltar") e "Sapo, rã ou perereca?". Vai sozinha, porque todas usam a moldura.</div></li>
+<li><div class="box"><b>ET:</b> preparar o endereço de teste para celular<br><span class="soft">A qualquer hora entre a E1c e o teste final. Não prende nenhuma entrega.</span></div></li>
+<li><div class="box"><b>E2:</b> a moldura inteira (abas, telas, botão "voltar"), o desenho da primeira tela, "Sapo, rã ou perereca?" e o comando de comparar (<code>npm run fidelity</code>). Vai sozinha, porque todas usam a moldura.</div></li>
 <li><div class="box"><b>E3 e E4</b> (podem andar juntas)<br><b>E3:</b> lugar e Ajustes<br><b>E4:</b> lista, busca e página das espécies</div></li>
 <li><div class="box"><b>E5:</b> "Por perto" (lugar, época e país)</div></li>
-<li><div class="box"><b>E6 e E7</b> (podem andar juntas)<br><b>E6:</b> abrir sem internet (o QA dela precisa da ET)<br><b>E7:</b> álbum e registros, só para ver</div></li>
-<li><div class="box"><b>E7b:</b> importar o arquivo do álbum<br><span class="soft">A qualquer momento entre a E7 e a E13, ao lado das outras. A E13 espera por ela. O QA dela precisa da ET. Só acrescenta: nada é apagado nem substituído.</span></div></li>
+<li><div class="box"><b>E6 e E7</b> (podem andar juntas)<br><b>E6:</b> abrir sem internet<br><b>E7:</b> álbum e registros, só para ver</div></li>
+<li><div class="box"><b>E7b:</b> importar o arquivo do álbum<br><span class="soft">A qualquer momento entre a E7 e a E13, ao lado das outras. A E13 espera por ela, e a E8 não. Só acrescenta: nada é apagado nem substituído.</span></div></li>
 <li><div class="box"><b>E8:</b> ouvir pelo microfone, abrir gravação e exemplo; guardar o registro e contar no álbum<br><span class="soft">Depois da E7. Não espera a E7b nem a E6.</span></div></li>
 <li><div class="box"><b>E9:</b> foto, e foto junto com o canto<br><b>E10:</b> mexer no álbum e nos registros, apagar e <b>exportar</b><br><b>E11:</b> conferir um nome<br><b>E12:</b> ensinar um canto<br><span class="soft">E9, E11 e E12 podem andar juntas depois da E8, se as specs delas separarem os arquivos.</span></div></li>
-<li><div class="box hl"><b>E13:</b> a troca na raiz e a <b>primeira publicação do app novo</b>, com a instalação no celular<br><span class="soft">Depois de todas as outras, inclusive a E7b.</span></div></li>
+<li><div class="box ok"><b>Teste final de Arthur</b>, no computador e nos dois celulares<br><span class="soft">Com a E1c à E12 prontas, antes de publicar.</span></div></li>
+<li><div class="box hl"><b>E13:</b> a troca na raiz e a <b>primeira publicação do app novo</b>, com a instalação no celular<br><span class="soft">Depois de todas as outras, inclusive a E7b e a ET. Tem spec e validação à parte.</span></div></li>
 </ol>
-<p>Uma funcionalidade só conta como passada quando faz o mesmo que a atual em celular e computador, tem testes e passou no QA local. São 20 no inventário do <code>spec.md</code>. Cada entrega da E2 em diante ganha a própria spec curta antes de ser feita.</p>
+<p>Uma funcionalidade só conta como passada quando passa na conferência de fidelidade, acima. São 20 no inventário do <code>spec.md</code>.</p>
 
 <h3>E1c: o que muda na E1</h3>
 <p class="soft">A maior parte da E1 serve como está.</p>
-<div class="box ok"><p><b>Fica</b></p><ul><li>As ferramentas e o estilo base do projeto.</li><li>A página de "endereço não encontrado" (erro 404), que vira a do site inteiro na troca.</li><li>O programa que confere o site no ar fica guardado, para usar só na E13.</li></ul></div>
+<div class="box ok"><p><b>Fica</b></p><ul><li>As ferramentas e o estilo base do projeto.</li><li>A página de "endereço não encontrado" (erro 404), que vale no computador. No ar, a E13 a tira, e aparece a do GitHub, como hoje.</li><li>O programa que confere o site no ar fica guardado, para usar só na E13.</li></ul></div>
 <div class="arrow"> </div>
 <div class="box hl"><p><b>Muda</b></p><ul><li>O endereço do app novo passa a ser <code>/coaxo/</code>.</li><li>A página e a montagem (o passo que junta os arquivos prontos) passam a valer para a raiz, usando os arquivos pesados do atual sem copiar o código antigo.</li><li>O programa que publica volta a ser como antes da E1: publica só o app atual.</li><li>Os testes e os textos do projeto acompanham.</li><li>Sai o aviso <code>noindex</code> (que manda os buscadores ignorarem a página), para não ser esquecido na troca.</li></ul></div>
 <div class="arrow"> </div>
@@ -144,28 +223,29 @@ th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-alig
 <p class="soft">Ela abre só no computador. "local" aparece no lugar do código do <b>commit</b> (um ponto salvo no histórico). A E2 troca essa página pela moldura.</p>
 
 <h3>Se algo der errado</h3>
-<ul><li><b><code>por-ordem-na-casa</code> é juntado na <code>main</code> antes da hora:</b> depois da E1c, sai o site atual, igual. Antes da E1c, o app incompleto iria ao ar.</li><li><b>Uma página nova tem o nome de uma pasta compartilhada</b> (como <code>fotos</code> ou <code>dados</code>): a montagem falha e diz qual.</li><li><b>Endereço que não existe:</b> aparece a página de erro do app novo, com a cara do Coaxo.</li><li><b>A montagem falha na E13:</b> nada é publicado; o site atual continua no ar.</li></ul>
+<ul><li><b><code>por-ordem-na-casa</code> é juntado na <code>main</code> antes da hora:</b> depois da E1c, sai o site atual, igual. Antes da E1c, o app incompleto iria ao ar.</li><li><b>Uma página nova tem o nome de uma pasta compartilhada</b> (como <code>fotos</code> ou <code>dados</code>): a montagem falha e diz qual.</li><li><b>Endereço que não existe:</b> no computador, a página de erro do app novo; no ar, a do GitHub, como hoje.</li><li><b>A montagem falha na E13:</b> nada é publicado; o site atual continua no ar.</li></ul>
 
 <h3>Como é o QA local</h3>
+<p>Da E1c à E12, quem testa é um agente que não implementou a entrega.</p>
 <ol>
 <li><b>Testes automáticos</b>, numa cópia limpa do projeto, do app novo e do atual.</li>
-<li><b>Lado a lado:</b> o novo abre em <code>http://127.0.0.1:4173/coaxo/</code> e o atual em outra porta (<code>4174</code>). <code>127.0.0.1</code> quer dizer "este computador". Portas diferentes guardam dados separados.</li>
+<li><b>Lado a lado:</b> o novo abre em <code>http://127.0.0.1:4173/coaxo/</code> e o atual em outra porta (<code>4174</code>). <code>127.0.0.1</code> quer dizer "este computador". Portas diferentes guardam dados separados. Da E2 em diante, roda <code>npm run fidelity</code>.</li>
 <li><b>Mesmo endereço</b>, quando a entrega lê ou grava dados: o atual grava, o novo lê na mesma porta; e o contrário. É a troca em miniatura.</li>
 <li>Em largura de celular (390 px) e de computador (1280 px), só com o teclado e com "menos movimento".</li>
-<li>Quem testou anota no PR o que viu, com data.</li>
+<li>Quem testou anota no PR o que viu, com data, e as dúvidas resolvidas em <code>revisao-final.md</code>.</li>
 </ol>
-<p class="box bad"><b>Limite:</b> no computador, o navegador libera microfone, câmera e service worker. Um celular que abre o computador pelo Wi-Fi, sem <b>HTTPS</b> (a conexão protegida), tem os três bloqueados. Por isso o QA em celular usa um endereço de teste.</p>
+<p class="box bad"><b>Limite:</b> no computador, o navegador libera microfone, câmera e service worker. Um celular que abre o computador pelo Wi-Fi, sem <b>HTTPS</b> (a conexão protegida), tem os três bloqueados. Por isso o teste final em celular usa um endereço de teste.</p>
 
-<h3 id="teste">QA em celular de verdade: o endereço de teste</h3>
+<h3 id="teste">Celular de verdade, só no fim: o endereço de teste</h3>
 <p>Arthur decidiu (SN-6): testar em <b>Android e iPhone</b> de verdade, num endereço de teste na internet. O endereço é um <b>túnel temporário do computador de Arthur, sem conta</b> (SN-8, opção a), e é Arthur quem testa nos dois celulares (PA-1).</p>
-<div class="box hl"><p><b>Nada foi instalado nem posto no ar ainda.</b> As duas coisas esperam o sim de Arthur.</p></div>
+<div class="box hl"><p><b>Nada foi instalado nem posto no ar ainda.</b> Instalar o <code>cloudflared</code> e pôr no ar ficam para o fim e pedem o sim de Arthur. Nenhuma entrega espera por isso.</p></div>
 <p><b>Por que precisa:</b> um celular só libera microfone, câmera e service worker num endereço com HTTPS, e o computador aberto pelo Wi-Fi não tem.</p>
-<p><b>Quando:</b> obrigatório na E6, E7b, E8, E9, E10 e E12, que usam service worker, arquivos, microfone, câmera ou dados da pessoa, e no ensaio da E13. As telas da E2 à E5 são vistas nos celulares na primeira dessas sessões.</p>
+<p><b>Quando:</b> uma vez, no fim. Cobre o app inteiro nos dois celulares: escuta, foto, câmera, álbum, importar, sem internet, ícone instalado e o ensaio da troca.</p>
 
 <h3>Separado do site no ar</h3>
 <div class="row" role="img" aria-label="O site no ar sai da main; o endereço de teste sai da pasta montada no computador; não há ligação entre os dois">
 <div class="box ok"><p><b>Site no ar</b></p><p><code>main</code></p><div class="arrow">▼ programa de publicação (<code>publicar.yml</code>)</div><p><code>gustaluna.github.io/coaxo/</code></p><p class="soft">Álbum de verdade.</p></div>
-<div class="box hl"><p><b>Endereço de teste</b></p><p>Ramo da entrega, no computador</p><div class="arrow">▼ só a pasta montada</div><p>Outra origem, com <code>/coaxo/</code> no fim</p><p class="soft">Dados de teste.</p></div>
+<div class="box hl"><p><b>Endereço de teste</b></p><p><code>por-ordem-na-casa</code>, no computador</p><div class="arrow">▼ só a pasta montada</div><p>Outra origem, com <code>/coaxo/</code> no fim</p><p class="soft">Dados de teste.</p></div>
 </div>
 <p class="soft">"Origem" é a parte do endereço que o navegador usa para separar o que cada site guarda (o começo, como <code>gustaluna.github.io</code>). Os dois lados não se ligam.</p>
 
@@ -188,7 +268,7 @@ th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-alig
 <tr><td><b>Conta</b></td><td data-l="a) Túnel">Nenhuma</td><td data-l="b) Cloudflare">Cloudflare</td><td data-l="c) GitHub">GitHub (organização)</td></tr>
 <tr><td><b>Custo</b></td><td data-l="a) Túnel">A documentação diz que não precisa de conta e não cita preço</td><td data-l="b) Cloudflare">Plano grátis</td><td data-l="c) GitHub">Grátis com repositório público</td></tr>
 <tr><td><b>Quem abre</b></td><td data-l="a) Túnel">Quem tiver o endereço, enquanto ligado</td><td data-l="b) Cloudflare"><a href="https://developers.cloudflare.com/pages/configuration/preview-deployments/">Público, se não for fechado</a> com login (senha de entrada)</td><td data-l="c) GitHub">Qualquer pessoa</td></tr>
-<tr><td><b>Bom para</b></td><td data-l="a) Túnel">Cada sessão de QA, inclusive trocar do atual para o novo no mesmo endereço</td><td data-l="b) Cloudflare">Testes de vários dias: ícone instalado, atualização, dados que ficam</td><td data-l="c) GitHub">O mesmo, no serviço igual ao do site de verdade</td></tr>
+<tr><td><b>Bom para</b></td><td data-l="a) Túnel">Cada sessão de teste, inclusive trocar do atual para o novo no mesmo endereço</td><td data-l="b) Cloudflare">Testes de vários dias: ícone instalado, atualização, dados que ficam</td><td data-l="c) GitHub">O mesmo, no serviço igual ao do site de verdade</td></tr>
 <tr><td><b>Limites</b></td><td data-l="a) Túnel">Sem garantia de funcionar; no máximo 200 pedidos ao mesmo tempo. Na sessão seguinte o endereço é outro, e o que ficou no celular não aparece</td><td data-l="b) Cloudflare"><a href="https://developers.cloudflare.com/pages/platform/limits/">20.000 arquivos, 25 MiB cada</a>. Cabe: são uns 1.800, e o maior tem 22,6 MiB. O modelo de som (<code>ouvido.onnx</code>) está perto do limite: um pouco maior não entra</td><td data-l="c) GitHub"><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits">Até 1 GB e 100 GB de tráfego por mês</a>. Não dá para mandar o <code>X-Robots-Tag</code>, então pode aparecer em buscadores. É mais uma cópia pública</td></tr>
 </tbody></table>
 <p><span class="tag done">Escolha de Arthur</span> <b>a)</b>. O túnel não deixa nada publicado: desligou, sumiu.</p>
@@ -197,51 +277,45 @@ th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-alig
 
 <h3>Como é uma sessão</h3>
 <ol>
-<li>No ramo da entrega, montar e ligar o app no computador: <code>npm run build</code>, <code>npm run assemble</code>, <code>npm run serve</code>.</li>
+<li>Em <code>por-ordem-na-casa</code>, com tudo pronto, montar e ligar o app no computador: <code>npm run build</code>, <code>npm run assemble</code>, <code>npm run serve</code>.</li>
 <li>Ligar o túnel para a porta <code>4173</code> (a "entrada" do computador onde o app responde) e abrir o endereço, com <code>/coaxo/</code> no fim, nos dois celulares.</li>
-<li>Seguir o roteiro da entrega. Para ensaiar a troca: começar com o app atual (<code>--site legacy</code>), guardar registros, parar só o servidor e ligar o novo na mesma porta, sem desligar o túnel.</li>
+<li>Seguir o roteiro do teste final e a lista de <code>revisao-final.md</code>. Para ensaiar a troca: começar com o app atual (<code>--site legacy</code>), guardar registros, parar só o servidor e ligar o novo na mesma porta, sem desligar o túnel.</li>
 <li>Desligar o túnel, conferir que o endereço não abre mais e anotar no PR: aparelhos, versões, data e o que falhou.</li>
 </ol>
 <p>O que se cria no teste fica no navegador do celular, naquele endereço. O álbum de verdade, do site no ar, não é visto nem alterado; para testar com ele, usa-se exportar e importar (E7b).</p>
-<p><b>Preparação (entrega ET),</b> depois da E1c, antes do primeiro QA em celular (E6 ou E7b): o programa que serve o app (<code>serve-site.ts</code>) passa a mandar o <code>X-Robots-Tag: noindex</code>; a montagem (<code>assemble-site.ts</code>) recusa qualquer caminho com <code>base_anuros</code>; o roteiro entra em <code>apps/web/README.md</code>. Tem spec curta. A E1c não muda por causa disso.</p>
-
-<h3>O que ainda precisa do sim de Arthur, cada um na sua hora</h3>
-<ul>
-<li>Instalar o <code>cloudflared</code> no computador.</li>
-<li>Pôr o teste no ar pela primeira vez, mesmo que por minutos.</li>
-<li>Qualquer conta ou gasto. Nenhum está previsto; se algo pedir conta ou cartão, parar e perguntar.</li>
-</ul>
-<p>A ET pode ser escrita e testada só no computador antes disso.</p>
+<p><b>Preparação (entrega ET):</b> o programa que serve o app (<code>serve-site.ts</code>) passa a mandar o <code>X-Robots-Tag: noindex</code>; a montagem (<code>assemble-site.ts</code>) recusa qualquer caminho com <code>base_anuros</code>; o roteiro entra em <code>apps/web/README.md</code>. Tem spec própria e pode ser feita e testada só no computador. A E1c não muda por causa disso. Qualquer conta ou gasto também pede o sim de Arthur; nenhum está previsto.</p>
 
 <h3>Testado e não testado</h3>
 <p class="soft">Com um protótipo descartável (um teste rápido), no Chrome, num servidor local que imita o GitHub Pages.</p>
 <div class="box ok"><p><b>Testado, e funcionou</b></p><ul><li>O app novo roda em <code>/coaxo/</code>.</li><li>Quem já usava o atual vê o novo na primeira abertura com internet.</li><li>O novo lê o banco e a preferência de lugar gravados pelo atual, sem importar.</li><li>O service worker novo assume, aproveita os 4 arquivos pesados guardados sem baixar de novo, e o app abre sem internet.</li><li>Dá para voltar ao atual, com os dados. Mas ele apagou o que o novo guardou (e o de outro app) e baixou arquivos pesados de novo.</li><li>Da revisão 1, ainda vale: o modelo roda no app novo sem cópia; abrir o banco do jeito errado quebra o app atual.</li></ul></div>
 <div class="arrow"> </div>
-<div class="box bad"><p><b>NÃO testado</b></p><ul><li>iPhone.</li><li>Safari e Firefox.</li><li>O ícone instalado.</li><li>Uma aba antiga aberta durante a troca.</li><li>Pouco espaço no aparelho.</li><li>Os modelos grandes já guardados.</li></ul><p>O <code>spec.md</code> deixa esses para o QA da E6 e da E13, agora também em iPhone e Android de verdade (SN-6). O que não for testado é anotado no PR.</p></div>
+<div class="box bad"><p><b>NÃO testado</b></p><ul><li>iPhone.</li><li>Safari e Firefox.</li><li>O ícone instalado.</li><li>Uma aba antiga aberta durante a troca.</li><li>Pouco espaço no aparelho.</li><li>Os modelos grandes já guardados.</li></ul><p>O <code>spec.md</code> deixa esses para o QA da E6 e da E13, no computador, e para o teste final, em iPhone e Android de verdade. O que não for testado é anotado no PR.</p></div>
 
 <h3>Importar o álbum (E7b)</h3>
 <p>Arthur decidiu (SN-5) fazer a importação <b>a qualquer hora antes da troca</b>.</p>
 <div class="box"><p><b>Para a troca, não.</b> O endereço é o mesmo, então o álbum continua lá. Também não faz parte da paridade: o atual exporta, mas não importa.</p>
 <p><b>Continua útil para:</b></p><ul><li>passar o álbum para outro aparelho ou navegador;</li><li>recuperar o que se perdeu numa limpeza do navegador, ou por um defeito depois da troca;</li><li>juntar o app instalado com o navegador, onde os dois guardam separado (pode ocorrer no iPhone; não verificado);</li><li>testar no computador com um álbum de verdade, em vez de dados inventados.</li></ul></div>
-<p>Como funciona: em Ajustes, "Importar um álbum". A pessoa escolhe os arquivos, vê o que há de novo e confirma. O app confere o arquivo antes de gravar. Lições de uma espécie ensinada que já existe no aparelho só entram depois da E12, e o app avisa para guardar o arquivo. A tela também explica que quem continua no mesmo navegador não precisa importar.</p>
-<p>O QA em celular cobre o teste em aparelhos de verdade: no próprio celular, exportar no site no ar e importar no endereço de teste. O arquivo não sai do celular de quem testa e nunca vai para o repositório (a pasta do projeto na internet), que é público.</p>
+<p>Como funciona: em Ajustes, "Importar um álbum". A pessoa escolhe os arquivos, vê o que há de novo e confirma. O app confere o arquivo antes de gravar. É a única tela sem modelo no atual: usa o desenho de "Exportar meu álbum", e os textos novos vão para <code>revisao-final.md</code>. Lições de uma espécie ensinada que já existe no aparelho só entram depois da E12, e o app avisa para guardar o arquivo. A tela também explica que quem continua no mesmo navegador não precisa importar.</p>
+<p>O teste final cobre os aparelhos de verdade: no próprio celular, exportar no site no ar e importar no endereço de teste. O arquivo não sai do celular de Arthur e nunca vai para o repositório (a pasta do projeto na internet), que é público.</p>
 
 <h2>4. O que fica de fora</h2>
-<ul><li>Publicar o app novo no endereço do Coaxo antes da E13. O endereço de teste é só para o QA e não é publicação.</li><li>Mudar o app atual por causa do novo. Ele só recebe o que vier da <code>main</code>. Única exceção possível: a versão de volta, preparada na E13 e publicada só se a troca for desfeita.</li><li>Os detalhes finais da troca (a E13 terá spec própria).</li><li>Mudar de hospedagem, endereço ou domínio.</li><li>Checagens automáticas completas em cada pedido de mudança (o chamado CI).</li><li>Retreinar ou converter modelos; mudar textos sobre os bichos.</li></ul>
+<ul><li>Publicar o app novo no endereço do Coaxo antes da E13. O endereço de teste é só para o QA e não é publicação.</li><li>Melhorar, simplificar ou corrigir o design, os textos ou o comportamento do site atual.</li><li>Mudar o app atual por causa do novo. Ele só recebe o que vier da <code>main</code>. Única exceção possível: a versão de volta, preparada na E13 e publicada só se a troca for desfeita.</li><li>Os detalhes finais da troca (a E13 terá spec própria).</li><li>Mudar de hospedagem, endereço ou domínio.</li><li>Checagens automáticas completas em cada pedido de mudança (o chamado CI).</li><li>Retreinar ou converter modelos; mudar textos sobre os bichos.</li></ul>
 
 <h2>5. Riscos principais</h2>
-<table><thead><tr><th>Risco</th><th>Cuidado</th></tr></thead><tbody><tr><td>Tudo vai ao ar de uma vez, e um defeito atinge todo mundo</td><td>QA por entrega, ensaio da troca e da volta, versão de volta pronta</td></tr><tr><td>O computador não mostra o que só acontece num celular de verdade</td><td>QA em Android e iPhone, no endereço de teste (SN-6)</td></tr><tr><td>O endereço de teste vazar algo ou se misturar com o site no ar</td><td>Outra origem; só <code>_site/</code> ou <code>apps/legacy/</code>; nunca <code>apps/fabrica/</code>; desligar no fim</td></tr><tr><td>Perder dados da pessoa na troca</td><td>Mesmo endereço, banco na versão 3, testes nos dois sentidos</td></tr><tr><td>O aparelho ficar preso ao app antigo</td><td>Service worker novo no mesmo endereço; a E13 exige</td></tr><tr><td>Uma aba antiga falhar durante a troca, até a pessoa recarregar</td><td>Ensaiar na E13</td></tr><tr><td>Baixar os modelos de novo</td><td>Aproveitar o que já está guardado</td></tr><tr><td>O ramo novo ir para a <code>main</code> antes da hora</td><td>Publicação só com o atual até a E13; só Arthur junta</td></tr><tr><td>O atual mudar, ou o ramo novo ficar meses longe dele</td><td>Trazer as mudanças cedo, em pedaços pequenos; só correção de defeito no atual (SN-7)</td></tr><tr><td>Importar um arquivo ruim ou malicioso (E7b)</td><td>Conferir tudo antes de gravar; só acrescentar</td></tr><tr><td>Textos sobre os bichos perderem a fonte</td><td>Os dois leem os mesmos dados, com a fonte ao lado; na biologia, a pesquisadora decide</td></tr></tbody></table>
+<table><thead><tr><th>Risco</th><th>Cuidado</th></tr></thead><tbody><tr><td>Uma diferença do site atual só ser descoberta no fim</td><td><code>npm run fidelity</code> em cada entrega e anotações em <code>revisao-final.md</code>; risco assumido por Arthur</td></tr><tr><td>Tudo vai ao ar de uma vez, e um defeito atinge todo mundo</td><td>QA local por entrega, ensaio da troca e da volta, versão de volta pronta</td></tr><tr><td>O computador não mostra o que só acontece num celular de verdade</td><td>Teste final em Android e iPhone (SN-6). Até lá, o defeito pode ficar escondido</td></tr><tr><td>O endereço de teste vazar algo ou se misturar com o site no ar</td><td>Outra origem; só <code>_site/</code> ou <code>apps/legacy/</code>; nunca <code>apps/fabrica/</code>; desligar no fim</td></tr><tr><td>Perder dados da pessoa na troca</td><td>Mesmo endereço, banco na versão 3, testes nos dois sentidos</td></tr><tr><td>O aparelho ficar preso ao app antigo</td><td>Service worker novo no mesmo endereço; a E13 exige</td></tr><tr><td>Uma aba antiga falhar durante a troca, até a pessoa recarregar</td><td>Ensaiar na E13</td></tr><tr><td>Baixar os modelos de novo</td><td>Aproveitar o que já está guardado</td></tr><tr><td>O ramo novo ir para a <code>main</code> antes da hora</td><td>Publicação só com o atual até a E13; só Arthur junta</td></tr><tr><td>O atual mudar, ou o ramo novo ficar meses longe dele</td><td>Trazer as mudanças cedo, em pedaços pequenos; só correção de defeito no atual (SN-7)</td></tr><tr><td>Importar um arquivo ruim ou malicioso (E7b)</td><td>Conferir tudo antes de gravar; só acrescentar</td></tr><tr><td>Textos sobre os bichos perderem a fonte</td><td>Os dois leem os mesmos dados, com a fonte ao lado; na biologia, a pesquisadora decide</td></tr></tbody></table>
 
 <h2>6. O que ainda depende de Arthur</h2>
-<div class="box hl"><p><b>Não há decisão em aberto.</b> Faltam só duas autorizações, antes do primeiro QA em celular (E6 ou E7b, o que vier antes):</p>
-<ul><li>instalar o <code>cloudflared</code>;</li><li>pôr o teste no ar pela primeira vez.</li></ul>
-<p>A E1c não espera nenhuma delas.</p></div>
+<div class="box hl"><p><b>Não há decisão em aberto,</b> e nada segura a E1c, a E2 à E12 nem a ET.</p>
+<p><b>No fim, Arthur:</b></p>
+<ol><li>autoriza instalar o <code>cloudflared</code> e pôr o teste no ar;</li><li>testa, no computador e nos dois celulares;</li><li>lê <code>revisao-final.md</code>;</li><li>valida a spec da E13 (a troca);</li><li>junta <code>por-ordem-na-casa</code> na <code>main</code>, o que publica.</li></ol></div>
 <p class="soft">"SN" são as decisões desta spec. "PA" é a sigla dos pontos que estavam em aberto.</p>
 
 <h3>O que já foi decidido</h3>
 <p class="soft">Respostas de 31/12/2026.</p>
 <ul>
 <li>A revisão 2 desta spec está aprovada.</li>
+<li><b>SN-9:</b> sem parada no meio; design e comportamento exatamente como no site atual.</li>
+<li><b>SN-10:</b> specs de E2 a E12 e da ET aprovadas de uma vez, com <code>spec.html</code> para ler depois.</li>
 <li>O app novo vai para a raiz, publicado uma vez só, com todas as funcionalidades; até lá, tudo local e em <code>por-ordem-na-casa</code>.</li>
 <li><b>SN-3:</b> "Sapo, rã ou perereca?" primeiro.</li>
 <li><b>SN-5:</b> importar o arquivo exportado a qualquer hora antes da troca.</li>
@@ -253,7 +327,7 @@ th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-alig
 <table><thead><tr><th></th><th>Resposta anterior</th><th>Agora</th></tr></thead><tbody><tr><td><b>SN-1</b></td><td>A arrumação de pastas ia à <code>main</code> depois da 10.2 e antes da E1</td><td><b>Substituída:</b> só vai à <code>main</code> na E13</td></tr><tr><td><b>SN-2</b></td><td>A E1b também corrigiria o endereço sem barra</td><td><b>Sem efeito:</b> o endereço e a E1b deixam de existir</td></tr><tr><td><b>SN-4</b></td><td>Exportar publicado e importar pronto antes da E8</td><td><b>Substituída pela SN-5:</b> importar antes da troca; a E8 não espera</td></tr></tbody></table>
 
 <h3>Escolhas já feitas, que você pode mudar</h3>
-<ul><li>O ajuste da E1 é uma entrega própria (E1c), antes da E2.</li><li>Até a E13, a publicação volta a levar só o app atual.</li><li>O <code>noindex</code> sai já na E1c.</li><li>A E8 não espera mais a E6 (abrir sem internet).</li><li>O QA em celular é obrigatório a partir da E6, não em cada tela da E2 à E5.</li><li>A pasta do app atual continua no projeto depois da troca, como dona dos arquivos pesados e caminho de volta.</li></ul>
+<ul><li>O ajuste da E1 é uma entrega própria (E1c), antes da E2.</li><li>Até a E13, a publicação volta a levar só o app atual.</li><li>O <code>noindex</code> sai já na E1c.</li><li>A E8 não espera mais a E6 (abrir sem internet).</li><li>A tolerância de 8 em 255 nas capturas e os tamanhos de tela comparados.</li><li>As marcas internas que o roteiro de testes usa (<code>id</code>, <code>data-*</code> e nomes de classe) ficam com o nome atual.</li><li>A pasta do app atual continua no projeto depois da troca, como dona dos arquivos pesados e caminho de volta.</li></ul>
 
 <h3>E1c: pronto quando</h3>
 <ul class="check">
