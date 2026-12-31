@@ -1,0 +1,11 @@
+@import "./eyes.tokens.css";
+
+.eyes {
+  width: 100%;
+  stroke: none;
+  display: block;
+}
+
+.lit {
+  transform-origin: 50px 50px;
+}

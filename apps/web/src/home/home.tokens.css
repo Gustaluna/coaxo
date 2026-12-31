@@ -1,0 +1,53 @@
+/* Colors written by value in the first screen of estilo.css and in the drawings of mata.js. */
+:root {
+  /* The three groups, used by the dots of "Sapo, rã ou perereca?". */
+  --sapo: #be6438;
+  --ra: #3a9ec8;
+  --perereca: #83a730;
+  --dot-ring: #0c2417;
+  --invite-text: #b7cdb3;
+
+  /* Background of the forest. */
+  --forest-glow: #153d29;
+  --forest-glow-mid: #0e2a1b;
+  --forest-glow-end: #0e2a1b00;
+  --forest-top: #0b2015;
+  --forest-middle: #081710;
+  --forest-bottom: #030906;
+
+  /* Leaves and trunks, from the farthest to the nearest. */
+  --trunk: #0f2819;
+  --palm-top: #11301f;
+  --leaf-light: #0d2618;
+  --leaf-mid: #0c2316;
+  --leaf-dark: #0a1d12;
+  --bromeliad: #0f2a1b;
+  --bromeliad-heart: #0a1f14;
+  --bromeliad-front: #071710;
+  --ground: #040b07;
+
+  /* The tree frog. */
+  --iris-glint: #ffe9a6;
+  --iris-warm: #f3bf55;
+  --iris-deep: #cf8429;
+  --iris-edge: #7c4110;
+  --eye-halo: #f0b94e;
+  --sac-light: #ffeebd;
+  --sac-deep: #b56f22;
+  --sac-edge: #4b290a;
+  --sac-fold: #7a4410;
+  --sac-shine: #fff6d8;
+  --skin-top: #123120;
+  --skin-middle: #0b2015;
+  --skin-bottom: #050d08;
+  --eye-skin-top: #1b4430;
+  --eye-skin-bottom: #0c2316;
+  --moon-rim: #3c7a59;
+  --socket: #040a07;
+  --iris-ray: #3d1f06;
+  --iris-ring: #1c0e03;
+  --pupil: #020403;
+  --pupil-rim: #ffeeb8;
+  --eye-shine: #fffbe9;
+  --eyelid: #0f2a1b;
+}
