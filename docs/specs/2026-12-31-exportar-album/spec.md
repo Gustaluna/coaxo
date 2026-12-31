@@ -1,7 +1,7 @@
 # Exportar o álbum (site atual)
 
-Situação: aguardando validação
-Validada por: (ninguém ainda; o Arthur já respondeu as decisões de produto, no fim do documento)
+Situação: validada
+Validada por: Arthur em 31/12/2026 (spec aprovada)
 
 Base: `origin/main` em `afcbce9`, versão 10.1, com o site em `app/`. Os números de linha citados são desse commit. Este documento segue `docs/PROCESSO.md` e `docs/ESTILO.md`, que por enquanto só existem em `por-ordem-na-casa`.
 
