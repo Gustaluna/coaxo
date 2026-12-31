@@ -1,12 +1,12 @@
 import { execFile } from 'node:child_process';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { createServer, type IncomingHttpHeaders, type Server } from 'node:http';
-import type { AddressInfo } from 'node:net';
+import { type AddressInfo, getDefaultAutoSelectFamilyAttemptTimeout } from 'node:net';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { checkLiveSite, main } from '../scripts/check-live-site.ts';
 
 const SITE: Record<string, string> = {
@@ -28,6 +28,8 @@ let open: number;
 let peak: number;
 let delay: number;
 let sendLength: boolean;
+/** For each path, what the first requests get: a dropped connection or an error status. */
+let failures: Map<string, ('drop' | number)[]>;
 
 async function writeSite(files: Record<string, string>): Promise<void> {
   for (const [path, content] of Object.entries(files)) {
@@ -45,6 +47,7 @@ beforeEach(async () => {
   peak = 0;
   delay = 0;
   sendLength = true;
+  failures = new Map();
   server = createServer((request, response) => {
     const url = decodeURIComponent(request.url ?? '');
     requests.push({ method: request.method ?? '', path: url, headers: request.headers });
@@ -52,6 +55,15 @@ beforeEach(async () => {
     peak = Math.max(peak, open);
     setTimeout(() => {
       open -= 1;
+      const failure = failures.get(url)?.shift();
+      if (failure === 'drop') {
+        request.socket.destroy();
+        return;
+      }
+      if (failure !== undefined) {
+        response.writeHead(failure).end();
+        return;
+      }
       let path = url.replace(/^\/coaxo\//, '');
       if (path === '' || path.endsWith('/')) {
         path += 'index.html';
@@ -73,12 +85,16 @@ beforeEach(async () => {
 });
 
 afterEach(async () => {
+  vi.restoreAllMocks();
   server.closeAllConnections();
   await new Promise((resolve) => server.close(resolve));
   await rm(siteDir, { recursive: true, force: true });
 });
 
-const check = (full = false) => checkLiveSite({ siteDir, base, full });
+// No waiting between attempts: the tests only care about how many there are.
+const check = (full = false) => checkLiveSite({ siteDir, base, full, retryDelaysMs: [0, 0] });
+
+const timesAsked = (path: string) => requests.filter((r) => r.path === `/coaxo/${path}`).length;
 
 const methodOf = (path: string) => requests.find((r) => r.path === `/coaxo/${path}`)?.method;
 
@@ -161,6 +177,48 @@ describe('check live site', () => {
     });
   });
 
+  it('asks again when the first request drops and the second answers', async () => {
+    failures.set('/coaxo/app.js', ['drop']);
+    failures.set('/coaxo/modelo/ouvido.onnx', ['drop']);
+    const result = await check();
+    expect(result.differences).toEqual([]);
+    expect(timesAsked('app.js')).toBe(2);
+    expect(timesAsked('modelo/ouvido.onnx')).toBe(2);
+  });
+
+  it('asks again after a 503 or a 429', async () => {
+    failures.set('/coaxo/app.js', [503, 429]);
+    const result = await check();
+    expect(result.differences).toEqual([]);
+    expect(timesAsked('app.js')).toBe(3);
+  });
+
+  it('gives up after three attempts and reports what happened', async () => {
+    failures.set('/coaxo/app.js', [503, 503, 503, 503]);
+    const result = await check();
+    expect(result.differences).toEqual([{ path: 'app.js', problem: 'HTTP 503' }]);
+    expect(timesAsked('app.js')).toBe(3);
+  });
+
+  it('does not ask again about a missing file or a different one', async () => {
+    live.delete('modelo/ouvido.onnx');
+    live.set('app.js', 'const version = 2;');
+    await check();
+    expect(timesAsked('app.js')).toBe(1);
+    expect(timesAsked('modelo/ouvido.onnx')).toBe(1);
+  });
+
+  it('gives each address of a host more than the 250 ms of Node to connect', () => {
+    expect(getDefaultAutoSelectFamilyAttemptTimeout()).toBeGreaterThanOrEqual(5000);
+  });
+
+  it('names the error code when the failure has no message', async () => {
+    const cause = Object.assign(new AggregateError([], ''), { code: 'ETIMEDOUT' });
+    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new TypeError('fetch failed', { cause }));
+    const result = await check();
+    expect(result.differences[0]?.problem).toBe('request failed: ETIMEDOUT');
+  });
+
   it('refuses an empty local site', async () => {
     await rm(siteDir, { recursive: true });
     await mkdir(siteDir);
@@ -187,7 +245,8 @@ describe('check live site', () => {
 
 describe('command line', () => {
   let lines: string[];
-  const run = (args: string[]) => main(args, { siteDir, log: (line) => lines.push(line) });
+  const run = (args: string[]) =>
+    main(args, { siteDir, log: (line) => lines.push(line), retryDelaysMs: [0, 0] });
 
   beforeEach(() => {
     lines = [];

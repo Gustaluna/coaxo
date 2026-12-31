@@ -267,6 +267,7 @@ import { PHASE_DEVELOPMENT_SERVER } from 'next/constants';
 const base: NextConfig = {
   basePath: '/coaxo/novo',
   trailingSlash: true,
+  generateBuildId: () => process.env.NEXT_PUBLIC_BUILD_ID || 'local',
   agentRules: false,
   experimental: { agentUpgrade: false },
   turbopack: { root: import.meta.dirname },
@@ -289,6 +290,7 @@ export default function config(phase: string): NextConfig {
 Por quê:
 
 - **`trailingSlash: true` é obrigatório.** Sem ele, o link para o início vira `/coaxo/novo`, fora do alcance do futuro service worker e no caso que falha com o do legado.
+- **`generateBuildId` é obrigatório.** Sem ele, o Next.js sorteia um identificador a cada build, que vira nome de pasta e entra no HTML: dois builds do mesmo commit saem diferentes, e `check-live-site` nunca passa (achado na revisão da E1).
 - **`turbopack.root` fixo:** `npm i playwright` na raiz, como o `CLAUDE.md` ensina, cria lá outro `package-lock.json`, que confundiria o Next.js.
 - **`agentRules: false` e `experimental.agentUpgrade: false`:** sem os dois, `next dev` cria um `AGENTS.md` (visto na implementação da P1, com a 16.5.3).
 - **`rewrites` só no desenvolvimento:** o export não aceita. Como o modo de desenvolvimento não aponta tudo o que o export proíbe, vale o `npm run build`.
@@ -524,6 +526,7 @@ Comandos do `package.json`:
 
 - Sem `--full`: baixa e compara o sha256 de `.html`, `.js`, `.mjs`, `.css`, `.json`, `.webmanifest` e `.txt`; dos outros, compara só o tamanho (`HEAD`). Com `--full`, compara tudo e gasta uns 150 MB do tráfego do mês.
 - Até 8 pedidos ao mesmo tempo, com nome de cliente genérico. Lista as diferenças e sai com 0 ou 1.
+- Falha de rede, 429 e 5xx são tentados mais duas vezes; cada endereço do servidor tem 5 s para conectar (o padrão do Node é 250 ms). Os dois números foram escolhidos, não medidos.
 - Confere também `/coaxo/novo/`.
 
 ## Testes e critérios de aceite

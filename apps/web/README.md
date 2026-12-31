@@ -28,7 +28,7 @@ npm run e2e
 | `npm run serve`    | serve `_site/` em http://127.0.0.1:4173/coaxo/                                     |
 | `npm run e2e`      | testes no navegador (Playwright), em `e2e/`, sobre `_site/` já montado             |
 
-Na primeira vez, `npx playwright install chromium` baixa o navegador dos testes. Para usar um já instalado: `CANAL=chrome npm run e2e`.
+Na primeira vez, `npx playwright install chromium` baixa o navegador dos testes. Para usar um já instalado: `CANAL=chrome npm run e2e`. Se a porta 4173 estiver ocupada: `E2E_PORT=4180 npm run e2e`.
 
 ## O que há aqui
 
@@ -59,7 +59,7 @@ Depois de publicar, com `_site/` montado do mesmo commit:
 node scripts/check-live-site.ts
 ```
 
-Sem `--full`, compara o conteúdo dos arquivos de texto e só o tamanho dos outros. Com `--full`, compara tudo e gasta uns 150 MB do tráfego do mês. `--base` troca o endereço, por exemplo para o servidor local: `--base http://127.0.0.1:4173/coaxo/`. Arquivo que só existe no site no ar não é percebido.
+Sem `--full`, compara o conteúdo dos arquivos de texto e só o tamanho dos outros. Com `--full`, compara tudo e gasta uns 150 MB do tráfego do mês. `--base` troca o endereço, por exemplo para o servidor local: `--base http://127.0.0.1:4173/coaxo/`. Arquivo que só existe no site no ar não é percebido. Falha de rede, 429 e 5xx são tentados mais duas vezes antes de virar diferença.
 
 A "Versão de construção" no rodapé são os 7 primeiros caracteres do commit; montado no computador, aparece `local`. Para o `_site/` local ficar igual ao publicado: `NEXT_PUBLIC_BUILD_ID=$(git rev-parse HEAD) npm run build`.
 

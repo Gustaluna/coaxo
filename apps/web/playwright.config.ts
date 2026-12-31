@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const ORIGIN = 'http://127.0.0.1:4173';
+// E2E_PORT lets two folders run their tests on the same computer at once.
+const PORT = process.env.E2E_PORT || '4173';
+const ORIGIN = `http://127.0.0.1:${PORT}`;
 
 // The tests run over the assembled _site/: run "npm run build" and "npm run assemble" first.
 export default defineConfig({
@@ -20,7 +22,7 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   webServer: {
-    command: 'npm run serve',
+    command: `npm run serve -- --port ${PORT}`,
     url: `${ORIGIN}/coaxo/`,
     // A server already on the port may be serving the _site/ of another folder.
     reuseExistingServer: false,
