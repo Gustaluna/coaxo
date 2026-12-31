@@ -486,7 +486,7 @@ Partes da E1. A primeira cria a base; as outras correm em paralelo a partir dela
 
 | Parte | O que entrega | Contrato (o que recebe e o que devolve) | Depende de |
 | --- | --- | --- | --- |
-| P1. Base | `package.json`, lockfile, configurações, `.nvmrc`, `site-paths.ts`, página mínima, `.gitignore` (`apps/web/.next/`, `apps/web/out/`, `apps/web/next-env.d.ts`, `apps/web/test-results/`, `apps/web/playwright-report/`, `_site/`) | Comandos abaixo. `npm run build` cria `apps/web/out/index.html` com tudo em `/coaxo/novo/` | validação da spec |
+| P1. Base | `package.json`, lockfile, configurações, `.nvmrc`, `site-paths.ts`, página mínima, `.gitignore` (`apps/web/.next/`, `apps/web/out/`, `apps/web/next-env.d.ts`, `apps/web/tsconfig.tsbuildinfo`, `apps/web/test-results/`, `apps/web/playwright-report/`, `_site/`) | Comandos abaixo. `npm run build` cria `apps/web/out/index.html` com tudo em `/coaxo/novo/` | validação da spec |
 | P2. Página | `layout.tsx`, `page.tsx`, estilos | Recebe `sharedUrl()` e `NEXT_PUBLIC_BUILD_ID`. Devolve a página de "Comportamento esperado". Fontes por `@font-face` com `/coaxo/fontes/...`, ícone `/coaxo/icones/icone.svg` | P1 |
 | P3. Montagem e servidor local | `assemble-site.ts`, `serve-site.ts` e testes | Ver "Programas". Os testes usam pastas de mentira, sem esperar P2 | P1 |
 | P4. Conferência do site no ar | `check-live-site.ts` e testes | Ver "Programas". Testado contra um servidor local | P1 |
