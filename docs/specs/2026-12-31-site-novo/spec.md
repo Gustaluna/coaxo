@@ -1,7 +1,7 @@
 # Site novo em Next.js (`apps/web`), que vai ocupar `/coaxo/`
 
-Situação: aguardando validação da revisão 2 (mudança de plano de 31/12/2026)
-Validada por: revisão 1, por Arthur em 31/12/2026; revisão 2, —
+Situação: validada (revisão 2)
+Validada por: Arthur em 31/12/2026
 
 Segue [`PROCESSO.md`](../../PROCESSO.md) e [`ESTILO.md`](../../ESTILO.md) e continua o [item 1 do backlog](../../BACKLOG.md#1-migração-lado-a-lado-prioridade-máxima). Descreve o estado de `por-ordem-na-casa` no commit `962d054`, que já tem a E1 (PR #8) e a versão 10.2 (PR #9).
 
@@ -12,13 +12,13 @@ Segue [`PROCESSO.md`](../../PROCESSO.md) e [`ESTILO.md`](../../ESTILO.md) e cont
 | Endereço do app novo | `/coaxo/novo/`, ao lado do atual | `/coaxo/`, no lugar do atual |
 | Quando publica | a cada entrega | uma vez só, com tudo pronto (E13) |
 | Onde as entregas se juntam | `main` | `por-ordem-na-casa` |
-| Onde se testa | no site no ar e no computador | no computador |
+| Onde se testa | no site no ar e no computador | no computador e, em celulares de verdade, num endereço de teste à parte |
 
 **Spec irmã:** [Exportar o álbum](https://github.com/Gustaluna/coaxo/blob/main/docs/specs/2026-12-31-exportar-album/spec.md), já publicada na versão 10.2. Ela define o formato do arquivo exportado.
 
 **Numeração:** SN são decisões desta spec; EA-D, da spec irmã; PA, pontos em aberto. "F1 a F20" são os itens do inventário; as etapas F1 a F4 do backlog vêm sempre com "do backlog".
 
-**O que esta spec libera, depois de validada:** a E1c (ajuste da E1). As entregas E2 em diante têm aqui a ordem e as regras comuns; cada uma ganha a própria spec curta antes de ser feita.
+**O que esta spec libera:** a E1c (ajuste da E1). O endereço de teste está descrito aqui, mas só é criado depois da resposta à SN-8. As entregas E2 em diante têm aqui a ordem e as regras comuns; cada uma ganha a própria spec curta antes de ser feita.
 
 ## Objetivo
 
@@ -26,7 +26,7 @@ Fazer o app novo por inteiro sem que nada mude para quem usa o Coaxo. Quando ele
 
 ## Fora do escopo
 
-- Publicar qualquer parte do app novo antes da E13, em qualquer endereço.
+- Publicar o app novo no endereço do Coaxo antes da E13. O endereço de teste é só para o QA e não é publicação.
 - Mudar `apps/legacy/` por causa do app novo. Ele só recebe o que vier da `main`. Única exceção possível: a versão de volta, preparada na E13 e publicada só se a troca for desfeita.
 - Os detalhes finais da troca: a E13 terá spec própria. Aqui ficam as regras que as outras entregas precisam respeitar para ela dar certo.
 - Mudar de hospedagem, de endereço ou de domínio.
@@ -74,7 +74,7 @@ O servidor entregou o site atual (10.2, da `main`), depois o protótipo no mesmo
 | Abre sem internet depois? | Sim, a página e os arquivos pesados copiados |
 | Dá para voltar ao atual? | Sim. Ele abriu com a ficha e a preferência. Mas apagou os caches do novo e o `outro-app` (R8), e baixou arquivos pesados de novo |
 
-**Não foi testado:** iPhone, Safari, Firefox, ícone instalado, uma aba antiga aberta durante a troca, pouco espaço no aparelho e os modelos grandes já guardados (só havia 4 arquivos pesados no cache). Ficam para o QA da E6 e da E13, no que os aparelhos da SN-6 permitirem; o que não for testado é anotado no PR.
+**Não foi testado:** iPhone, Safari, Firefox, ícone instalado, uma aba antiga aberta durante a troca, pouco espaço no aparelho e os modelos grandes já guardados (só havia 4 arquivos pesados no cache). Ficam para o QA da E6 e da E13, agora também em iPhone e Android de verdade (SN-6); o que não for testado é anotado no PR.
 
 ### Da revisão 1, ainda vale
 
@@ -141,7 +141,7 @@ A 10.2 já veio (PR #9): em `962d054`, `origin/main:app` e `HEAD:apps/legacy` s�
 3. Conferir que `git rev-parse origin/main:app` e `HEAD:apps/legacy` dão o mesmo código e que `app/` não existe no ramo. Rodar `testar_regras.mjs` e `testar_app.mjs`.
 4. Se a mudança for de comportamento, anotar no inventário e avisar quem fez a entrega correspondente: a paridade é com o site no ar, não com o de hoje.
 
-Quanto o site atual ainda pode mudar é a decisão SN-7.
+**Até a troca, o site atual só recebe correção de defeito** (SN-7, decidida por Arthur). Funcionalidade nova espera o app novo.
 
 ### QA local de cada entrega
 
@@ -153,7 +153,56 @@ QA é uma pessoa testar o app antes de ele ser aceito.
 4. Em 390 px e 1280 px, só com o teclado e com "menos movimento".
 5. A pessoa que testou anota no PR o que viu, com data.
 
-**Limite do teste local:** no computador, `127.0.0.1` permite microfone, câmera e service worker. Num celular que abre o computador pelo Wi-Fi, sem HTTPS, o navegador bloqueia os três. O que fazer é a decisão SN-6.
+**Limite do teste local:** no computador, `127.0.0.1` permite microfone, câmera e service worker. Num celular que abre o computador pelo Wi-Fi, sem HTTPS, o navegador bloqueia os três. Por isso o QA em celular usa um endereço de teste.
+
+### QA em celular de verdade: o endereço de teste
+
+Arthur decidiu (SN-6): testar em **Android e iPhone** de verdade, num endereço de teste na internet. **Nada foi criado nem publicado ainda.** Falta autorizar o serviço (SN-8).
+
+**Quando:** obrigatório na E6, E7b, E8, E9, E10 e E12, que usam service worker, arquivos, microfone, câmera ou dados da pessoa, e no ensaio da E13. As telas da E2 à E5 são vistas nos celulares na primeira dessas sessões.
+
+**O que não pode acontecer, em qualquer opção:**
+
+- **Nada em `gustaluna.github.io`.** Outro repositório da mesma conta teria a mesma origem: enxergaria o álbum de verdade de quem testa e dividiria os caches com o site no ar. Outro ramo deste repositório também não serve: a publicação troca o site inteiro.
+- **Nada passa pela `main` nem pelo `publicar.yml`,** e nenhuma chave de serviço entra neste repositório.
+- **Só vai ao endereço de teste o que `assemble-site` monta em `_site/`,** ou `apps/legacy/`, que já é público, para ensaiar a troca. Nunca a raiz do projeto nem `apps/fabrica/`. O `CLAUDE.md` proíbe publicar `apps/fabrica/dados/base_anuros/`, porque a maioria das gravações é de uso não comercial.
+- O caminho continua `/coaxo/`, para testar o mesmo que irá ao ar.
+- Fora dos buscadores, pelo cabeçalho `X-Robots-Tag: noindex` do servidor, não por marca na página: a E1c tira a marca, e ela não volta.
+
+**Opções,** com limites lidos na documentação oficial em 31/12/2026. Nenhuma foi testada aqui.
+
+| | **a) Túnel temporário** | **b) Cloudflare Pages, projeto à parte** | **c) GitHub Pages de outra conta** |
+| --- | --- | --- | --- |
+| Como é | O app fica no computador de quem faz o QA. O programa `cloudflared` cria um endereço HTTPS que aponta para o `npm run serve` | A pasta montada é enviada pelo computador, sem ligar ao GitHub | Uma organização nova, com um repositório `coaxo` só com a pasta montada: `<organização>.github.io/coaxo/` |
+| Fica no ar | Só enquanto o programa está ligado | Até apagar | Até apagar |
+| Endereço | [Sorteado, muda a cada vez](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/trycloudflare/) | Fixo | Fixo |
+| Conta | Nenhuma | Cloudflare | GitHub (organização) |
+| Custo | A documentação não cita preço e não pede conta nem cartão | Plano grátis: [20.000 arquivos, 25 MiB cada](https://developers.cloudflare.com/pages/platform/limits/). Cabe: são uns 1.800, e o maior tem 22,6 MiB | Grátis com repositório público, [até 1 GB e 100 GB de tráfego por mês](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) |
+| Quem consegue abrir | Quem tiver o endereço, enquanto estiver ligado | [Público, se não for fechado](https://developers.cloudflare.com/pages/configuration/preview-deployments/) com login | Qualquer pessoa |
+| Bom para | Cada sessão de QA, inclusive trocar do atual para o novo no mesmo endereço | Testes de vários dias: ícone instalado, atualização, dados que ficam | O mesmo, no serviço igual ao do site de verdade |
+| Limite | Sem garantia de funcionar; no máximo 200 pedidos ao mesmo tempo. Na sessão seguinte o endereço é outro, e o que ficou no celular não aparece | `ouvido.onnx` está perto do limite: um modelo pouco maior não entra | Não dá para mandar `X-Robots-Tag`, então pode aparecer em buscadores. Mais uma cópia pública |
+
+**Recomendação: a),** e **b)** só no ensaio da E13, se for preciso testar por vários dias. O túnel não deixa nada publicado: desligou, sumiu.
+
+**Fechar com login?** Dá, mas o login pode atrapalhar justamente o que se quer testar (ícone instalado e abrir sem internet). Como o código e os dados do app já são públicos, a sugestão é deixar aberto, ligado só durante o teste e com o endereço passado só a quem testa.
+
+**Como seria uma sessão, na opção a:**
+
+1. No ramo da entrega: `npm run build`, `npm run assemble`, `npm run serve`.
+2. Ligar o túnel para a porta 4173 e abrir o endereço, com `/coaxo/` no fim, nos dois celulares.
+3. Seguir o roteiro da entrega. Para ensaiar a troca, começar com `--site legacy`, guardar registros, parar só o servidor e ligar o novo na mesma porta, sem desligar o túnel.
+4. Desligar o túnel, conferir que o endereço não abre mais e anotar no PR: aparelhos, versões, data e o que falhou.
+
+Os dados criados no teste ficam no navegador do celular, naquele endereço. O álbum de verdade, do site no ar, não é visto nem alterado; para testar com ele, usa-se exportar e importar (E7b).
+
+**Preparação (entrega ET),** depois da E1c, da SN-8 e antes do QA da E6: `serve-site.ts` passa a mandar `X-Robots-Tag: noindex`; `assemble-site.ts` recusa qualquer caminho com `base_anuros`; o roteiro entra em `apps/web/README.md`. Tem spec curta. **A E1c não muda por causa disso.**
+
+**O que precisa da autorização de Arthur, antes de ligar qualquer coisa:**
+
+- qual opção usar e, na a, instalar o `cloudflared` no computador de quem testa;
+- criar conta ou organização em nome de quem, nas opções b e c;
+- pôr no ar pela primeira vez, mesmo que por minutos;
+- qualquer gasto. Nenhuma opção prevê gasto; se um serviço pedir cartão, parar e perguntar.
 
 ## Ordem das entregas
 
@@ -169,15 +218,16 @@ Vai do que só lê para o que grava, e do leve para o que depende de modelo. **"
 | E3 | Lugar e Ajustes | F3, F4 | E2 | preferências |
 | E4 | Lista e busca de todas as espécies; página da espécie | F13, F14, "Todas" de F11 | E2 | nenhum |
 | E5 | Por perto: lugar, época e país | resto de F11, menos o que depende do álbum | E3, E4 | preferências |
-| E6 | Sem internet: service worker da raiz, que também recebe quem vem do atual | F19, F12 | E5 | caches |
+| **ET** | Preparar o endereço de teste para celular. **Espera a SN-8** | — | E1c | nenhum |
+| E6 | Sem internet: service worker da raiz, que também recebe quem vem do atual | F19, F12 | E5; ET para o QA | caches |
 | E7 | Álbum e Registros, só para ver | leitura de F16, F17 e F18; F10; marcas do álbum em F11 e F13 | E5 | nenhum |
-| **E7b** | Importar o arquivo do álbum. **Depende da SN-5** | formato da spec irmã | E7, 10.2 | só acrescenta |
-| E8 | Ouvir, abrir gravação e exemplo; guardar o registro e contar no álbum | F2, F5, F6, escrita de F18 | E7 (e E7b, enquanto valer a SN-4) | registros |
+| **E7b** | Importar o arquivo do álbum, a qualquer hora antes da troca (SN-5) | formato da spec irmã | E7, 10.2 | só acrescenta |
+| E8 | Ouvir, abrir gravação e exemplo; guardar o registro e contar no álbum | F2, F5, F6, escrita de F18 | E7 | registros |
 | E9 | Foto, foto junto com o canto e o modelo da foto em F12 | F9 | E6, E8 | registros |
 | E10 | Mexer no álbum e nos registros: colar, apagar, trocar foto, comparar; **exportar** | resto de F16 e F17 | E8, E9 | registros; apaga |
 | E11 | Conferir um nome | F7 | E8 | nenhum |
 | E12 | Ensinar um canto | F8 | E8 | lições |
-| **E13** | Troca na raiz: a primeira publicação do app novo | F20 | todas, menos a E7b se a SN-5 deixar | todos, os mesmos |
+| **E13** | Troca na raiz: a primeira publicação do app novo | F20 | todas, inclusive a E7b | todos, os mesmos |
 
 **Por que a E1b sai.** Ela corrigia o `sw.js` do site atual para os dois conviverem no ar: ele apagava os caches do novo (R8), e `/coaxo/novo` sem barra não abria. Os dois nunca vão estar no ar juntos, e `/coaxo/novo` deixa de existir. Não haverá versão 10.3 por esse motivo. Do R8 sobra pouco: o site atual continua apagando caches de outros apps de `gustaluna.github.io`, se houver, até ser trocado; o service worker novo só apaga os próprios, e o R8 se resolve na troca. Se a troca for desfeita, veja "Voltar atrás".
 
@@ -187,6 +237,8 @@ Vai do que só lê para o que grava, e do leve para o que depende de modelo. **"
 - **A E2 vai sozinha:** cria a moldura, que todas usam.
 - **E3 e E4** correm juntas depois da E2.
 - **E6 e E7** correm juntas depois da E5. A E6 mexe em service worker, montagem e no botão de guardar a região; a E7, em leitura do banco e nas telas dela. A E8 não espera mais a E6: sem ninguém de fora usando, ela não precisa funcionar sem internet no primeiro dia.
+- **E7b** corre em qualquer momento entre a E7 e a E13, ao lado das outras. A E8 não espera por ela.
+- **ET** corre ao lado da E2 à E5.
 - **E9, E11 e E12** podem correr juntas depois da E8, se as specs delas separarem os arquivos.
 
 **Por que E6 depende da E5:** "Guardar tudo daqui" (F12) usa a lista de espécies do lugar e da época. O modelo da foto entra nesse botão na E9.
@@ -215,9 +267,9 @@ A E3 é dona de `src/preferences/`, e a E4, de `src/species/`. Uma não importa 
 
 ## Importar o álbum (E7b)
 
-O app novo lê o arquivo criado por "Exportar meu álbum" no site atual. **O contrato é a seção "Formato do arquivo, versão 1" da spec irmã**, inclusive "Obrigações de quem importa"; se houver diferença, vale ela. Esta seção vale se a resposta à SN-5 mantiver a importação; a E7b ainda terá spec curta própria.
+O app novo lê o arquivo criado por "Exportar meu álbum" no site atual. **O contrato é a seção "Formato do arquivo, versão 1" da spec irmã**, inclusive "Obrigações de quem importa"; se houver diferença, vale ela. Arthur decidiu (SN-5) fazer a importação **a qualquer hora antes da troca**. A E7b ainda terá spec curta própria.
 
-### Ainda é necessária?
+### Para que serve
 
 **Para a troca, não.** O app novo vai ficar no mesmo endereço do atual, e o álbum, os registros e as preferências pertencem ao endereço. No teste da troca (Chrome), o app novo abriu o banco e a preferência que o atual tinha gravado, sem importar nada. Também não faz parte da paridade: o site atual exporta, mas não importa.
 
@@ -228,7 +280,7 @@ O app novo lê o arquivo criado por "Exportar meu álbum" no site atual. **O con
 - juntar o app instalado com o navegador, nos aparelhos em que os dois guardam separado (pode ocorrer no iPhone; não verificado);
 - fazer o QA local com um álbum de verdade: no computador o endereço é outro, e os dados do site no ar não aparecem lá. Sem importar, o QA usa dados inventados.
 
-Fazer ou não, e quando, é a decisão **SN-5**. A tela explica que quem continua no mesmo navegador não precisa importar.
+A tela explica que quem continua no mesmo navegador não precisa importar.
 
 ### O que ela faz
 
@@ -261,7 +313,7 @@ Fazer ou não, e quando, é a decisão **SN-5**. A tela explica que quem continu
 - Depois de importar, o app atual abre, lista os registros e mostra o álbum.
 - Arquivo incompleto recebe uma mensagem que manda exportar de novo.
 
-**Arquivos salvos em iPhone e Android de verdade** não são condição de aceite. A exportação foi publicada sem teste nesses aparelhos (EA-D5), e ninguém foi indicado para fornecer os arquivos: é o ponto em aberto PA-1. Se eles existirem, são importados como prova a mais. Se ninguém fornecer, a E7b é aceita com as provas acima, a entrega registra "não testado com arquivo de iPhone nem de Android" e o risco continua aberto.
+**Arquivos de iPhone e Android de verdade.** A exportação foi publicada sem teste nesses aparelhos (EA-D5). O QA em celular da E7b cobre isso: no próprio aparelho, exportar no site no ar e importar no endereço de teste. O arquivo não sai do celular de quem testa e nunca vai para o repositório, que é público. Quem testa é o ponto em aberto PA-1.
 
 Lições que a importação deixar pendentes (regra 5) são treinadas pela que vier por último, E7b ou E12.
 
@@ -521,9 +573,10 @@ Comandos do `package.json`, sem mudança de nome: `dev` (precisa de `bash inicia
 | Risco | Cuidado |
 | --- | --- |
 | Tudo vai ao ar de uma vez, e um defeito atinge todo mundo | QA local por entrega, ensaio da troca e da volta, versão de volta pronta |
-| O teste local não mostra o que só acontece em celular de verdade | SN-6 |
+| O teste local não mostra o que só acontece em celular de verdade | QA em Android e iPhone, no endereço de teste (SN-6) |
+| O endereço de teste vazar algo ou se misturar com o site no ar | Outra origem; só `_site/` ou `apps/legacy/`; nunca `apps/fabrica/`; desligar no fim |
 | `por-ordem-na-casa` ir para a `main` antes da hora | `publicar.yml` só com o legado até a E13; só Arthur junta |
-| O site atual mudar enquanto o novo é feito | Trazer a `main` a cada mudança; paridade com o que está no ar; SN-7 |
+| O site atual mudar enquanto o novo é feito | Trazer a `main` a cada mudança; paridade com o que está no ar; só correção de defeito (SN-7) |
 | O ramo ficar meses longe da `main` | O mesmo: trazer cedo, em pedaços pequenos |
 | Perder dados da pessoa na troca | Mesmo endereço, banco na versão 3, testes nos dois sentidos |
 | Aparelho preso ao app antigo | `sw.js` novo no mesmo endereço; a montagem da E13 exige |
@@ -544,6 +597,9 @@ Comandos do `package.json`, sem mudança de nome: `dev` (precisa de `bash inicia
 - **Tudo se junta em `por-ordem-na-casa`; a `main` só recebe quando o novo tiver todas as funcionalidades do atual** (31/12/2026).
 - **Desenvolvimento e QA locais; a publicação vem depois** (31/12/2026).
 - A primeira funcionalidade é "Sapo, rã ou perereca?" (SN-3).
+- **Importar o arquivo exportado a qualquer hora antes da troca** (SN-5, 31/12/2026).
+- **QA em Android e iPhone de verdade, num endereço de teste na internet** (SN-6, 31/12/2026).
+- **Só correção de defeito no site atual até a troca** (SN-7, 31/12/2026).
 - Da spec irmã: exporta sempre tudo (EA-D1); botão em Ajustes e no fim do Álbum (EA-D2); publicar sem teste em iPhone e Android (EA-D5).
 
 ### O que aconteceu com as respostas anteriores
@@ -553,36 +609,23 @@ Comandos do `package.json`, sem mudança de nome: `dev` (precisa de `bash inicia
 | SN-1 | `por-ordem-na-casa` na `main` depois da 10.2 e antes da E1 | **Substituída:** só vai à `main` na E13 |
 | SN-2 | A E1b também corrige `/coaxo/novo` sem barra | **Sem efeito:** o endereço e a E1b deixam de existir |
 | SN-3 | "Sapo, rã ou perereca?" primeiro | **Continua** |
-| SN-4 | Exportar publicado e importar pronto antes da E8 | **Vale até a resposta da SN-5.** O motivo era proteger quem usasse o app novo no ar, e isso não acontece mais antes da troca |
+| SN-4 | Exportar publicado e importar pronto antes da E8 | **Substituída pela SN-5:** importar antes da troca; a E8 não espera |
 
 ### Só Arthur pode decidir
 
-**SN-5. O app novo vai importar o arquivo exportado? Quando?** A troca não precisa dele (veja "Ainda é necessária?"). Sem recomendação, a pedido: a escolha é dele.
+**SN-8. Qual endereço de teste usar nos celulares?** As opções, com custo e limites, estão em "QA em celular de verdade".
 
-| Opção | Ganha | Custa |
-| --- | --- | --- |
-| **a)** Antes da E8, como na SN-4 | O QA de ouvir, foto e álbum já usa um álbum de verdade | A E8 espera a E7b |
-| **b)** A qualquer hora antes da troca | Quem abrir o app novo já pode restaurar uma cópia; não segura a E8 | Uma entrega a mais antes de publicar |
-| **c)** Depois da troca | Publica antes | É uma segunda publicação, já do app novo no ar. Até lá, o arquivo exportado não pode ser restaurado, inclusive se a troca estragar algo |
-| **d)** Não fazer | Menos trabalho | Trocar de aparelho ou limpar o navegador continua sendo perder o álbum; o arquivo fica só como cópia |
-
-**SN-6. O app novo precisa ser testado num celular de verdade antes de publicar?**
-
-| Opção | O que é |
+| Opção | Em uma frase |
 | --- | --- |
-| **a)** Android pelo cabo; iPhone só depois de publicar | O Chrome do computador empresta o endereço local ao Android ligado por USB, e microfone, câmera e service worker devem funcionar (não testado aqui). Precisa de alguém com um Android |
-| **b)** Android e iPhone, num endereço de teste com HTTPS | Cobre os dois, mas põe o app em algum lugar da internet antes da hora e pede uma hospedagem à parte |
-| **c)** Só no computador | Mais simples. Defeitos de celular aparecem primeiro para quem usa |
+| **a)** Túnel temporário | Só existe durante o teste; sem conta; endereço novo a cada vez |
+| **b)** Cloudflare Pages, projeto à parte | Endereço fixo; pede conta |
+| **c)** GitHub Pages de outra conta | Endereço fixo e serviço igual ao de verdade; pede organização nova e fica público |
 
-Recomendação: **a**. O Coaxo é um app de celular, e essa opção não publica nada.
-
-**SN-7. Enquanto o novo é feito, o que ainda pode mudar no site atual?** a) Só correção de defeito; b) também funcionalidades novas. Recomendação: **a**. Cada novidade no atual precisa ser refeita no novo e adia a troca.
-
-A E1c não espera nenhuma das três. A SN-5 é necessária antes de começar a E8; a SN-7, assim que alguém quiser mudar o site atual; a SN-6, antes do QA da E6, a primeira que usa service worker (depois vêm o microfone, na E8, e a câmera, na E9).
+Recomendação: **a**, e **b** só no ensaio da E13, se precisar de vários dias. Necessária antes do QA da E6. A E1c não espera.
 
 ### Ponto em aberto
 
-**PA-1. Alguém vai fornecer um arquivo exportado num iPhone e outro num Android, para testar a importação?** Só importa se a SN-5 for a, b ou c. Ninguém foi indicado. Os arquivos têm lugares, fotos e talvez vozes, então não vão para o repositório, que é público. Se ninguém fornecer, a E7b segue, com o registro de que isso não foi testado.
+**PA-1. Quem vai testar com um Android e quem vai testar com um iPhone?** Ninguém foi indicado. É preciso saber antes do QA da E6. As mesmas pessoas testam a importação com o arquivo exportado no próprio celular. Sem um dos aparelhos, a entrega que exige o teste espera, ou Arthur aceita por escrito, no PR, seguir sem ele.
 
 ### Escolhas feitas aqui, que o validador pode mudar
 
@@ -590,6 +633,7 @@ A E1c não espera nenhuma das três. A SN-5 é necessária antes de começar a E
 - `publicar.yml` volta a publicar só o site atual até a E13.
 - O `noindex` sai já na E1c, para não ser esquecido na troca.
 - A E8 não espera mais a E6.
+- O QA em celular é obrigatório a partir da E6, não em cada tela da E2 à E5.
 - `apps/legacy/` continua no repositório depois da troca, como dono dos arquivos pesados e caminho de volta.
 
 ### Registro
@@ -600,3 +644,7 @@ A E1c não espera nenhuma das três. A SN-5 é necessária antes de começar a E
 | 31/12/2026 | O R8 é corrigido na versão de exportar (EA-D4)? | Não: fica para o app novo. Resolvido na troca | Arthur |
 | 31/12/2026 | SN-1 a SN-4 | Todas com a opção a | Arthur |
 | 31/12/2026 | Onde e quando o app novo é publicado? | Na raiz, uma vez só, com todas as funcionalidades; até lá, tudo local e em `por-ordem-na-casa` | Arthur |
+| 31/12/2026 | Revisão 2 da spec | Aprovada | Arthur |
+| 31/12/2026 | SN-5: importar o arquivo exportado, e quando? | b) A qualquer hora antes da troca | Arthur |
+| 31/12/2026 | SN-6: testar em celular de verdade antes de publicar? | b) Sim, Android e iPhone, num endereço de teste na internet | Arthur |
+| 31/12/2026 | SN-7: o que ainda muda no site atual? | a) Só correção de defeito, até a troca | Arthur |
