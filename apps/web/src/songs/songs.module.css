@@ -1,0 +1,23 @@
+/* The sheet of song types: .tipo, .canto-app and .fonte of estilo.css. */
+
+.intro {
+  margin-top: 8px;
+}
+
+.songType {
+  display: grid;
+  gap: 8px;
+  border-top: 1px solid var(--veio);
+  padding-top: 16px;
+}
+
+.songType .credit {
+  display: block;
+}
+
+.example {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 15px;
+  align-items: center;
+}

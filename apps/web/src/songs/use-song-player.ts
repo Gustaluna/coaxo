@@ -1,6 +1,7 @@
 'use client';
 
-// First version, made by P1: tocarReferencia() of app.js. One song at a time, for the whole app.
+// tocarReferencia() and calar() of app.js. One song at a time, for the whole app: it belongs to the
+// button that started it, not to the address of the sound.
 
 import { useMemo, useSyncExternalStore } from 'react';
 import { useToast } from '@/frame/toast';
@@ -51,11 +52,16 @@ export function useSongPlayer(): {
           return;
         }
         audio ??= new Audio();
-        if (audio.src !== url) {
-          audio.src = url;
+        // audio.src reads back as a full address. Comparing full addresses keeps the current
+        // app's behavior: the same sound, tapped again, goes on from where it stopped.
+        const address = new URL(url, location.href).href;
+        if (audio.src !== address) {
+          audio.src = address;
         }
         setPlaying(button);
         audio.onended = stop;
+        // A defect of the current app, kept: a second tap while the sound is still downloading
+        // stops it and shows this message, even with internet.
         audio.play().catch(() => {
           stop();
           toast('Não consegui tocar este canto. Confira a internet.');
