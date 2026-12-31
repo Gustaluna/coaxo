@@ -29,7 +29,7 @@ Um app livre, de graça e sem anúncios, que diz que sapo, rã ou perereca está
 ## Já tinha a versão anterior?
 
 - **No celular:** abra o app com internet, espere um minuto, feche e abra de novo. No fim dos Ajustes tem de aparecer "Versão 10.1". Seu álbum e seus registros continuam lá.
-- **No computador:** cole no Ubuntu `cd ~/coaxo && git pull`. Suas gravações e a base de cantos não são apagadas.
+- **No computador:** cole no Ubuntu `cd ~/coaxo && git pull`. Suas gravações e a base de cantos não são apagadas. Os programas de treino agora ficam em `apps/fabrica`: se você já tinha gravações ou a base no computador, peça ao Claude para passá-las para lá.
 
 ## Primeira vez (uns 10 minutos)
 
@@ -71,17 +71,17 @@ Abra o Ubuntu e cole `cd ~/coaxo && claude`. Daí em diante é conversa. Alguns 
 3. Deixe o app ouvir uns 20 segundos de canto. Ele confere se o nome combina antes de aprender.
 4. Com 3 gravações diferentes ele treina ali mesmo, testa a si próprio e conta se aprendeu.
 
-O que você ensina fica só no seu celular. Para ir para todos: Ajustes, "O que eu ensinei", "Baixar o que ensinei". Ponha o arquivo na pasta `coaxo/dados/aprendido` do computador e peça ao Claude para juntar.
+O que você ensina fica só no seu celular. Para ir para todos: Ajustes, "O que eu ensinei", "Baixar o que ensinei". Ponha o arquivo na pasta `coaxo/apps/fabrica/dados/aprendido` do computador e peça ao Claude para juntar.
 
 ## Treinar mais no computador (opcional)
 
 O app já vem treinado. Para ensinar mais cantos sem perder o que ele aprendeu, traga antes a base de cantos: baixe o `coaxo-base.zip` e cole no Ubuntu:
 
 ```
-cd ~/coaxo && python3 -m zipfile -e "$(ls -t /mnt/c/Users/*/Downloads/coaxo-base*.zip | head -1)" dados
+cd ~/coaxo && python3 -m zipfile -e "$(ls -t /mnt/c/Users/*/Downloads/coaxo-base*.zip | head -1)" apps/fabrica/dados
 ```
 
-O arquivo `dados/cantos_para_baixar.md` diz onde estão os cantos que ainda faltam e traz os pedidos prontos: Fonoteca da Unicamp, Sapoteca do INPA, coleção da Unesp de Rio Claro e Fonoteca Zoológica de Madri. Do Xeno-canto já veio tudo o que ajudava. Ponha os arquivos em `coaxo/dados/minhas_gravacoes`, sem mudar o nome, e peça ao Claude para conferir e juntar.
+O arquivo `apps/fabrica/dados/cantos_para_baixar.md` diz onde estão os cantos que ainda faltam e traz os pedidos prontos: Fonoteca da Unicamp, Sapoteca do INPA, coleção da Unesp de Rio Claro e Fonoteca Zoológica de Madri. Do Xeno-canto já veio tudo o que ajudava. Ponha os arquivos em `coaxo/apps/fabrica/dados/minhas_gravacoes`, sem mudar o nome, e peça ao Claude para conferir e juntar.
 
 ## Só para ligar o app, sem o Claude
 

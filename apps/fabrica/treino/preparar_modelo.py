@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np, onnx, onnxruntime as ort
 from onnx import TensorProto as TP, helper as H, numpy_helper as nh
 
-AQUI = Path(__file__).resolve().parent; RAIZ = AQUI.parent; DADOS = RAIZ / "apps" / "legacy" / "dados"; SAIDA = RAIZ / "apps" / "legacy" / "modelo"
+AQUI = Path(__file__).resolve().parent; RAIZ = AQUI.parent; DADOS = RAIZ.parent / "legacy" / "dados"; SAIDA = RAIZ.parent / "legacy" / "modelo"
 ap = argparse.ArgumentParser(description="Refaz apps/legacy/modelo/ a partir do modelo aberto BirdNET+ V3.0 (baixa uns 550 MB).")
 ap.add_argument("pasta", nargs="?", default=AQUI / "baixados", help="onde guardar os modelos baixados")
 ap.add_argument("--refazer", action="store_true", help="refaz também o ouvido.onnx, que não depende das espécies")

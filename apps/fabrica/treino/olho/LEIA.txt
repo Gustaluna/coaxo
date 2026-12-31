@@ -19,7 +19,7 @@ Na ordem:
   7. equilibrar.py olho_d.pth olho.pth            tira a vantagem das espécies com mais fotos: quem diz se uma é comum é o mapa.
                                                   As cotas dentro dele têm de ser as mesmas da última rodada de treino
   8. exportar.py olho.pth olho.onnx               passa para o formato que o app abre
-  9. encolher.py olho.onnx ../../apps/legacy/modelo/olho.onnx     pesos em 8 bits, menos as convoluções: de 47 MB para 13
+  9. encolher.py olho.onnx ../../../legacy/modelo/olho.onnx     pesos em 8 bits, menos as convoluções: de 47 MB para 13
  10. lugar.py e  node situacoes.mjs               o que o mapa espera em cada lugar e época das fotos de prova
  11. prova.py olho.pth olho_prova.npz VISTAS      olha as fotos de prova do mesmo jeito que o app: a foto inteira, o quadro do bicho e
                                                   ele de perto. VISTAS é a lista "vistas" de apps/legacy/modelo/olho.json, separada por vírgulas

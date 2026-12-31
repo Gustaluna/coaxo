@@ -28,7 +28,7 @@ from shapely.affinity import translate
 from shapely.geometry import MultiPolygon, Polygon, box
 
 warnings.filterwarnings("ignore")
-AQUI = Path(__file__).resolve().parent; RAIZ = AQUI.parent; APP = RAIZ / "apps" / "legacy" / "dados"; CACHE = AQUI / "baixados"
+AQUI = Path(__file__).resolve().parent; RAIZ = AQUI.parent; APP = RAIZ.parent / "legacy" / "dados"; CACHE = AQUI / "baixados"
 GH, LFS = "https://raw.githubusercontent.com", "https://media.githubusercontent.com/media"
 CONV = "birdnet-team/model-converter/59c1a3322d463432b9ac6a3bb8e08b31cd151b61"
 FONTES = {   # cada endereço aponta para uma versão exata, para o resultado sair sempre igual

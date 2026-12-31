@@ -2,15 +2,15 @@
 
 Primeira versão: a lista do que há para fazer ou conferir. A organização será revista depois. O item 1 (migração) tem prioridade máxima; os demais não estão em ordem de fila. Não há prazos.
 
-Base: [`estado-atual.html`](estado-atual.html) (retrato de 30/12/2026, commit `afcbce9`, anterior à mudança de pastas: o que lá é `app/` hoje é `apps/legacy/`), `CLAUDE.md` e `dados/cantos_para_baixar.md`.
+Base: [`estado-atual.html`](estado-atual.html) (retrato de 30/12/2026, commit `afcbce9`, anterior à mudança de pastas: o que lá é `app/` hoje é `apps/legacy/`), `CLAUDE.md` e `apps/fabrica/dados/cantos_para_baixar.md`.
 
-Grupos: [migração (prioridade máxima)](#1-migração-lado-a-lado-prioridade-máxima) · [riscos e lacunas](#2-riscos-e-lacunas) · [inconsistências](#3-inconsistências-entre-textos-e-código) · [números de qualidade](#4-ressalvas-sobre-os-números-de-qualidade) · [não verificado](#5-o-que-ainda-não-foi-verificado) · [pendências do projeto](#6-pendências-já-registradas-no-projeto)
+Grupos: [migração (prioridade máxima)](#1-migração-lado-a-lado-prioridade-máxima) · [riscos e lacunas](#2-riscos-e-lacunas) · [inconsistências](#3-inconsistências-entre-textos-e-código) · [números de qualidade](#4-ressalvas-sobre-os-números-de-qualidade) · [não verificado](#5-o-que-ainda-não-foi-verificado) · [pendências do projeto](#6-pendências-já-registradas-no-projeto) · [processo de desenvolvimento](#7-processo-de-desenvolvimento-de-novas-funcionalidades)
 
 Palavras usadas aqui: **deploy** é publicar o app; **cache** é a cópia de arquivos guardada no aparelho; **IndexedDB** é o banco de dados do navegador; **CI** são as tarefas automáticas do GitHub; **service worker** (`sw.js`) é o programa do navegador que faz o app abrir sem internet.
 
 ## 1. Migração lado a lado (prioridade máxima)
 
-**Situação:** caminho decidido por Arthur. **Passo 1 feito** neste ramo (falta juntar e publicar): o site atual foi para `apps/legacy/`. O passo 2, a fábrica (`dados/` e `treino/`) entrar ao lado, espera um novo pedido. O app Next.js ainda não foi criado.
+**Situação:** caminho decidido por Arthur. **Passos 1 e 2 feitos** em ramos (falta juntar e publicar): o site atual foi para `apps/legacy/` e a fábrica para `apps/fabrica/`. O app Next.js ainda não foi criado.
 
 ### A decisão
 
@@ -31,8 +31,8 @@ Alternativas descartadas:
 
 ### Partes
 
-1. **Monorepo, passo 1 (feito neste ramo):** site atual em `apps/legacy`, publicado como antes em `/coaxo/`.
-2. **Monorepo, passo 2 (a pedir):** a fábrica, `dados/` e `treino/`, entra ao lado como outro app ou como infraestrutura (ainda não decidido).
+1. **Monorepo, passo 1 (feito):** site atual em `apps/legacy`, publicado como antes em `/coaxo/`.
+2. **Monorepo, passo 2 (feito):** a fábrica (`dados/` e `treino/`) virou o app `apps/fabrica`, com código, testes e dependências próprios.
 3. **App novo:** as funcionalidades passam para `apps/web`, uma por vez.
 4. **Troca de lugar:** só quando o novo fizer tudo o que o atual faz.
 
@@ -62,13 +62,13 @@ Os marcados com (observação) são análise de quem escreveu o backlog, não de
 ### R2. A base de treino fica fora do repositório
 - **Problema:** ela vem em `coaxo-base.zip`, e os textos não dizem onde obtê-lo.
 - **Por que importa:** treinar sem a base apaga o que foi aprendido antes com as gravações antigas.
-- **Arquivos:** `CLAUDE.md`, `LEIA-ME.md`, `.gitignore`, `treino/ensinar.py`.
-- **Feito quando:** está escrito onde o zip fica guardado, quem tem cópia e como obtê-lo, sem publicar os sons (o `CLAUDE.md` proíbe publicar `dados/base_anuros/`).
+- **Arquivos:** `CLAUDE.md`, `LEIA-ME.md`, `.gitignore`, `apps/fabrica/treino/ensinar.py`.
+- **Feito quando:** está escrito onde o zip fica guardado, quem tem cópia e como obtê-lo, sem publicar os sons (o `CLAUDE.md` proíbe publicar `apps/fabrica/dados/base_anuros/`).
 
 ### R3. Crédito das fotos usadas no treino
 - **Problema:** a lista com autor e licença das 134.682 fotos está só dentro do `coaxo-base.zip`, não no site.
 - **Por que importa:** várias licenças pedem o nome do autor. Não se sabe se isso basta (não é um parecer jurídico).
-- **Arquivos:** `apps/legacy/modelo/LEIA.txt`, `treino/olho/LEIA.txt`.
+- **Arquivos:** `apps/legacy/modelo/LEIA.txt`, `apps/fabrica/treino/olho/LEIA.txt`.
 - **Feito quando:** alguém conferiu o que as licenças exigem e, se preciso, a lista está acessível a quem usa o app.
 
 ### R4. Limite de tráfego da hospedagem
@@ -86,7 +86,7 @@ Os marcados com (observação) são análise de quem escreveu o backlog, não de
 ### R6. Programas auxiliares sem versão fixa
 - **Problema:** `requirements.txt` lista só três pacotes, sem versões; os outros estão citados nos textos; não há `package.json`.
 - **Por que importa:** um treino ou teste que funciona hoje pode parar de funcionar.
-- **Arquivos:** `requirements.txt`, `treino/olho/LEIA.txt`, `CLAUDE.md`, `testes/testar_app.mjs`.
+- **Arquivos:** `apps/fabrica/requirements.txt`, `apps/fabrica/treino/olho/LEIA.txt`, `CLAUDE.md`, `testes/testar_app.mjs`.
 - **Feito quando:** um computador novo consegue instalar tudo, com versões anotadas, e rodar os testes.
 
 ### R7. Acerto desigual
@@ -113,12 +113,6 @@ Os marcados com (observação) são análise de quem escreveu o backlog, não de
 - **Arquivos:** `.github/workflows/publicar.yml`, `apps/legacy/sw.js`, `CLAUDE.md`.
 - **Feito quando:** o procedimento está escrito, incluindo o nome novo de `CACHE`.
 
-### R11. Publicação direta a partir da `main` (melhoria para depois, não é urgência)
-- **Problema:** um envio para a `main` publica direto. O ramo não tem proteção, o CI não roda testes e não há ambiente de teste.
-- **Por que importa:** um erro chega ao público em minutos. **Arthur aceita isso por enquanto.**
-- **Arquivos:** `.github/workflows/publicar.yml`, `testes/`.
-- **Feito quando:** (no futuro) os testes rodam antes de publicar e há uma forma de ver a mudança antes de ela ir ao ar.
-
 ## 3. Inconsistências entre textos e código
 
 ### I1. "Destas, 655" no `LEIA-ME.md`
@@ -140,9 +134,9 @@ Os marcados com (observação) são análise de quem escreveu o backlog, não de
 - **Feito quando:** o trecho foi atualizado.
 
 ### I4. `cerebro.py` fora do mapa
-- **Problema:** a tabela "Mapa" do `CLAUDE.md` não lista `treino/cerebro.py`, parte central da conta de treino.
+- **Problema:** a tabela "Mapa" do `CLAUDE.md` não lista `apps/fabrica/treino/cerebro.py`, parte central da conta de treino.
 - **Por que importa:** quem procura pelo mapa não acha o arquivo.
-- **Arquivos:** `CLAUDE.md`, `treino/cerebro.py`.
+- **Arquivos:** `CLAUDE.md`, `apps/fabrica/treino/cerebro.py`.
 - **Feito quando:** o arquivo está no mapa.
 
 ## 4. Ressalvas sobre os números de qualidade
@@ -150,13 +144,13 @@ Os marcados com (observação) são análise de quem escreveu o backlog, não de
 ### Q1. "Talvez": 70 ou 66?
 - **Problema:** os textos dizem que "talvez" acerta 70 em cada 100. A recontagem deu 66 (100 de 152). "Muito provável" (96) e "provável" (85) bateram.
 - **Por que importa:** é a promessa que o app faz a quem usa.
-- **Arquivos:** `LEIA-ME.md`, `CLAUDE.md`, `treino/medir_confianca.py`, `treino/provas_canto.json`.
+- **Arquivos:** `LEIA-ME.md`, `CLAUDE.md`, `apps/fabrica/treino/medir_confianca.py`, `apps/fabrica/treino/provas_canto.json`.
 - **Feito quando:** a diferença está explicada e o texto mostra o número certo.
 
 ### Q2. A porcentagem foi ajustada nas mesmas gravações em que foi medida
 - **Problema:** `medir_confianca.py` ajusta a fórmula e conta os acertos no mesmo conjunto.
 - **Por que importa:** o resultado tende a parecer melhor do que seria com gravações totalmente novas.
-- **Arquivos:** `treino/medir_confianca.py`.
+- **Arquivos:** `apps/fabrica/treino/medir_confianca.py`.
 - **Feito quando:** a medida foi refeita com gravações que não entraram no ajuste.
 
 ### Q3. Outra contagem das frases não fecha
@@ -174,13 +168,13 @@ Os marcados com (observação) são análise de quem escreveu o backlog, não de
 ### Q5. O app testado não é o publicado
 - **Problema:** as provas usam um app de prova, ensinado sem o material testado. O publicado aprendeu com tudo. Falta medir com gravações novas num celular de verdade.
 - **Por que importa:** não se sabe como o app publicado se sai no uso real.
-- **Arquivos:** `CLAUDE.md`, `treino/avaliar.py`.
+- **Arquivos:** `CLAUDE.md`, `apps/fabrica/treino/avaliar.py`.
 - **Feito quando:** há uma medida do app publicado com material novo (ver P8).
 
 ### Q6. Faltam detalhes da prova de foto
 - **Problema:** não está dito quantas das 8.202 fotos são do Brasil, se o total inclui as que não são de anuro, nem se os acertos por quantidade de fotos contam o lugar.
 - **Por que importa:** não dá para saber o tamanho de cada amostra nem comparar os números.
-- **Arquivos:** `CLAUDE.md`, `treino/olho/montar.py`, `treino/olho/medir.py`.
+- **Arquivos:** `CLAUDE.md`, `apps/fabrica/treino/olho/montar.py`, `apps/fabrica/treino/olho/medir.py`.
 - **Feito quando:** essas três informações estão escritas.
 
 ### Q7. Gravações feitas por pessoas: critério não descrito
@@ -206,18 +200,18 @@ Os marcados com (observação) são análise de quem escreveu o backlog, não de
 | Item | Problema | Por que importa | Arquivos | Feito quando |
 | --- | --- | --- | --- | --- |
 | V1. Site no ar | Só se sabe da publicação pelo GitHub | A página pode ter defeito mesmo com o deploy certo | `apps/legacy/`, `publicar.yml` | O site foi aberto e a versão conferida |
-| V2. Teste do app inteiro | Não rodou: faltava o Playwright | É o teste que abre o app de verdade | `testes/testar_app.mjs` | Rodou e o resultado foi anotado |
-| V3. Teste da conferência | Não rodou: faltava o `onnxruntime` | Prova que título errado não passa | `testes/testar_conferencia.py` | Rodou e o resultado foi anotado |
-| V4. Medidas de acerto | Não foram refeitas (só a contagem das frases do canto) | Os textos podem estar desatualizados | `treino/` | As provas foram refeitas e comparadas |
-| V5. Coleta e treino | Programas não executados; `coaxo-base.zip` não foi visto | Não se sabe se o treino se repete | `dados/`, `treino/` | Um treino completo foi repetido com a base |
-| V6. Biologia, referências e licenças | Não foram auditadas | O projeto promete fonte e crédito corretos | `apps/legacy/dados/`, `dados/notas.json` | Uma revisão foi feita e anotada |
+| V2. Teste do app inteiro | **Rodou e passou** na migração, com `CANAL=chromium`; sem isso falha no passo do microfone | É o teste que abre o app de verdade | `testes/testar_app.mjs` | A falha sem `CANAL=chromium` está explicada |
+| V3. Teste da conferência | **Feito:** rodou e passou na migração | Prova que título errado não passa | `apps/fabrica/testes/testar_conferencia.py` | Feito |
+| V4. Medidas de acerto | Não foram refeitas (só a contagem das frases do canto) | Os textos podem estar desatualizados | `apps/fabrica/treino/` | As provas foram refeitas e comparadas |
+| V5. Coleta e treino | Programas não executados; `coaxo-base.zip` não foi visto | Não se sabe se o treino se repete | `apps/fabrica/dados/`, `apps/fabrica/treino/` | Um treino completo foi repetido com a base |
+| V6. Biologia, referências e licenças | Não foram auditadas | O projeto promete fonte e crédito corretos | `apps/legacy/dados/`, `apps/fabrica/dados/notas.json` | Uma revisão foi feita e anotada |
 | V7. Celular de verdade | Sem teste em aparelho | É onde o app é usado | `apps/legacy/` | Gravação, foto e álbum testados num celular |
 | V8. Sem internet na primeira visita | O teste existente recarrega a página antes de desligar a rede | Quem abre uma vez e vai para o mato pode não ter tudo guardado | `apps/legacy/sw.js`, `apps/legacy/ouvido.js` | Testado abrindo uma única vez e desligando a rede |
 | V9. Segurança | Só uma busca simples por chaves e senhas | O repositório é público e o app mostra textos vindos de fora | `apps/legacy/` | Uma revisão de segurança foi feita |
 
 ## 6. Pendências já registradas no projeto
 
-Os pedidos de gravação quem faz é a responsável pelo projeto, não um agente. Os textos prontos estão em `dados/cantos_para_baixar.md`.
+Os pedidos de gravação quem faz é a responsável pelo projeto, não um agente. Os textos prontos estão em `apps/fabrica/dados/cantos_para_baixar.md`.
 
 - **P1. Fonoteca da Unicamp:** primeiro pedido e, depois, o segundo. É o que mais ajuda.
 - **P2. Sapoteca do INPA:** pedir autorização.
@@ -231,3 +225,11 @@ Os pedidos de gravação quem faz é a responsável pelo projeto, não um agente
 - **P10. Ajustar os cortes** em `apps/legacy/decisao.js` com o que aparecer (etapa 8).
 - **P11. Melhorar a identificação por foto,** onde faltam fotos (etapa 4).
 - **P12. Play Store (opcional),** se a responsável quiser; a conta de desenvolvedor é paga (etapa 9).
+
+## 7. Processo de desenvolvimento de novas funcionalidades
+
+Pedido de Arthur. São as etapas que vêm depois da revisão, nesta ordem. Os detalhes ainda não foram definidos.
+
+- **F1. QA humano e feedbacks:** uma pessoa testa a funcionalidade e devolve o que achou.
+- **F2. Abertura do PR depois do QA.**
+- **F3. CI/CD:** testes e publicação automáticos. Junta o antigo risco "publicação direta a partir da `main`": hoje um envio para a `main` publica direto, o ramo não tem proteção, o CI não roda testes e não há ambiente de teste. **Arthur aceita isso por enquanto: é melhoria para depois, não urgência.** O que se quer no futuro: os testes rodam antes de publicar e há uma forma de ver a mudança antes de ela ir ao ar. Arquivos: `.github/workflows/publicar.yml`, `testes/`, `apps/fabrica/testes/`.

@@ -81,7 +81,7 @@ def gravar_mp3(x, destino):
 class Notas:
     """As notas de uma espécie num conjunto de resumos: o modelo aberto e o que foi ensinado aqui."""
     def __init__(self):
-        c = self.c = Cerebro(com_extra=False); x = ler(RAIZ / "apps/legacy/modelo/extra.json")["especies"]; self.extra = {e["sci"]: (abrir_pesos(e), e["vies"]) for e in x}
+        c = self.c = Cerebro(com_extra=False); x = ler(RAIZ.parent / "legacy/modelo/extra.json")["especies"]; self.extra = {e["sci"]: (abrir_pesos(e), e["vies"]) for e in x}
         self.base = defaultdict(list); [self.base[c.nomes[k] if k >= 0 else f"ruido{-1 - k}"].append(i) for i, k in enumerate(c.dono)]
         self.nomes = sorted({*c.nomes, *self.extra}); a = c._anuro; self.anuro = lambda x: sigmoide(normalizar(x, c.media) @ a[0] + a[1])
     def de(self, x, sci):
@@ -141,7 +141,7 @@ def montar_lista(feitos, tipados):
 
 
 def main():
-    a = argparse.ArgumentParser(); a.add_argument("--base", type=Path, default=BASE); a.add_argument("--audios", type=Path, nargs="*", default=[]); a.add_argument("--so", default=""); a.add_argument("--saida", type=Path, default=RAIZ / "apps/legacy/cantos"); o = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("--base", type=Path, default=BASE); a.add_argument("--audios", type=Path, nargs="*", default=[]); a.add_argument("--so", default=""); a.add_argument("--saida", type=Path, default=RAIZ.parent / "legacy/cantos"); o = a.parse_args()
     r = conferir(Cerebro(com_extra=False), base=o.base); pastas = [o.base / "originais", o.base, *o.audios]; f = fazer(r, o.base, pastas, o.saida, [s.strip() for s in o.so.split(";") if s.strip()])
     if o.so: return print(f"{len(f)} espécies refeitas em {o.saida}. Rode sem --so para atualizar a lista do app.")
     d = montar_lista(f, marcados(pastas, o.saida)); print(f"Pronto: {len(d)} espécies com canto, {sum(map(len, d.values()))} trechos.")
