@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Coaxo: E2 do site novo (resumo)</title>
+<style>
+:root{--bg:#f7f8f4;--card:#fff;--text:#16231b;--soft:#4f6156;--line:#cfd8cf;--accent:#8a6100;--accent-bg:#fdf1cf;--ok:#2f6b34;--ok-bg:#e5f2e1;--bad:#a32f20;--bad-bg:#fbe6e2}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1611;--card:#132019;--text:#e8efe6;--soft:#a3b5a8;--line:#2e4236;--accent:#e8b84a;--accent-bg:#2c2610;--ok:#9fd68f;--ok-bg:#17301d;--bad:#f09a88;--bad-bg:#341b17}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:break-word}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font:700 1.8rem/1.2 Georgia,serif;margin:.2em 0}
+h2{font:700 1.35rem/1.25 Georgia,serif;margin:2.2em 0 .6em;padding-top:.8em;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:1.4em 0 .4em}
+code{font-size:.88em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
+.soft{color:var(--soft);font-size:.93rem}
+.lead{font-size:1.15rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.hl{border:2px solid var(--accent);background:var(--accent-bg)}
+.ok{border-color:var(--ok);background:var(--ok-bg)}
+.bad{border-color:var(--bad);background:var(--bad-bg)}
+.box p{margin:.35em 0}.box ul{margin:.35em 0;padding-left:1.2em}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.arrow{text-align:center;color:var(--soft);padding:4px 0;font-size:.95rem}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;border:1px solid currentColor;border-radius:99px;padding:0 9px}
+.tag.rec{color:var(--ok)}.tag.w{color:var(--bad)}.tag.a{color:var(--accent)}
+.screen{max-width:340px;margin:12px auto;background:#0b1712;color:#e8efe6;border:1px solid #3a5244;border-radius:22px;padding:22px 18px;text-align:center}
+.screen .brand{font:700 1rem Georgia,serif;color:#a9bfae}
+.screen .t{font:700 1.3rem/1.25 Georgia,serif;margin:.7em 0}
+.screen .btn{display:inline-block;background:#e8b84a;color:#1b1503;font-weight:700;border-radius:99px;padding:9px 22px;margin:8px 0}
+.screen small{display:block;color:#a9bfae;margin-top:10px;font-size:.8rem}
+ol.flow{list-style:none;margin:0;padding:0}ol.flow li{margin:0}ol.flow li+li{margin-top:30px;position:relative}ol.flow li+li::before{content:"▼";position:absolute;top:-28px;left:50%;color:var(--soft)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.chain span{border:1px solid var(--line);border-radius:8px;padding:2px 10px;background:var(--card);font-weight:600}.chain i{font-style:normal;color:var(--soft)}
+ol.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--line)}
+ol.tl>li{position:relative;margin:0 0 10px}
+ol.tl>li::before{content:"";position:absolute;left:-26px;top:16px;width:13px;height:13px;border-radius:50%;background:var(--soft)}
+ol.tl>li.first::before{background:var(--accent)}
+.opt{margin:8px 0}
+ul.check li{margin:.3em 0}
+@media (max-width:620px){.row{grid-template-columns:1fr}h1{font-size:1.5rem}}
+a{color:var(--accent)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.93rem;margin:.6em 0;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere;hyphens:auto}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;font-size:.93rem}
+.branches .box{padding:8px 9px}
+.branches .wide{grid-column:1/-1}
+.branches .right{grid-column:2}
+.tag.done{color:var(--ok)}
+.out{opacity:.75;border-style:dashed}
+@media (max-width:620px){table.opts,.opts tbody,.opts tr,.opts td{display:block}.opts thead{display:none}.opts tr{margin-bottom:10px}.opts td[data-l]::before{content:attr(data-l) ": ";font-weight:700}}
+.par{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.screen .off{background:none;border:2px dashed #a9bfae;color:#a9bfae}
+.screen .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:14px;border-top:1px solid #3a5244;padding-top:8px;font-size:.75rem}
+</style>
+</head>
+<body>
+<main>
+
+<p class="soft">Coaxo · resumo · entrega E2 · 31/12/2026</p>
+<h1>E2: o app novo ganha a cara do atual e a página "Sapo, rã ou perereca?"</h1>
+<p><span class="tag done">Validada</span> <span class="tag a">Em desenvolvimento</span></p>
+<p class="soft">Validada por Arthur em 31/12/2026, na autorização única das entregas E2 a E12 e da ET.</p>
+<p class="soft">Este é o resumo para pessoas, só para informar. A versão que vale é o <code>spec.md</code> (o documento que diz o que será feito), na mesma pasta. Se os dois discordarem, vale o <code>.md</code>.</p>
+
+<h2>1. Em uma frase</h2>
+<p class="lead">O app novo passa a ter a moldura do app atual, o desenho da primeira tela e a página dos três bichos inteira, além de um comando que compara o novo com o atual.</p>
+<p class="soft">"Entrega" é um pedaço de trabalho com começo e fim (E1, E2...). "Moldura" é o que fica em volta de todas as telas: a faixa de cima, as abas (os botões que trocam de tela), o "voltar", a folha (janela que abre por cima) e os avisos curtos.</p>
+<div class="box hl"><p><b>Nada é publicado.</b> Ou seja, nada vai para a internet: o site que as pessoas usam continua igual.</p></div>
+
+<h2>2. Por que</h2>
+<p>As próximas entregas se apoiam nesta moldura. E o comando de comparação serve para mostrar, agora e depois, que o novo está igual ao atual.</p>
+<div class="box"><p><b>A regra que decide tudo:</b> o site atual é a especificação. Se o texto da spec discordar do site atual, vale o site atual, e a dúvida é anotada.</p></div>
+
+<h2>3. Como funciona</h2>
+
+<h3>O que se vê ao abrir</h3>
+<p>É a tela que o site atual mostra enquanto ainda carrega o modelo (o programa que reconhece os cantos). No app novo ela fica assim até a entrega E8, porque ainda não há modelo.</p>
+<div class="screen" role="img" aria-label="Desenho da primeira tela: a mata, a perereca de olhos fechados, o botão Ouvir apagado e as quatro abas">
+<div class="brand">Coaxo</div>
+<div class="t">Quem está cantando?</div>
+<div>Preparando o ouvido do app…</div>
+<small>a mata · a perereca de olhos fechados</small>
+<div class="btn off">Ouvir</div>
+<div><u>Sapo, rã ou perereca?</u></div>
+<div>Foto · Mais</div>
+<div class="tabs"><span>Descobrir</span><span>Por perto</span><span>Álbum</span><span>Registros</span></div>
+</div>
+<p class="soft">Desenho simplificado, não é uma captura da tela.</p>
+<ul>
+<li><b>Funciona:</b> "Sapo, rã ou perereca?", com as quatro partes, os modelos em 3D (que dá para girar), os desenhos, as fontes numeradas, o canto de exemplo e "Que tipos de canto existem?".</li>
+<li><b>"Mais":</b> mostra o aviso "Espere um instante: o app ainda está abrindo.", como o atual faz nesse momento.</li>
+<li><b>Abas, "Foto", lugar e Ajustes:</b> mostram "Esta parte ainda está sendo feita." É provisório.</li>
+<li>O endereço é sempre <code>/coaxo/</code>. Recarregar a página volta à primeira tela.</li>
+</ul>
+
+<h3>Dois defeitos copiados de propósito</h3>
+<p>Foram confirmados no navegador (o programa que abre sites) e estão na <a href="../2026-12-31-site-novo/revisao-final.md">lista para rever no fim</a>.</p>
+<div class="row">
+<div class="box bad"><p><b>Aparelho sem 3D</b></p><p>Tocar em "O maior" muda o texto, mas a imagem continua a do sapo.</p></div>
+<div class="box bad"><p><b>Canto ainda baixando</b></p><p>Tocar duas vezes seguidas mostra "Não consegui tocar este canto. Confira a internet.", mesmo com internet.</p></div>
+</div>
+
+<h3>A ordem do trabalho</h3>
+<p>São nove partes, P1 a P9. Cada uma tem as suas pastas, para ninguém mexer no arquivo do outro.</p>
+<ol class="flow" aria-label="Ordem das partes">
+<li class="box hl"><b>P1, sozinha: a base</b><br><span class="soft">Cria os pontos de encontro entre as partes, com uma versão simples de cada uma que já funciona.</span></li>
+<li class="box"><b>P2 a P8, ao mesmo tempo</b>
+<div class="par">
+<div class="box"><b>P2</b> a moldura</div>
+<div class="box"><b>P3</b> a primeira tela</div>
+<div class="box"><b>P4</b> o visor 3D</div>
+<div class="box"><b>P5</b> os cantos</div>
+<div class="box"><b>P6</b> os desenhos da página dos bichos</div>
+<div class="box"><b>P7</b> a página dos bichos</div>
+<div class="box"><b>P8</b> o comando de comparação</div>
+</div></li>
+<li class="box ok"><b>P9, no fim: juntar e provar</b><br><span class="soft">Compara tudo, conserta o que aparecer e atualiza os textos de ajuda do projeto.</span></li>
+</ol>
+
+<h3>O comando que compara (<code>fidelity</code>)</h3>
+<p>Ele abre o atual e o novo no computador, faz os mesmos toques nos dois e compara:</p>
+<ul>
+<li>a imagem, pixel (ponto da tela) por pixel. Cada cor vai de 0 a 255 e pode diferir no máximo 8;</li>
+<li>o texto e o que o leitor de tela (programa que lê a tela em voz alta) recebe;</li>
+<li>as animações, o que fica guardado no aparelho, o endereço e a rolagem.</li>
+</ul>
+<p>Ele grava as duas imagens e a diferença lado a lado, mesmo quando passa. Os revisores olham todos os pares. A tolerância não aumenta e nenhum pedaço da tela é escondido para passar.</p>
+
+<h3>O que já foi medido</h3>
+<div class="box ok">
+<p>Em 31/12/2026, o <b>site atual contra ele mesmo</b> deu <b>30 comparações sem nenhum pixel diferente</b>, com textos e leitura iguais. Por isso qualquer diferença já merece explicação, mesmo dentro dos 8.</p>
+</div>
+<div class="box bad">
+<p><b>Limite da medição:</b></p>
+<ul>
+<li>não compara o app novo, só o atual com ele mesmo;</li>
+<li>um só navegador, o Chrome, num Mac;</li>
+<li>só com o modelo carregando;</li>
+<li>só primeira tela, aviso de "Mais", página geral dos bichos, os três grupos (com uma parte do modelo acesa) e a folha de uma fonte;</li>
+<li>só nos tamanhos 390×844, 1280×800 e 844×390 (largura × altura, em pixels);</li>
+<li>o resto de cada página, mais abaixo do que cabe na tela, não foi medido.</li>
+</ul>
+</div>
+
+<h2>4. O que fica de fora</h2>
+<table><thead><tr><th>Não entra na E2</th><th>Quando</th></tr></thead><tbody>
+<tr><td>Ouvir, as opções de "Mais" e a câmera</td><td>E8 e E9</td></tr>
+<tr><td>Escolher o lugar, Ajustes e guardar preferências, como a "Luz vermelha"</td><td>E3</td></tr>
+<tr><td>Botões por tipo de canto e o desenho do som na página da espécie</td><td>E4</td></tr>
+<tr><td>A lista "Sapos em (lugar)"</td><td>E5</td></tr>
+<tr><td>Abrir sem internet</td><td>E6</td></tr>
+<tr><td>Olhos das espécies do álbum na mata</td><td>E7</td></tr>
+<tr><td>Ajustes no servidor de teste (o programa que entrega o site no computador) e na montagem do site</td><td>ET, que pode correr junto</td></tr>
+</tbody></table>
+<p>A E2 também não lê nem guarda dados no aparelho, e não corrige defeito do site atual.</p>
+
+<h2>5. Riscos</h2>
+<p class="soft">O app novo é feito com Next.js, uma ferramenta para montar sites.</p>
+<table><thead><tr><th>O que pode dar errado</th><th>Cuidado</th></tr></thead><tbody>
+<tr><td>O "voltar" recarregar a página inteira (aconteceu num protótipo, um teste descartável)</td><td>Há uma regra para evitar e um teste. Conferir de novo se a versão do Next.js mudar</td></tr>
+<tr><td>Depois da troca do site (entrega E13), uma aba antiga do navegador usar "voltar"</td><td>Recarrega e abre a primeira tela. Nada se perde. A E13 confere</td></tr>
+<tr><td>Um número copiado errado no 3D ou no desenho da mata</td><td>Comparar as imagens e as peças do desenho</td></tr>
+<tr><td>O visual mudar entre a versão de trabalho e a versão pronta</td><td>A comparação roda sempre sobre a versão pronta</td></tr>
+<tr><td>Um texto sobre os bichos ser alterado sem querer</td><td>Teste letra por letra</td></tr>
+<tr><td>Partes feitas ao mesmo tempo não se encaixarem</td><td>Os pontos de encontro nascem na P1; só quem coordena o trabalho pode mudar</td></tr>
+</tbody></table>
+
+<h2>6. O que decidir ou conferir</h2>
+<div class="box hl">
+<p><b>Nada a decidir.</b></p>
+<p>No fim, ler a <a href="../2026-12-31-site-novo/revisao-final.md"><code>revisao-final.md</code></a>, nas linhas da E2 e da ET: o que foi resolvido sem perguntar, fazendo igual ao site atual.</p>
+</div>
+
+</main>
+</body>
+</html>

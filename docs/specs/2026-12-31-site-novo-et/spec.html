@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Coaxo: preparar o teste em celular (resumo da ET)</title>
+<style>
+:root{--bg:#f7f8f4;--card:#fff;--text:#16231b;--soft:#4f6156;--line:#cfd8cf;--accent:#8a6100;--accent-bg:#fdf1cf;--ok:#2f6b34;--ok-bg:#e5f2e1;--bad:#a32f20;--bad-bg:#fbe6e2}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1611;--card:#132019;--text:#e8efe6;--soft:#a3b5a8;--line:#2e4236;--accent:#e8b84a;--accent-bg:#2c2610;--ok:#9fd68f;--ok-bg:#17301d;--bad:#f09a88;--bad-bg:#341b17}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:break-word}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font:700 1.8rem/1.2 Georgia,serif;margin:.2em 0}
+h2{font:700 1.35rem/1.25 Georgia,serif;margin:2.2em 0 .6em;padding-top:.8em;border-top:1px solid var(--line)}
+code{font-size:.88em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
+.soft{color:var(--soft);font-size:.93rem}
+.lead{font-size:1.15rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0;margin:8px 0}
+.hl{border:2px solid var(--accent);background:var(--accent-bg)}
+.box p{margin:.35em 0}.box ul{margin:.35em 0;padding-left:1.2em}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.arrow{text-align:center;color:var(--soft);padding:4px 0;font-size:.95rem}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;border:1px solid currentColor;border-radius:99px;padding:0 9px}
+.tag.a{color:var(--accent)}
+.later{border:2px dashed var(--accent);border-radius:12px;padding:10px;margin-top:8px}
+li{margin:.3em 0}
+a{color:var(--accent)}
+@media (max-width:620px){.row{grid-template-columns:1fr}h1{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<main>
+
+<p class="soft">Coaxo · resumo · entrega ET · 31/12/2026</p>
+<h1>Preparar o teste do app novo em celular de verdade</h1>
+<p><span class="tag a">Validada por Arthur em 31/12/2026, junto com as outras entregas</span></p>
+<p class="soft">Este é o resumo para pessoas. O que vale é o <code>spec.md</code>, na mesma pasta. "Entrega" é um pedaço de trabalho; esta se chama ET. Ela pode correr ao mesmo tempo que a E2.</p>
+
+<div class="box hl">
+<p><b>Esta entrega não instala nada, não abre túnel e não põe nada no ar.</b></p>
+<p>Instalar o <code>cloudflared</code> (o programa que cria o túnel) e pôr o teste no ar pela primeira vez dependem do sim de Arthur, no fim. Nenhuma conta ou gasto está previsto.</p>
+</div>
+
+<h2>1. Em uma frase</h2>
+<p class="lead">Para quem usa o Coaxo, nada muda; o projeto fica pronto para o teste final do app novo nos dois celulares de Arthur.</p>
+
+<h2>2. Por que fazer</h2>
+<p>Algumas falhas só aparecem em celular de verdade. E o celular só libera microfone e câmera em um endereço seguro (HTTPS), o que o Wi-Fi de casa sozinho não dá.</p>
+<p>A saída escolhida é um <b>túnel</b>: um caminho temporário, pela internet, entre um endereço sorteado e o computador. Desligou o túnel, o endereço deixa de abrir.</p>
+
+<h2>3. Como funciona</h2>
+<p>O <b>servidor local</b> é um programinha que entrega as páginas do app a partir do próprio computador.</p>
+
+<div class="box">
+<p><b>Computador</b></p>
+<p>App montado (as páginas prontas, reunidas numa pasta) → servidor local</p>
+<p class="soft">Esta entrega prepara esta parte. Ela pode ser testada sem sair do computador.</p>
+</div>
+<div class="later">
+<p><span class="tag a">Só depois do sim de Arthur</span></p>
+<p class="soft">Instalar o <code>cloudflared</code> e pôr o teste no ar.</p>
+<div class="arrow">▼</div>
+<div class="box"><p><b>Túnel</b>: endereço temporário, sem conta, novo a cada vez</p></div>
+<div class="arrow">▼ ▼</div>
+<div class="row">
+<div class="box"><p><b>Celular Android</b></p><p class="soft">Arthur testa</p></div>
+<div class="box"><p><b>iPhone</b></p><p class="soft">Arthur testa</p></div>
+</div>
+</div>
+
+<p><b>O que a entrega deixa pronto:</b></p>
+<ul>
+<li>O servidor local pede aos buscadores (como o Google) que não guardem as páginas.</li>
+<li>Ele passa a entregar arquivos <b>em pedaços</b>, como o site no ar. O iPhone pede o áudio assim; sem isso, o teste poderia acusar um defeito que não existe.</li>
+<li>A montagem do app para, com aviso claro, se aparecer algo da base de gravações (a coleção de cantos usada para ensinar o app).</li>
+<li>O arquivo de instruções do app novo ganha o passo a passo "Testar no celular": preparar, ligar o túnel, testar, ensaiar a troca do app atual pelo novo e encerrar.</li>
+</ul>
+<p class="soft">O teste final acontece uma vez, no fim, com as entregas E1c a E12 prontas e antes da E13 (a troca de verdade). A anotação do resultado não leva o endereço nem dados pessoais, porque o projeto é público.</p>
+
+<h2>4. O que fica de fora</h2>
+<ul>
+<li>Instalar o <code>cloudflared</code>, abrir o túnel, criar conta ou gastar.</li>
+<li>Publicar o app novo ou mexer no site que está no ar.</li>
+<li>As telas do app novo e os testes delas, que são da E2.</li>
+<li>Recursos extras no servidor local: compactar arquivos, guardá-los para reuso ou pedir senha.</li>
+</ul>
+
+<h2>5. Riscos</h2>
+<div class="box"><p><b>Expor a base de gravações</b>, que é de uso não comercial.</p><p>Cuidado: a montagem e o servidor recusam o nome dela, e o servidor só abre a pasta do app montado ou a do app atual.</p></div>
+<div class="box"><p><b>Alguém ligar o túnel antes da hora.</b></p><p>Cuidado: o passo a passo começa dizendo o que pede o sim de Arthur.</p></div>
+<div class="box"><p><b>O áudio ainda falhar no iPhone.</b></p><p>Só o aparelho confirma, no teste final. Se falhar, conserta-se antes da E13.</p></div>
+<div class="box"><p><b>O endereço vazar com o túnel ligado.</b></p><p>Cuidado: ligar só durante o teste. O código e os dados do app já são públicos.</p></div>
+
+<h2>6. O que decidir ou conferir</h2>
+<p><b>Agora, nada.</b> Não há dúvida em aberto para fazer esta entrega.</p>
+<p><b>No fim,</b> Arthur decide:</p>
+<ul>
+<li>se autoriza instalar o <code>cloudflared</code>;</li>
+<li>se autoriza pôr o teste no ar pela primeira vez, mesmo que por minutos.</li>
+</ul>
+<p>Se algo pedir conta, cartão ou senha, o trabalho para e pergunta.</p>
+<p class="soft">Os passos com túnel não serão testados nesta entrega, e o registro dela vai dizer isso.</p>
+
+</main>
+</body>
+</html>

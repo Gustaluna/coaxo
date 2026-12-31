@@ -272,7 +272,7 @@ Arthur decidiu (SN-6): testar em **Android e iPhone** de verdade, num endereço 
 
 Os dados criados no teste ficam no navegador do celular, naquele endereço. O álbum de verdade, do site no ar, não é visto nem alterado; para testar com ele, usa-se exportar e importar (E7b).
 
-**Preparação (entrega ET),** a qualquer hora entre a E1c e o teste final: `serve-site.ts` passa a mandar `X-Robots-Tag: noindex`; `assemble-site.ts` recusa qualquer caminho com `base_anuros`; o roteiro entra em `apps/web/README.md`. Tem spec própria. **A E1c não muda por causa disso.**
+**Preparação (entrega ET),** a qualquer hora entre a E1c e o teste final: `serve-site.ts` passa a mandar `X-Robots-Tag: noindex`; `assemble-site.ts` recusa qualquer caminho com `base_anuros`; o roteiro entra em `apps/web/README.md`. O servidor local também passa a entregar pedaços de arquivo, como o GitHub Pages, para o canto tocar no iPhone. Tem [spec própria](../2026-12-31-site-novo-et/spec.md). **A E1c não muda por causa disso.**
 
 **O que ainda precisa do sim de Arthur, no fim:**
 
@@ -336,17 +336,17 @@ Quem faz a E2 é dono de `src/frame/`. Depois dela, cada entrega só mexe no que
 
 | Peça | Contrato | Quem mexe depois |
 | --- | --- | --- |
-| `AppFrame` | `({ children })`. Faixa de cima, área da tela e abas. Fica no `layout.tsx` | ninguém |
-| `useNavigation()` | `{ current, open(screen, params?, replace?), back() }`, com as regras de `abrir`, `voltar` e `mostrar` (`app.js`): endereço fixo, estado no histórico, aba tocada de novo volta ao alto, aviso ao sair durante a escuta, rolagem lembrada | ninguém |
-| `NAV_ITEMS` (`nav-items.ts`) | as quatro abas do atual: Descobrir, Por perto, Álbum, Registros, com os mesmos desenhos | ninguém |
+| `AppFrame` | `()`. Faixa de cima, área da tela e abas. Fica em `page.tsx`: no `layout.tsx`, a página de erro também ganharia abas | ninguém |
+| `useNavigation()` | `{ current, open(screen, params?, replace?), back() }`, com as regras de `abrir`, `voltar` e `mostrar` (`app.js`): endereço fixo, estado no histórico, aba tocada de novo volta ao alto, aviso ao sair durante a escuta, rolagem lembrada. A [spec da E2](../2026-12-31-site-novo-e2/spec.md) completa com `updateParams`, `returned`, `visit` e `setLeaveGuard` | ninguém |
+| `NAV_ITEMS` (`nav-items.tsx`) | as quatro abas do atual: Descobrir, Por perto, Álbum, Registros, com os mesmos desenhos | ninguém |
 | `SCREENS` (`screens.ts`) | nome da tela → componente. O que não foi migrado usa `NotMigrated`, um aviso provisório | cada entrega troca as suas linhas |
-| `HeaderActions` (`header-actions.tsx`) | `() => ReactNode`; os botões de lugar e Ajustes do atual, com aviso provisório ao tocar | só a E3: liga os dois |
+| `HeaderActions` (`HeaderActions.tsx`) | `() => ReactNode`; os botões de lugar e Ajustes do atual, com aviso provisório ao tocar | só a E3: liga os dois |
 | `Screen` | `({ name, children })`. Uma `<section id="tela-...">` que rola por dentro. Fica montada e escondida quando outra abre, para a lista continuar onde estava | ninguém |
-| `useSheet()` | `{ open(content: ReactNode, label: string): void; close(): void }`. Um `<dialog>`, como o atual. O `popstate` fecha a folha e troca a tela na mesma vez | ninguém |
+| `useSheet()` | `{ open(content: ReactNode): void; close(): void }`. Um `<dialog>`, sem rótulo, como o atual. O `popstate` fecha a folha e troca a tela na mesma vez | ninguém |
 | `useToast()` | `(message: string) => void`; some em 4,2 s | ninguém |
 | `useNearViewport` | `(ref, onNear, margin = 700)`; usa a `Screen` como raiz, como `vigia.js` | ninguém |
-| `Viewer3d` (`src/viewer3d/`) | `({ items, label })`; mostra a imagem parada sem WebGL | ninguém |
-| `SongPlayer` (`src/songs/`) | `play(url)`, `stop()`; toca um canto por vez | E4 acrescenta tipos de canto e sonograma |
+| `Viewer3d` (`src/viewer3d/`) | `({ items, label, ... })`; mostra a imagem parada sem WebGL | ninguém |
+| `SongPlayer` (`src/songs/`) | `play(url, button)`, `stop()`; toca um canto por vez. A folha "Que tipos de canto existem?" já vem na E2 | E4 acrescenta os botões por tipo e o sonograma |
 
 A E3 é dona de `src/preferences/`, e a E4, de `src/species/`. Uma não importa a outra: na E4, a página da espécie sai sem o que depende do lugar, e a E5 liga as duas.
 
