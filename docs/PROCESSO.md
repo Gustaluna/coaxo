@@ -21,7 +21,7 @@ Na biologia, quem decide é a pesquisadora (veja o `CLAUDE.md`).
 ## O fluxo
 
 ```
- 1. Spec (.md e spec.html)
+ 1. Spec (.md e spec.html; correção ou mudança pequena: só .md curto)
         │
  2. Um humano valida ── não validou ──► volta para o passo 1
         │ validou
@@ -40,7 +40,11 @@ Na biologia, quem decide é a pesquisadora (veja o `CLAUDE.md`).
 
 Nenhuma feature (funcionalidade) começa sem spec escrita.
 
+**Correção de defeito e mudança pequena** têm só uma spec curta, em `.md`, **sem `spec.html`**. Ela fica na mesma pasta das outras e usa o modelo do `spec.md`, resumido.
+
 ## 2. São duas specs
+
+Vale para features. Correção e mudança pequena têm só o `.md` (passo 1).
 
 | Arquivo | Para quem | Como é | Quem escreve |
 | --- | --- | --- | --- |
@@ -122,7 +126,8 @@ Sem validação humana, **nada é implementado**. A validação é anotada no `s
 2. O coordenador passa a dúvida ao agente que fez a spec, que responde.
 3. A resposta é alinhada com os outros executores, pelo coordenador.
 4. **Decisão de produto vai ao Arthur.**
-5. A resposta é anotada no `spec.md`; se mudar o que está escrito, atualize o texto e gere o `spec.html` de novo.
+5. A resposta é anotada no `spec.md`; se mudar o que está escrito, atualize o texto e gere o `spec.html` de novo (quando houver).
+6. **Se a dúvida mudar a spec,** um humano precisa validar de novo **só quando mudar o comportamento ou o escopo**.
 
 ## 6. Revisão
 
@@ -133,7 +138,9 @@ A tarefa só termina com **2 OKs**, de dois agentes em Opus 5.6 que não impleme
 | Funcionalidade | Faz o que a spec pede, do jeito que a pessoa usa? |
 | Implementação | O código e os testes estão corretos e seguem a spec? |
 
-São **no máximo 5 tentativas**. Se não conseguir os 2 OKs, **comunique o Arthur**.
+São **no máximo 5 tentativas**. Uma tentativa é **uma rodada de correção seguida de revisão**. Se não conseguir os 2 OKs, **comunique o Arthur**.
+
+**Se o código mudar depois de um OK,** repete-se só o OK do revisor afetado pela mudança.
 
 ## 7. Depois da revisão (ainda no backlog)
 
