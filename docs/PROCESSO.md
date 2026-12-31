@@ -152,4 +152,4 @@ Estas etapas fazem parte do processo, mas **ainda não foram definidas**. Estão
 
 ## Pendências deste processo
 
-- **Regras de estilo de código:** ainda serão definidas, **antes de migrar funcionalidades** para o app novo. Até lá, este documento não traz nenhuma.
+- **Regras de estilo de código:** definidas em [`ESTILO.md`](ESTILO.md), obrigatórias para todo código novo. Até haver CI, a revisão confere à mão.
