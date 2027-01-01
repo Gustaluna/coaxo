@@ -13,6 +13,42 @@ Lista do que foi resolvido sem perguntar, porque a regra é fazer igual ao site 
 | Tempo exato de abertura e ordem em que fotos e listas terminam de carregar | O código é montado de outro jeito |
 | A primeira abertura depois da troca | É uma atualização, uma vez por aparelho |
 
+## E7b e E8
+
+Seção à parte porque as duas entregas correm juntas. Escrita com as specs; cada entrega confere e completa as suas linhas.
+
+### Dúvidas resolvidas
+
+| Entrega | Dúvida | O que o site atual faz | O que foi decidido |
+| --- | --- | --- | --- |
+| E7b | O campo `versao` do olhar da foto é texto ou número? | Grava texto (`'2026-12-29'`, de `olho.json`) e nunca o lê (`foto.js`). O arquivo de exemplo traz um número | Não importa: aceita os dois e guarda como veio. O exemplo não muda |
+| E7b | Dois registros podem ter a mesma identidade? | Sim: abrir o mesmo arquivo de som duas vezes (`app.js`) | Casam na ordem, e os que sobram entram |
+| E7b | Onde aparecem os registros importados? | A lista segue o número, não a data (`registro.js`) | No alto, na ordem que tinham, mesmo os antigos |
+| E7b | Partes importadas em dias diferentes | Não se aplica: o atual não importa | A segunda completa os sons e as fotos que faltavam. Só preenche vazio |
+| E7b | Um dado estragado recusa o arquivo todo? | Não se aplica | Não: fica de fora só o item ou o campo, e a tela conta. Arquivo cortado ou mudado é recusado inteiro |
+| E7b | Registro apagado aqui, mas presente no arquivo | Não se aplica | Volta, como novo |
+| E8 | O que fazem "Conferir um nome", "Ensinar um canto" e a foto durante a escuta? | Funcionam (`app.js`) | Aparecem iguais e dão o aviso provisório, até a E11, a E12 e a E9 |
+| E8 | A lista de Por perto espera o modelo do canto? | Sim: os três arquivos abrem juntos (`ouvido.js`) | Igual. Da E5 à E7 esperava só o de lugar |
+| E8 | Um som aberto de arquivo conta no álbum sozinho? | Não, nem o exemplo (`app.js`) | Igual |
+| E8 | E se a conta dos achados falhar ao parar? | A gravação se perde (`guardar`, `app.js`). Lido no código | O som é guardado, sem nomes: copiar isso seria copiar a perda de uma gravação |
+| E8 | O recado "Mais um encontro..." quando o encontro não coube no aparelho | Aparece mesmo assim (`contar`, `album.js`). Lido no código | Só anuncia o que foi gravado |
+| E8 | "Gravar o canto dele" falha no meio | São vários passos; pode sobrar encontro ligado ao registro antigo (`app.js`). Lido no código | Um passo só: ou troca tudo, ou nada muda |
+
+### Defeitos do site atual
+
+| Entrega | Defeito | O que foi feito |
+| --- | --- | --- |
+| E7b | O texto da certeza de um encontro e os momentos de um achado vão para a tela sem proteção (`album.js`, `registro.js`). Hoje só o próprio app os escreve, e não há como explorar | A importação só aceita os valores que o app usa |
+| E7b | Um item estragado em "o que o app aprendeu" impede o app de abrir (`montarEspecies`, `app.js`) | A importação não deixa um item assim entrar |
+| E8 | Durante a escuta, o som está só na memória. Fechar ou recarregar perde até 15 minutos, sem aviso (`app.js`) | Igual. Arthur decide antes da E13 se o app novo guarda um rascunho |
+| E8 | Sem espaço, só os 3 últimos registros ficam na memória; o mais velho some sem aviso (`app.js`) | Igual |
+
+### Textos novos
+
+| Entrega | Tela | Texto |
+| --- | --- | --- |
+| E7b | Ajustes e as folhas de importar | Todos os de "As folhas", "Avisos do que não entrou" e "Erros", da [spec da E7b](../2026-12-31-site-novo-e7b/spec.md) |
+
 ## Dúvidas resolvidas pelo site atual
 
 | Entrega | Dúvida | O que o site atual faz | O que foi feito |

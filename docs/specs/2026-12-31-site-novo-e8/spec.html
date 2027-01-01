@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Coaxo: E8 do site novo (resumo)</title>
+<style>
+:root{--bg:#f7f8f4;--card:#fff;--text:#16231b;--soft:#4f6156;--line:#cfd8cf;--accent:#8a6100;--accent-bg:#fdf1cf;--ok:#2f6b34;--ok-bg:#e5f2e1;--bad:#a32f20;--bad-bg:#fbe6e2}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1611;--card:#132019;--text:#e8efe6;--soft:#a3b5a8;--line:#2e4236;--accent:#e8b84a;--accent-bg:#2c2610;--ok:#9fd68f;--ok-bg:#17301d;--bad:#f09a88;--bad-bg:#341b17}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:break-word}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font:700 1.8rem/1.2 Georgia,serif;margin:.2em 0}
+h2{font:700 1.35rem/1.25 Georgia,serif;margin:2.2em 0 .6em;padding-top:.8em;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:1.4em 0 .4em}
+code{font-size:.88em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
+.soft{color:var(--soft);font-size:.93rem}
+.lead{font-size:1.15rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.hl{border:2px solid var(--accent);background:var(--accent-bg)}
+.ok{border-color:var(--ok);background:var(--ok-bg)}
+.bad{border-color:var(--bad);background:var(--bad-bg)}
+.box p{margin:.35em 0}.box ul{margin:.35em 0;padding-left:1.2em}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.arrow{text-align:center;color:var(--soft);padding:4px 0;font-size:.95rem}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;border:1px solid currentColor;border-radius:99px;padding:0 9px}
+.tag.rec{color:var(--ok)}.tag.w{color:var(--bad)}.tag.a{color:var(--accent)}
+.screen{max-width:340px;margin:12px auto;background:#0b1712;color:#e8efe6;border:1px solid #3a5244;border-radius:22px;padding:22px 18px;text-align:center}
+.screen .brand{font:700 1rem Georgia,serif;color:#a9bfae}
+.screen .t{font:700 1.3rem/1.25 Georgia,serif;margin:.7em 0}
+.screen .btn{display:inline-block;background:#e8b84a;color:#1b1503;font-weight:700;border-radius:99px;padding:9px 22px;margin:8px 0}
+.screen small{display:block;color:#a9bfae;margin-top:10px;font-size:.8rem}
+ol.flow{list-style:none;margin:0;padding:0}ol.flow li{margin:0}ol.flow li+li{margin-top:30px;position:relative}ol.flow li+li::before{content:"▼";position:absolute;top:-28px;left:50%;color:var(--soft)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.chain span{border:1px solid var(--line);border-radius:8px;padding:2px 10px;background:var(--card);font-weight:600}.chain i{font-style:normal;color:var(--soft)}
+ol.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--line)}
+ol.tl>li{position:relative;margin:0 0 10px}
+ol.tl>li::before{content:"";position:absolute;left:-26px;top:16px;width:13px;height:13px;border-radius:50%;background:var(--soft)}
+ol.tl>li.first::before{background:var(--accent)}
+.opt{margin:8px 0}
+ul.check li{margin:.3em 0}
+@media (max-width:620px){.row{grid-template-columns:1fr}h1{font-size:1.5rem}}
+a{color:var(--accent)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.93rem;margin:.6em 0;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere;hyphens:auto}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;font-size:.93rem}
+.branches .box{padding:8px 9px}
+.branches .wide{grid-column:1/-1}
+.branches .right{grid-column:2}
+.tag.done{color:var(--ok)}
+.out{opacity:.75;border-style:dashed}
+@media (max-width:620px){table.opts,.opts tbody,.opts tr,.opts td{display:block}.opts thead{display:none}.opts tr{margin-bottom:10px}.opts td[data-l]::before{content:attr(data-l) ": ";font-weight:700}}
+.par{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.screen .box{background:none;border-color:#3a5244;margin:6px 0}
+.screen .off{background:none;border:2px dashed #a9bfae;color:#a9bfae}
+.screen .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:14px;border-top:1px solid #3a5244;padding-top:8px;font-size:.75rem}
+</style>
+</head>
+<body>
+<main>
+
+<p class="soft">Coaxo · resumo · entrega E8 · 01/01/2027</p>
+<h1>E8: Ouvir e guardar</h1>
+<p><span class="tag done">Validada</span> <span class="tag a">Pronta para desenvolver depois da E7</span></p>
+<p class="soft">Validada por Arthur em 31/12/2026, na autorização única das entregas E2 a E12 e da ET.</p>
+<p class="soft">Este é o resumo para pessoas, só para informar. A versão que vale é o <code>spec.md</code> (o documento que diz o que será feito), na mesma pasta. Se os dois discordarem, vale o <code>.md</code>.</p>
+
+<h2>1. Em uma frase</h2>
+<p class="lead">O app novo passa a ouvir: pelo microfone, por um arquivo de som ou pelo exemplo. Mostra quem canta, guarda o registro e conta no álbum.</p>
+<p class="soft">"Entrega" é um pedaço de trabalho com começo e fim (E1, E2...). "App novo" é a nova versão do site, ainda em construção; "atual" é a que está no ar.</p>
+<div class="box hl"><p><b>Nada é publicado.</b> O site que as pessoas usam continua igual.</p></div>
+
+<h2>2. Por que</h2>
+<p>É o coração do Coaxo. E três entregas seguintes dependem dela: a foto (E9), conferir um nome (E11) e ensinar um canto (E12) usam o mesmo "ouvido", o modelo que reconhece os cantos.</p>
+<div class="box ok"><p><b>A regra da gravação:</b> depois de tocar em "Ouvir", nenhuma falha do app pode jogar fora o que o microfone pegou. Na dúvida, guarda o som, mesmo sem nome.</p></div>
+
+<h2>3. Como funciona</h2>
+<ol class="flow" aria-label="Abrir o modelo, ouvir, parar, guardar e contar no álbum">
+<li class="box"><b>O app abre o modelo</b> e mostra a porcentagem. Os olhos da perereca se abrem aos poucos.</li>
+<li class="box hl"><b>A pessoa toca em "Ouvir".</b> A cada segundo, o app analisa os últimos 3 segundos e mostra quem canta.</li>
+<li class="box"><b>Toca em "Parar".</b> Também para sozinho com 15 minutos, no "voltar" ou se outro app tomar o microfone.</li>
+<li class="box ok"><b>Guarda o som e as espécies</b> e abre o registro.</li>
+<li class="box"><b>Conta no álbum,</b> se teve 70% ou mais de certeza e a espécie já tem figurinha.</li></ol>
+<div class="screen" role="img" aria-label="Desenho da primeira tela ouvindo: desenho do som, botão Parar e uma espécie com a chance">
+<div class="box">desenho do som ao vivo · 0:12</div><span class="btn">Parar</span><small>Cantando agora:</small>
+<div class="box" style="display:flex;align-items:center;gap:12px;text-align:left"><span style="flex:none;width:56px;height:56px;line-height:52px;border-radius:50%;border:2px solid #7fc46b;font-size:.72rem;text-align:center">foto</span><span style="min-width:0">Nome popular<br><i>Nome científico</i><br><span style="font-size:.85rem">muito provável</span></span></div></div>
+<p class="soft">Desenho simplificado, não é uma captura da tela.</p>
+<h3>No botão "Mais"</h3>
+<ul><li><b>Abrir uma gravação:</b> um arquivo de som que a pessoa já tem. Guarda o registro, mas não conta no álbum sozinho.</li>
+<li><b>Ouvir um exemplo:</b> o canto que vem com o app. Também não conta.</li></ul>
+<h3>"Gravar o canto dele"</h3>
+<p>Num registro que só tem foto, o botão passa a funcionar: o registro ganha o som, e os encontros do álbum acompanham. Se algo falhar, o registro com a foto fica como estava.</p>
+<h3>A ordem do trabalho</h3>
+<ol class="flow" aria-label="P1, depois P2 a P4 ao mesmo tempo, depois P5">
+<li class="box hl"><b>P1, sozinha: o modelo do canto</b> e os acordos entre as partes</li>
+<li class="box"><b>P2 a P4, ao mesmo tempo</b><div class="par"><div class="box"><b>P2</b> microfone e arquivos</div><div class="box"><b>P3</b> guardar e contar</div><div class="box"><b>P4</b> as telas</div></div></li>
+<li class="box ok"><b>P5, no fim: juntar e provar.</b><br><span class="soft">O mesmo som, nos dois apps, tem de dar o mesmo registro.</span></li></ol>
+<p>Corre junto com a <a href="../2026-12-31-site-novo-e7b/spec.html">E7b</a> (importar). Nenhum arquivo de código tem dois donos.</p>
+
+<h2>4. O que fica de fora</h2>
+<p>Estes botões <b>aparecem no lugar de sempre</b>, mas só avisam que a parte está sendo feita:</p>
+<table><thead><tr><th>Botão</th><th>Quando funciona</th></tr></thead><tbody>
+<tr><td>Foto, parado ou ouvindo</td><td>E9</td></tr>
+<tr><td>"Baixar o som" e "Apagar"</td><td>E10</td></tr>
+<tr><td>"Conferir um nome"</td><td>E11</td></tr>
+<tr><td>"Ensinar um canto"</td><td>E12</td></tr></tbody></table>
+
+<h2>5. Riscos</h2>
+<table><thead><tr><th>O que pode dar errado</th><th>Cuidado</th></tr></thead><tbody>
+<tr><td>Perder uma gravação</td><td>Tudo o que é preciso para guardar já está carregado antes de ouvir. Cada falha possível é provocada num teste, e o som tem de estar lá no fim</td></tr>
+<tr><td>Dar um nome diferente do atual</td><td>As contas são comparadas número por número</td></tr>
+<tr><td>Microfone ligado depois de parar</td><td>Testado em cada passo e conferido à mão</td></tr>
+<tr><td>Expor a voz de alguém</td><td>O som não sai do aparelho, e nenhuma gravação nova vai para o repositório, que é público</td></tr></tbody></table>
+<p>Ligação no meio, tela apagada e celular simples só se provam num aparelho de verdade: ficam para o teste final.</p>
+
+<h2>6. O que decidir ou conferir</h2>
+<div class="box hl"><p><b>Nada trava a E8.</b> Dois pontos para Arthur, antes da troca. Os dois já são assim no app que está no ar:</p></div>
+<div class="box opt"><p><b>1. Fechar no meio perde a gravação.</b> Enquanto ouve, o som está só na memória. Fechar a aba, recarregar ou o celular encerrar o navegador perde até 15 minutos, sem aviso. <b>A decidir:</b> o app novo deve guardar um rascunho enquanto grava? Na E8 fica igual ao atual <span class="tag rec">proposto</span>.</p></div>
+<div class="box opt"><p><b>2. Aparelho sem espaço.</b> O app avisa que a gravação vai sumir ao fechar e segura só as 3 últimas; a mais velha some. Fica igual ao atual <span class="tag rec">proposto</span>. A saída é "Baixar o som", que chega na E10.</p></div>
+<p>O que foi resolvido sem perguntar está na <a href="../2026-12-31-site-novo/revisao-final.md"><code>revisao-final.md</code></a>, em "E7b e E8".</p>
+
+</main>
+</body>
+</html>
