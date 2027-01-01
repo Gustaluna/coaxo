@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import { formatCount } from '@/lib/text';
+import type { World } from '@/lib/world';
 import controls from '@/styles/controls.module.css';
 import { Viewer3d, type ViewerItem } from '@/viewer3d/Viewer3d';
 import { Block } from './Block';
@@ -12,7 +14,7 @@ import { Skin } from './figures/Skin';
 import type { Group } from './group-of';
 import * as texts from './group-texts';
 import styles from './groups.module.css';
-import { brazilians, formatCount, type World } from './page-data';
+import { brazilians } from './page-data';
 import { stageClasses, stageSettled } from './stage';
 
 const GROUPS: Group[] = ['sapo', 'ra', 'perereca'];

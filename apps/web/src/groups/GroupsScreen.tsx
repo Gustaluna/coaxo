@@ -7,6 +7,7 @@ import { useSheet } from '@/frame/sheet';
 import { useToast } from '@/frame/toast';
 import { loadData } from '@/lib/app-data';
 import { loadAppSpecies } from '@/lib/app-species';
+import { loadWorld } from '@/lib/world';
 import { useSongPlayer } from '@/songs/use-song-player';
 import { useSongTypesSheet } from '@/songs/use-song-types-sheet';
 import controls from '@/styles/controls.module.css';
@@ -14,12 +15,12 @@ import { ReferenceText } from './citations';
 import type { Tab } from './cited-texts';
 import { GroupsPage, type PageData } from './GroupsPage';
 import styles from './groups.module.css';
-import type { References, World } from './page-data';
+import type { References } from './page-data';
 
 /** The files of the page, one after the other as grupos.js asks for them. */
 async function loadPage(): Promise<PageData> {
   const references = await loadData<References>('grupos');
-  const world = await loadData<World>('mundo');
+  const world = await loadWorld();
   // Without the list the counts go on with an empty one, as in the current app.
   const species = await loadAppSpecies().catch(() => []);
   return { references, world, species };

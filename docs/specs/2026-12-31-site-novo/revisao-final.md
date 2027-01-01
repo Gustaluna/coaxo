@@ -28,6 +28,7 @@ Lista do que foi resolvido sem perguntar, porque a regra é fazer igual ao site 
 | E2 | E se a página dos grupos abrir antes de a lista de espécies chegar? | Conta tudo como rã, por um instante (`grupos.js`) | A página espera a lista. O resultado final é o mesmo |
 | E2 | "Que tipos de canto existem?" fica na E2 ou na E4? | O botão está na página dos grupos (`grupos.js`) | A folha entra na E2 |
 | Base E3 e E4 | O que as duas entregas usam em comum (países, lista de espécies, licenças) | Está em vários arquivos (`catalogo.js`, `app.js`, `foto.js`, `fotos.js`) | Uma parte pequena antes das duas, sem mudar nenhuma tela |
+| Base E3 e E4 | Com "menos movimento" no aparelho, o modelo 3D para de girar quando o dedo solta? | Não: depois de um arrasto rápido ele continua girando por um instante, porque a inércia não olha essa preferência (`bicho3d.js`) | Igual. O teste arrasta e para antes de soltar, e confere que o modelo fica parado |
 | E3 | Que aviso aparece ao escolher o lugar? | Antes de o modelo abrir, "Lugar escolhido: ..."; depois, "Pronto: N anuros esperados em ..." (`app.js`) | O primeiro, até a E5 e a E8 |
 | E3 | "Quantas espécies o app reconhece" fica vazia? | Sim, até o modelo abrir (`app.js`) | Igual: vazia até a E8. A conta já está feita e provada |
 | E3 | O botão "Instalar no celular" é da E3 ou da E13? | Está em Ajustes, quando o navegador oferece (`app.js`) | O botão entra na E3; o ícone e o manifesto continuam na E13 |

@@ -1,9 +1,5 @@
-/* Colors of the drawings in estilo.css and of the three groups. */
+/* Colors of the drawings in estilo.css. */
 :root {
-  /* Checked there: also told apart by people who cannot see red and green. */
-  --sapo: #be6438;
-  --ra: #3a9ec8;
-  --perereca: #83a730;
   --drawing-science: #cfdcc4;
   --drawing-line: #e9ecdbb0;
   --drawing-faint: #e9ecdb59;

@@ -2,6 +2,8 @@
 
 import { type CSSProperties, useRef, useState } from 'react';
 import type { AppSpecies } from '@/lib/app-species';
+import { formatCount } from '@/lib/text';
+import type { World } from '@/lib/world';
 import controls from '@/styles/controls.module.css';
 import { Viewer3d, type Viewer3dHandle, type ViewerItem } from '@/viewer3d/Viewer3d';
 import { Block } from './Block';
@@ -13,7 +15,7 @@ import { ToeDisc } from './figures/ToeDisc';
 import type { Group } from './group-of';
 import * as texts from './group-texts';
 import styles from './groups.module.css';
-import { brazilFamilies, formatCount, type World } from './page-data';
+import { brazilFamilies } from './page-data';
 import { stageSettled } from './stage';
 
 const ITEMS: Record<Group, ViewerItem[]> = {

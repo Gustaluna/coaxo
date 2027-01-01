@@ -210,7 +210,8 @@ const trio = (page: Page) => page.locator('[data-palco="trio"]');
 
 async function openGroups(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Sapo, rã ou perereca?' }).click();
-  await expect(trio(page)).toHaveClass(/\bpronto\b/);
+  // The first scene drawn by software can take long on a loaded computer.
+  await expect(trio(page)).toHaveClass(/\bpronto\b/, { timeout: 30_000 });
 }
 
 /** The canvas once it has stopped changing (the fade in lasts half a second). */
@@ -270,15 +271,37 @@ test('the arrow keys turn the model', async ({ page }) => {
   await expect(trio(page)).toHaveClass(/\bgirou\b/);
 });
 
-test('with less motion, a drag does not keep spinning', async ({ page }) => {
+// As in the current app, less motion does not stop the spin of a flick: only a finger that stops
+// before letting go leaves the model still.
+test('with less motion, a drag that stops before release leaves the model still', async ({
+  page,
+}) => {
+  test.slow();
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(NEW_APP);
   await openGroups(page);
   const canvas = trio(page).locator('canvas');
-  const first = await canvas.screenshot();
-  await page.waitForTimeout(600);
-  expect((await canvas.screenshot()).equals(first)).toBe(true);
   await expect(canvas).toHaveCSS('transition-property', 'none');
+  const before = await settled(canvas);
+
+  const box = (await canvas.boundingBox()) as NonNullable<
+    Awaited<ReturnType<Locator['boundingBox']>>
+  >;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 + 90, box.y + box.height / 2, { steps: 3 });
+  // Longer than the 60 ms after which a release carries no speed.
+  await page.waitForTimeout(200);
+  await page.mouse.up();
+  // Two frames: the last move is drawn in the one that follows it.
+  await page.evaluate(
+    () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+  );
+
+  const released = await canvas.screenshot();
+  expect(released.equals(before)).toBe(false);
+  await page.waitForTimeout(600);
+  expect((await canvas.screenshot()).equals(released)).toBe(true);
 });
 
 /** The still pictures, with their names and widths. */

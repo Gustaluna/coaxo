@@ -21,6 +21,10 @@
   --field-line: #e9ecdb4d;
   --option-bg: #0f2419;
   --source-line: #a0ba9e66;
+  /* The three groups. Checked in estilo.css: told apart also by who does not see green and red. */
+  --sapo: #be6438;
+  --ra: #3a9ec8;
+  --perereca: #83a730;
   --serifa: Alegreya, Georgia, serif;
   --alto: calc(62px + env(safe-area-inset-top));
   --baixo: calc(74px + env(safe-area-inset-bottom));

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { groupOf } from '@/groups/group-of';
 import { numberReferences } from '@/groups/number-references';
-import { brazilFamilies, shortLink, type World } from '@/groups/page-data';
+import { brazilFamilies, shortLink } from '@/groups/page-data';
+import type { World } from '@/lib/world';
 import { sliceLegacy } from '../lib/legacy-source';
 
 describe('rules of the groups page', () => {
@@ -24,13 +25,15 @@ describe('rules of the groups page', () => {
   it('gives the species the app does not know the group of its family', () => {
     const world: World = {
       familias: ['Hylidae', 'Nova'],
+      situacoes: [],
+      paises: {},
       especies: [
-        ['Sem ficha', 0, 0, 'BR'],
-        ['Sem família conhecida', 1, 0, 'BR,AR'],
-        ['De fora', 0, 0, 'AR'],
+        ['Sem ficha', 0, 0, 'BR', '', 0],
+        ['Sem família conhecida', 1, 0, 'BR,AR', '', 0],
+        ['De fora', 0, 0, 'AR', '', 0],
       ],
     };
-    const species = [{ sci: 'Outra', fam: 'Hylidae', grupo: 'Perereca', am: 1 }];
+    const species = [{ sci: 'Outra', fam: 'Hylidae', grupo: 'Perereca', am: 1, trocado: false }];
 
     expect(brazilFamilies(world, species, 'perereca')).toEqual({
       total: 1,

@@ -1,6 +1,5 @@
 /* The rules of the "Sapo, rã ou perereca?" section of estilo.css. The doubled classes and the
    element in front win over the shared controls whatever the order of the CSS files. */
-@import "./groups.tokens.css";
 
 section.page {
   gap: 18px;
