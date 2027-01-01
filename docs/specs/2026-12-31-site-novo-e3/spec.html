@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Coaxo: E3 do site novo (resumo)</title>
+<style>
+:root{--bg:#f7f8f4;--card:#fff;--text:#16231b;--soft:#4f6156;--line:#cfd8cf;--accent:#8a6100;--accent-bg:#fdf1cf;--ok:#2f6b34;--ok-bg:#e5f2e1;--bad:#a32f20;--bad-bg:#fbe6e2}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1611;--card:#132019;--text:#e8efe6;--soft:#a3b5a8;--line:#2e4236;--accent:#e8b84a;--accent-bg:#2c2610;--ok:#9fd68f;--ok-bg:#17301d;--bad:#f09a88;--bad-bg:#341b17}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:break-word}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font:700 1.8rem/1.2 Georgia,serif;margin:.2em 0}
+h2{font:700 1.35rem/1.25 Georgia,serif;margin:2.2em 0 .6em;padding-top:.8em;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:1.4em 0 .4em}
+code{font-size:.88em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
+.soft{color:var(--soft);font-size:.93rem}
+.lead{font-size:1.15rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.hl{border:2px solid var(--accent);background:var(--accent-bg)}
+.ok{border-color:var(--ok);background:var(--ok-bg)}
+.bad{border-color:var(--bad);background:var(--bad-bg)}
+.box p{margin:.35em 0}.box ul{margin:.35em 0;padding-left:1.2em}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.arrow{text-align:center;color:var(--soft);padding:4px 0;font-size:.95rem}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;border:1px solid currentColor;border-radius:99px;padding:0 9px}
+.tag.rec{color:var(--ok)}.tag.w{color:var(--bad)}.tag.a{color:var(--accent)}
+.screen{max-width:340px;margin:12px auto;background:#0b1712;color:#e8efe6;border:1px solid #3a5244;border-radius:22px;padding:22px 18px;text-align:center}
+.screen .brand{font:700 1rem Georgia,serif;color:#a9bfae}
+.screen .t{font:700 1.3rem/1.25 Georgia,serif;margin:.7em 0}
+.screen .btn{display:inline-block;background:#e8b84a;color:#1b1503;font-weight:700;border-radius:99px;padding:9px 22px;margin:8px 0}
+.screen small{display:block;color:#a9bfae;margin-top:10px;font-size:.8rem}
+ol.flow{list-style:none;margin:0;padding:0}ol.flow li{margin:0}ol.flow li+li{margin-top:30px;position:relative}ol.flow li+li::before{content:"▼";position:absolute;top:-28px;left:50%;color:var(--soft)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.chain span{border:1px solid var(--line);border-radius:8px;padding:2px 10px;background:var(--card);font-weight:600}.chain i{font-style:normal;color:var(--soft)}
+ol.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--line)}
+ol.tl>li{position:relative;margin:0 0 10px}
+ol.tl>li::before{content:"";position:absolute;left:-26px;top:16px;width:13px;height:13px;border-radius:50%;background:var(--soft)}
+ol.tl>li.first::before{background:var(--accent)}
+.opt{margin:8px 0}
+ul.check li{margin:.3em 0}
+@media (max-width:620px){.row{grid-template-columns:1fr}h1{font-size:1.5rem}}
+a{color:var(--accent)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.93rem;margin:.6em 0;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere;hyphens:auto}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;font-size:.93rem}
+.branches .box{padding:8px 9px}
+.branches .wide{grid-column:1/-1}
+.branches .right{grid-column:2}
+.tag.done{color:var(--ok)}
+.out{opacity:.75;border-style:dashed}
+@media (max-width:620px){table.opts,.opts tbody,.opts tr,.opts td{display:block}.opts thead{display:none}.opts tr{margin-bottom:10px}.opts td[data-l]::before{content:attr(data-l) ": ";font-weight:700}}
+.par{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.screen .box{background:none;border-color:#3a5244;margin:6px 0}
+.screen .off{background:none;border:2px dashed #a9bfae;color:#a9bfae}
+.screen .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:14px;border-top:1px solid #3a5244;padding-top:8px;font-size:.75rem}
+</style>
+</head>
+<body>
+<main>
+
+<p class="soft">Coaxo · resumo · entrega E3 · 31/12/2026</p>
+<h1>E3: escolher o lugar e abrir os Ajustes no app novo</h1>
+<p><span class="tag done">Validada</span> <span class="tag a">Pronta para desenvolver</span></p>
+<p class="soft">Validada por Arthur em 31/12/2026, na autorização única das entregas E2 a E12 e da ET.</p>
+<p class="soft">Este é o resumo para pessoas, só para informar. A versão que vale é o <code>spec.md</code> (o documento que diz o que será feito), na mesma pasta. Se os dois discordarem, vale o <code>.md</code>.</p>
+
+<h2>1. Em uma frase</h2>
+<p class="lead">No app novo, os dois botões do alto passam a funcionar: escolher o lugar (pelo GPS ou pelo nome da cidade) e abrir os Ajustes, com as preferências guardadas como no site atual.</p>
+<p class="soft">"Entrega" é um pedaço de trabalho com começo e fim (E1, E2...). "GPS" é a localização que o próprio aparelho informa. "Preferências" são as escolhas que o app lembra, como o lugar.</p>
+<div class="box hl"><p><b>Nada é publicado.</b> O site que as pessoas usam continua igual.</p></div>
+
+<h2>2. Por que</h2>
+<p>Hoje esses dois botões mostram "Esta parte ainda está sendo feita." Além deles, a E3 entrega antes uma parte pequena que ela e a E4 (a lista e a página das espécies) usam, para as duas poderem andar ao mesmo tempo.</p>
+<div class="box"><p><b>A regra que decide tudo:</b> o site atual é a especificação. Se o texto da spec discordar do site atual, vale o site atual, e a dúvida é anotada.</p></div>
+
+<h2>3. Como funciona</h2>
+
+<h3>A folha "Onde você está?"</h3>
+<p>"Folha" é a janela que abre por cima da tela. O botão do alto mostra o nome do lugar ou "Escolher lugar", este aceso em dourado.</p>
+<div class="screen" role="img" aria-label="Desenho da folha Onde você está: botão Usar minha localização, campo de cidade e Não usar lugar">
+<div class="t">Onde você está?</div>
+<div class="btn">Usar minha localização</div>
+<div class="box off">campo de cidade</div>
+<div><u>Não usar lugar</u></div>
+<small>"Não usar lugar" só aparece se já houver um lugar</small>
+</div>
+<p class="soft">Desenho simplificado, não é uma captura da tela.</p>
+<ul>
+<li><b>Busca:</b> a partir de 2 letras, sem ligar para acentos, até 8 cidades. Primeiro as que começam com o texto, depois as que o contêm. Nada achado (ou uma letra só): "Não achei. Tente uma cidade maior por perto." Campo vazio não mostra nada.</li>
+<li><b>Escolher:</b> fecha a folha, troca o nome no alto, guarda e avisa "Lugar escolhido: Recife, PE." (no exemplo de Recife). Ao tirar: "Sem lugar escolhido."</li>
+<li><b>GPS:</b> o botão apaga e diz "Procurando…". Se achar, o ponto é arredondado em duas casas e vira o nome da cidade mais perto (menos de 25 km), "Perto de ..." (menos de 120 km) ou as coordenadas, como "3.1° S, 60.0° O".</li>
+<li><b>Se o GPS falhar:</b> a folha abre de novo com "Não consegui sua localização. Busque a cidade mais perto." Se a pessoa fechar a folha enquanto ele procura, a resposta ainda vale.</li>
+</ul>
+
+<h3>A folha de Ajustes</h3>
+<div class="screen" role="img" aria-label="Desenho da folha de Ajustes: sensibilidade, luz vermelha, espécies em teste, listas, botões e versão">
+<div class="t">Ajustes</div>
+<div class="box">Sensibilidade: baixa · normal · alta</div>
+<div class="box">Luz vermelha</div>
+<div class="box">Espécies em teste</div>
+<div class="box">Quantas espécies o app reconhece ▸</div>
+<div class="box">Quem gravou os cantos ▸</div>
+<div class="box">Quem tirou as fotos ▸</div>
+<div><u>O que eu ensinei</u> · <u>Exportar meu álbum</u></div>
+<div><u>Instalar no celular</u></div>
+<small>Versão 11.0, em construção</small>
+</div>
+<p class="soft">Desenho simplificado: mostra as peças, não a ordem nem os textos completos. A ordem na tela é a do site atual.</p>
+<ul>
+<li><b>Luz vermelha:</b> acende na hora e continua ao recarregar a página.</li>
+<li><b>Sensibilidade:</b> trocar redesenha a folha, com as "dobras" (partes que abrem e fecham) fechadas. Aqui ela só é escolhida e guardada. Usar para decidir o que foi ouvido fica para a E8, assim como "espécies em teste".</li>
+<li><b>"Instalar no celular":</b> só aparece quando o navegador (o programa que abre sites) oferece.</li>
+<li><b>Listas de créditos:</b> crescem ao rolar. Sem o arquivo: "Não consegui abrir a lista. Tente com internet."</li>
+<li><b>Dados antigos:</b> o app novo usa os mesmos nomes e textos no <code>localStorage</code> (a memória pequena do navegador). O que a pessoa escolheu no atual aparece no novo, e o contrário também. Abrir o app não grava nada, e o lugar não sai do aparelho.</li>
+</ul>
+
+<h3>A ordem do trabalho</h3>
+<p>Primeiro vem a <b>base comum (BC)</b>: o que as duas entregas usam, como países, lista de espécies e licenças de fotos. Ela vai sozinha, num <b>PR</b> (pedido para juntar o trabalho) próprio, com 2 OKs de revisão, e não muda nada na tela. Depois a E3 e a E4 saem dela, cada uma no seu <b>ramo</b> (uma cópia de trabalho separada).</p>
+<ol class="flow" aria-label="Base comum primeiro, depois E3 e E4 ao mesmo tempo">
+<li class="box hl"><b>BC, sozinha: a base comum</b></li>
+<li><div class="row">
+<div class="box"><p><b>E3</b></p><p><b>P1</b> preferências, botões do alto e luz vermelha</p><p><b>P2</b> folha do lugar e <b>P3</b> Ajustes, ao mesmo tempo</p><p><b>P4</b> juntar e provar</p></div>
+<div class="box"><p><b>E4, ao mesmo tempo</b></p><p><b>P1</b> dados e linhas de espécie</p><p><b>P2 a P6</b> ao mesmo tempo</p><p><b>P7</b> juntar e provar</p></div>
+</div></li>
+</ol>
+<p>Depois da BC, nenhum arquivo de código é das duas. Só três textos são: o <code>README.md</code> do app novo, a linha dele no <code>CLAUDE.md</code> e a <code>revisao-final.md</code>. Quem for juntada em segundo lugar resolve o encontro e repete os testes.</p>
+
+<h3>Pendências da E2 resolvidas na base comum</h3>
+<table><thead><tr><th>O que ficou da E2</th><th>O que se faz</th></tr></thead><tbody>
+<tr><td>Dois testes do modelo em 3D esperavam pouco</td><td>Passam a esperar até 30 segundos, e não 5</td></tr>
+<tr><td>Um teste de "menos movimento" dizia arrastar e não arrastava</td><td>Passa a arrastar e conferir que, ao soltar, o modelo não continua girando</td></tr>
+<tr><td>Faltava testar quando o desenho da mata é refeito</td><td>Teste: nada antes de 140 milissegundos (milésimos de segundo) da última mudança, uma vez depois</td></tr>
+<tr><td>As cores dos três grupos estavam definidas três vezes</td><td>Passam a ser definidas uma vez</td></tr>
+<tr><td>A comparação não olha arquivos baixados</td><td>Não é aqui: entra na E10</td></tr>
+</tbody></table>
+<p><b>Arquivos baixados:</b> o <code>fidelity</code> (o comando que compara o app novo com o atual) passa a compará-los na <b>E10</b>, a primeira entrega em que o app novo baixa um arquivo para a pessoa: o som ou a foto de um registro e a cópia do álbum. A E3 e a E4 não baixam nenhum.</p>
+
+<h3>Como se prova</h3>
+<p>Testes automáticos e o <code>fidelity</code> comparam as telas novas com as atuais, no computador e no tamanho de celular, sem afrouxar a tolerância nem esconder pedaço. A única diferença permitida é a linha da versão, conferida num teste à parte.</p>
+
+<h2>4. O que fica de fora</h2>
+<table><thead><tr><th>Não entra na E3</th><th>Quando</th></tr></thead><tbody>
+<tr><td>Saber que espécies são esperadas no lugar, o aviso "Pronto: N anuros esperados em..." e a tela Por perto</td><td>E5</td></tr>
+<tr><td>O texto da primeira tela que muda com o lugar, e "Pare a escuta antes de trocar de lugar."</td><td>E8</td></tr>
+<tr><td>"Onde foi tirada?", o lugar da foto</td><td>E9</td></tr>
+<tr><td>"Exportar meu álbum" de verdade</td><td>E10</td></tr>
+<tr><td>"O que eu ensinei" de verdade</td><td>E12</td></tr>
+<tr><td>"Importar um álbum"</td><td>E7b</td></tr>
+</tbody></table>
+<p>A E3 também não lê nem grava o banco do aparelho (álbum e registros), não faz o app abrir sem internet e não corrige defeito do site atual.</p>
+
+<h3>O que fica provisório</h3>
+<ul>
+<li>"O que eu ensinei" e "Exportar meu álbum" fecham a folha e mostram "Esta parte ainda está sendo feita."</li>
+<li>A dobra "Quantas espécies o app reconhece" fica <b>vazia até a E8</b>, porque no atual os números só aparecem depois que o modelo (o programa que reconhece os cantos) abre. A conta já fica pronta e testada.</li>
+<li>A versão aparece como "Versão 11.0, em construção". A E13 confirma o número e põe a data.</li>
+</ul>
+
+<h2>5. Riscos</h2>
+<table><thead><tr><th>O que pode dar errado</th><th>Cuidado</th></tr></thead><tbody>
+<tr><td>Estragar a preferência de quem já usa o Coaxo</td><td>Mesmos nomes e textos guardados; teste nos dois sentidos, do atual para o novo e de volta</td></tr>
+<tr><td>A base comum demorar e segurar as duas entregas</td><td>É pequena, não muda tela, e o que cada peça recebe e devolve já está definido</td></tr>
+<tr><td>E3 e E4 mexerem na mesma pasta comum</td><td>Depois da base, lá só se criam arquivos novos; mudar um ponto de encontro passa por quem coordena</td></tr>
+<tr><td>A contagem vazia parecer defeito</td><td>Fica anotado na spec, no texto de ajuda do app novo e na <code>revisao-final.md</code></td></tr>
+<tr><td>O teste do GPS depender do computador</td><td>Usa uma posição de mentira</td></tr>
+</tbody></table>
+
+<h2>6. O que decidir ou conferir</h2>
+<div class="box hl">
+<p><b>Nada a decidir.</b> Não há dúvida em aberto.</p>
+<p>No fim, ler a <a href="../2026-12-31-site-novo/revisao-final.md"><code>revisao-final.md</code></a>, nas linhas "Base E3 e E4" e E3: o que foi resolvido sem perguntar, fazendo igual ao site atual.</p>
+</div>
+
+</main>
+</body>
+</html>

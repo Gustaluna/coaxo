@@ -81,7 +81,7 @@ Por dentro também mudam os nomes dos arquivos de código e dos caches, e o app 
 | Texto da tela (`innerText`) | idêntico |
 | Leitura para leitor de tela (`ariaSnapshot`) | idêntica |
 | Animações (`getAnimations()`: propriedades, duração, atraso e repetição) | iguais, com o movimento ligado |
-| Banco, `localStorage` e arquivos baixados depois da ação | iguais, fora horários, números automáticos e versão |
+| Banco, `localStorage` e arquivos baixados depois da ação | iguais, fora horários, números automáticos e versão. Os arquivos baixados entram na comparação na E10, a primeira entrega que baixa um |
 | Endereço, "voltar", rolagem ao voltar e recarregar | iguais |
 
 - **Condições fixas nos dois:** relógio parado, sorteio (`Math.random`) com a mesma semente, português, fuso de Recife, internet trocada por respostas de mentira, mesmos dados no banco e "menos movimento" nas capturas.
@@ -313,7 +313,7 @@ Vai do que só lê para o que grava, e do leve para o que depende de modelo. **"
 
 - **A E1c vai primeiro, sozinha.**
 - **A E2 vai sozinha:** cria a moldura, que todas usam.
-- **E3 e E4** correm juntas depois da E2.
+- **E3 e E4** correm juntas depois da E2 e de uma base comum pequena, descrita na [spec da E3](../2026-12-31-site-novo-e3/spec.md).
 - **E6 e E7** correm juntas depois da E5. A E6 mexe em service worker, montagem e no botão de guardar a região; a E7, em leitura do banco e nas telas dela. A E8 não espera mais a E6: sem ninguém de fora usando, ela não precisa funcionar sem internet no primeiro dia.
 - **E7b** corre em qualquer momento entre a E7 e a E13, ao lado das outras. A E8 não espera por ela.
 - **ET** corre a qualquer hora depois da E1c. Só é usada no teste final.

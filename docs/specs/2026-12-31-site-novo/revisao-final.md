@@ -27,6 +27,18 @@ Lista do que foi resolvido sem perguntar, porque a regra é fazer igual ao site 
 | E2 | Em que ordem as fontes são numeradas? | Na ordem em que o texto é montado: a história vem antes das partes do modelo (`grupos.js`) | Igual, embora os números não apareçam em ordem na tela |
 | E2 | E se a página dos grupos abrir antes de a lista de espécies chegar? | Conta tudo como rã, por um instante (`grupos.js`) | A página espera a lista. O resultado final é o mesmo |
 | E2 | "Que tipos de canto existem?" fica na E2 ou na E4? | O botão está na página dos grupos (`grupos.js`) | A folha entra na E2 |
+| Base E3 e E4 | O que as duas entregas usam em comum (países, lista de espécies, licenças) | Está em vários arquivos (`catalogo.js`, `app.js`, `foto.js`, `fotos.js`) | Uma parte pequena antes das duas, sem mudar nenhuma tela |
+| E3 | Que aviso aparece ao escolher o lugar? | Antes de o modelo abrir, "Lugar escolhido: ..."; depois, "Pronto: N anuros esperados em ..." (`app.js`) | O primeiro, até a E5 e a E8 |
+| E3 | "Quantas espécies o app reconhece" fica vazia? | Sim, até o modelo abrir (`app.js`) | Igual: vazia até a E8. A conta já está feita e provada |
+| E3 | O botão "Instalar no celular" é da E3 ou da E13? | Está em Ajustes, quando o navegador oferece (`app.js`) | O botão entra na E3; o ícone e o manifesto continuam na E13 |
+| E3 | E se a pessoa fechar a folha enquanto o GPS procura? | A resposta ainda vale; se falhar, a folha abre de novo (`app.js`) | Igual |
+| E3 | Trocar a sensibilidade fecha as dobras abertas? | Sim: a folha é escrita de novo, do alto (`app.js`) | Igual |
+| E4 | O que "Aqui" mostra sem a lista da região? | Sem lugar escolhido, pede para escolher um (`app.js`) | Isso, até a E5, mesmo com um lugar já escolhido |
+| E4 | E se "Todas" abrir antes de a lista de espécies chegar? | Mostra zero, por um instante (`app.js`) | A lista espera o arquivo. O resultado final é o mesmo |
+| E4 | O que diz o botão do álbum, se o app novo ainda não lê o álbum? | Com o álbum vazio, "Ainda falta no seu álbum" (`pagina.js`) | Isso, até a E7 |
+| E4 | "Ensinar este canto" aparece antes da E12? | Aparece em quem está em teste ou não é reconhecida (`ensino.js`) | Aparece nas mesmas, com o aviso provisório |
+| E4 | As fotos da região guardadas no aparelho já são usadas? | Sim, do cache `coaxo-fotos` (`fotos.js`) | Só na E6, que cuida dos caches |
+| E4 | Em que ordem saem as "Referências completas"? | Na ordem em que a página usa cada fonte (`pagina.js`) | Igual |
 | ET | O servidor de teste entrega áudio em pedaços? | O GitHub Pages entrega (conferido em 31/12/2026) | Igual, para o canto tocar no iPhone |
 
 ## Defeitos do site atual, copiados
@@ -36,8 +48,11 @@ Lista do que foi resolvido sem perguntar, porque a regra é fazer igual ao site 
 | E2 | Em aparelho sem 3D (WebGL), "O maior" muda o texto, mas a imagem continua a do sapo. Confirmado no navegador | "O menor e o maior", `grupos.js` e `bicho3d.js` |
 | E2 | Tocar duas vezes seguidas num canto que ainda está baixando mostra "Não consegui tocar este canto. Confira a internet.", mesmo com internet. Confirmado no navegador | `tocarReferencia`, `app.js` |
 | E2 | Em aparelho sem 3D (WebGL), a moeda de "O menor" fica enorme (761 px de largura numa tela de 1280) | "O menor e o maior", `montar3d`, em `bicho3d.js` |
+| E3 | Com a folha aberta, o recado "Não consegui sua localização..." fica por trás dela. Lido no código, ainda não visto no navegador | Folha do lugar, `app.js` e `estilo.css` |
+| E4 | Ao mudar o tamanho da janela, o mapa estica em vez de ser desenhado de novo. Lido no código, ainda não visto no navegador | "Onde ocorre", `mapa.js` |
 
 ## Textos novos, sem modelo no site atual
 
 | Entrega | Tela | Texto |
 | --- | --- | --- |
+| E3 | Ajustes, última linha | "Versão 11.0, em construção". É o primeiro número acima do 10.2; a E13 confirma o número e põe a data |

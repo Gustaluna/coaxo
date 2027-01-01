@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Coaxo: E4 do site novo (resumo)</title>
+<style>
+:root{--bg:#f7f8f4;--card:#fff;--text:#16231b;--soft:#4f6156;--line:#cfd8cf;--accent:#8a6100;--accent-bg:#fdf1cf;--ok:#2f6b34;--ok-bg:#e5f2e1;--bad:#a32f20;--bad-bg:#fbe6e2}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1611;--card:#132019;--text:#e8efe6;--soft:#a3b5a8;--line:#2e4236;--accent:#e8b84a;--accent-bg:#2c2610;--ok:#9fd68f;--ok-bg:#17301d;--bad:#f09a88;--bad-bg:#341b17}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:break-word}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font:700 1.8rem/1.2 Georgia,serif;margin:.2em 0}
+h2{font:700 1.35rem/1.25 Georgia,serif;margin:2.2em 0 .6em;padding-top:.8em;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:1.4em 0 .4em}
+code{font-size:.88em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
+.soft{color:var(--soft);font-size:.93rem}
+.lead{font-size:1.15rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.hl{border:2px solid var(--accent);background:var(--accent-bg)}
+.ok{border-color:var(--ok);background:var(--ok-bg)}
+.bad{border-color:var(--bad);background:var(--bad-bg)}
+.box p{margin:.35em 0}.box ul{margin:.35em 0;padding-left:1.2em}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.arrow{text-align:center;color:var(--soft);padding:4px 0;font-size:.95rem}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;border:1px solid currentColor;border-radius:99px;padding:0 9px}
+.tag.rec{color:var(--ok)}.tag.w{color:var(--bad)}.tag.a{color:var(--accent)}
+.screen{max-width:340px;margin:12px auto;background:#0b1712;color:#e8efe6;border:1px solid #3a5244;border-radius:22px;padding:22px 18px;text-align:center}
+.screen .brand{font:700 1rem Georgia,serif;color:#a9bfae}
+.screen .t{font:700 1.3rem/1.25 Georgia,serif;margin:.7em 0}
+.screen .btn{display:inline-block;background:#e8b84a;color:#1b1503;font-weight:700;border-radius:99px;padding:9px 22px;margin:8px 0}
+.screen small{display:block;color:#a9bfae;margin-top:10px;font-size:.8rem}
+ol.flow{list-style:none;margin:0;padding:0}ol.flow li{margin:0}ol.flow li+li{margin-top:30px;position:relative}ol.flow li+li::before{content:"▼";position:absolute;top:-28px;left:50%;color:var(--soft)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.chain span{border:1px solid var(--line);border-radius:8px;padding:2px 10px;background:var(--card);font-weight:600}.chain i{font-style:normal;color:var(--soft)}
+ol.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--line)}
+ol.tl>li{position:relative;margin:0 0 10px}
+ol.tl>li::before{content:"";position:absolute;left:-26px;top:16px;width:13px;height:13px;border-radius:50%;background:var(--soft)}
+ol.tl>li.first::before{background:var(--accent)}
+.opt{margin:8px 0}
+ul.check li{margin:.3em 0}
+@media (max-width:620px){.row{grid-template-columns:1fr}h1{font-size:1.5rem}}
+a{color:var(--accent)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.93rem;margin:.6em 0;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere;hyphens:auto}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;font-size:.93rem}
+.branches .box{padding:8px 9px}
+.branches .wide{grid-column:1/-1}
+.branches .right{grid-column:2}
+.tag.done{color:var(--ok)}
+.out{opacity:.75;border-style:dashed}
+@media (max-width:620px){table.opts,.opts tbody,.opts tr,.opts td{display:block}.opts thead{display:none}.opts tr{margin-bottom:10px}.opts td[data-l]::before{content:attr(data-l) ": ";font-weight:700}}
+.par{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.screen .box{background:none;border-color:#3a5244;margin:6px 0}
+.screen .off{background:none;border:2px dashed #a9bfae;color:#a9bfae}
+.screen .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:14px;border-top:1px solid #3a5244;padding-top:8px;font-size:.75rem}
+</style>
+</head>
+<body>
+<main>
+
+<p class="soft">Coaxo · resumo · entrega E4 · 31/12/2026</p>
+<h1>E4: a lista de todas as espécies e a página de cada uma</h1>
+<p><span class="tag done">Validada</span> <span class="tag a">Pronta para desenvolver</span></p>
+<p class="soft">Validada por Arthur em 31/12/2026, na autorização única das entregas E2 a E12 e da ET.</p>
+<p class="soft">Este é o resumo para pessoas, só para informar. A versão que vale é o <code>spec.md</code> (o documento que diz o que será feito), na mesma pasta. Se os dois discordarem, vale o <code>.md</code>.</p>
+
+<h2>1. Em uma frase</h2>
+<p class="lead">O app novo ganha a lista e a busca de todas as espécies, na tela Por perto, e a página de cada espécie, com fotos, cantos, mapa, tamanho em 3D, macho e fêmea, comida, veneno, filhotes, situação e fontes.</p>
+<p class="soft">"Entrega" é um pedaço de trabalho com começo e fim (E1, E2...). "3D" é um modelo em três dimensões, que dá para girar.</p>
+<div class="box hl"><p><b>Nada é publicado.</b> O site que as pessoas usam continua igual.</p></div>
+
+<h2>2. Por que</h2>
+<p>É a parte do app em que se consulta o que se sabe de cada bicho. Ela só lê dados, e pode ser feita ao mesmo tempo que a E3 (lugar e Ajustes), depois de uma <b>base comum</b> pequena, descrita na spec da E3.</p>
+<div class="box"><p><b>A regra que decide tudo:</b> o site atual é a especificação. Se o texto da spec discordar do site atual, vale o site atual, e a dúvida é anotada.</p></div>
+
+<h2>3. Como funciona</h2>
+
+<h3>Por perto, em "Todas"</h3>
+<div class="screen" role="img" aria-label="Desenho da tela Por perto em Todas: três filtros, campo de busca, frase com a contagem e linhas de espécies">
+<div class="chain" style="justify-content:center"><span style="background:none">Aqui</span><span style="background:none">Por país</span><span style="background:none;border-color:#e8b84a;color:#e8b84a">Todas</span></div>
+<div class="box off">busca</div>
+<p>O app reconhece 3.061 anuros do mundo: 2.027 pelo canto e 2.521 pela foto.</p>
+<div class="box">◯ foto · nome da espécie</div>
+<div class="box">◯ foto · nome da espécie</div>
+<div class="box">◯ olhos · nome da espécie</div>
+<div class="tabs"><span>Descobrir</span><span>Por perto</span><span>Álbum</span><span>Registros</span></div>
+</div>
+<p class="soft">Desenho simplificado, não é uma captura da tela. "Anuros" são os sapos, as rãs e as pererecas.</p>
+<ul>
+<li>Os números são calculados dos arquivos. Primeiro vêm as espécies reconhecidas pelo canto, em ordem de nome; depois as que só a foto reconhece.</li>
+<li><b>Busca:</b> responde 160 milissegundos (milésimos de segundo) depois da última letra e procura em todas as espécies do mundo, também nas que o app não reconhece. Mostra "3 encontradas", "1 encontrada" ou "Nenhum anuro com esse nome." Tocar num dos filtros limpa a busca.</li>
+<li>Ao voltar de uma espécie, a lista, a busca e a rolagem continuam como estavam. Ao entrar de novo pela aba, a lista é refeita.</li>
+</ul>
+
+<h3>A página da espécie</h3>
+<div class="screen" role="img" aria-label="Desenho da página da espécie: voltar, fotos, nome, botão do álbum, cantos, mapa, tamanho, informações e referências">
+<div style="text-align:left">‹ Voltar</div>
+<div class="box">fotos, com autor e licença</div>
+<div class="t"><i>Dendropsophus elegans</i></div>
+<div class="btn off">Ainda falta no seu álbum</div>
+<div class="box">canto e cantos parecidos</div>
+<div class="box">mapa</div>
+<div class="box">tamanho em 3D</div>
+<div class="box">macho e fêmea · comida · veneno · filhotes · situação</div>
+<div><u>Referências completas</u></div>
+</div>
+<p class="soft">Desenho simplificado: mostra as peças, não a ordem exata. A tela segue a ordem do site atual.</p>
+<ul>
+<li>Cada informação tem a fonte ao lado, e cada foto e canto, o autor e a licença.</li>
+<li>Abre do alto, e o resto chega quando os dados chegam. "Cantos parecidos" leva à outra espécie; "voltar" retorna à anterior.</li>
+<li><b>Sem internet:</b> fotos, cantos, mapa e textos que vêm no app funcionam. O resto diz "Sem internet para buscar a foto agora." ou "Os outros exemplos precisam de internet."</li>
+<li><b>Se os dados não abrirem:</b> "Não consegui abrir os dados desta espécie. Confira a internet e tente de novo."</li>
+<li>No computador (a partir de 900 pontos de largura), a página tem duas colunas, com as fotos paradas de um lado.</li>
+<li>De fora do app só saem pedidos ao iNaturalist (site de onde vêm fotos e cantos) e ao GBIF (banco mundial de registros de espécies, usado no mapa), com a espécie e o pedaço do mapa. Nada fica guardado no aparelho.</li>
+</ul>
+
+<h3>A ordem do trabalho</h3>
+<p>São sete partes, P1 a P7. Cada uma tem as suas pastas.</p>
+<ol class="flow" aria-label="Ordem das partes P1 a P7">
+<li class="box"><b>Base comum (antes da E4)</b></li>
+<li class="box hl"><b>P1, sozinha: dados e linhas de espécie</b><br><span class="soft">Cria os pontos de encontro entre as partes, com uma versão simples de cada uma que já funciona.</span></li>
+<li class="box"><b>P2 a P6, ao mesmo tempo</b>
+<div class="par">
+<div class="box"><b>P2</b> lista e busca</div>
+<div class="box"><b>P3</b> página: textos, tamanho e fontes</div>
+<div class="box"><b>P4</b> mapa</div>
+<div class="box"><b>P5</b> fotos e iNaturalist</div>
+<div class="box"><b>P6</b> cantos e o desenho do som</div>
+</div></li>
+<li class="box ok"><b>P7, no fim: juntar e provar</b></li>
+</ol>
+
+<h3>As dez espécies de prova</h3>
+<p>Elas são comparadas entre o atual e o novo, do alto até o fim, com tudo aberto. Foram escolhidas para cobrir os casos diferentes, e conferidas nos dados em 31/12/2026.</p>
+<table><thead><tr><th>Espécie</th><th>O que cobre</th></tr></thead><tbody>
+<tr><td><i>Dendropsophus elegans</i></td><td>Dois exemplos do mesmo canto, só no Brasil, levantamentos da Mata Atlântica</td></tr>
+<tr><td><i>Phyllomedusa bicolor</i></td><td>Macho e fêmea lado a lado, "Perigosa: não toque"</td></tr>
+<tr><td><i>Boana faber</i></td><td>"Outros 3 cantos já descritos", o que o app aprendeu, sem o botão de ensinar</td></tr>
+<tr><td><i>Bufo bufo</i></td><td>Dois tipos de canto, foto só do pacote de fotos que vem no app</td></tr>
+<tr><td><i>Leptodactylus luctator</i></td><td>Três cantos, dois tipos, dez estados</td></tr>
+<tr><td><i>Rhinella marina</i></td><td>Levada por pessoas a outros lugares, muitos países</td></tr>
+<tr><td><i>Boana atlantica</i></td><td>Uma gravação só; sem área provável no mapa</td></tr>
+<tr><td><i>Adenomera saci</i></td><td>Sem foto no app, sem medida, só pelo canto</td></tr>
+<tr><td><i>Scinax pachycrus</i></td><td>Só pela foto</td></tr>
+<tr><td><i>Hylodes pipilans</i></td><td>Não reconhecida pelo app; sem canto</td></tr>
+</tbody></table>
+<p>Além delas, os textos de cada bloco são conferidos letra por letra para todas as espécies do modelo (o programa que reconhece os bichos) e mais 200 de fora dele.</p>
+
+<h2>4. O que fica de fora</h2>
+<table><thead><tr><th>Não entra na E4</th><th>Quando</th></tr></thead><tbody>
+<tr><td>A lista do lugar em "Aqui", "Por país", filtros por grupo, bolinhas de raridade</td><td>E5</td></tr>
+<tr><td>"Guardar tudo daqui"</td><td>E5 e E6</td></tr>
+<tr><td>Na página, "Em (lugar), é esperada" e o ponto "você" no mapa</td><td>E5</td></tr>
+<tr><td>Usar as fotos da região guardadas no aparelho</td><td>E6</td></tr>
+<tr><td>A figurinha e a contagem do álbum</td><td>E7</td></tr>
+<tr><td>Porcentagem e aro de confiança nas linhas</td><td>E7 e E8</td></tr>
+<tr><td>"Ensinar este canto" e o que foi ensinado no aparelho</td><td>E12</td></tr>
+</tbody></table>
+<p>A E4 também não corrige defeito do site atual nem muda texto sobre os bichos.</p>
+
+<h3>O que fica provisório</h3>
+<table><thead><tr><th>Na tela</th><th>Até quando</th></tr></thead><tbody>
+<tr><td>"Aqui" pede "Diga onde você está para ver os sapos, as rãs e as pererecas da sua região.", mesmo com um lugar já escolhido. O botão "Escolher lugar" avisa que a parte está sendo feita</td><td>E5</td></tr>
+<tr><td>"Por país" mostra só "Esta parte ainda está sendo feita."</td><td>E5</td></tr>
+<tr><td>O botão do álbum diz sempre "Ainda falta no seu álbum"; a figurinha que ele abre é uma tela provisória</td><td>E7</td></tr>
+<tr><td>"Ensinar este canto" aparece nas mesmas espécies do atual e dá o aviso provisório</td><td>E12</td></tr>
+</tbody></table>
+<p class="soft">A E4 também não baixa nenhum arquivo para a pessoa. A comparação de arquivos baixados entra na E10.</p>
+
+<h2>5. Riscos</h2>
+<table><thead><tr><th>O que pode dar errado</th><th>Cuidado</th></tr></thead><tbody>
+<tr><td>Um texto ou número sobre um bicho mudar sem querer</td><td>Comparação letra por letra, em todas as espécies</td></tr>
+<tr><td>Os pedidos ao iNaturalist saírem em outra ordem e a comparação falhar às vezes</td><td>Mesma espera e mesma ordem. Se variar, achar a causa, sem afrouxar o teste</td></tr>
+<tr><td>O desenho do mapa ou do som ficar um pouco diferente</td><td>Contas copiadas e conferidas por número antes da imagem</td></tr>
+<tr><td>A lista de milhares de linhas travar</td><td>Carrega 60 por vez, como no atual</td></tr>
+<tr><td>Foto sem licença aberta ou sem crédito</td><td>Só as licenças da lista aceita; crédito montado sempre do mesmo jeito</td></tr>
+<tr><td>A E4 precisar de algo da E3</td><td>Não precisa: o que depende do lugar fica vazio até a E5</td></tr>
+</tbody></table>
+
+<h2>6. O que decidir ou conferir</h2>
+<div class="box hl">
+<p><b>Nada a decidir.</b> Não há dúvida em aberto.</p>
+<p>No fim, ler a <a href="../2026-12-31-site-novo/revisao-final.md"><code>revisao-final.md</code></a>, nas linhas da E4: o que foi resolvido sem perguntar, fazendo igual ao site atual.</p>
+</div>
+
+</main>
+</body>
+</html>
