@@ -6,8 +6,9 @@ const DEFAULTS = {
   vermelha: false,
   teste: true,
   pais: null,
+  escopo: 'aqui',
 };
-const NAMES = ['lugar', 'sensibilidade', 'vermelha', 'teste', 'pais'] as const;
+const NAMES = ['lugar', 'sensibilidade', 'vermelha', 'teste', 'pais', 'escopo'] as const;
 const RECIFE = { nome: 'Recife, PE', lat: -8.05, lon: -34.9 };
 
 let stored: Map<string, string>;
@@ -55,6 +56,7 @@ describe('reading', () => {
     stored.set('coaxo-vermelha', 'true');
     stored.set('coaxo-teste', 'false');
     stored.set('coaxo-pais', '{');
+    stored.set('coaxo-escopo', '"minhas"');
     const { readPreferences } = await open();
     expect(readPreferences()).toEqual({
       lugar: RECIFE,
@@ -62,6 +64,7 @@ describe('reading', () => {
       vermelha: true,
       teste: false,
       pais: null,
+      escopo: 'minhas',
     });
   });
 

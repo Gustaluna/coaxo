@@ -4,6 +4,7 @@
 // a picture of the moment the list was made: coming back from a species shows that same picture.
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useAlbum } from '@/album/album-store';
 import { useNavigation } from '@/frame/navigation';
 import { Screen } from '@/frame/Screen';
 import { loadAppSpecies } from '@/lib/app-species';
@@ -60,9 +61,6 @@ function makeBuild(typed: string, filter: Filter): Build {
   };
 }
 
-// The album arrives in E7.
-const ALBUM: ReadonlySet<string> = new Set();
-
 export function NearbyScreen() {
   const { current, visit, returned } = useNavigation();
   const openPlace = usePlaceSheet();
@@ -74,6 +72,9 @@ export function NearbyScreen() {
   // The list whose answer has already arrived.
   const [answered, setAnswered] = useState<Build | null>(null);
   const [group, setGroup] = useState<GroupFilter>('todos');
+  const album = useAlbum();
+  // Who was found, as it was when the list was made: part of the same picture.
+  const [picture, setPicture] = useState<{ build: Build; found: ReadonlySet<string> } | null>(null);
   // Decided once, at the first "Por país": changing the place later does not change it.
   const [country, setCountry] = useState<string | null>(null);
   const typing = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -154,10 +155,19 @@ export function NearbyScreen() {
     return { items: null, count: '' };
   }, [known, build, country]);
 
+  // A list made before the album was read takes it when it arrives.
+  if (build && album && picture?.build !== build) {
+    setPicture({ build, found: new Set(album.bySpecies.keys()) });
+  }
+  const found = picture && picture.build === build ? picture.found : null;
+
   // With a place and no count yet, only the notice; with no place, the invitation.
   const preparing = here && build?.place && !build.region;
+  // "Aqui" waits for the album to be read, as abrir() of perto.js.
   const local =
-    here && build?.place && build.region ? { place: build.place, region: build.region } : null;
+    here && found && build?.place && build.region
+      ? { place: build.place, region: build.region, found }
+      : null;
   const invitation = here && !build?.place;
 
   // Coming back from a species, the list stays as it was, unless there was none: the current app
@@ -239,7 +249,7 @@ export function NearbyScreen() {
       </label>
       <p id="conta" className={`${controls.soft} suave`}>
         {preparing && 'Preparando a lista da sua região…'}
-        {local && <HereCount place={local.place} here={local.region.here} album={ALBUM} />}
+        {local && <HereCount place={local.place} here={local.region.here} album={local.found} />}
         {count}
       </p>
       {local ? (
@@ -272,7 +282,7 @@ export function NearbyScreen() {
             key={build?.id}
             place={local.place}
             here={local.region.here}
-            album={ALBUM}
+            album={local.found}
             group={group}
             onGroup={chooseGroup}
           />

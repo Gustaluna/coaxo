@@ -2,6 +2,7 @@
 
 import { expect, type Page, test } from '@playwright/test';
 import { fakeAnswer } from './fake-internet';
+import { fillStorage, STORED_DATA, type StoredData } from './stored-data';
 
 const COUNT = /^Em Recife, PE, em \S+: \d+ espécies esperadas e \d+ incomuns\./;
 
@@ -30,6 +31,67 @@ test.beforeEach(async ({ page }) => {
 
 test.afterEach(() => {
   expect(errors).toEqual([]);
+});
+
+/** The app opened again over an album with one encounter with each of these species. */
+async function withAlbum(page: Page, species: string[]): Promise<void> {
+  const data: StoredData = {
+    ...STORED_DATA,
+    encounters: species.map((sci, i) => ({
+      id: i + 1,
+      sci,
+      quando: i,
+      lugar: null,
+      como: 'visto',
+    })) as StoredData['encounters'],
+  };
+  await fillStorage(page, data);
+  await page.reload();
+  await page.locator('body[data-place-ready]').waitFor();
+  await tab(page, 'Por perto').click();
+  await expect(page.locator('#conta')).toHaveText(COUNT);
+}
+
+const speciesOnScreen = (page: Page) =>
+  page
+    .locator('#perto .foto-bicho')
+    .evaluateAll((all) => all.map((one) => one.getAttribute('data-sci') as string));
+
+test('marks who is in the album, counts them and filters the missing ones', async ({ page }) => {
+  const all = await speciesOnScreen(page);
+  const found = all.slice(0, 3);
+  await withAlbum(page, found);
+
+  await expect(page.locator('#conta')).toContainText('Você já encontrou 3.');
+  await expect(cards(page).filter({ has: page.locator('.tem') })).toHaveCount(3);
+  await group(page, 'faltam').click();
+  await expect(cards(page)).toHaveCount(all.length - 3);
+  await expect(page.locator('#perto .tem')).toHaveCount(0);
+});
+
+test('with all of the place found, says so', async ({ page }) => {
+  const all = await speciesOnScreen(page);
+  await withAlbum(page, all);
+
+  await group(page, 'faltam').click();
+  await expect(page.locator('#perto .vazio')).toHaveText('Você já encontrou todas. Que coleção!');
+});
+
+test('with a database that does not open, is as with an empty album', async ({ page }) => {
+  await page.addInitScript(() => {
+    indexedDB.open = () => {
+      throw new DOMException('closed', 'InvalidStateError');
+    };
+  });
+  await page.reload();
+  await page.locator('body[data-place-ready]').waitFor();
+  await tab(page, 'Por perto').click();
+  await expect(page.locator('#conta')).toHaveText(COUNT);
+  await expect(page.locator('#conta')).not.toContainText('Você já encontrou');
+  await expect(page.locator('#perto .tem')).toHaveCount(0);
+
+  await cards(page).first().locator('.nome-bicho').click();
+  await expect(page.locator('#tela-especie [data-fig]')).toHaveText('Ainda falta no seu álbum');
 });
 
 test('shows the cards in blocks and filters them by group', async ({ page }) => {

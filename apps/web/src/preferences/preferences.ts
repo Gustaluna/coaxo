@@ -11,6 +11,8 @@ export type Preferences = {
   vermelha: boolean;
   teste: boolean;
   pais: string | null;
+  /** The scope of the album. */
+  escopo: 'aqui' | 'pais' | 'minhas';
 };
 
 const DEFAULTS: Preferences = {
@@ -19,6 +21,7 @@ const DEFAULTS: Preferences = {
   vermelha: false,
   teste: true,
   pais: null,
+  escopo: 'aqui',
 };
 
 let current: Preferences | null = null;
@@ -42,6 +45,7 @@ export function readPreferences(): Preferences {
     vermelha: readStored('vermelha'),
     teste: readStored('teste'),
     pais: readStored('pais'),
+    escopo: readStored('escopo'),
   };
   return current;
 }

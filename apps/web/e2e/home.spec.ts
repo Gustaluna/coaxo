@@ -4,6 +4,7 @@ import type { AddressInfo } from 'node:net';
 import { resolve } from 'node:path';
 import { expect, type Page, test } from '@playwright/test';
 import { type SiteServer, startSiteServer } from '../scripts/serve-site.ts';
+import { fillStorage, STORED_DATA, type StoredData } from './stored-data';
 
 const LEGACY_DIR = resolve(import.meta.dirname, '../../legacy');
 const NEW_APP = '/coaxo/';
@@ -155,6 +156,62 @@ for (const [width, height] of [
     expect(await readScreen(page)).toEqual(current);
   });
 }
+
+/** An album with one encounter with each of this many species. */
+const albumOf = (species: number): StoredData => ({
+  ...STORED_DATA,
+  encounters: Array.from({ length: species }, (_, i) => ({
+    id: i + 1,
+    sci: `Invented species ${i}`,
+    quando: i,
+    lugar: null,
+    como: 'visto',
+  })) as StoredData['encounters'],
+});
+
+for (const [species, pairs] of [
+  [0, 0],
+  [1, 1],
+  [12, 12],
+  [13, 12],
+] as const) {
+  test(`lights ${pairs} pairs of eyes with ${species} species, as the current app`, async ({
+    page,
+    context,
+  }) => {
+    const other = await context.newPage();
+    // Each app is on its own port, with a database of its own.
+    for (const [one, address] of [
+      [page, NEW_APP],
+      [other, legacyAddress],
+    ] as const) {
+      await open(one, address);
+      await fillStorage(one, albumOf(species));
+      await open(one, address);
+      await expect(one.locator('#mata .outro')).toHaveCount(pairs);
+    }
+    const eyes = (one: Page) =>
+      one.locator('#mata .outro').evaluateAll((all) =>
+        all.map((pair) => {
+          const { left, top, width } = (pair as HTMLElement).style;
+          const box = pair.getBoundingClientRect();
+          return [left, top, width, Math.round(box.x), Math.round(box.width)];
+        }),
+      );
+    const places = (all: (string | number)[][]) => all.map((one) => one.slice(3));
+    expect(places(await eyes(page))).toEqual(places(await eyes(other)));
+  });
+}
+
+test('with a database that does not open, draws the forest of an empty album', async ({ page }) => {
+  await page.addInitScript(() => {
+    indexedDB.open = () => {
+      throw new DOMException('closed', 'InvalidStateError');
+    };
+  });
+  await open(page, NEW_APP);
+  await expect(page.locator('#mata .outro')).toHaveCount(0);
+});
 
 test('draws the forest again only once after the window changes size', async ({ page }) => {
   await open(page, NEW_APP);

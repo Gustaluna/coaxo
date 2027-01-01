@@ -1,0 +1,494 @@
+/* "Álbum" and one sticker: the rules of estilo.css, with English class names. */
+@import "./album.tokens.css";
+
+.screen {
+  --larga: 1080px;
+  /* Nothing changes height after it is ready; the browser's correction pulled the page back. */
+  overflow-anchor: none;
+}
+
+.phase {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.phase p:global(.nome) {
+  font-size: 27px;
+}
+
+.egg {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(closest-side, var(--mata) 90%, transparent 92%),
+    conic-gradient(var(--iris) calc(var(--parte) * 360deg), var(--album-track) 0);
+}
+
+.egg b {
+  font-size: 42px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.score {
+  display: grid;
+  gap: 10px;
+  font-size: 19px;
+}
+
+.score b {
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--iris);
+}
+
+.bar {
+  height: 2px;
+  background: var(--album-track);
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--iris);
+  min-width: 2px;
+}
+
+.medals ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px 24px;
+}
+
+.medals li {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 15px;
+  align-items: center;
+  color: var(--musgo);
+}
+
+.medals li b {
+  display: block;
+  font: 500 20px / 1.15 var(--serifa);
+}
+
+.medal {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 1px var(--album-ring);
+}
+
+.medal svg {
+  width: 24px;
+}
+
+.medals .earned {
+  color: var(--luar);
+}
+
+.earned .medal {
+  box-shadow: inset 0 0 0 1.5px var(--iris);
+  color: var(--iris);
+}
+
+.familySheet {
+  padding: 26px 0 10px;
+  border-top: 1px solid var(--veio);
+  display: grid;
+  gap: 14px;
+  scroll-margin-top: calc(var(--alto) - 26px);
+}
+
+.familySheet > header {
+  position: sticky;
+  top: -7px;
+  z-index: 2;
+  margin: 0 calc(var(--lado) * -1);
+  padding: 6px var(--lado) 12px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.familySheet > header::before {
+  content: "";
+  position: absolute;
+  inset: -28px 0 0;
+  z-index: -1;
+  background: linear-gradient(
+    var(--album-header-clear),
+    var(--album-header) 24%,
+    var(--album-header) 84%,
+    var(--album-header-clear)
+  );
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.familySheet > header:global(.presa)::before {
+  opacity: 1;
+}
+
+.familySheet > header h2 {
+  flex: 1;
+  text-align: left;
+}
+
+.familySheet > header button {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-height: 40px;
+}
+
+.familySheet > header svg {
+  width: 20px;
+  align-self: center;
+  color: var(--iris);
+  margin-left: -4px;
+}
+
+.familySheet h3 {
+  margin: 10px 0 0;
+  color: var(--musgo);
+  font-size: 20px;
+}
+
+.familyLine:global(.familia-linha) {
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+}
+
+.amount {
+  color: var(--musgo);
+  white-space: nowrap;
+}
+
+.keepCopy {
+  border-top: 1px solid var(--veio);
+  padding: 26px 0 10px;
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+
+.stickers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(106px, 1fr));
+  gap: 10px 2px;
+  margin: 0 -5px;
+}
+
+.sticker {
+  position: relative;
+  display: grid;
+  gap: 9px;
+  align-content: start;
+  justify-items: center;
+  text-align: center;
+  padding: 5px;
+}
+
+.portrait {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--sombra);
+}
+
+.portrait :global(.olhos) {
+  width: 100%;
+  opacity: 0.72;
+}
+
+.portrait :global(.piscando) {
+  animation: blink 0.28s ease-in-out;
+}
+
+@keyframes blink {
+  45% {
+    transform: scaleY(0.05);
+  }
+}
+
+.glued .portrait {
+  box-shadow:
+    0 0 0 2.5px var(--mata),
+    0 0 0 4px var(--iris),
+    0 0 26px 2px var(--album-glow);
+}
+
+.glued .portrait :global(.olhos) {
+  opacity: 1;
+}
+
+.portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.number {
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--musgo);
+}
+
+.glued .number {
+  color: var(--iris);
+}
+
+.sticker > :global(.bolinha) {
+  position: absolute;
+  right: 3px;
+  top: 3px;
+}
+
+.times {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  background: var(--mata);
+  color: var(--iris);
+  font-size: 15px;
+  line-height: 1.1;
+}
+
+.sticker > :global(.bolinha):has(~ .times) {
+  right: auto;
+  left: 26px;
+}
+
+.caption {
+  font: 500 16.5px / 1.12 var(--serifa);
+  color: var(--musgo);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.glued .caption {
+  color: var(--luar);
+}
+
+.party {
+  display: grid;
+  justify-items: center;
+  padding: 14px 0 6px;
+}
+
+.party .sticker {
+  width: min(62vw, 250px);
+}
+
+.party .caption,
+.party .times,
+.party .number {
+  display: none;
+}
+
+.title {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding: 0 0 26px;
+  justify-items: center;
+  text-align: center;
+}
+
+.title h1 {
+  font-size: clamp(38px, 10.5vw, 50px);
+}
+
+.title :global(.acoes) {
+  justify-content: center;
+}
+
+.scientific {
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--scientific);
+}
+
+.scientific i {
+  letter-spacing: 0.005em;
+}
+
+.numbers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.numbers li {
+  font-size: 16px;
+  color: var(--musgo);
+  line-height: 1.15;
+}
+
+/* biome-ignore lint/style/noDescendingSpecificity: the order of estilo.css; the two never match one element */
+.numbers b {
+  display: block;
+  font-size: 42px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--iris);
+}
+
+.bars {
+  display: flex;
+  gap: 3px;
+  height: 122px;
+  align-items: stretch;
+}
+
+.column {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-rows: 1fr 20px;
+  justify-items: center;
+}
+
+.column i {
+  align-self: end;
+  width: 100%;
+  max-width: 14px;
+  background: var(--iris);
+  border-radius: 3px 3px 0 0;
+}
+
+.column small {
+  border-top: 1px solid var(--album-axis);
+  width: calc(100% + 3px);
+  text-align: center;
+  font-size: 13px;
+  color: var(--musgo);
+  white-space: nowrap;
+  overflow: visible;
+  display: flex;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.column:is(:hover, :focus)::after {
+  content: attr(data-dica);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: -50% 0;
+  background: var(--luar);
+  color: var(--album-tip-text);
+  font-size: 15px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* The tip of the first and last columns stays inside the screen. */
+.bars .column:nth-child(-n + 4)::after {
+  left: 0;
+  translate: 0 0;
+}
+
+.bars .column:nth-last-child(-n + 4)::after {
+  left: auto;
+  right: 0;
+  translate: 0 0;
+}
+
+.map {
+  position: relative;
+  margin: 0 calc(var(--lado) * -1);
+}
+
+.map canvas {
+  display: block;
+  width: 100%;
+  height: min(78vw, 420px);
+  mask-image: linear-gradient(transparent, black 9%, black 91%, transparent);
+}
+
+.places {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.places li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--veio);
+}
+
+/* biome-ignore lint/style/noDescendingSpecificity: the order of estilo.css; the two never match one element */
+.places b {
+  white-space: nowrap;
+  font-weight: 400;
+  color: var(--musgo);
+}
+
+.encounters li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+.remove {
+  min-height: 44px;
+  padding: 0 var(--lado) 0 8px;
+  color: var(--musgo);
+  font-size: 16px;
+  text-decoration: underline;
+  text-decoration-color: var(--album-link-line);
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 900px) {
+  .stickers {
+    grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+    gap: 14px 6px;
+  }
+
+  .map {
+    margin: 0;
+  }
+
+  .map canvas {
+    height: 380px;
+  }
+}

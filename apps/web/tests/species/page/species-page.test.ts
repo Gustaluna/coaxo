@@ -83,13 +83,15 @@ type Case = {
   byPhoto?: boolean;
   situation?: Situation;
   place?: { nome: string; lat: number; lon: number };
+  encounters?: number;
 };
 
-function render({ dossier, similar = [], byPhoto = false, situation, place }: Case): string {
+function render(one: Case): string {
+  const { dossier, similar = [], byPhoto = false, situation, place, encounters = 0 } = one;
   return renderToStaticMarkup(
     createElement(
       PageExtrasContext,
-      { value: { similar, byPhoto } },
+      { value: { similar, byPhoto, encounters } },
       createElement(SpeciesPage, { dossier, situation: situation ?? null, place: place ?? null }),
     ),
   );
@@ -98,7 +100,8 @@ function render({ dossier, similar = [], byPhoto = false, situation, place }: Ca
 // The stage of the model is compared by what it receives, below.
 const withoutScene = (html: string) => html.replace(/ data-cena='[^']*'/g, '');
 
-function legacyFor({ dossier, similar = [], byPhoto = false, situation, place }: Case) {
+function legacyFor(one: Case) {
+  const { dossier, similar = [], byPhoto = false, situation, place, encounters = 0 } = one;
   const species = dossier.species;
   return legacyPage({
     sci: dossier.sci,
@@ -109,6 +112,7 @@ function legacyFor({ dossier, similar = [], byPhoto = false, situation, place }:
     ensinar: !species || isInTesting(species),
     parecidas: similar.map((one) => one.sci),
     byPhoto,
+    noAlbum: encounters,
   });
 }
 
@@ -144,6 +148,16 @@ describe('species page', () => {
     const rest = (await loadWorld()).especies.map((row) => row[0]).filter((s) => !known.has(s));
     const step = Math.floor(rest.length / 200);
     outside = rest.filter((_, i) => i % step === 0).slice(0, 200);
+  });
+
+  it.each([
+    [0, 'Ainda falta no seu álbum'],
+    [1, 'No seu álbum: 1 encontro'],
+    [2, 'No seu álbum: 2 encontros'],
+  ])('tells the %i encounters of the album as abrirPagina() does', async (encounters, text) => {
+    const dossier = await loadDossier('Boana faber');
+    const legacy = await compare({ dossier, encounters });
+    expect(legacy).toContain(`>${text}</button>`);
   });
 
   it('writes what abrirPagina() writes, for every species of the model', async () => {

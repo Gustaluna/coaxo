@@ -95,6 +95,10 @@ Seção à parte porque as duas entregas correm juntas. Escrita com as specs; ca
 | E7 | E uma foto que ainda não foi olhada pelo modelo? | O app a olha ao abrir o registro; se não consegue, avisa e a deixa guardada (`registro.js`) | O aviso da falha, sem gravar nada, até a E9 |
 | E7 | E os botões que mudam o álbum ou o registro? | Funcionam (`album.js`, `registro.js`) | Aparecem iguais e dão o aviso provisório, até a E8, a E9, a E10 e a E12 |
 | E7 | Espécies ensinadas no aparelho aparecem? | Entram na lista do app (`montarEspecies`, `app.js`) | Só na E12. Até lá, no álbum fica o nome científico, e o achado não aparece no registro. O dado continua guardado |
+| E7 | A página da espécie diz "Você já deu 1 gravação..." quando ela foi ensinada no aparelho. O app novo mostra? | Sim (`pagina.js`, com `licoes.js`) | Não até a E12, como o resto do que foi ensinado |
+| E7 | Sair do Álbum enquanto as famílias ainda entram | A montagem segue, escondida (`album.js`) | Pausa e continua na volta, como a spec da E7 pede |
+| E7 | Um registro com 2 fotos em que a primeira ainda não foi olhada: qual imagem aparece em cada resultado? | A errada: usa a posição na lista filtrada como posição na lista de todas (`registro.js`). Lido no código, não reproduzido | A imagem certa: copiar seria mostrar a foto de um bicho ao lado do resultado de outro |
+| E7 | Apagar um registro apaga a foto que está na figurinha? | Apaga, se nenhum encontro daquele registro a usa (`registro.js`) | Mantém a foto da figurinha. Decisão do Arthur em 01/01/2027 |
 | E7 | Se o navegador fechar a ligação com o banco, o app abre outra? | Não, e nada mais é guardado até recarregar (`gravacoes.js`). Lido no código, ainda não visto num aparelho | Abre de novo: copiar isso seria copiar a perda de uma gravação |
 
 ## Como as cenas da E4 são medidas
@@ -125,6 +129,21 @@ Provado no Chromium, com os dois service workers. Fica para o teste final em And
 ## Como as cenas da E6 são medidas
 
 `apps/web/e2e/fidelity/e6.fidelity.ts` usa as medidas da E4. Os estados do botão "durante" são obtidos segurando de propósito uma resposta (do modelo da foto, dos cantos depois do 12º, ou das fotos), igual nos dois apps. Os caches não são comparados ali (o service worker fica bloqueado): quem os confere são `offline.spec.ts`, `root-swap.spec.ts` e `keep-region.spec.ts`.
+
+## Como as cenas da E7 são medidas
+
+`apps/web/e2e/fidelity/e7.fidelity.ts` enche o banco dos dois apps com os mesmos dados (`e2e/stored-data.ts`: som inventado e fotos do próprio app) e usa as medidas da E4. A tolerância continua 8 e nada é escondido. Estas condições valem igualmente nos dois apps:
+
+| Medida | Por quê |
+| --- | --- |
+| O modelo da foto (`olho.onnx`) não abre | Há um registro com foto ainda não olhada. O atual a olharia e gravaria; o novo só na E9. Sem o modelo, os dois mostram o mesmo aviso |
+| O recado de um registro não some | Ele dura 4,2 s e a foto da tela podia sair antes num app e depois no outro |
+| "Tocando" é uma gravação parada no segundo 2 que diz que está tocando | Tocando de verdade, a agulha sai num ponto diferente a cada vez |
+| O relógio anda um minuto depois de rolar o Álbum, na cena de animações | Os testes param o relógio, e nenhum par de olhos piscaria depois de uma rolagem |
+| Na mesma cena, a contagem começa no toque em "Álbum" | Com o modelo pronto, o atual abre os olhos da perereca na primeira tela, que é da E8 |
+| A página da espécie é aberta sem lições guardadas | A frase sobre o que foi ensinado no aparelho é da E12 |
+
+Os botões que só dão o aviso provisório não são comparados; `e2e/e7.spec.ts` toca em todos e confere que o banco fica igual, byte por byte.
 
 ## Defeitos do site atual, copiados
 

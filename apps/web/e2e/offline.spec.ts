@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, type Page, test } from '@playwright/test';
 import { buildWorker } from '../scripts/assemble-site.ts';
+import { fillStorage } from './stored-data';
 import {
   ASK,
   COUNT,
@@ -134,6 +135,45 @@ test('shows the photos and plays the songs of a kept region without internet', a
   await page.waitForTimeout(1500);
   await expect(page.locator('#perto .bola.tocando')).toHaveCount(1);
   await expect(page.locator('#recado.mostra')).toHaveCount(0);
+});
+
+// Where E6 and E7 meet: the screens of what is stored, and the region kept from a filtered list.
+test('keeps the whole region under "Faltam no álbum", and the album opens without internet', async ({
+  context,
+  page,
+}) => {
+  await page.goto(`${site.address}nao-existe/`);
+  await fillStorage(page);
+  await visit(page);
+  await reopen(page);
+  await reopen(page);
+
+  const album = page.locator('#perto .bicho [data-sci="Boana faber"]');
+  const marks = page.locator('#perto .bicho .tem');
+  await expect(album.first()).toBeVisible();
+  const marked = await marks.count();
+  expect(marked).toBeGreaterThan(0);
+  await page.locator('#perto [data-grupo="faltam"]').click();
+  await expect(album).toHaveCount(0);
+  await expect(marks).toHaveCount(0);
+  await keepRegion(page);
+  await expect(marks).toHaveCount(0);
+  await page.locator('#perto [data-grupo="todos"]').click();
+  await expect(marks).toHaveCount(marked);
+
+  // The song of a species the filter had hidden was kept too.
+  const kept = (await cacheContents(page))['coaxo-heavy'] ?? [];
+  expect(kept.filter((address) => address.startsWith('cantos/Boana_faber'))).not.toEqual([]);
+
+  await site.cut(context, true);
+  await reopen(page);
+  await expect(marks).toHaveCount(marked);
+  await tab(page, 'album').click();
+  await page.locator('#tela-album [data-fig="Boana faber"] >> nth=0').click();
+  await expect(page.locator('#tela-figurinha [data-anotar]')).toBeVisible();
+  await tab(page, 'gravacoes').click();
+  await page.locator('#tela-gravacoes [data-gravacao="1"]').click();
+  await expect(page.locator('#tela-gravacao [data-baixar]')).toBeVisible();
 });
 
 test('a new version keeps what is heavy, changes a changed song and reloads no tab', async ({

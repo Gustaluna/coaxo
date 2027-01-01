@@ -55,7 +55,7 @@ const SIZES = [
 ] as const;
 
 describe.each(SIZES)('forest at %ix%i', (width, height) => {
-  it.each([0, 1, 12])('draws what mata.js draws with %i in the album', async (albumCount) => {
+  it.each([0, 1, 12, 13])('draws what mata.js draws with %i in the album', async (albumCount) => {
     const current = await legacyForest(width, height, albumCount);
     const scene = plantForest(width, height, albumCount);
     const markup =
@@ -64,6 +64,17 @@ describe.each(SIZES)('forest at %ix%i', (width, height) => {
 
     expect(tags(markup)).toEqual(tags(current.markup));
     expect(scene.scale.toFixed(3)).toBe(current.u);
+  });
+});
+
+describe('the eyes of the album', () => {
+  it.each([
+    [0, 0],
+    [1, 1],
+    [12, 12],
+    [13, 12],
+  ])('lights %i species as %i pairs', (albumCount, pairs) => {
+    expect(plantForest(390, 844, albumCount).peekers).toHaveLength(pairs);
   });
 });
 
