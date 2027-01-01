@@ -2,20 +2,26 @@
 
 // retrato() and porFoto() of app.js: the eyes in the dark, then the photo when near the screen.
 
-import { type CSSProperties, useRef, useState } from 'react';
+import { type CSSProperties, type ReactNode, useRef, useState } from 'react';
 import { Eyes } from '@/home/Eyes';
 import { loadThumbnail, type SpeciesPhoto } from '@/photos/species-photos';
 import styles from './portrait.module.css';
 import { useNearInOrder } from './use-near-in-order';
 
-type Props = { sci: string; group?: string; inat?: number };
+type Props = {
+  sci: string;
+  group?: string;
+  inat?: number;
+  /** What goes over the picture: the ring of retrato(). */
+  children?: ReactNode;
+};
 
 export function Portrait(props: Props) {
   // Another species is another portrait: the photo of the one before never stays.
   return <Frame key={props.sci} {...props} />;
 }
 
-function Frame({ sci, group, inat }: Props) {
+function Frame({ sci, group, inat, children }: Props) {
   const box = useRef<HTMLSpanElement>(null);
   const [shown, setShown] = useState<{ src: string; focus: SpeciesPhoto['foco'] } | null>(null);
 
@@ -53,6 +59,7 @@ function Frame({ sci, group, inat }: Props) {
         />
       )}
       <Eyes sci={sci} group={group} />
+      {children}
     </span>
   );
 }

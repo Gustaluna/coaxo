@@ -1,6 +1,7 @@
 import { createElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
+import { toChance } from '@/certainty/chance';
 import type { AppSpecies } from '@/lib/app-species';
 import { OtherSpeciesRow, SpeciesRow } from '@/species/SpeciesRow';
 import { readLegacy, sliceLegacy } from '../lib/legacy-source';
@@ -14,21 +15,25 @@ const legacyRows = new Function(
   'RARIDADE',
   'REGRAS',
   `const limpo = t => String(t ?? '').replace(/[&<>"']/g, c => \`&#\${c.charCodeAt(0)};\`);
-   ${sliceLegacy('app.js', 'const emTeste', 'const medida')}
-   ${sliceLegacy('app.js', 'const retrato', 'const legendaBolinhas')}
+   ${sliceLegacy('app.js', 'const emTeste', 'const legendaBolinhas')}
    ${sliceLegacy('app.js', 'const marcas', '// uma linha pelo nome')}
    return { linha, linhaDeFora };`,
 );
 
 // The drawing of the eyes is compared in tests/home/eyes.test.ts.
 const EYES = '<eyes/>';
-const MARKS = ['linha', 'sem-canto', 'mini', 'nome', 'sub', 'marca-teste'];
+const MARKS = [
+  ...['linha', 'sem-canto', 'mini', 'nome', 'sub', 'marca-teste'],
+  ...['grau', 'aro', 'leito', 'raro', 'bolinha', 'laranja', 'vermelha'],
+];
 
 /** The HTML without what only the style needs: the module classes and type="button". */
 function bare(html: string): string {
   return html
-    .replace(/<svg.*?<\/svg>/g, EYES)
+    .replace(/<svg (?![^>]*aro)[^>]*>.*?<\/svg>/g, EYES)
+    .replace(/\s*\/?><\/circle>|\s*\/>(?=<circle|<\/svg>)/g, '></circle>')
     .replace(/ type="button"/g, '')
+    .replace(/=""/g, '')
     .replace(/ class="([^"]*)"/g, (_, names: string) => {
       const marks = names.split(/\s+/).filter((name) => MARKS.includes(name));
       return marks.length ? ` class="${marks.join(' ')}"` : '';
@@ -59,6 +64,26 @@ describe('species rows', () => {
     for (const { one, i } of sample) {
       const row = createElement(SpeciesRow, { species: one as unknown as AppSpecies });
       expect(render(row)).toBe(bare(linha(i)));
+    }
+  });
+
+  it('are those of linha() with a guess: percentage, ring, dot and words', async () => {
+    const { species } = await legacyModel();
+    const rarity = {
+      rara: { cor: 'laranja', texto: 'incomum aqui' },
+      longe: { cor: 'vermelha', texto: 'rara aqui' },
+      fora: { cor: 'vermelha', texto: 'fora da área conhecida' },
+    };
+    const { linha } = legacyRows(species, () => EYES, rarity, limits);
+    const situations = [null, 'esperada', 'rara', 'longe', 'fora'] as const;
+    for (const [i, situation] of situations.entries()) {
+      const chance = toChance([0.95, 0.75, 0.5, 0.2, 0.95][i] as number);
+      const row = createElement(SpeciesRow, {
+        species: species[i] as unknown as AppSpecies,
+        chance,
+        situation,
+      });
+      expect(render(row)).toBe(bare(linha(i, chance, situation)));
     }
   });
 

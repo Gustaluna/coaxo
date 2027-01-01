@@ -1,0 +1,19 @@
+/* #gravacoes .cartao of estilo.css: the picture on the left of the two lines. */
+.card {
+  grid-template-columns: 58px 1fr;
+  column-gap: 15px;
+  align-items: center;
+}
+
+.card > :not(:global(.mini)) {
+  grid-column: 2;
+}
+
+.card > :global(.mini) {
+  grid-row: 1 / 3;
+}
+
+.face {
+  background-size: cover;
+  background-position: center;
+}
