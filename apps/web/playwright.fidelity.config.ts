@@ -33,6 +33,9 @@ export default defineConfig({
         '--enable-unsafe-swiftshader',
         '--ignore-gpu-blocklist',
         '--autoplay-policy=no-user-gesture-required',
+        // Redrawing only what changed smooths the edges of curves another way, now and then and
+        // on either app, depending on the load: every frame is drawn whole.
+        '--disable-partial-raster',
       ],
     },
   },

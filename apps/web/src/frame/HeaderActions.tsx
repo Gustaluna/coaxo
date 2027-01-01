@@ -1,35 +1,44 @@
 'use client';
 
-// The two buttons at the top. Place and settings arrive in E3.
+// The two buttons at the top: place and settings. Always mounted, so it is also what turns "Luz
+// vermelha" on and what starts listening for the offer to install.
 
+import { useLayoutEffect } from 'react';
+import '@/preferences/install-offer';
+import { usePlaceSheet } from '@/place/use-place-sheet';
+import { usePreferences } from '@/preferences/preferences';
+import { useSettingsSheet } from '@/settings/use-settings-sheet';
 import styles from './frame.module.css';
-import { NOT_MIGRATED_MESSAGE } from './NotMigrated';
-import { useToast } from './toast';
 
 export function HeaderActions() {
-  const toast = useToast();
+  const { lugar, vermelha } = usePreferences();
+  const openPlace = usePlaceSheet();
+  const openSettings = useSettingsSheet();
+  useLayoutEffect(() => {
+    document.documentElement.toggleAttribute('data-vermelha', vermelha);
+  }, [vermelha]);
   return (
     <>
       <button
         type="button"
         className={`${styles.place} lugar`}
         id="abrir-lugar"
-        // No place chosen: the current app lights the button up, and E2 has no way to choose.
-        data-falta=""
-        onClick={() => toast(NOT_MIGRATED_MESSAGE)}
+        // With no place, the button is lit (mostrarLugar in app.js).
+        data-falta={lugar ? undefined : ''}
+        onClick={openPlace}
       >
         <svg viewBox="0 0 20 20" aria-hidden="true">
           <path d="M10 18s6-5.6 6-10A6 6 0 0 0 4 8c0 4.4 6 10 6 10Z" />
           <circle cx="10" cy="8" r="1.8" />
         </svg>
-        <span id="nome-lugar">Escolher lugar</span>
+        <span id="nome-lugar">{lugar?.nome || 'Escolher lugar'}</span>
       </button>
       <button
         type="button"
         className={`${styles.iconButton} icone`}
         id="abrir-ajustes"
         aria-label="Ajustes"
-        onClick={() => toast(NOT_MIGRATED_MESSAGE)}
+        onClick={openSettings}
       >
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4 8h9M17 8h3M4 16h3M11 16h9" />

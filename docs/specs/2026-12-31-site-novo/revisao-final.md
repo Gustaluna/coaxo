@@ -51,6 +51,7 @@ O navegador dos testes não desenha sempre igual, mesmo com o app atual dos dois
 | Chrome com `--disable-partial-raster`, `--disable-checker-imaging` e `--num-raster-threads=1` | Miniaturas e a lupa do campo de busca saíam com outra suavização de uma vez para outra |
 | A janela que junta os pedidos ao iNaturalist vale 1 s, e não 80 ms | Perto dos 80 ms, as mesmas linhas ora saíam num pedido, ora em dois. Os 80 ms são conferidos nos testes de unidade das fotos |
 | `fotos.json` é carregado antes de abrir a espécie (por uma busca) | As fotos da página e as de "Cantos parecidos" disputavam esse arquivo, e a ordem dos números no pedido mudava |
+| Espera fixa de 3 s (`GATHERED_MS`) depois de abrir "Todas", de buscar, de abrir uma espécie e de rolar a lista | Dá tempo de o pedido juntado (1 s nos testes) sair antes de a tela ser lida. É uma espera por relógio, não por um sinal da tela: num computador muito carregado pode não bastar |
 
 ## Defeitos do site atual, copiados
 

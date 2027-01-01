@@ -2,7 +2,9 @@
 
 O app novo, em Next.js, exportado como site estático. **Ainda não é publicado:** quando fizer tudo o que o atual faz (`apps/legacy/`), vai ocupar o mesmo endereço, `/coaxo/`, de uma vez. Até lá, as entregas se juntam no ramo `por-ordem-na-casa`, e o app atual, que continua no ar, só recebe correção de defeito. Plano e regras: [spec do site novo](../../docs/specs/2026-12-31-site-novo/spec.md). Processo e estilo: [`PROCESSO.md`](../../docs/PROCESSO.md) e [`ESTILO.md`](../../docs/ESTILO.md).
 
-**Hoje (entregas E2 e E4):** a moldura do app atual (faixa de cima, abas, voltar, folha e avisos), a primeira tela com a mata e a perereca, ainda sem modelo ("Preparando o ouvido do app…", botão "Ouvir" apagado), e a página "Sapo, rã ou perereca?" inteira, com os modelos em 3D, os desenhos, as fontes e os cantos. Em "Por perto", a lista e a busca de todas as espécies ("Aqui" pede um lugar e "Por país" ainda não foi feito), e a página de cada uma: fotos, cantos, mapa, tamanho em 3D e fontes. Onde falta, aparece "Esta parte ainda está sendo feita.". Não pede microfone, câmera nem lugar, não guarda nada no aparelho e não registra service worker.
+**Hoje (entregas E2, E3 e E4):** a moldura do app atual (faixa de cima, abas, voltar, folha e avisos), a primeira tela com a mata e a perereca, ainda sem modelo ("Preparando o ouvido do app…", botão "Ouvir" apagado), a página "Sapo, rã ou perereca?" inteira, com os modelos em 3D, os desenhos, as fontes e os cantos, a folha do lugar (GPS ou cidade) e os Ajustes, com as duas listas de créditos e a luz vermelha. Em "Por perto", a lista e a busca de todas as espécies ("Aqui" pede um lugar e "Por país" ainda não foi feito), e a página de cada uma: fotos, cantos, mapa, tamanho em 3D e fontes. Onde falta, aparece "Esta parte ainda está sendo feita.". "Quantas espécies o app reconhece" fica vazia até o modelo abrir, na E8, como no atual.
+
+Não pede microfone nem câmera, e só pede o lugar quando a pessoa toca em "Usar minha localização". No aparelho, só guarda o lugar, a sensibilidade, "espécies em teste" e a luz vermelha, nas mesmas chaves `coaxo-...` do `localStorage` que o atual usa. Não registra service worker.
 
 ## Como rodar
 
@@ -82,6 +84,9 @@ Para testar nos celulares, o app fica neste computador e um **túnel** (um ender
 | `src/map/`, `src/photos/`    | o mapa da espécie; as fotos e o que se pede ao iNaturalist       |
 | `src/viewer3d/`              | os modelos em 3D (WebGL puro)                                    |
 | `src/songs/`                 | os cantos e a folha dos tipos de canto                           |
+| `src/place/`                 | a folha do lugar: busca de cidade e GPS                          |
+| `src/settings/`              | os Ajustes, a contagem de espécies e as listas de créditos       |
+| `src/preferences/`           | o que a pessoa escolheu e a oferta de instalar                   |
 | `src/styles/`, `src/lib/`    | cores, fontes, regras gerais, classes comuns e funções comuns    |
 | `e2e/fidelity/`              | o comando que compara com o app atual                            |
 | `scripts/assemble-site.ts`   | monta `_site/`                                                   |
