@@ -1,0 +1,17 @@
+/* The sheet of the place: .cidades of estilo.css. */
+
+.intro {
+  margin-top: 8px;
+}
+
+.cities {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0 18px;
+}
+
+.cities button {
+  min-height: 50px;
+  text-align: left;
+  border-bottom: 1px solid var(--veio);
+}
