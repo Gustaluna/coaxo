@@ -89,13 +89,23 @@ export function replaceRecord(
   });
 }
 
-/** Deletes the record, its sound and its photos, except those an encounter uses or in `keep`. */
+/**
+ * Deletes the record, its sound and its photos, except those that an encounter or another record
+ * uses, or that are in `keep`.
+ */
 export function deleteRecord(id: number, keep: ReadonlySet<number>): Promise<void> {
   return transaction(['fichas', 'sons', 'fotos', 'encontros'], 'readwrite', async (current) => {
     const records = current.objectStore('fichas');
     const record = (await answer(records.get(id))) as StoredRecord | undefined;
     const encounters = (await answer(current.objectStore('encontros').getAll())) as Encounter[];
-    const used = new Set(encounters.map((one) => one.foto));
+    const used = new Set<unknown>(encounters.map((one) => one.foto));
+    for (const other of (await answer(records.getAll())) as StoredRecord[]) {
+      if (other.id !== id) {
+        for (const photo of other.fotos ?? []) {
+          used.add(photo.id);
+        }
+      }
+    }
     for (const photo of record?.fotos ?? []) {
       if (typeof photo.id === 'number' && !used.has(photo.id) && !keep.has(photo.id)) {
         await answer(current.objectStore('fotos').delete(photo.id));

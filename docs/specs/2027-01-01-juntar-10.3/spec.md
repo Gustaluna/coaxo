@@ -36,6 +36,7 @@ de defeito entra com um teste que falha antes. Caminhos de `apps/web/`.
 | `src/storage/read.ts`, `import.ts`, `types.ts` | — | Nada |
 | `src/album/album-store.ts` | Lê uma vez; se falhar, publica um álbum vazio e **não pergunta de novo** | **Função que relê o banco** e publica, que falhe quando a leitura falhar sem apagar o que está na memória; leitura que falhou não fica guardada |
 | `tests/album/album-store.test.ts` | Espera "is empty when the database fails, and does not ask again" | Trocar essa expectativa |
+| `src/album/album-store.ts`, `changeAlbum` | Junta o que recebe ao que está na memória, mesmo que a leitura já tenha trazido | **Ficar um só encontro de cada `id`** (o último), como `guardar()` de `album.js` (`E.filter(e => e.id !== id)`). Achado na revisão |
 | `src/album/load-sources.ts` | `loadAlbum()` | Reler ao abrir o álbum (tela `AlbumScreen`) |
 | `src/album/StickerScreen.tsx` | `loadAlbum()` | Reler ao abrir a figurinha |
 | `src/records/RecordScreen.tsx` | `loadAlbum()` | Reler ao abrir o registro |
@@ -43,12 +44,21 @@ de defeito entra com um teste que falha antes. Caminhos de `apps/web/`.
 
 Se a releitura falhar ao abrir uma dessas telas, o atual segue com o que tem na memória.
 
+### Portado (depois da E7)
+
+A tabela acima está feita, menos o teste opcional de "transação começada não se repete". A
+releitura que falha é `reloadAlbum()`, e a das telas, que segue com a memória, `refreshAlbum()`,
+as duas em `src/album/album-store.ts`. Testes: `tests/album/album-store.test.ts`,
+`e2e/album-reread.spec.ts` e o da foto de outro registro em `e2e/storage.spec.ts`. O álbum de
+mentira de `tests/records/records.test.ts` ganhou `reler`, que o `registro.js` da 10.3 chama: sem
+isso, 18 testes de unidade falhavam já na `por-ordem-na-casa`.
+
 ## O que as próximas entregas precisam fazer
 
 | Entrega | Onde | Regra da 10.3 |
 | --- | --- | --- |
-| E7b | `src/album/` e importação | Depois de importar, usar a releitura do banco; não decidir nada pela memória de uma leitura que falhou |
-| E8 | `src/album/count-encounters.ts` | Reler antes de contar; se a leitura falhar, não contar. Não repetir o mesmo par espécie e gravação |
+| E7b | `src/album/` e importação | Depois de importar, `reloadAlbum()` (ou `changeAlbum`, que não duplica); não decidir nada pela memória de uma leitura que falhou |
+| E8 | `src/album/count-encounters.ts` | `reloadAlbum()` antes de contar (não `loadAlbum` nem `refreshAlbum`); se falhar, não contar. Não repetir o mesmo par espécie e gravação |
 | E8 | `src/listening/save-recording.ts` | "Gravar o canto dele" com `replaceRecord`: se falhar, o registro antigo fica |
 | E10 | Colar, "Eu já encontrei esta", "Anotar outro encontro" | Reler antes; se falhar, não gravar e avisar "Não consegui ler o álbum agora. Tente de novo." |
 | E10 | Tirar um encontro | Reler antes; se apagar falhar, "Não consegui apagar agora. Tente de novo." |

@@ -4,12 +4,12 @@ import { loadData } from '@/lib/app-data';
 import { loadAppSpecies } from '@/lib/app-species';
 import { loadWorld } from '@/lib/world';
 import { readRegion } from '@/region/region';
-import { loadAlbum } from './album-store';
+import { refreshAlbum } from './album-store';
 import type { Sources } from './collection';
 
 export async function loadSources(): Promise<Sources> {
   const [album, species, world, others] = await Promise.all([
-    loadAlbum(),
+    refreshAlbum(),
     loadAppSpecies(),
     loadWorld(),
     loadData<Sources['others']>('outras').catch((): Sources['others'] => ({})),
