@@ -1,0 +1,7 @@
+/* Colors of the cards of "Aqui", the ones written in estilo.css. */
+:root {
+  --card-shade: #050d08;
+  --card-shade-end: #050d0800;
+  --card-edge-start: #0a1a1200;
+  --card-button: #0a1a12e6;
+}

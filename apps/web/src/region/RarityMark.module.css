@@ -1,0 +1,12 @@
+/* .raro of estilo.css. The margin it gets in each place belongs to who puts it there. */
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Alegreya Sans", sans-serif;
+  font-style: normal;
+  font-size: 15px;
+  color: var(--luar);
+  white-space: nowrap;
+}

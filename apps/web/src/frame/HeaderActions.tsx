@@ -1,12 +1,14 @@
 'use client';
 
 // The two buttons at the top: place and settings. Always mounted, so it is also what turns "Luz
-// vermelha" on and what starts listening for the offer to install.
+// vermelha" on, what starts listening for the offer to install and what opens the model of the
+// place.
 
-import { useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import '@/preferences/install-offer';
 import { usePlaceSheet } from '@/place/use-place-sheet';
 import { usePreferences } from '@/preferences/preferences';
+import { startRegion } from '@/region/region';
 import { useSettingsSheet } from '@/settings/use-settings-sheet';
 import styles from './frame.module.css';
 
@@ -17,6 +19,8 @@ export function HeaderActions() {
   useLayoutEffect(() => {
     document.documentElement.toggleAttribute('data-vermelha', vermelha);
   }, [vermelha]);
+  // With or without a chosen place, as iniciar() of app.js does.
+  useEffect(() => startRegion(), []);
   return (
     <>
       <button

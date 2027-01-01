@@ -1,0 +1,141 @@
+@import "./here.tokens.css";
+
+/* The cards of "Aqui", each species in a spot of lantern light: .bichos of estilo.css. */
+
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 26px 14px;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
+  gap: 6px;
+}
+
+.card > * {
+  grid-column: 1;
+}
+
+.photo {
+  grid-row: 1;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.card :global(.mini) {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(closest-side, var(--card-shade) 60%, var(--card-shade-end));
+}
+
+.card :global(.mini) :global(.olhos) {
+  width: 62%;
+}
+
+.card :global(.mini img) {
+  transition: scale 0.5s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+/* The edge of the photo fades into the dark. */
+.card :global(.mini):has(img)::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--card-edge-start) 74%, var(--mata));
+}
+
+/* Play button, over the foot of the photo. */
+.card > button:global(.bola) {
+  grid-row: 1;
+  align-self: end;
+  justify-self: end;
+  margin: 2px;
+  z-index: 1;
+  width: 46px;
+  height: 46px;
+  background: var(--card-button);
+}
+
+.card > button:global(.bola.tocando) {
+  background: var(--iris);
+}
+
+.card > [data-ouvir-de] {
+  grid-row: 1;
+  width: 0;
+}
+
+.found {
+  grid-row: 1;
+  justify-self: start;
+  align-self: end;
+  margin: 8px;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--card-button);
+  color: var(--iris);
+  display: grid;
+  place-items: center;
+}
+
+.found svg {
+  width: 18px;
+  stroke-width: 2.2;
+}
+
+.name {
+  grid-row: 2;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  line-height: 1.15;
+}
+
+.name b {
+  font: 500 20px / 1.1 var(--serifa);
+  text-wrap: balance;
+}
+
+.name > i,
+.name b i {
+  color: var(--musgo);
+  font-size: 17px;
+}
+
+.name b i {
+  color: var(--luar);
+  font-size: 19px;
+}
+
+.name :global(.raro) {
+  margin-top: 4px;
+}
+
+/* Wins over the padding of .empty, as the style attribute of the current app. */
+p.none {
+  padding-inline: 0;
+}
+
+@media (min-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 38px 26px;
+  }
+
+  .photo:hover :global(.mini img) {
+    scale: 1.05;
+  }
+}

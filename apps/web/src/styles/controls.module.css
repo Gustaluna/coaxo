@@ -450,3 +450,23 @@ select.field {
     color: var(--luar);
   }
 }
+
+/* .bolinha of estilo.css: half orange, uncommon here; full red, rare here. */
+.dot {
+  display: inline-block;
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--color);
+  background: linear-gradient(90deg, var(--color) 50%, transparent 50%);
+}
+
+.dot.orange {
+  --color: var(--dot-orange);
+}
+
+.dot.red {
+  --color: var(--dot-red);
+  background: var(--color);
+}

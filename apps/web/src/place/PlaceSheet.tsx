@@ -7,6 +7,7 @@ import { useSheet } from '@/frame/sheet';
 import { useToast } from '@/frame/toast';
 import type { Place } from '@/lib/place';
 import { savePreference, usePreferences } from '@/preferences/preferences';
+import { isRegionReady, updateRegion } from '@/region/region';
 import controls from '@/styles/controls.module.css';
 import { placeName, searchCities } from './cities';
 import styles from './place.module.css';
@@ -33,10 +34,20 @@ export function PlaceSheet() {
     }
   };
 
-  const choose = (place: Place | null) => {
-    close();
+  // mudarLugar(). With the model still opening, the first count reads the place when its turn comes.
+  const choose = async (place: Place | null) => {
     savePreference('lugar', place);
-    toast(place ? `Lugar escolhido: ${place.nome}.` : 'Sem lugar escolhido.');
+    close();
+    if (!isRegionReady()) {
+      toast(place ? `Lugar escolhido: ${place.nome}.` : 'Sem lugar escolhido.');
+      return;
+    }
+    // null: no place, a newer choice won or the count failed. None of them is announced.
+    const region = await updateRegion();
+    if (place && region) {
+      const expected = region.here.filter((one) => one.situation === 'esperada').length;
+      toast(`Pronto: ${expected} anuros esperados em ${place.nome}.`);
+    }
   };
 
   // The answer still counts if the person closes the sheet while the device searches, so none of

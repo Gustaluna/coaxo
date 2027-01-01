@@ -227,6 +227,34 @@ ol.numbered {
   margin-top: 8px;
 }
 
+/* The species of the group expected at the chosen place, rolling sideways to the edges. */
+.region {
+  list-style: none;
+  margin: 0 calc(var(--lado) * -1);
+  padding: 0 var(--lado);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 96px;
+  gap: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+/* biome-ignore lint/style/noDescendingSpecificity: the tabs of the groups are never in this list */
+.region button {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  width: 100%;
+  font: 500 16.5px / 1.12 var(--serifa);
+  text-align: center;
+}
+
+.region :global(.mini) {
+  width: 88px;
+  height: 88px;
+}
+
 .families {
   list-style: none;
   margin: 0;

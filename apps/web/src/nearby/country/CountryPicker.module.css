@@ -1,0 +1,7 @@
+/* In estilo.css the focus ring of the page (:focus-visible) wins over "select { outline: 0 }";
+   here .field, declared later with the same weight, would remove it. */
+select.picker:focus-visible {
+  outline: 2px solid var(--iris);
+  outline-offset: 4px;
+  border-radius: 6px;
+}

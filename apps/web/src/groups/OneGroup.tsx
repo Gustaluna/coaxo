@@ -16,6 +16,7 @@ import type { Group } from './group-of';
 import * as texts from './group-texts';
 import styles from './groups.module.css';
 import { brazilFamilies } from './page-data';
+import { RegionStrip } from './RegionStrip';
 import { stageSettled } from './stage';
 
 const ITEMS: Record<Group, ViewerItem[]> = {
@@ -152,6 +153,7 @@ export function OneGroup({
           </Block>
         );
       })}
+      <RegionStrip group={group} />
       <Families group={group} world={world} species={species} />
     </>
   );

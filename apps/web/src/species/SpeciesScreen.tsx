@@ -5,6 +5,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useNavigation } from '@/frame/navigation';
 import { Screen } from '@/frame/Screen';
+import type { Place } from '@/lib/place';
+import { readPreferences } from '@/preferences/preferences';
+import { readRegion } from '@/region/region';
+import type { Situation } from '@/region/situations';
 import controls from '@/styles/controls.module.css';
 import { type Dossier, loadDossier } from './dossier';
 import { SpeciesPage } from './page/SpeciesPage';
@@ -13,7 +17,13 @@ import { loadPageExtras, type PageExtras, PageExtrasContext } from './page-extra
 
 const FAILED = 'Não consegui abrir os dados desta espécie. Confira a internet e tente de novo.';
 
-type Visit = { visit: number; sci: string; scroll: number };
+type Visit = {
+  visit: number;
+  sci: string;
+  scroll: number;
+  place: Place | null;
+  situation: Situation | null;
+};
 type Result = { visit: number; data: { dossier: Dossier; extras: PageExtras } | null };
 
 export function SpeciesScreen() {
@@ -24,7 +34,16 @@ export function SpeciesScreen() {
   const top = useRef<HTMLSpanElement>(null);
 
   if (current.tela === 'especie' && built?.visit !== visit) {
-    setBuilt({ visit, sci: current.sci as string, scroll: current.rolagem ?? 0 });
+    const sci = current.sci as string;
+    // The place and the situation of when the page opened, as paginaDe() reads them: a change with
+    // the page open, or a count that ends later, only shows on the next visit.
+    setBuilt({
+      visit,
+      sci,
+      scroll: current.rolagem ?? 0,
+      place: readPreferences().lugar,
+      situation: readRegion()?.situations.get(sci) ?? null,
+    });
   }
   // An answer to an older visit never shows on the new one.
   const ready = result && result.visit === built?.visit ? result : null;
@@ -69,9 +88,13 @@ export function SpeciesScreen() {
     <Screen name="especie" className={styles.screen}>
       {/* Only to find the <section> that scrolls; hidden, so it takes no room. */}
       <span ref={top} hidden />
-      {ready?.data ? (
+      {built && ready?.data ? (
         <PageExtrasContext key={ready.visit} value={ready.data.extras}>
-          <SpeciesPage dossier={ready.data.dossier} situation={null} place={null} />
+          <SpeciesPage
+            dossier={ready.data.dossier}
+            situation={built.situation}
+            place={built.place}
+          />
         </PageExtrasContext>
       ) : (
         <>
