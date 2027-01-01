@@ -1,12 +1,41 @@
 'use client';
 
-// The examples from the internet of abrirPagina(). First version: nothing yet.
+// cantosDe() on the species page of the current app: examples from iNaturalist.
 
-import type { ReactNode } from 'react';
+import { useEffect, useState } from 'react';
+import { type InternetSong, loadInternetSongs } from '@/photos/internet-songs';
+import { InternetSongList } from './InternetSongList';
 
-export function InternetSongs(_props: {
+type Result = { sci: string; songs: InternetSong[] | null };
+
+export function InternetSongs({
+  species,
+  appSongs,
+}: {
   species: { sci: string; inat?: number };
   appSongs: number | null;
-}): ReactNode {
-  return <div data-cantos="" />;
+}) {
+  const { sci, inat } = species;
+  const [result, setResult] = useState<Result | null>(null);
+  useEffect(() => {
+    let alive = true;
+    loadInternetSongs({ sci, inat })
+      .catch(() => null)
+      .then((songs) => {
+        if (alive) {
+          setResult({ sci, songs });
+        }
+      });
+    return () => {
+      alive = false;
+    };
+  }, [sci, inat]);
+  return (
+    <div data-cantos="">
+      <InternetSongList
+        songs={result?.sci === sci ? result.songs : undefined}
+        appSongs={appSongs}
+      />
+    </div>
+  );
 }

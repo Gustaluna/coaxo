@@ -23,7 +23,7 @@ export function SongTypesContent({ types, sources }: SongTypesPage) {
           <h3>{name}</h3>
           <p>{text}</p>
           {example && (
-            <div className={`${styles.example} canto-app`}>
+            <div className={`${styles.withDrawing} canto-app`}>
               <PlayButton
                 url={example.song.url}
                 shape="round"
