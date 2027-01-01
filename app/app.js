@@ -28,7 +28,7 @@ const LIMITE = 15 * 60;   // uma gravação para sozinha em 15 minutos
 const calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // preferências guardadas no aparelho
-const VERSAO = '10.3, de 1º de janeiro de 2027';      // aparece no fim dos Ajustes; mude junto com o CACHE de sw.js
+const VERSAO = '10.4, de 1º de janeiro de 2027';      // aparece no fim dos Ajustes; mude junto com o CACHE de sw.js
 const lembrar = (nome, padrao) => { try { return JSON.parse(localStorage.getItem('coaxo-' + nome)) ?? padrao; } catch { return padrao; } };
 const anotar = (nome, valor) => { try { localStorage.setItem('coaxo-' + nome, JSON.stringify(valor)); } catch {} };
 const prefs = { lugar: lembrar('lugar', null), sensibilidade: lembrar('sensibilidade', 'normal'), vermelha: lembrar('vermelha', false), teste: lembrar('teste', true), pais: lembrar('pais', null) };
@@ -264,15 +264,15 @@ async function analisarArquivo(arquivo, dito = null, aula = null) {
   if (aula) return ensino.receber(aula, { ...emJanelas(som, TAXA), lugar: null });
   const decisor = novoDecisor(dito ? null : situacoes), n = JANELA * TAXA, passo = som.length > 90 * TAXA ? 2 * TAXA : TAXA; let parou = false;
   folha(`<h2>Ouvindo o arquivo</h2><p>${limpo(arquivo.name)}</p><progress id="andamento" max="1" value="0" style="width:100%"></progress><button class="quieto" data-fechar>Cancelar</button>`);
-  const cancelar = () => { parou = true; }; $('folha').addEventListener('close', cancelar, { once: true });
+  const cancelar = () => { if (!$('folha').open) parou = true; }; $('folha').addEventListener('close', cancelar);      // aberta: é o close atrasado da folha anterior
   for (let i = 0; i === 0 || i + n <= som.length; i += passo) {
-    if (parou) return;
+    if (parou) break;
     const j = new Float32Array(n); j.set(som.subarray(i, i + n)); const { notas, barulho, anuro } = await pedir('ouvir', { som: j }, [j.buffer]);
     decisor.ouvir(Math.min(som.length, i + n) / TAXA, notas, barulho, anuro);
     if ($('andamento')) $('andamento').value = (i + n) / som.length;
   }
-  if (parou) return;
-  $('folha').removeEventListener('close', cancelar); $('folha').close(); await guardar({ decisor, quando: arquivo.lastModified || Date.now(), dito }, para16bits(som), TAXA, 'arquivo', arquivo.name);
+  $('folha').removeEventListener('close', cancelar); if (parou) return;
+  $('folha').close(); await guardar({ decisor, quando: arquivo.lastModified || Date.now(), dito }, para16bits(som), TAXA, 'arquivo', arquivo.name);
 }
 
 /* ------------------------------------------------------- conferir um nome */
