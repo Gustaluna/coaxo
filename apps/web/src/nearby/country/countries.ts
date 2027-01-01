@@ -1,4 +1,4 @@
-// listarPais() of app.js. Simple version of P1: P3 owns it.
+// "Por país": listarPais() of app.js.
 
 import { findRegion } from '@/lib/regions';
 import { formatCount } from '@/lib/text';

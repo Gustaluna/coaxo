@@ -1,10 +1,11 @@
 'use client';
 
-// <select id="pais">. Simple version of P1: P3 owns it.
+// <select id="pais">: the countries of "Por país".
 
 import type { ReactNode } from 'react';
 import { formatCount } from '@/lib/text';
 import controls from '@/styles/controls.module.css';
+import styles from './CountryPicker.module.css';
 import type { CountryOption } from './countries';
 
 export function CountryPicker({
@@ -19,7 +20,7 @@ export function CountryPicker({
   return (
     <select
       id="pais"
-      className={controls.field}
+      className={`${controls.field} ${styles.picker}`}
       value={value}
       onChange={(event) => onChange(event.target.value)}
     >
