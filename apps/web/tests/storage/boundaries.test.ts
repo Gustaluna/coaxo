@@ -23,7 +23,8 @@ test('no screen imports the writing of the database', () => {
     outside
       .filter(({ text }) => /storage\/(write|import)(\.ts)?['"]/.test(text))
       .map(({ name }) => name),
-  ).toEqual([]);
+    // The importing of an export file, which is not a screen; merge-plan.ts takes only types.
+  ).toEqual(['backup/apply.ts', 'backup/merge-plan.ts']);
 });
 
 // So that the browser tests can load these files as they are, without the types.
