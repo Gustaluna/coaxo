@@ -143,11 +143,3 @@ test('the song plays and stops', async ({ page }) => {
   await button.click();
   await expect(button).not.toHaveClass(/tocando/);
 });
-
-test('keeping the region is still provisional', async ({ page }) => {
-  const keep = page.locator('#guardar-fotos');
-  await expect(keep).toHaveText('Guardar tudo daqui para usar sem internet');
-  await keep.click();
-  await expect(page.locator('#recado')).not.toBeEmpty();
-  await expect(keep).toHaveText('Guardar tudo daqui para usar sem internet');
-});

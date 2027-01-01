@@ -2,11 +2,13 @@
 
 O app novo, em Next.js, exportado como site estático. **Ainda não é publicado:** quando fizer tudo o que o atual faz (`apps/legacy/`), vai ocupar o mesmo endereço, `/coaxo/`, de uma vez. Até lá, as entregas se juntam no ramo `por-ordem-na-casa`, e o app atual, que continua no ar, só recebe correção de defeito. Plano e regras: [spec do site novo](../../docs/specs/2026-12-31-site-novo/spec.md). Processo e estilo: [`PROCESSO.md`](../../docs/PROCESSO.md) e [`ESTILO.md`](../../docs/ESTILO.md).
 
-**Hoje (entregas E2 a E5 e E7):** a moldura do app atual (faixa de cima, abas, voltar, folha e avisos), a primeira tela com a mata e a perereca, ainda sem modelo ("Preparando o ouvido do app…", botão "Ouvir" apagado), a página "Sapo, rã ou perereca?" inteira, com os modelos em 3D, os desenhos, as fontes e os cantos, a folha do lugar (GPS ou cidade) e os Ajustes, com as duas listas de créditos e a luz vermelha. Em "Por perto", "Aqui" (o que pode estar cantando no lugar escolhido, nesta época, com o modelo de lugar rodando no aparelho), "Por país", "Todas" e a busca, e a página de cada espécie: fotos, cantos, mapa, tamanho em 3D, fontes e, com um lugar, se é esperada ali. A página dos grupos mostra os "Sapos em (lugar)". "Registros" e cada registro (som com o desenho e os momentos, foto, porcentagens), o "Álbum" com as conquistas e cada figurinha, e as marcas do álbum na primeira tela, em "Aqui" e na página da espécie. Essas telas só mostram o que já está guardado: colar, apagar, trocar a foto, anotar, comparar, baixar e exportar chegam depois, e uma foto que o modelo ainda não olhou espera a E9. Onde falta, aparece "Esta parte ainda está sendo feita.". "Quantas espécies o app reconhece" fica vazia até o modelo abrir, na E8, como no atual.
+**Hoje (entregas E2 a E7):** a moldura do app atual (faixa de cima, abas, voltar, folha e avisos), a primeira tela com a mata e a perereca, ainda sem modelo ("Preparando o ouvido do app…", botão "Ouvir" apagado), a página "Sapo, rã ou perereca?" inteira, com os modelos em 3D, os desenhos, as fontes e os cantos, a folha do lugar (GPS ou cidade) e os Ajustes, com as duas listas de créditos e a luz vermelha. Em "Por perto", "Aqui" (o que pode estar cantando no lugar escolhido, nesta época, com o modelo de lugar rodando no aparelho), "Por país", "Todas" e a busca, e a página de cada espécie: fotos, cantos, mapa, tamanho em 3D, fontes e, com um lugar, se é esperada ali. A página dos grupos mostra os "Sapos em (lugar)". "Registros" e cada registro (som com o desenho e os momentos, foto, porcentagens), o "Álbum" com as conquistas e cada figurinha, e as marcas do álbum na primeira tela, em "Aqui" e na página da espécie. Essas telas só mostram o que já está guardado: colar, apagar, trocar a foto, anotar, comparar, baixar e exportar chegam depois, e uma foto que o modelo ainda não olhou espera a E9. Onde falta, aparece "Esta parte ainda está sendo feita.". "Quantas espécies o app reconhece" fica vazia até o modelo abrir, na E8, como no atual.
 
-Ao abrir, baixa o modelo de lugar (`modelo/lugar.onnx`) e o programa que o roda (`vendor/ort/`); o lugar não sai do aparelho. "Guardar tudo daqui" ainda dá o aviso provisório (E6).
+Ao abrir, baixa o modelo de lugar (`modelo/lugar.onnx`) e o programa que o roda (`vendor/ort/`); o lugar não sai do aparelho.
 
-Não pede microfone nem câmera, e só pede o lugar quando a pessoa toca em "Usar minha localização". No aparelho, lê o mesmo banco do app atual (registros, sons, fotos e encontros; `src/storage/` é o único lugar que o abre) sem gravar nada nele, e só guarda o lugar, o país escolhido em "Por país", o que o Álbum mostra ("Da região", "Do país" ou "As minhas"), a sensibilidade, "espécies em teste" e a luz vermelha, nas mesmas chaves `coaxo-...` do `localStorage` que o atual usa. Não registra service worker.
+**Sem internet:** depois de aberto uma vez com internet, o app abre sem ela, e o modelo de lugar funciona a partir da segunda abertura com internet, como no atual. "Guardar tudo daqui para usar sem internet" guarda os cantos e uma foto de cada espécie da região, e o modelo da foto, que o app só vai usar na E9.
+
+Não pede microfone nem câmera, e só pede o lugar quando a pessoa toca em "Usar minha localização". No aparelho, lê o mesmo banco do app atual (registros, sons, fotos e encontros; `src/storage/` é o único lugar que o abre) sem gravar nada nele, e só guarda o lugar, o país escolhido em "Por país", o que o Álbum mostra ("Da região", "Do país" ou "As minhas"), a sensibilidade, "espécies em teste" e a luz vermelha, nas mesmas chaves `coaxo-...` do `localStorage` que o atual usa. Registra um service worker (o programa que fica entre o app e a internet), no mesmo endereço do atual, que guarda o app e o que já foi usado; ele não lê nem grava o que é da pessoa.
 
 ## Como rodar
 
@@ -35,6 +37,8 @@ npm run fidelity
 | `npm run fidelity` | compara o app novo com o atual, tela por tela, sobre `_site/` já montado      |
 
 Na primeira vez, `npx playwright install chromium` baixa o navegador dos testes. Para usar um já instalado: `CANAL=chrome npm run e2e`. Se a porta 4173 estiver ocupada: `E2E_PORT=4180 npm run e2e`.
+
+Nos testes do navegador o service worker fica bloqueado, porque atrás dele o Playwright deixa de ver parte dos pedidos. Só `offline.spec.ts` e `root-swap.spec.ts` o liberam (projeto `offline`, em `playwright.config.ts`). Para rodar só eles: `npx playwright test offline.spec root-swap.spec`. Neles a internet é cortada no servidor de teste (`e2e/switchable-site.ts`), porque o "sem internet" do navegador não alcança os pedidos do service worker.
 
 ## Comparar com o app atual (`fidelity`)
 
@@ -90,12 +94,14 @@ Para testar nos celulares, o app fica neste computador e um **túnel** (um ender
 | `src/certainty/`             | as porcentagens e as frases (`juntar.js` e `decisao.js`)         |
 | `src/viewer3d/`              | os modelos em 3D (WebGL puro)                                    |
 | `src/songs/`                 | os cantos e a folha dos tipos de canto                           |
+| `service-worker/`            | o programa que faz abrir sem internet; vira o `sw.js`            |
+| `src/offline/`               | registra o service worker; o botão que guarda a região           |
 | `src/place/`                 | a folha do lugar: busca de cidade e GPS                          |
 | `src/settings/`              | os Ajustes, a contagem de espécies e as listas de créditos       |
 | `src/preferences/`           | o que a pessoa escolheu e a oferta de instalar                   |
 | `src/styles/`, `src/lib/`    | cores, fontes, regras gerais, classes comuns e funções comuns    |
 | `e2e/fidelity/`              | o comando que compara com o app atual                            |
-| `scripts/assemble-site.ts`   | monta `_site/`                                                   |
+| `scripts/assemble-site.ts`   | monta `_site/`, com o `sw.js` e a lista do que ele guarda        |
 | `scripts/serve-site.ts`      | o servidor local, que imita os endereços do GitHub Pages         |
 | `scripts/check-live-site.ts` | compara o site no ar com `_site/` (só a partir da troca)         |
 
@@ -104,7 +110,7 @@ Para testar nos celulares, o app fica neste computador e um **túnel** (um ender
 - **Modelos, fotos e cantos são de `apps/legacy/`.** O app novo usa os endereços de lá (`sharedUrl`), sem importar nem copiar. A montagem recusa, na saída do app novo, `.onnx`, `.wasm`, `.bin`, `.pac`, `.mp3`, arquivo com mais de 1 MB ou total acima de 10 MB.
 - **De `apps/legacy/` só vão para `_site/`** as pastas `modelo`, `dados`, `cantos`, `fotos`, `fontes`, `icones`, `bichos3d` e `vendor` e o `manifest.webmanifest`. A montagem recusa qualquer diferença neles, e uma página do app novo com o nome de um deles.
 - **Nenhuma página pode se chamar** como uma dessas pastas, nem `sw.js`.
-- **Nada de service worker nem de cache** antes da entrega E6.
+- **Service worker:** `service-worker/worker.ts` não tem `import` nem `export` (é um programa clássico, como o do atual), nunca abre o banco, nunca recarrega a página e só apaga os caches `coaxo-app-...` antigos e os `coaxo-<número>` do atual.
 - **Dados da pessoa:** o app novo vai ficar no mesmo endereço do atual e usar os mesmos dados. Siga "Dados guardados no navegador", na spec, antes de tocar neles.
 
 ## Publicação

@@ -1,6 +1,7 @@
 // What fotos.js asks iNaturalist. Only the number or the name of a species goes out.
 
 import { LICENSES } from '@/lib/photo-credits';
+import { readSavedPhotos } from './saved-photos';
 import type { SpeciesPhoto } from './species-photos';
 
 const API = 'https://api.inaturalist.org/v2/';
@@ -41,11 +42,6 @@ function fromInat(photo: RemotePhoto): SpeciesPhoto {
     grande: url('large'),
     foco: [0.5, 0.5],
   };
-}
-
-/** The photos saved on the device by the current app. Not read until E6. */
-function readSavedPhotos(_id: number): Promise<SpeciesPhoto[] | null> {
-  return Promise.resolve(null);
 }
 
 type Waiting = { ok(photos: SpeciesPhoto[]): void; fail(error: unknown): void };
