@@ -109,3 +109,64 @@ test('has two columns at 1280 px, with a map 528 px wide', async ({ page }) => {
   expect(map?.width).toBe(528);
   expect((photos?.x ?? 0) + (photos?.width ?? 0)).toBeLessThanOrEqual(map?.x ?? 0);
 });
+
+/** Waits for the count of the model, then chooses a city in the sheet. */
+async function choosePlace(page: Page, city: string): Promise<void> {
+  await page.locator('body[data-place-ready]').waitFor();
+  await page.locator('#abrir-lugar').click();
+  await page.locator('#busca-cidade').fill(city.split(',')[0] as string);
+  await page.locator('#cidades button', { hasText: city }).first().click();
+  await expect(page.locator('#recado')).toHaveText(new RegExp(`^Pronto: .* em ${city}\\.$`));
+}
+
+const here = `${SCREEN} .aqui`;
+const youInLegend = (page: Page) =>
+  page.locator(`${SCREEN} [data-legenda] li`, { hasText: 'você' });
+
+// "marks": the map only names "você" when the place is inside the part of the world it shows.
+for (const [sci, situation, sentence, marks] of [
+  ['Boana albomarginata', 'esperada', 'é esperada', 1],
+  ['Boana fasciata', 'rara', 'pode aparecer, mas não é comum', 1],
+  ['Adelophryne baturitensis', 'longe', 'não é esperada, embora viva no país', 1],
+  ['Acris crepitans', 'fora', 'fica fora da área conhecida', 0],
+] as const) {
+  test(`says that ${sci} is "${situation}" in Recife`, async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-12-31T21:00:00-03:00'));
+    await page.goto(APP);
+    await choosePlace(page, 'Recife, PE');
+    await openSpecies(page, sci);
+
+    await expect(page.locator(here)).toHaveText(`Em Recife, PE, ${sentence}.`);
+    await expect(page.locator(here)).toHaveAttribute('data-situacao', situation);
+    await expect(page.locator(`${SCREEN} [data-legenda] li`).first()).toBeVisible();
+    await expect(youInLegend(page)).toHaveCount(marks);
+  });
+}
+
+test('marks the place, with no sentence, on a species the app does not know', async ({ page }) => {
+  await page.goto(APP);
+  await choosePlace(page, 'Recife, PE');
+  await visitAgain(page, 'Adelophryne glandulata');
+
+  await expect(youInLegend(page)).toHaveCount(1);
+  await expect(page.locator(here)).toHaveCount(0);
+});
+
+async function visitAgain(page: Page, sci: string): Promise<void> {
+  await openSpecies(page, sci);
+  await page.locator(`${SCREEN} .refs`).waitFor({ state: 'attached' });
+}
+
+test('keeps the place of when the page opened, until the next visit', async ({ page }) => {
+  await page.goto(APP);
+  await choosePlace(page, 'Recife, PE');
+  await visitAgain(page, 'Boana albomarginata');
+  await expect(page.locator(here)).toContainText('Em Recife, PE');
+
+  await choosePlace(page, 'Manaus, AM');
+  await expect(page.locator(here)).toContainText('Em Recife, PE');
+
+  await page.goBack();
+  await page.goForward();
+  await expect(page.locator(here)).toContainText('Em Manaus, AM');
+});

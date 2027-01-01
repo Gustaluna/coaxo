@@ -25,6 +25,8 @@ it('says what folhaLugar says, letter by letter', () => {
 it.each([
   'Lugar escolhido: ',
   'Sem lugar escolhido.',
+  'Pronto: ',
+  ' anuros esperados em ',
   'Não usar lugar',
   'Procurando…',
   'Não achei. Tente uma cidade maior por perto.',

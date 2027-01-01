@@ -34,14 +34,20 @@ export function PlaceSheet() {
     }
   };
 
-  const choose = (place: Place | null) => {
-    close();
+  // mudarLugar(). With the model still opening, the first count reads the place when its turn comes.
+  const choose = async (place: Place | null) => {
     savePreference('lugar', place);
-    // Provisional (E5, P1): P4 replaces it by the wait for the count and the final message.
-    if (isRegionReady()) {
-      void updateRegion();
+    close();
+    if (!isRegionReady()) {
+      toast(place ? `Lugar escolhido: ${place.nome}.` : 'Sem lugar escolhido.');
+      return;
     }
-    toast(place ? `Lugar escolhido: ${place.nome}.` : 'Sem lugar escolhido.');
+    // null: no place, a newer choice won or the count failed. None of them is announced.
+    const region = await updateRegion();
+    if (place && region) {
+      const expected = region.here.filter((one) => one.situation === 'esperada').length;
+      toast(`Pronto: ${expected} anuros esperados em ${place.nome}.`);
+    }
   };
 
   // The answer still counts if the person closes the sheet while the device searches, so none of
