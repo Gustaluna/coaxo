@@ -1,0 +1,5 @@
+/* #tela-especie of estilo.css: the rules of the <section> itself. */
+section.screen {
+  gap: 0;
+  padding-top: 0;
+}

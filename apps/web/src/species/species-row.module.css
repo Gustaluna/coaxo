@@ -1,0 +1,25 @@
+.row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 58px 1fr auto;
+  align-items: center;
+  gap: 15px;
+  padding: 11px var(--lado);
+  text-align: left;
+}
+
+.unknown :global(.olhos) {
+  opacity: 0.45;
+}
+
+.testing {
+  display: inline-block;
+  font-family: "Alegreya Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--iris);
+  margin-left: 9px;
+  font-style: normal;
+  white-space: nowrap;
+}
