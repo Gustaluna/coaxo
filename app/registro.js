@@ -68,7 +68,7 @@ export function criarRegistro(app) {
     if (!par?.g || (par.g.duracao && !par.wav)) { t.innerHTML = '<button class="voltar" data-voltar>‹ Voltar</button><p>Este registro não está mais no aparelho.</p>'; return; }
     const { g, wav } = par, soFoto = !g.duracao, c = g.conferir, cara = { sim: 'Bate', talvez: 'Pode ser', nao: 'Não bate' }; g.achados ??= [];
     if (g.fotos?.some(f => !f.olhar)) { t.innerHTML = '<button class="voltar" data-voltar>‹ Voltar</button><p class="suave" data-olhando>Olhando a foto…</p>'; await olharPendentes(par, x => { const e = t.querySelector('[data-olhando]'); if (e) e.textContent = x; }); if (!vivo()) return; }
-    const { cantos, fotos } = await juntarTudo(app, g); if (!vivo()) return; await app.album.pronto;
+    const { cantos, fotos } = await juntarTudo(app, g); if (!vivo()) return; await app.album.pronto; await app.album.reler().catch(() => {});
     const nenhum = g.duvida?.length ? '<p>Tem anuro cantando, mas o canto não ficou claro o bastante para dizer qual é. Chegue mais perto, ou compare com o canto destas:</p>'
       : g.anuro ? '<p>Tem anuro cantando, mas não soa como nenhuma das espécies que eu conheço por aqui. Se você sabe qual é, toque em “Ensinar com esta gravação”.</p>'
       : `<p class="suave">${g.barulho && app.BARULHO[g.barulho] ? app.BARULHO[g.barulho] + ' ' : ''}Pode ser que não havia nenhum canto, que o som estava longe ou que é uma espécie que o app ainda não conhece.${g.lugar || g.origem === 'exemplo' ? '' : ' Escolher o seu lugar também ajuda.'}</p>`;
@@ -108,7 +108,7 @@ export function criarRegistro(app) {
       if ('gravarJunto' in d) app.gravarCom(par);
       if ('ensinarGravacao' in d) { a.pause(); app.ensino.abrir(c && c.bate !== 'nao' ? c.sci || c.qual : null, { ...emJanelas(som16, g.taxa), lugar: g.origem === 'microfone' ? g.lugar : null }); }
       if ('baixar' in d) { const nome = `coaxo-${new Date(g.quando).toISOString().slice(0, 16).replace(/[T:]/g, '-')}`; soFoto ? app.baixar((await fotoDe(par, g.fotos[0])).inteira, nome + '.jpg') : app.baixar(wav, nome + '.wav'); }
-      if ('apagar' in d) { if (d.certeza) { for (const f of g.fotos || []) if (!app.album.encontroDe(g.id).some(x => x.foto === f.id)) await cofre.apagarFoto(f.id).catch(() => {}); await cofre.apagar(g.id); soltas.delete(g.id); recado('Apagado. O que está no álbum continua lá.'); app.voltar(); } else { d.certeza = 1; b.textContent = 'Toque de novo para apagar'; } }
+      if ('apagar' in d) { if (d.certeza) { let outros; try { await app.album.reler(); outros = (await cofre.listar()).filter(x => x.id !== g.id); } catch { recado('Não consegui ler o álbum agora. Nada foi apagado.'); return; } for (const f of g.fotos || []) if (!app.album.usaFoto(f.id) && !outros.some(x => x.fotos?.some(y => y.id === f.id))) await cofre.apagarFoto(f.id).catch(() => {}); await cofre.apagar(g.id); soltas.delete(g.id); recado('Apagado. O que está no álbum continua lá.'); app.voltar(); } else { d.certeza = 1; b.textContent = 'Toque de novo para apagar'; } }
     };
   }
   const fotoDe = async (par, f) => par.imagens?.get(f.id) || cofre.pegarFoto(f.id).catch(() => null);
