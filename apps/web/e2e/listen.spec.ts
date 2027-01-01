@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import { type Browser, type BrowserContext, expect, type Page, test } from '@playwright/test';
 import { fakeAnswer } from './fake-internet';
 import { feed, installMicrophone } from './fake-microphone';
-import { RECIFE } from './stored-data';
+import { fillStorage, RECIFE } from './stored-data';
 import { LEGACY_DIR, NEW_DIR, type SwitchableSite, startSwitchableSite } from './switchable-site';
 
 // The models are downloaded and run many times.
@@ -326,4 +326,29 @@ test('closing the sheet of a file gives up; a late "close" of another one does n
   await page.locator('#folha').evaluate((dialog) => dialog.dispatchEvent(new Event('close')));
   await expect(record(page)).toBeVisible({ timeout: 120_000 });
   expect((await stored(page)).records).toHaveLength(1);
+});
+
+test('"Gravar o canto dele" gives the same records in both apps', async ({ browser }) => {
+  const results = [];
+  for (const dir of [LEGACY_DIR, NEW_DIR]) {
+    const page = await device(browser);
+    site.serveFrom(dir);
+    await page.goto(`${site.address}nao-existe/`);
+    await fillStorage(page);
+    // The empty page where the data is written answers 404 on purpose.
+    errors = [];
+    await openApp(page, dir);
+    await tab(page, 'gravacoes').click();
+    // Record 4 has only a photo.
+    await page.locator('#tela-gravacoes [data-gravacao="4"]').click();
+    await page.locator('#tela-gravacao [data-gravar-junto]').click();
+    await expect(page.locator('#tela-ouvir[data-estado="ouvindo"]')).toBeVisible();
+    await feed(page, 10);
+    await button(page).click();
+    await expect(record(page)).toBeVisible();
+    await expect(page.locator('#tela-gravacao [data-gravar-junto]')).toHaveCount(0);
+    results.push(await stored(page));
+  }
+  const [legacy, mine] = results;
+  expect(mine).toEqual(legacy);
 });

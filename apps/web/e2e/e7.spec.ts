@@ -52,7 +52,6 @@ test('walking through everything writes nothing but the scope', async ({ page })
       'data-ajustar',
       'data-e-anuro',
       'data-juntar-foto',
-      'data-gravar-junto',
       'data-ensinar-gravacao',
       'data-baixar',
       'data-apagar',
