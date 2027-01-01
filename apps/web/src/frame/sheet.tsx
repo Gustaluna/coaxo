@@ -21,7 +21,8 @@ type View = { content: ReactNode; serial: number; open: boolean };
 type SheetState = Sheet & {
   view: View;
   dialog: RefObject<HTMLDialogElement | null>;
-  closed(): void;
+  /** The dialog closed by itself while showing the content of this serial. */
+  closed(serial: number): void;
 };
 
 const SheetContext = createContext<SheetState | null>(null);
@@ -30,7 +31,7 @@ export function SheetProvider({ children }: { children: ReactNode }) {
   const [view, setView] = useState<View>({ content: null, serial: 0, open: false });
   const dialog = useRef<HTMLDialogElement>(null);
   const actions = useMemo(() => {
-    const closed = () => setView((old) => (old.open ? { ...old, open: false } : old));
+    const shut = (old: View) => (old.open ? { ...old, open: false } : old);
     return {
       open(content: ReactNode) {
         setView((old) => ({ content, serial: old.serial + 1, open: true }));
@@ -38,9 +39,12 @@ export function SheetProvider({ children }: { children: ReactNode }) {
       close() {
         // At once, so the focus returns to its button before a screen change hides it.
         dialog.current?.close();
-        closed();
+        setView(shut);
       },
-      closed,
+      closed(serial: number) {
+        // Newer content may be on its way to the screen: it stays.
+        setView((old) => (old.serial === serial ? shut(old) : old));
+      },
     };
   }, []);
   const value = useMemo(() => ({ ...actions, view, dialog }), [actions, view]);
@@ -64,7 +68,10 @@ export function useSheet(): Sheet {
 /** The <dialog> itself. It has no label, as in the current app. */
 export function SheetDialog() {
   const { view, dialog, close, closed } = useSheetState();
+  // The serial of what is on the screen, which may be behind the one last asked for.
+  const shown = useRef(view.serial);
   useLayoutEffect(() => {
+    shown.current = view.serial;
     const element = dialog.current;
     if (!element) {
       return;
@@ -86,9 +93,10 @@ export function SheetDialog() {
       id="folha"
       className={styles.sheet}
       onClose={() => {
-        // The event arrives late: the sheet may already be open again with something else.
+        // The event arrives late: the sheet may already be open again with something else, or
+        // about to be, since React draws after it was asked to (folha() of app.js draws at once).
         if (!dialog.current?.open) {
-          closed();
+          closed(shown.current);
         }
       }}
       onClick={(event) => {

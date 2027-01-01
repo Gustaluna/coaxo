@@ -90,10 +90,6 @@ test.describe('closing the sheet while the GPS searches', () => {
     await expect(page.locator('[data-gps]')).toBeDisabled();
     await page.keyboard.press('Escape');
     await expect(page.locator('#folha')).toBeHidden();
-    // The "close" event of a dialog comes with the next frame, and no GPS answers that fast.
-    await page.evaluate(
-      () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
-    );
   });
 
   test('the answer still counts', async ({ page }) => {
@@ -112,5 +108,24 @@ test.describe('closing the sheet while the GPS searches', () => {
     await page.evaluate(() => (window as unknown as { gps: { failure(): void } }).gps.failure());
     await expect(page.locator('#folha')).toBeVisible();
     await expect(page.locator('#recado')).toHaveText(FAILED);
+  });
+
+  // The "close" event of a dialog arrives late, with a frame: it must not close the new sheet,
+  // which the current app never does.
+  test('a failure in the same frame as a close leaves the new sheet open', async ({ page }) => {
+    await page.locator('#abrir-lugar').click();
+    await page.locator('[data-gps]').click();
+    await page.evaluate(() => {
+      document.querySelector<HTMLDialogElement>('#folha')?.close();
+      (window as unknown as { gps: { failure(): void } }).gps.failure();
+      // Keeps the task long, so that the frame comes before anything queued by it.
+      const end = performance.now() + 40;
+      while (performance.now() < end);
+    });
+    await page.evaluate(
+      () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+    );
+    await expect(page.locator('#folha')).toBeVisible();
+    await expect(page.locator('[data-gps]')).toBeEnabled();
   });
 });
