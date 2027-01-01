@@ -28,7 +28,7 @@ const LIMITE = 15 * 60;   // uma gravação para sozinha em 15 minutos
 const calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // preferências guardadas no aparelho
-const VERSAO = '10.2, de 31 de dezembro de 2026';      // aparece no fim dos Ajustes; mude junto com o CACHE de sw.js
+const VERSAO = '10.3, de 1º de janeiro de 2027';      // aparece no fim dos Ajustes; mude junto com o CACHE de sw.js
 const lembrar = (nome, padrao) => { try { return JSON.parse(localStorage.getItem('coaxo-' + nome)) ?? padrao; } catch { return padrao; } };
 const anotar = (nome, valor) => { try { localStorage.setItem('coaxo-' + nome, JSON.stringify(valor)); } catch {} };
 const prefs = { lugar: lembrar('lugar', null), sensibilidade: lembrar('sensibilidade', 'normal'), vermelha: lembrar('vermelha', false), teste: lembrar('teste', true), pais: lembrar('pais', null) };
@@ -248,7 +248,7 @@ async function guardar(s, som, taxa, origem, titulo = '') {
   const wav = fazerWav(som, taxa); let id;
   if (dito || aula?.origem === 'autorizada') id = 'solta' + Date.now(); else try { id = (await cofre.guardar(ficha, wav)).id; } catch { recado('Sem espaço para guardar. Esta gravação vai sumir ao fechar.'); id = 'solta' + Date.now(); }
   if (aula) { if (atual.ouvindo) abrir('ouvir', {}, true); return ensino.receber(aula, { ...emJanelas(som, taxa), lugar: origem === 'microfone' ? prefs.lugar : null }); }
-  if (junto && typeof id === 'number') { await album.mudarRegistro(junto.g.id, id); if (typeof junto.g.id === 'number') await cofre.apagar(junto.g.id).catch(() => {}); }
+  if (junto && typeof id === 'number' && await album.mudarRegistro(junto.g.id, id) && typeof junto.g.id === 'number') await cofre.apagar(junto.g.id).catch(() => {});      // sem ler o álbum, o registro antigo fica
   const { soltas } = registro; soltas.set(id, { g: { ...ficha, id }, wav, imagens: junto?.imagens }); if (soltas.size > 3) soltas.delete(soltas.keys().next().value);
   if (origem === 'microfone' && !dito) await album.contar(ficha.achados.map(a => ({ a, c: chanceDoCanto(a) })).filter(x => x.c.grau >= 3).map(({ a, c }) => ({ sci: a.sci, quando, lugar: ficha.lugar, como: 'canto', situacao: a.situacao, certeza: { pct: c.pct, texto: c.texto }, gravacao: id }))).then(l => { if (l.length) recado(l.length === 1 ? `Mais um encontro com ${especies[indice.get(l[0])]?.pop || l[0]} no seu álbum.` : `Mais ${l.length} encontros no seu álbum.`); });
   if (ABAS.includes(atual.tela)) abrir('gravacao', { id }, !!atual.ouvindo); else recado('A escuta terminou. Está em Registros.');

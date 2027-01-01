@@ -27,6 +27,10 @@ const app = existsSync(legacy) ? legacy : path.join(root, 'app');
 const shots = process.argv[2] && path.resolve(process.argv[2]);
 if (shots) mkdirSync(shots, { recursive: true });
 const ok = (text) => console.log('  ok  ' + text);
+// the version being published, from the app itself
+const [, version] = /const VERSAO = '([\d.]+),/.exec(readFileSync(path.join(app, 'app.js'), 'utf8'));
+const cacheName = `coaxo-${version.replace('.', '-')}`;
+const versionText = new RegExp(`Versão ${version.replace('.', '\\.')}, de `);
 
 /* ------------------------------------------------------------ texts built from data */
 
@@ -420,7 +424,7 @@ try {
   await seed(page);
   const before = await contents(page);
   await page.click('#abrir-ajustes');
-  assert.match(await sheet(page).innerText(), /Versão 10\.2, de /);
+  assert.match(await sheet(page).innerText(), versionText);
   const order = await sheet(page)
     .locator('button')
     .evaluateAll((all) => all.map((b) => b.textContent));
@@ -495,7 +499,7 @@ try {
   assert.equal([...entries.keys()][0], 'backup.json');
   assert.equal(backup.format, 'coaxo-backup');
   assert.equal(backup.version, 1);
-  assert.deepEqual(backup.source, { app: 'legacy', appVersion: '10.2', databaseVersion: 3 });
+  assert.deepEqual(backup.source, { app: 'legacy', appVersion: version, databaseVersion: 3 });
   assert.equal(before.version, 3);
   assert.deepEqual(backup.missing, []);
   for (const [store, records] of Object.entries(before.stores)) {
@@ -511,7 +515,8 @@ try {
   assert.deepEqual(Object.keys(preferences).sort(), ['capas', 'lugar', 'vermelha']);
   const media = [...entries.keys()].filter((n) => n !== 'backup.json' && n !== 'README.txt');
   assert.deepEqual(Object.keys(backup.files).sort(), media.sort());
-  assert.match(entries.get('README.txt').toString(), /pela versão 10\.2 do Coaxo/);
+  const madeBy = new RegExp(`pela versão ${version.replace('.', '\\.')} do Coaxo`);
+  assert.match(entries.get('README.txt').toString(), madeBy);
   ok('the downloaded file matches the database item by item, including `capas`');
 
   assert.deepEqual(await contents(page), before);
@@ -823,7 +828,7 @@ try {
   ok('without internet, right after installing: the app opens and exports');
   await page.context().close();
 
-  /* ---------------------------------------------- from 10.1 to 10.2 */
+  /* ---------------------------------------------- from 10.1 to this one */
   // afcbce9 is the published 10.1
   const oldTar = path.join(work, 'old.tar');
   const oldRoot = path.join(work, 'old');
@@ -846,17 +851,17 @@ try {
   site.requests.length = 0;
   await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
   await page.waitForFunction(
-    async () => {
+    async (current) => {
       const all = await caches.keys();
-      return all.includes('coaxo-10-2') && !all.includes('coaxo-10-1');
+      return all.includes(current) && !all.includes('coaxo-10-1');
     },
-    null,
+    cacheName,
     { timeout: 180_000 },
   );
   await page.reload();
   await ready(page);
   await page.click('#abrir-ajustes');
-  assert.match(await sheet(page).innerText(), /Versão 10\.2, de /);
+  assert.match(await sheet(page).innerText(), versionText);
   await closeSheet(page);
   assert.deepEqual(await contents(page), old);
   assert.deepEqual(site.requests.filter((n) => n.endsWith('.onnx')), []);
@@ -868,11 +873,11 @@ try {
   await page.reload();
   await ready(page);
   await exportAll(page);
-  ok('from 10.1 to 10.2: nothing lost, models not downloaded again, exports offline too');
+  ok(`from 10.1 to ${version}: nothing lost, models not downloaded again, exports offline too`);
   await page.context().close();
   await small.stop();
 
-  /* ------------------------- the new screen fails to download on the first visit of 10.2 */
+  /* ------------------------- the new screen fails to download on the first visit of the update */
   const flaky = await serve();
   flaky.root = path.join(oldRoot, 'app');
   page = await open({ server: flaky, offlineCapable: true });
@@ -888,7 +893,7 @@ try {
   await page.reload();
   await ready(page);
   await page.click('#abrir-ajustes');
-  assert.match(await sheet(page).innerText(), /Versão 10\.2, de /);
+  assert.match(await sheet(page).innerText(), versionText);
   await button(page, 'Exportar meu álbum').click();
   await page.waitForFunction(() => document.getElementById('recado').textContent);
   assert.equal(
