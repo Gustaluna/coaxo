@@ -76,11 +76,20 @@ async function openSettings(page: Page) {
 }
 
 /**
- * The number of the version is the only difference allowed, so both sides get the same line. The
- * true one of the new app has its own test below.
+ * The differences allowed. The number of the version: both sides get the same line, and the true
+ * one of the new app has its own test below. "Importar um álbum", which the current app does not
+ * have: it gets the same button at the same place, so the rest of the sheet is still compared.
  */
 async function hideVersion(page: Page) {
   await page.evaluate(() => {
+    const exported = document.querySelector('#folha [data-exportar]');
+    if (exported && !document.querySelector('#folha [data-importar]')) {
+      const imported = exported.cloneNode() as HTMLElement;
+      imported.removeAttribute('data-exportar');
+      imported.setAttribute('data-importar', '');
+      imported.textContent = 'Importar um álbum';
+      exported.after(imported);
+    }
     const line = [...document.querySelectorAll('#folha p')].find((p) =>
       p.textContent?.startsWith('Versão '),
     );

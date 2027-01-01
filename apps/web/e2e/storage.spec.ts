@@ -149,7 +149,8 @@ test('a failure in the middle leaves the database as it was', async ({ page }) =
     await attempt('deleteRecord', () => write.deleteRecord(7, new Set()));
     IDBObjectStore.prototype.delete = remove;
     // The species already exists: everything added before it has to go.
-    const empty = { photos: [], records: [], sounds: [], encounters: [], lessons: [], taught: [] };
+    const empty = { photos: [], records: [], sounds: [], encounters: [], lessons: [], taught: [],
+      links: { recordPhotos: [], encounters: [] } };
     const full = { ...empty,
       photos: [{ corte: new Blob(), inteira: new Blob(), quadro: { x: 0, y: 0, z: 1 } }],
       records: [{ value: record, sound: new Blob(), photos: [{ link: { added: 0 } }] }],
@@ -264,7 +265,7 @@ test('importBatch gives new numbers and follows the links', async ({ page }) => 
         // The numbers of the other device, left in the value by mistake, do not come in.
         { value: { ...seen, gravacao: 1, foto: 1 }, record: null, photo: null },
       ],
-      lessons: [], taught: [],
+      lessons: [], taught: [], links: { recordPhotos: [], encounters: [] },
     });
     const encounters = await read.listEncounters();
     return { ids, record: await read.readRecord(ids.records[0]),
@@ -385,4 +386,66 @@ test('opening and going through the app leaves the six stores as they were', asy
   expect(await dumpStorage(page)).toEqual(before);
   expect(await preferences()).toEqual(chosen);
   await expect(page.locator('#recado')).toHaveText('');
+});
+
+test('importBatch fills only what is empty, or nothing at all', async ({ page }) => {
+  await openBlank(page);
+  await fillStorage(page);
+  await withStorage(
+    page,
+    // A record whose photo never came, and an encounter whose links are broken.
+    `const record = await read.readRecord(6);
+    await write.changeRecord(6, () => ({ ...record, fotos: [{ id: 'solta1' }] }));`,
+  );
+  const before = await dumpStorage(page);
+  const result = await withStorage<{ refused: string[]; filled: unknown }>(
+    page,
+    `const none = { photos: [], records: [], sounds: [], encounters: [], lessons: [], taught: [],
+      links: { recordPhotos: [], encounters: [] } };
+    const photo = { corte: new Blob(), inteira: new Blob(), quadro: { x: 0, y: 0, z: 1 } };
+    const fill = (recordPhotos, encounters = []) => importing.importBatch(
+      { ...none, photos: [photo], links: { recordPhotos, encounters } });
+    const refused = [];
+    const attempt = (name, run) => run().then(() => {}, () => refused.push(name));
+    const good = { record: 6, index: 0, photo: { added: 0 } };
+    await attempt('a photo that is there', () => fill([good, { ...good, record: 4 }]));
+    await attempt('a record that is not', () => fill([{ ...good, record: 500 }]));
+    await attempt('a photo beyond the list', () => fill([{ ...good, index: 3 }]));
+    await attempt('a record that is linked', () => fill([good],
+      [{ encounter: 1, record: { existing: 2 } }]));
+    await attempt('a photo that is linked', () => fill([good],
+      [{ encounter: 2, photo: { added: 0 } }]));
+    await attempt('an encounter that is not', () => fill([good],
+      [{ encounter: 500, record: { existing: 2 } }]));
+    // The record of the 5th was deleted, and the 6th has a text.
+    await fill([good], [
+      { encounter: 5, record: { existing: 2 }, photo: { added: 0 } },
+      { encounter: 6, record: { existing: 2 } },
+    ]);
+    const encounters = await read.listEncounters();
+    return { refused, filled: {
+      photo: (await read.readRecord(6)).fotos,
+      encounters: encounters.filter((one) => one.id > 4)
+        .map((one) => [one.sci, one.gravacao, one.foto ?? null]),
+    } };`,
+  );
+  expect(result.refused).toEqual([
+    'a photo that is there',
+    'a record that is not',
+    'a photo beyond the list',
+    'a record that is linked',
+    'a photo that is linked',
+    'an encounter that is not',
+  ]);
+  expect(result.filled).toEqual({
+    photo: [{ id: 5 }],
+    encounters: [
+      ['Rhinella marina', 2, 5],
+      ['Boana boans', 2, null],
+    ],
+  });
+  // Nothing else changed, and the refused ones changed nothing.
+  const after = await dumpStorage(page);
+  expect(after.sons).toBe(before.sons);
+  expect(after.licoes).toBe(before.licoes);
 });
