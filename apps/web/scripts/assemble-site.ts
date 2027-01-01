@@ -1,10 +1,13 @@
 // Builds _site/: the exported new app at the root, plus the shared folders and the manifest of
-// apps/legacy. See "Programas" in the spec.
+// apps/legacy, and the service worker with the list of what to keep. See "Programas" in the spec
+// and "O arquivo sw.js" in the E6 spec.
 
 import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
-import { copyFile, lstat, mkdir, readdir, rm } from 'node:fs/promises';
+import { copyFile, lstat, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { stripTypeScriptTypes } from 'node:module';
 import { dirname, extname, join, resolve } from 'node:path';
+import { Script } from 'node:vm';
 import { SHARED_FOLDERS } from '../src/lib/site-paths.ts';
 
 export type AssembleOptions = {
@@ -22,6 +25,13 @@ export type AssembleSummary = {
 };
 
 const MANIFEST = 'manifest.webmanifest';
+const WORKER = 'sw.js';
+const WORKER_SOURCE = 'service-worker/worker.ts';
+// The 404 page, the data files Next.js writes beside each page and TypeScript sources.
+const NOT_KEPT = /^(404\.html$|404\/|_not-found\/)|\.(txt|ts)$/;
+// What the current app keeps when installing, among what is shared (BASICO in its sw.js).
+const KEPT_SHARED =
+  /^(manifest\.webmanifest|(modelo|dados)\/[^/]+\.json|fontes\/[^/]+\.woff2|bichos3d\/.+|icones\/(icone\.svg|icone-192\.png)|vendor\/ort\/ort\.mjs)$/;
 // The new app must use the models and sounds of the legacy app, never ship copies of them.
 const HEAVY_EXTENSIONS = new Set(['.onnx', '.wasm', '.bin', '.pac', '.mp3']);
 // The spec says "1 MB" and "10 MB"; decimal megabytes were chosen, the stricter reading.
@@ -128,7 +138,7 @@ async function checkRecordingBase(legacyDir: string, outDir: string): Promise<vo
 
 /** A page or file of the new app must not take the place of something shared. */
 async function checkCollisions(outDir: string): Promise<void> {
-  const reserved = new Set<string>([...SHARED_FOLDERS, MANIFEST]);
+  const reserved = new Set<string>([...SHARED_FOLDERS, MANIFEST, WORKER]);
   // Compared in lower case: on macOS "Fotos" and "fotos" are the same folder.
   const clashes = (await readdir(outDir)).filter((name) => reserved.has(name.toLowerCase()));
   if (clashes.length > 0) {
@@ -198,6 +208,100 @@ async function summarize(root: string, files: string[]): Promise<AssembleSummary
   return { files: files.length, bytes, sha256: hash.digest('hex') };
 }
 
+async function readJson<T>(path: string): Promise<T> {
+  return JSON.parse(await readFile(path, 'utf8')) as T;
+}
+
+/** The "?v=" the app asks the models with. */
+async function modelVersion(legacyDir: string, file: string): Promise<string> {
+  const { versao } = await readJson<{ versao?: string | number }>(join(legacyDir, file));
+  if (!versao) {
+    throw new Error(`Missing "versao" in ${file}`);
+  }
+  return `?v=${versao}`;
+}
+
+/**
+ * The text of sw.js for the new app of webDir/out beside what is shared with the legacy app. The
+ * same files give the same text; version is the commit, or a hash of the lists when there is none.
+ */
+export async function buildWorker(
+  legacyDir: string,
+  webDir: string,
+  version = process.env.NEXT_PUBLIC_BUILD_ID,
+): Promise<string> {
+  const outDir = join(webDir, 'out');
+  const shared = await listSharedFiles(legacyDir);
+  const pages = (await listFiles(outDir)).filter((path) => !NOT_KEPT.test(path));
+  const kept = shared.filter((path) => KEPT_SHARED.test(path));
+
+  const sound = await modelVersion(legacyDir, 'modelo/especies.json');
+  const photo = await modelVersion(legacyDir, 'modelo/olho.json');
+  const suffixes: Record<string, string> = {
+    'modelo/ouvido.onnx': sound,
+    'modelo/lugar.onnx': sound,
+    'modelo/cabeca.bin': sound,
+    'modelo/contraste.bin': sound,
+    'modelo/olho.onnx': photo,
+  };
+  const heavy: Record<string, string> = {};
+  for (const path of shared) {
+    if (HEAVY_EXTENSIONS.has(extname(path))) {
+      const hash = await hashFile(join(legacyDir, path));
+      heavy[`${path}${suffixes[path] ?? ''}`] = hash.slice(0, 16);
+    }
+  }
+
+  const photos = await readJson<Record<string, { id: number }>>(
+    join(legacyDir, 'dados/fotos.json'),
+  );
+  const ids = [...new Set(Object.values(photos).map((entry) => entry.id))];
+  const lists = {
+    required: ['./', ...pages, ...kept],
+    optional: [
+      `modelo/contraste.bin${sound}`,
+      ...ids.flatMap((id) => [`fotos/${id}m.webp`, `fotos/${id}.webp`]),
+    ],
+    heavy,
+  };
+
+  let name = version;
+  if (!name) {
+    // The contents count too: a build that only changes a text must be a new version.
+    const hash = createHash('sha256').update(JSON.stringify(lists));
+    for (const path of pages) {
+      hash.update(await hashFile(join(outDir, path)));
+    }
+    for (const path of kept) {
+      hash.update(await hashFile(join(legacyDir, path)));
+    }
+    name = `local-${hash.digest('hex').slice(0, 16)}`;
+  }
+
+  const source = await readFile(join(webDir, WORKER_SOURCE), 'utf8');
+  const build = JSON.stringify({ version: name, ...lists });
+  const text = `const BUILD = ${build};\n${stripTypeScriptTypes(source)}`;
+  checkClassicScript(text);
+  return text;
+}
+
+/**
+ * The current app registers a classic script, and the new one has to be taken as its update: with
+ * an import or an export it would not open, and every device would stay on the old app.
+ */
+function checkClassicScript(text: string): void {
+  const message = `${WORKER_SOURCE} must have no import nor export`;
+  // A static import or an export does not compile as a script; a dynamic import does.
+  try {
+    new Script(text);
+  } catch (error) {
+    throw new Error(`${message}: ${(error as Error).message}`);
+  }
+  if (/\bimport\s*\(/.test(text)) {
+    throw new Error(message);
+  }
+}
+
 /** Recreates destDir with webDir/out at its root, beside what is shared with the legacy app. */
 export async function assembleSite(options: AssembleOptions): Promise<AssembleSummary> {
   const { legacyDir, webDir, destDir } = options;
@@ -211,9 +315,11 @@ export async function assembleSite(options: AssembleOptions): Promise<AssembleSu
   await checkRecordingBase(legacyDir, outDir);
   await checkCollisions(outDir);
   await checkHeavyFiles(outDir);
+  const worker = await buildWorker(legacyDir, webDir);
   const shared = await listSharedFiles(legacyDir);
   await copyFiles(outDir, destDir, await listFiles(outDir));
   await copyFiles(legacyDir, destDir, shared);
+  await writeFile(join(destDir, WORKER), worker);
   const differences = await compareShared(legacyDir, destDir);
   if (differences.length > 0) {
     throw new Error(`The assembled site differs from the legacy app:\n${differences.join('\n')}`);

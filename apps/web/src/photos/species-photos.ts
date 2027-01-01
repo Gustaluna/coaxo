@@ -24,7 +24,7 @@ type Bundled = Record<string, { id: number; autor: string; lic: string; foco: [n
 let bundled: Map<string, SpeciesPhoto> | undefined;
 
 /** prontas(): the photos of dados/fotos.json, that work offline. */
-async function bundledPhotos(): Promise<Map<string, SpeciesPhoto>> {
+export async function bundledPhotos(): Promise<Map<string, SpeciesPhoto>> {
   // As in the current app, a failure leaves the list empty until the app is opened again.
   bundled ??= new Map(
     Object.entries(await loadData<Bundled>('fotos').catch((): Bundled => ({}))).map(
@@ -82,7 +82,7 @@ async function cutSquare(sci: string): Promise<SpeciesPhoto | null> {
 }
 
 /** noPacote(): one square photo of each species, for the lists and the cards. */
-function squarePhoto(sci: string): Promise<SpeciesPhoto | null> {
+export function squarePhoto(sci: string): Promise<SpeciesPhoto | null> {
   let pending = squares.get(sci);
   if (!pending) {
     pending = cutSquare(sci).catch(() => {

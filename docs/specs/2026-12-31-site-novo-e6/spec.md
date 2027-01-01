@@ -111,12 +111,12 @@ Conferido em 01/01/2027: a parte compartilhada de `required` é exatamente a de 
 
 **Instalar,** nesta ordem (`sw.js` 12 a 23):
 
-1. Guarda `required` com `cache: 'no-cache'`. Uma falha cancela a instalação.
+1. Guarda `required` com `cache: 'no-cache'`. Uma falha cancela a instalação. **Exceção, para os desenhos em 3D** (`bichos3d/*.bin`, obrigatórios e pesados): se o aparelho já tem um com o conteúdo desta versão, não é baixado de novo; e falta de espaço para guardá-lo não cancela. Falha de internet, mesmo no meio do arquivo, ou conteúdo diferente ainda cancelam.
 2. **Herda:** para cada arquivo de cada cache `/^coaxo-\d/`, um por vez, copia se o endereço está em `heavy`, o conteúdo confere e ele ainda não está em `coaxo-heavy`.
 3. Limpa de `coaxo-heavy` o que não está em `heavy` ou não confere.
 4. Se havia algum `olho.onnx`, em cache antigo ou em `coaxo-heavy`, e falta o de agora, baixa.
 5. Guarda `optional`.
-6. `skipWaiting()`.
+6. Herda outra vez (passo 2), para não perder o que o app atual guardou durante a instalação, e `skipWaiting()`.
 
 Dos passos 2 a 5, nenhuma falha cancela a instalação, nem a de espaço (`QuotaExceededError`).
 
