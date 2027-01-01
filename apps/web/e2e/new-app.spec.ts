@@ -1,11 +1,14 @@
 // The new app on its own, at /coaxo/ (tests 1 to 5 of the spec).
 
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { expect, type Page, test } from '@playwright/test';
 
 const NEW_APP = '/coaxo/';
 
-const heading = (page: Page) =>
-  page.getByRole('heading', { name: 'O novo Coaxo está em construção' });
+const heading = (page: Page) => page.getByRole('heading', { name: 'Quem está cantando?' });
+
+const LEGACY_PAGE = resolve(import.meta.dirname, '../../legacy/index.html');
 
 /** Opens the new app and waits for its fonts and any late request. */
 async function openNewApp(page: Page): Promise<void> {
@@ -55,9 +58,77 @@ test.describe('with JavaScript off', () => {
   test('the text still appears', async ({ page }) => {
     await page.goto(NEW_APP);
     await expect(heading(page)).toBeVisible();
-    await expect(page.getByText('Aqui vai entrar, aos poucos')).toBeVisible();
-    await expect(page.getByText('Versão de construção:')).toBeVisible();
+    await expect(page.getByText('Preparando o ouvido do app…')).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Partes do app' })).toBeVisible();
   });
+});
+
+/**
+ * The head tags that say something about the app (not scripts or stylesheets), with every address
+ * resolved against /coaxo/.
+ */
+function headTags(page: Page, html: string) {
+  return page.evaluate((source) => {
+    const head = new DOMParser().parseFromString(source, 'text/html').head;
+    const base = new URL('/coaxo/', location.origin);
+    const tags = head.querySelectorAll(
+      'title, meta, link:not([rel="stylesheet"], [rel="preload"])',
+    );
+    return [...tags].map((tag) => {
+      const attributes = [...tag.attributes].map(({ name, value }) => {
+        const text = name === 'href' ? new URL(value, base).pathname : value;
+        return `${name.toLowerCase()}=${text}`;
+      });
+      return `${tag.localName} ${attributes.sort().join(' ')} ${tag.textContent}`.trim();
+    });
+  }, html);
+}
+
+test('has every head tag of index.html, with the same content', async ({ page }) => {
+  const response = await page.goto(NEW_APP);
+  const exported = await headTags(page, (await response?.text()) ?? '');
+  const current = await headTags(page, readFileSync(LEGACY_PAGE, 'utf8'));
+
+  expect(current.length).toBeGreaterThan(8);
+  for (const tag of current) {
+    expect(
+      exported.filter((other) => other === tag),
+      tag,
+    ).toHaveLength(1);
+  }
+  // No second tag with the same job and another content.
+  for (const name of ['name=viewport', 'name=theme-color', 'name=description', 'rel=icon']) {
+    expect(
+      exported.filter((tag) => tag.includes(name)),
+      name,
+    ).toHaveLength(1);
+  }
+  await expect(page.locator('body')).toHaveAttribute('data-tela', 'ouvir');
+});
+
+test('"Voltar" and "forward" change screens without loading the page again', async ({ page }) => {
+  await openNewApp(page);
+  await page.evaluate(() => Object.assign(window, { stillHere: true }));
+  const stillHere = () => page.evaluate(() => 'stillHere' in window);
+  const groups = page.getByRole('heading', { name: 'Sapo, rã ou perereca?' });
+
+  await page.getByRole('button', { name: 'Sapo, rã ou perereca?' }).click();
+  await expect(groups).toBeVisible();
+  await page.waitForLoadState('networkidle');
+  const requested: string[] = [];
+  page.on('request', (request) => requested.push(request.url()));
+
+  await page.getByRole('button', { name: '‹ Voltar' }).click();
+  await expect(heading(page)).toBeVisible();
+  await page.goForward();
+  await expect(groups).toBeVisible();
+  await page.goBack();
+  await expect(heading(page)).toBeVisible();
+  // A reload would arrive a moment after the screen changes; the length was chosen.
+  await page.waitForTimeout(500);
+  expect(await stillHere()).toBe(true);
+  expect(requested).toEqual([]);
+  await expect(page).toHaveURL(NEW_APP);
 });
 
 test('asks nothing from another origin', async ({ page, baseURL }) => {

@@ -4,7 +4,9 @@
   gap: 32px;
   width: 100%;
   max-width: 580px;
-  min-height: 100dvh;
+  /* The body does not scroll: this page scrolls by itself on a short screen. */
+  height: 100dvh;
+  overflow-y: auto;
   margin: 0 auto;
   padding: calc(16px + env(safe-area-inset-top)) var(--lado)
     calc(16px + env(safe-area-inset-bottom));
@@ -43,9 +45,7 @@
   background: var(--iris-clara);
 }
 
-.footer {
-  border-top: 1px solid var(--veio);
-  padding-top: 12px;
-  color: var(--musgo);
-  font-size: 15px;
+/* The button keeps its pill shape when it receives the keyboard focus. */
+.button:focus-visible {
+  border-radius: 26px;
 }

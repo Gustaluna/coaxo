@@ -1,0 +1,14 @@
+/* Colors written by value in the frame rules of estilo.css. */
+:root {
+  --sheet-top: #123021;
+  --sheet-bottom: #0c2016;
+  --sheet-backdrop: #030806cc;
+  --toast-text: #10271b;
+  --header-top: #0c2016;
+  --header-fade: #0c201600;
+  --header-shade: #050d08a6;
+  --header-shade-end: #050d0800;
+  --nav-bottom: #07130c;
+  --nav-fade: #07130c00;
+  --red-light-bg: #090200;
+}

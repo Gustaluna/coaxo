@@ -93,9 +93,7 @@ test('the new app takes over the address and gives it back with the data intact'
   const response = await page.goto(address);
   // Proof that this is the case under test: the worker of the current app answers for the new one.
   expect(response?.fromServiceWorker()).toBe(true);
-  await expect(
-    page.getByRole('heading', { name: 'O novo Coaxo está em construção' }),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Quem está cantando?' })).toBeVisible();
   expect(await readStored(page)).toEqual(before);
 
   site.serveFrom(LEGACY_DIR);

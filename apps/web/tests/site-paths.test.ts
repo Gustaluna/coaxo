@@ -34,4 +34,16 @@ describe('site paths', () => {
   it('rejects a path that contains ".."', () => {
     expect(() => sharedUrl('fontes/../sw.js')).toThrow('..');
   });
+
+  // The browser reads %2e as a dot, so these leave the folder too.
+  it.each([
+    'modelo/%2e%2e/sw.js',
+    'modelo/%2E%2E/sw.js',
+    'modelo/.%2e/sw.js',
+    'modelo/%2e./sw.js',
+    'modelo/.\t./sw.js',
+    'modelo/%2e/%2e%2e/sw.js',
+  ])('rejects "%s", which a browser resolves outside the folder', (path) => {
+    expect(() => sharedUrl(path)).toThrow('..');
+  });
 });

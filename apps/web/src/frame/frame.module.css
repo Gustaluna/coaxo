@@ -1,0 +1,305 @@
+/* The frame of estilo.css: header, screens, tabs, sheet and messages. */
+@import "./frame.tokens.css";
+
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: calc(9px + env(safe-area-inset-top)) 10px 8px var(--lado);
+  pointer-events: none;
+}
+
+.header > * {
+  pointer-events: auto;
+}
+
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -24px;
+  z-index: -1;
+  background: linear-gradient(var(--header-top) 52%, var(--header-fade));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+:global([data-rolou]) .header::before {
+  opacity: 1;
+}
+
+.header::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 -40px;
+  z-index: -1;
+  background: linear-gradient(var(--header-shade), var(--header-shade-end));
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* The species page starts with a photo: a shade keeps the header readable over it. */
+:global(body[data-tela="especie"]:not([data-rolou])) .header::after {
+  opacity: 1;
+}
+
+.brand {
+  margin: 0 auto 0 0;
+  font-family: var(--serifa);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+/* On inner screens "‹ Voltar" takes the place of the app name. */
+:global(
+    body:is(
+      [data-tela="especie"],
+      [data-tela="figurinha"],
+      [data-tela="gravacao"],
+      [data-tela="foto"],
+      [data-tela="grupos"]
+    )
+  )
+  .brand {
+  visibility: hidden;
+}
+
+.place {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  max-width: 56vw;
+  padding: 0 8px;
+  font-size: 17px;
+  color: var(--musgo);
+}
+
+.place[data-falta] {
+  color: var(--iris);
+}
+
+.place span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.place svg {
+  flex: none;
+  width: 18px;
+  color: var(--iris);
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--musgo);
+}
+
+.iconButton svg {
+  width: 25px;
+}
+
+.main {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: grid;
+}
+
+/* Without weight, so that any class of a screen wins over these, whatever the file order. */
+:where(.screen) {
+  grid-area: 1 / 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 16px;
+  padding: calc(var(--alto) + 14px) max(var(--lado), calc((100% - var(--larga, 580px)) / 2))
+    calc(var(--baixo) + 34px);
+}
+
+.screen:not(:global(#tela-ouvir)) {
+  animation: arrive 0.22s ease-out;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+.nav {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 14px 8px calc(6px + env(safe-area-inset-bottom));
+  background: linear-gradient(var(--nav-fade), var(--nav-bottom) 34%);
+}
+
+.nav button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1px;
+  min-height: 54px;
+  font-size: 14.5px;
+  color: var(--musgo);
+}
+
+.nav svg {
+  width: 25px;
+}
+
+.nav [aria-current] {
+  color: var(--iris);
+}
+
+/* The forest of the first screen goes behind the tabs. */
+:global(body[data-tela="ouvir"]) .nav {
+  background: none;
+}
+
+.filter {
+  position: absolute;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 580px;
+  max-height: 88dvh;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 26px 26px 0 0;
+  background: linear-gradient(var(--sheet-top), var(--sheet-bottom) 180px);
+  color: var(--luar);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* A sheet with a search keeps its height while the results change. */
+.sheet:has(input[type="search"]) {
+  height: 88dvh;
+}
+
+.sheet::backdrop {
+  background: var(--sheet-backdrop);
+}
+
+.sheet[open] {
+  animation: rise 0.32s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes rise {
+  from {
+    translate: 0 36px;
+    opacity: 0;
+  }
+}
+
+.sheetContent {
+  display: grid;
+  gap: 17px;
+  padding: 28px var(--lado) calc(26px + env(safe-area-inset-bottom));
+}
+
+.sheetContent > :global(.quieto) {
+  justify-self: start;
+}
+
+.sheetContent > :global(.cheio) {
+  justify-self: stretch;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  top: calc(var(--alto) + 4px);
+  translate: -50% -20px;
+  z-index: 6;
+  width: max-content;
+  max-width: min(92vw, 480px);
+  padding: 12px 20px;
+  border-radius: 24px;
+  background: var(--luar);
+  color: var(--toast-text);
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.2s;
+}
+
+.toast.shown {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+/* Computer and tablet. */
+@media (min-width: 620px) {
+  .sheet {
+    margin: auto;
+    border-radius: 26px;
+  }
+}
+
+@media (min-width: 900px) {
+  .header {
+    padding: 16px 28px;
+  }
+
+  .brand {
+    font-size: 30px;
+  }
+
+  .place {
+    font-size: 18px;
+  }
+
+  .nav {
+    inset: 16px auto auto 50%;
+    translate: -50% 0;
+    display: flex;
+    gap: 34px;
+    padding: 0;
+    background: none;
+  }
+
+  .nav button {
+    min-height: 46px;
+    font-size: 18.5px;
+    border-bottom: 1.5px solid transparent;
+  }
+
+  .nav svg {
+    display: none;
+  }
+
+  .nav [aria-current] {
+    border-color: var(--iris);
+  }
+
+  .nav button:hover,
+  .iconButton:hover,
+  .place:hover {
+    color: var(--luar);
+  }
+}
+
+/* Browsers older than 2023, without dvh. */
+@supports not (height: 1dvh) {
+  .sheet {
+    max-height: 88vh;
+  }
+}

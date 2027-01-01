@@ -1,0 +1,452 @@
+/* Classes used by several screens: the rules of estilo.css, with English names.
+   The names of the current app are in the spec of E2, "Classes que várias telas usam". */
+
+.soft {
+  color: var(--musgo);
+}
+
+/* "‹ Voltar", which takes the place of the app name on inner screens. */
+.back {
+  position: fixed;
+  z-index: 5;
+  left: max(8px, calc(var(--lado) - 12px));
+  top: calc(9px + env(safe-area-inset-top));
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 17px;
+  color: var(--luar);
+}
+
+/* A species or a choice in a list. */
+.list {
+  list-style: none;
+  margin: 0 calc(var(--lado) * -1);
+  padding: 0;
+}
+
+.list li + li {
+  border-top: 1px solid var(--veio);
+}
+
+.name {
+  display: block;
+  margin: 0;
+  font-family: var(--serifa);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.1;
+  text-wrap: initial;
+}
+
+.subtitle {
+  display: block;
+  color: var(--musgo);
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.subtitle i {
+  font-size: 17.5px;
+}
+
+.empty {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  padding: 26px var(--lado);
+  color: var(--musgo);
+  font-size: 19px;
+}
+
+.card {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  padding: 14px var(--lado);
+  text-align: left;
+}
+
+/* Buttons. */
+.solid {
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 26px;
+  background: var(--iris);
+  color: var(--tinta);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.quiet {
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 24px;
+  box-shadow: inset 0 0 0 1px var(--outline);
+  font-size: 17.5px;
+  font-weight: 500;
+}
+
+.quiet:disabled {
+  opacity: 0.6;
+}
+
+.quiet.danger {
+  color: var(--urucum);
+  box-shadow: none;
+  padding-inline: 8px;
+}
+
+.textLink {
+  min-height: 42px;
+  color: var(--luar);
+  font-size: 17.5px;
+  text-decoration: underline;
+  text-decoration-color: var(--iris);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  justify-self: start;
+}
+
+.textLink.strong {
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 21px;
+  background: var(--iris);
+  color: var(--tinta);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.doneRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  padding: 0 var(--lado) 16px calc(var(--lado) + 91px);
+}
+
+.doneRow.loose {
+  margin-top: -4px;
+}
+
+.linkButton {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 24px;
+  box-shadow: inset 0 0 0 1px var(--outline);
+  text-decoration: none;
+  font-size: 17.5px;
+  font-weight: 500;
+  justify-self: start;
+}
+
+/* The play button. The marks "tocar", "pausar" and "tocando" are those of the current app. */
+.round {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  color: var(--iris);
+  box-shadow: inset 0 0 0 1.5px var(--iris);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.round svg {
+  width: 23px;
+}
+
+.round :global(.tocar) {
+  fill: currentColor;
+}
+
+.round :global(.pausar),
+.round:global(.tocando) :global(.tocar) {
+  display: none;
+}
+
+.round:global(.tocando) :global(.pausar) {
+  display: block;
+  stroke-width: 3;
+}
+
+.round:global(.tocando) {
+  background: var(--iris);
+  color: var(--tinta);
+}
+
+/* .ouvir: the row of play pills. */
+.songRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 6px 0;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 52px;
+  padding: 0 24px 0 17px;
+  border-radius: 26px;
+  background: var(--iris);
+  color: var(--tinta);
+  font-weight: 700;
+}
+
+.pill + .pill {
+  background: none;
+  color: var(--luar);
+  font-weight: 500;
+  box-shadow: inset 0 0 0 1px var(--outline);
+}
+
+.pill svg {
+  width: 22px;
+}
+
+.pill :global(.tocar) {
+  fill: currentColor;
+}
+
+.pill :global(.pausar),
+.pill:global(.tocando) :global(.tocar) {
+  display: none;
+}
+
+.pill:global(.tocando) :global(.pausar) {
+  display: block;
+  stroke-width: 3.4;
+}
+
+/* Rows of choices that scroll sideways (.troca and .fichas). */
+.tabs,
+.chips {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 calc(var(--lado) * -1);
+  padding: 0 var(--lado);
+}
+
+.tabs::-webkit-scrollbar,
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs button,
+.chips button {
+  flex: none;
+  min-height: 44px;
+  font-size: 18.5px;
+  color: var(--musgo);
+  border-bottom: 1.5px solid transparent;
+}
+
+.tabs [aria-pressed="true"],
+.chips [aria-pressed="true"] {
+  color: var(--luar);
+  border-color: var(--iris);
+}
+
+.chips button {
+  font-size: 17px;
+}
+
+/* Fields. The icons are data URLs, which cannot read a variable: same colors as the tokens. */
+.field {
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  border-bottom: 1px solid var(--field-line);
+  border-radius: 0;
+  background: none;
+  padding: 0 2px;
+  font-size: 20px;
+  outline: 0;
+  appearance: none;
+}
+
+.field:focus {
+  border-bottom-color: var(--iris);
+  box-shadow: 0 1px 0 var(--iris);
+}
+
+input.field[type="search"] {
+  padding-left: 34px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='none' stroke='%23a0ba9e' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='9.5' cy='9.5' r='6.5'/%3E%3Cpath d='m14.5 14.5 5 5'/%3E%3C/svg%3E")
+    no-repeat 2px center;
+}
+
+input.field[type="search"]::-webkit-search-cancel-button {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23a0ba9e' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='m5 5 10 10M15 5 5 15'/%3E%3C/svg%3E");
+}
+
+textarea.field {
+  padding: 12px 2px;
+  line-height: 1.4;
+  resize: none;
+}
+
+.field::placeholder {
+  color: var(--musgo);
+}
+
+select.field {
+  padding-right: 34px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' fill='none' stroke='%23e3ae4c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 2 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 6px center;
+}
+
+.field option {
+  background: var(--option-bg);
+}
+
+.option {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-height: 44px;
+}
+
+.option input {
+  width: 23px;
+  height: 23px;
+  flex: none;
+}
+
+.summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  list-style: none;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: solid var(--iris);
+  border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform 0.2s;
+}
+
+[open] > .summary::after {
+  transform: rotate(-135deg) translate(-3px, -3px);
+}
+
+.progress {
+  appearance: none;
+  height: 3px;
+  border: 0;
+  background: var(--veio);
+}
+
+.progress::-webkit-progress-bar {
+  background: var(--veio);
+}
+
+.progress::-webkit-progress-value {
+  background: var(--iris);
+  transition: width 0.2s;
+}
+
+.progress::-moz-progress-bar {
+  background: var(--iris);
+}
+
+/* Blocks of text with their sources. */
+.block {
+  display: grid;
+  gap: 13px;
+  border-top: 1px solid var(--veio);
+  padding: 24px 0 28px;
+}
+
+.block h3 {
+  margin-top: 6px;
+}
+
+.block p {
+  max-width: 62ch;
+}
+
+.block > .doneRow {
+  padding: 0;
+}
+
+.source {
+  font-size: 15px;
+  color: var(--musgo);
+}
+
+.source a {
+  text-decoration-color: var(--source-line);
+}
+
+.references {
+  display: grid;
+  gap: 10px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15.5px;
+  color: var(--musgo);
+}
+
+/* Buttons at the foot of the sheet (#conteudo-folha>.quieto and >.cheio). */
+:global(#conteudo-folha) > .quiet {
+  justify-self: start;
+}
+
+:global(#conteudo-folha) > .solid {
+  justify-self: stretch;
+}
+
+@media (min-width: 900px) {
+  .back {
+    top: 17px;
+    left: 18px;
+    font-size: 18px;
+  }
+
+  .quiet:hover,
+  .linkButton:hover {
+    box-shadow: inset 0 0 0 1px var(--iris);
+  }
+
+  .solid:hover,
+  .pill:first-child:hover {
+    background: var(--iris-clara);
+  }
+
+  .tabs button:hover,
+  .chips button:hover {
+    color: var(--luar);
+  }
+}

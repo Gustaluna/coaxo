@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "files": {
-    "includes": ["**", "!**/.next", "!**/out", "!next-env.d.ts"]
+    "includes": ["**", "!**/.next", "!**/out", "!test-results", "!next-env.d.ts"]
   },
   "formatter": {
     "indentStyle": "space",
@@ -46,7 +46,7 @@
       "linter": { "rules": { "style": { "noDefaultExport": "off" } } }
     },
     {
-      "includes": ["src/styles/tokens.css"],
+      "includes": ["src/styles/tokens.css", "src/**/*.tokens.css"],
       "linter": { "rules": { "style": { "noHexColors": "off" } } }
     }
   ]

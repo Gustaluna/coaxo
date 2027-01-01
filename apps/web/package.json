@@ -12,7 +12,8 @@
     "build": "next build",
     "assemble": "node scripts/assemble-site.ts",
     "serve": "node scripts/serve-site.ts",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "fidelity": "playwright test --config playwright.fidelity.config.ts"
   },
   "dependencies": {
     "next": "16.5.3",
