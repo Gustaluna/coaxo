@@ -1,20 +1,34 @@
 // Guarda tudo no próprio aparelho (banco de dados do navegador): gravações, fotos, o álbum, lições e o que o app aprendeu com elas. Nada vai para a internet.
+// A conexão fica guardada enquanto serve. Fechada pelo navegador, bloqueada ou que falhou ao abrir é esquecida, e a próxima chamada abre outra.
 let banco;
+const soltar = conexao => { if (banco === conexao) banco = null; };
 function abrir() {
-  return banco ??= new Promise((ok, erro) => {
-    const p = indexedDB.open('coaxo', 3);
+  if (banco) return banco;
+  const conexao = new Promise((ok, erro) => {
+    const p = indexedDB.open('coaxo', 3); let bloqueado = false;
     p.onupgradeneeded = ({ oldVersion }) => {
       if (oldVersion < 1) { p.result.createObjectStore('fichas', { keyPath: 'id', autoIncrement: true }); p.result.createObjectStore('sons'); }
       if (oldVersion < 2) { p.result.createObjectStore('licoes', { keyPath: 'id', autoIncrement: true }); p.result.createObjectStore('ensinadas', { keyPath: 'sci' }); }
       if (oldVersion < 3) { p.result.createObjectStore('encontros', { keyPath: 'id', autoIncrement: true }); p.result.createObjectStore('fotos', { autoIncrement: true }); }
     };
-    p.onblocked = () => erro(new Error('feche as outras abas do Coaxo')); p.onerror = () => { banco = null; erro(p.error); };
-    p.onsuccess = () => { p.result.onversionchange = () => { p.result.close(); banco = null; }; ok(p.result); };
+    p.onblocked = () => { bloqueado = true; erro(new Error('feche as outras abas do Coaxo')); }; p.onerror = () => erro(p.error);
+    p.onsuccess = () => {
+      const b = p.result;
+      if (bloqueado) return b.close();      // quem pediu já recebeu o erro: a conexão que chega atrasada não fica aberta
+      b.onversionchange = () => { b.close(); soltar(conexao); }; b.onclose = () => soltar(conexao); ok(b);
+    };
   });
+  conexao.catch(() => soltar(conexao));      // também quando o próprio indexedDB.open lança (SecurityError)
+  return banco = conexao;
 }
 async function fazer(modo, ...resto) {
-  const acao = resto.pop(), b = await abrir();
-  return new Promise((ok, erro) => { const t = b.transaction(resto, modo); let r; t.oncomplete = () => ok(r?.result); t.onerror = t.onabort = () => erro(t.error); r = acao(...resto.map(n => t.objectStore(n))); });
+  const acao = resto.pop(), conexao = abrir(), b = await conexao; let t;
+  try { t = b.transaction(resto, modo); }
+  catch (e) {
+    if (e.name !== 'InvalidStateError') throw e;
+    soltar(conexao); t = (await abrir()).transaction(resto, modo);      // o navegador fechou a conexão. Nada começou, então tentar de novo grava uma vez só
+  }
+  return new Promise((ok, erro) => { let r; t.oncomplete = () => ok(r?.result); t.onerror = t.onabort = () => erro(t.error); r = acao(...resto.map(n => t.objectStore(n))); });
 }
 // tudo o que está guardado, para o arquivo de exportar: { loja: [{ key, value }] }. Uma transação só, para não sair ficha sem som
 const LOJAS = ['fichas', 'sons', 'fotos', 'encontros', 'licoes', 'ensinadas'];

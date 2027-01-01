@@ -67,7 +67,7 @@ O repositório é um monorepo (um só repositório para vários projetos). O app
 | `apps/web/scripts/` | montam o app novo em `_site/`, como site principal, ao lado só das pastas compartilhadas (`assemble-site.ts`), servem no computador o novo ou o atual (`serve-site.ts`) e, depois da troca, comparam o site no ar (`check-live-site.ts`) |
 | `apps/web/tests/`, `apps/web/e2e/` | testes do app novo: de unidade e no navegador, inclusive a troca do atual pelo novo, e a volta, sem perder os dados |
 | `.github/workflows/publicar.yml` | publica o app atual (`apps/legacy/`) no GitHub Pages |
-| `testes/` | `testar_app.mjs` abre o app num navegador; `testar_regras.mjs` testa `decisao.js`; `testar_zip.mjs`, `testar_exportar.mjs` e `testar_exportar_tela.mjs` testam a exportação (o último num navegador, com internet cortada e vindo da 10.1); `testar_exemplo.mjs` confere `exemplos/backup-v1.zip`, que `gerar_exemplo.mjs` cria |
+| `testes/` | `testar_app.mjs` abre o app num navegador; `testar_regras.mjs` testa `decisao.js`; `testar_conexao.mjs` prova que o app volta a gravar se o navegador fechar o banco; `testar_album.mjs`, que um álbum que não pôde ser lido não apaga nem duplica nada; `testar_zip.mjs`, `testar_exportar.mjs` e `testar_exportar_tela.mjs` testam a exportação (o último num navegador, com internet cortada e vindo da 10.1); `testar_exemplo.mjs` confere `exemplos/backup-v1.zip`, que `gerar_exemplo.mjs` cria |
 | `apps/fabrica/testes/testar_conferencia.py` | prova que título errado não passa |
 | `apps/fabrica/requirements.txt` | os pacotes de Python da fábrica |
 
