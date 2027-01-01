@@ -73,14 +73,14 @@ async function openPlace(page: Page) {
 async function openSettings(page: Page) {
   await page.click('#abrir-ajustes');
   await page.locator('#opcao-vermelha').waitFor();
+  await addImportButton(page);
 }
 
 /**
- * The differences allowed. The number of the version: both sides get the same line, and the true
- * one of the new app has its own test below. "Importar um álbum", which the current app does not
- * have: it gets the same button at the same place, so the rest of the sheet is still compared.
+ * "Importar um álbum", which the current app does not have: it gets the same button at the same
+ * place, before anything is tapped, so that the rest of the sheet and its scroll are still compared.
  */
-async function hideVersion(page: Page) {
+async function addImportButton(page: Page) {
   await page.evaluate(() => {
     const exported = document.querySelector('#folha [data-exportar]');
     if (exported && !document.querySelector('#folha [data-importar]')) {
@@ -90,6 +90,17 @@ async function hideVersion(page: Page) {
       imported.textContent = 'Importar um álbum';
       exported.after(imported);
     }
+  });
+}
+
+/**
+ * The number of the version is a difference allowed, so both sides get the same line. The true one
+ * of the new app has its own test below.
+ */
+async function hideVersion(page: Page) {
+  // Again: some scenes open the sheet by other ways than openSettings().
+  await addImportButton(page);
+  await page.evaluate(() => {
     const line = [...document.querySelectorAll('#folha p')].find((p) =>
       p.textContent?.startsWith('Versão '),
     );
