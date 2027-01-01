@@ -247,6 +247,23 @@ test('deleteRecord keeps the photo of an encounter and the one in keep', async (
   expect(result).toEqual({ photos: [true, true, false] });
 });
 
+test('deleteRecord keeps a photo that another record uses', async ({ page }) => {
+  await openBlank(page);
+  await fillStorage(page);
+  const result = await withStorage<Record<string, unknown>>(
+    page,
+    `const blank = () => ({ corte: new Blob(), inteira: new Blob(), quadro: {} });
+    const [shared, own] = [await write.addPhoto(blank()), await write.addPhoto(blank())];
+    const record = (fotos) => ({ quando: 1, origem: 'foto', duracao: 0, lugar: null,
+      achados: [], fotos });
+    const doomed = await write.addRecord(record([{ id: shared }, { id: own }]));
+    await write.addRecord(record([{ id: shared }]));
+    await write.deleteRecord(doomed.id, new Set());
+    return { photos: [!!await read.readPhoto(shared), !!await read.readPhoto(own)] };`,
+  );
+  expect(result).toEqual({ photos: [true, false] });
+});
+
 test('importBatch gives new numbers and follows the links', async ({ page }) => {
   await openBlank(page);
   await fillStorage(page);

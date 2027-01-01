@@ -1,6 +1,6 @@
 // Faz o app abrir sem internet. O que é pesado e não muda (modelo, fontes) vem do cache;
 // o resto tenta a internet primeiro, para as suas mudanças aparecerem logo.
-const CACHE = 'coaxo-10-2', FOTOS = 'coaxo-fotos';
+const CACHE = 'coaxo-10-3', FOTOS = 'coaxo-fotos';
 const BASICO = ['./', 'index.html', 'estilo.css', 'app.js', 'album.js', 'album-export.js', 'album-export-ui.js', 'aprender.js', 'bicho3d.js', 'cantos.js', 'catalogo.js', 'decisao.js', 'ensino.js', 'espectrograma.js', 'figuras.js', 'foto.js', 'fotos.js', 'gravacoes.js', 'grupos.js', 'juntar.js', 'licoes.js', 'lugar.js', 'mapa.js', 'mata.js', 'olho.js', 'olhos.js', 'ouvido.js', 'pagina.js', 'perto.js', 'registro.js', 'som.js', 'vigia.js', 'zip-writer.js', 'captura.worklet.js', 'manifest.webmanifest',
   'modelo/especies.json', 'modelo/extra.json', 'modelo/contraste.json', 'modelo/olho.json', ...['areas', 'cantos', 'cidades', 'fichas', 'fotos', 'grupos', 'iguais', 'mapa', 'miniaturas', 'mundo', 'outras', 'parecidas', 'registros', 'regua', 'tipos'].map(n => `dados/${n}.json`), ...['sapo', 'ra', 'perereca'].flatMap(n => [`bichos3d/${n}.bin`, `bichos3d/${n}.webp`]), 'icones/icone.svg', 'icones/icone-192.png', 'fontes/alegreya.woff2', 'fontes/alegreya-italico.woff2', 'fontes/alegreya-sans-400.woff2', 'fontes/alegreya-sans-500.woff2', 'fontes/alegreya-sans-700.woff2', 'vendor/ort/ort.mjs'];
 const FIXO = /\.(onnx|bin|wasm|woff2|mp3|webp|pac)$|\/vendor\//;

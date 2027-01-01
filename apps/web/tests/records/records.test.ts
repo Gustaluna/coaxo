@@ -115,6 +115,7 @@ function legacyRecords(
     indice: () => new Map(model.map((one, i) => [one.sci, i])),
     album: {
       pronto: Promise.resolve(),
+      reler: async () => undefined,
       encontroDe: (id: number) => encounters.filter((one) => one.gravacao === id),
       vezes: (sci: string) => encounters.filter((one) => one.sci === sci).length,
     },
