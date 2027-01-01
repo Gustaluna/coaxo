@@ -301,7 +301,7 @@ Vai do que só lê para o que grava, e do leve para o que depende de modelo. **"
 | E7 | Álbum e Registros, só para ver | leitura de F16, F17 e F18; F10; marcas do álbum em F2 (olhos), F11 e F13 | E5 | nenhum |
 | **E7b** | Importar o arquivo do álbum, a qualquer hora antes da troca (SN-5) | formato da spec irmã | E7, 10.2 | só acrescenta |
 | E8 | Ouvir, abrir gravação e exemplo; guardar o registro e contar no álbum | estados de F2, F5, F6, escrita de F18 | E7 | registros |
-| E9 | Foto, foto junto com o canto e o modelo da foto em F12 | F9 | E6, E8 | registros |
+| E9 | Foto e foto junto com o canto | F9 | E6, E8 | registros |
 | E10 | Mexer no álbum e nos registros: colar, apagar, trocar foto, comparar; **exportar** | resto de F16 e F17 | E8, E9 | registros; apaga |
 | E11 | Conferir um nome | F7 | E8 | nenhum |
 | E12 | Ensinar um canto | F8 | E8 | lições |
@@ -323,10 +323,10 @@ Vai do que só lê para o que grava, e do leve para o que depende de modelo. **"
 
 - **E6 e E7** mexem na tela Por perto: a E6 no botão de guardar, a E7 nas marcas do álbum.
 - **E7** cria `src/storage/`, único lugar que abre o banco. Já define as funções de gravar que E7b, E8, E9, E10 e E12 usam.
-- **E8** entrega o contrato do modelo do canto para E9, E11 e E12. A E9 mexe na tela de ouvir (E8) e no botão de guardar (E6).
+- **E8** entrega o contrato do modelo do canto para E9, E11 e E12. A E9 mexe na tela de ouvir (E8).
 - `package.json` e o lockfile: uma entrega por vez.
 
-**Por que E6 depende da E5:** "Guardar tudo daqui" (F12) usa a lista de espécies do lugar e da época. O modelo da foto entra nesse botão na E9.
+**Por que E6 depende da E5:** "Guardar tudo daqui" (F12) usa a lista de espécies do lugar e da época. O modelo da foto entra nesse botão já na E6 (mudou na [spec da E6](../2026-12-31-site-novo-e6/spec.md)).
 
 **Por que F10 vem na E7:** os registros guardam as notas, e a porcentagem é calculada ao mostrar (`juntarTudo`, em `registro.js`).
 
