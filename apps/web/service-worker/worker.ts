@@ -52,12 +52,18 @@ async function attempt(step: () => Promise<unknown>): Promise<void> {
   }
 }
 
-/** Downloads a file, asking the site whether it changed, and stores it in its cache. */
-async function store(url: string): Promise<void> {
+/** Downloads a file, asking the site whether it changed. */
+async function download(url: string): Promise<Response> {
   const response = await fetch(url, { cache: 'no-cache' });
   if (response.status !== 200 || response.redirected) {
     throw new Error(`Could not download ${url}`);
   }
+  return response;
+}
+
+/** Downloads a file and stores it in its cache. */
+async function store(url: string): Promise<void> {
+  const response = await download(url);
   const cache = await caches.open(cacheNameFor(url));
   await cache.put(url, response);
 }
@@ -71,6 +77,42 @@ async function verified(response: Response, expected: string): Promise<Response 
     return null;
   }
   return new Response(body, { status: response.status, headers: response.headers });
+}
+
+/** A copy of a heavy file already on the device, with the content of this version, or null. */
+async function savedCopy(url: string): Promise<Response | null> {
+  const expected = HEAVY.get(url);
+  if (!expected) {
+    return null;
+  }
+  try {
+    for (const name of await caches.keys()) {
+      if (name === HEAVY_CACHE || CURRENT_APP_CACHE.test(name)) {
+        const saved = await (await caches.open(name)).match(url);
+        const copy = saved && (await verified(saved, expected));
+        if (copy) {
+          return copy;
+        }
+      }
+    }
+  } catch {
+    // What cannot be read is downloaded.
+  }
+  return null;
+}
+
+/**
+ * Stores a file without which the version is not installed. A heavy one (the 3D models) is not
+ * downloaded again if the device has it, and lack of room for it does not cancel the update: it is
+ * downloaded when the app asks for it.
+ */
+async function storeRequired(url: string): Promise<void> {
+  if (cacheNameFor(url) !== HEAVY_CACHE) {
+    await store(url);
+    return;
+  }
+  const response = (await savedCopy(url)) ?? (await download(url));
+  await attempt(async () => (await caches.open(HEAVY_CACHE)).put(url, response));
 }
 
 /**
@@ -124,7 +166,7 @@ async function clean(found: () => void): Promise<void> {
 }
 
 async function install(): Promise<void> {
-  await Promise.all(BUILD.required.map((address) => store(absolute(address))));
+  await Promise.all(BUILD.required.map((address) => storeRequired(absolute(address))));
 
   let hadPhotoModel = false;
   const found = () => {

@@ -53,6 +53,8 @@ Lista do que foi resolvido sem perguntar, porque a regra é fazer igual ao site 
 | E6 | Se a pessoa muda o lugar enquanto guarda, que nome fica anotado? | O do lugar do fim, não o do começo (`perto.js`) | Igual |
 | E6 | O modelo da foto é baixado pelo botão antes de a E9 existir? | O botão o baixa primeiro; se falhar, diz "Não consegui guardar agora" (`perto.js`) | Baixa já na E6. A spec geral dizia E9 |
 | E6 | Os cantos guardados passam de uma versão para outra? | Não: são jogados fora, e o botão continua dizendo "Guardado" (`sw.js`) | Passam, conferidos um a um, como a spec geral pede |
+| E6 | Os três desenhos em 3D são obrigatórios na instalação e também pesados (`.bin`). São baixados de novo na troca? Sem espaço, a instalação é cancelada? | O atual os baixa de novo a cada versão, e uma falha cancela a instalação (`sw.js`) | Não são baixados de novo se o aparelho tem um igual, e a falta de espaço para eles não impede a troca, como o teste da troca pede. Uma falha de internet ainda cancela |
+| E6 | O modelo de lugar, vindo do que está guardado, não abria: o programa dele recebe instruções no endereço, e a cópia guardada não as tinha | Não se aplica: o atual não monta endereços assim | O service worker entrega esse programa sem o endereço guardado |
 | E7 | O que aparece se o banco não abrir? | O álbum vazio e "Suas gravações e fotos aparecem aqui...", sem dizer que falhou (`album.js`, `registro.js`) | Igual. Só ganha aviso o banco de uma versão mais nova (veja "Textos novos") |
 | E7 | E uma foto que ainda não foi olhada pelo modelo? | O app a olha ao abrir o registro; se não consegue, avisa e a deixa guardada (`registro.js`) | O aviso da falha, sem gravar nada, até a E9 |
 | E7 | E os botões que mudam o álbum ou o registro? | Funcionam (`album.js`, `registro.js`) | Aparecem iguais e dão o aviso provisório, até a E8, a E9, a E10 e a E12 |
@@ -79,6 +81,14 @@ O navegador dos testes não desenha sempre igual, mesmo com o app atual dos dois
 | A cidade é tocada sem mover o mouse, e o mouse sai de cima dos cartões antes de rolar | Em tela larga, o cartão que passa por baixo do mouse parado ganha o zoom de `:hover` num momento que muda de uma vez para outra |
 | Os cartões de "Aqui" são rolados em passos de 600 px, esperando 1,5 s em cada um | Rolando sem parar, os pedidos juntados ao iNaturalist se dividiam de um jeito a cada vez |
 | Na cena de animações de "Aqui", a contagem começa em "Por perto" | Com o modelo pronto, o atual abre os olhos da perereca na primeira tela, que é da E8 |
+
+## O que a troca e o sem internet ainda não provam
+
+Provado no Chromium, com os dois service workers. Fica para o teste final em Android e iPhone: canto guardado tocando sem internet no iPhone, atualização do ícone instalado e pouco espaço de verdade (no teste, a falta de espaço é imitada).
+
+## Como as cenas da E6 são medidas
+
+`apps/web/e2e/fidelity/e6.fidelity.ts` usa as medidas da E4. Os estados do botão "durante" são obtidos segurando de propósito uma resposta (do modelo da foto, dos cantos depois do 12º, ou das fotos), igual nos dois apps. Os caches não são comparados ali (o service worker fica bloqueado): quem os confere são `offline.spec.ts`, `root-swap.spec.ts` e `keep-region.spec.ts`.
 
 ## Defeitos do site atual, copiados
 

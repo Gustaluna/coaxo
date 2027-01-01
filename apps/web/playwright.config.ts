@@ -4,6 +4,8 @@ import { defineConfig, devices } from '@playwright/test';
 const PORT = process.env.E2E_PORT || '4173';
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 const SERVICE_WORKER_TESTS = /(offline|root-swap)\.spec\.ts$/;
+// Lets context.route answer the requests a service worker makes.
+process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = '1';
 
 // The tests run over the assembled _site/: run "npm run build" and "npm run assemble" first.
 export default defineConfig({

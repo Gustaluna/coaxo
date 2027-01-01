@@ -246,6 +246,30 @@ describe('installing', () => {
     expect(caches.contents('coaxo-heavy')).toEqual({ 'bichos3d/ra.bin': 'frog' });
   });
 
+  it('does not download again a required heavy file that the device has', async () => {
+    await caches.seed('coaxo-10-2', { 'bichos3d/ra.bin': 'frog' });
+    await startWorker().install();
+
+    expect(requests.map((r) => r.address)).not.toContain(url('bichos3d/ra.bin'));
+    expect(caches.contents('coaxo-heavy')['bichos3d/ra.bin']).toBe('frog');
+  });
+
+  it('downloads a required heavy file whose stored copy has changed', async () => {
+    await caches.seed('coaxo-10-2', { 'bichos3d/ra.bin': 'old frog' });
+    await startWorker().install();
+
+    expect(caches.contents('coaxo-heavy')['bichos3d/ra.bin']).toBe('frog');
+  });
+
+  it('takes over even with no room for anything heavy', async () => {
+    caches.full = (address) => /\.(onnx|bin|wasm|pac|mp3)(\?|$)/.test(address);
+    const worker = startWorker();
+    await worker.install();
+
+    expect(worker.done.skipped).toBe(true);
+    expect(caches.contents('coaxo-heavy')).toEqual({});
+  });
+
   it('copies from the current app what has not changed, without downloading it', async () => {
     await caches.seed('coaxo-10-2', {
       'modelo/ouvido.onnx?v=6': 'ear',
