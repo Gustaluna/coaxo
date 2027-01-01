@@ -2,7 +2,7 @@
 
 O app novo, em Next.js, exportado como site estático. **Ainda não é publicado:** quando fizer tudo o que o atual faz (`apps/legacy/`), vai ocupar o mesmo endereço, `/coaxo/`, de uma vez. Até lá, as entregas se juntam no ramo `por-ordem-na-casa`, e o app atual, que continua no ar, só recebe correção de defeito. Plano e regras: [spec do site novo](../../docs/specs/2026-12-31-site-novo/spec.md). Processo e estilo: [`PROCESSO.md`](../../docs/PROCESSO.md) e [`ESTILO.md`](../../docs/ESTILO.md).
 
-**Hoje (entrega E2):** a moldura do app atual (faixa de cima, abas, voltar, folha e avisos), a primeira tela com a mata e a perereca, ainda sem modelo ("Preparando o ouvido do app…", botão "Ouvir" apagado), e a página "Sapo, rã ou perereca?" inteira, com os modelos em 3D, os desenhos, as fontes e os cantos. Onde falta, aparece "Esta parte ainda está sendo feita.". Não pede microfone, câmera nem lugar, não guarda nada no aparelho e não registra service worker.
+**Hoje (entregas E2 e E4):** a moldura do app atual (faixa de cima, abas, voltar, folha e avisos), a primeira tela com a mata e a perereca, ainda sem modelo ("Preparando o ouvido do app…", botão "Ouvir" apagado), e a página "Sapo, rã ou perereca?" inteira, com os modelos em 3D, os desenhos, as fontes e os cantos. Em "Por perto", a lista e a busca de todas as espécies ("Aqui" pede um lugar e "Por país" ainda não foi feito), e a página de cada uma: fotos, cantos, mapa, tamanho em 3D e fontes. Onde falta, aparece "Esta parte ainda está sendo feita.". Não pede microfone, câmera nem lugar, não guarda nada no aparelho e não registra service worker.
 
 ## Como rodar
 
@@ -77,6 +77,9 @@ Para testar nos celulares, o app fica neste computador e um **túnel** (um ender
 | `src/frame/`                 | a moldura: faixa de cima, abas, voltar, folha e avisos           |
 | `src/home/`                  | a primeira tela: a mata, a perereca e os olhos                   |
 | `src/groups/`                | a página "Sapo, rã ou perereca?" e os desenhos dela (`figures/`) |
+| `src/nearby/`                | "Por perto": a lista e a busca de todas as espécies              |
+| `src/species/`               | as linhas de espécie e a página de cada uma (`page/`)            |
+| `src/map/`, `src/photos/`    | o mapa da espécie; as fotos e o que se pede ao iNaturalist       |
 | `src/viewer3d/`              | os modelos em 3D (WebGL puro)                                    |
 | `src/songs/`                 | os cantos e a folha dos tipos de canto                           |
 | `src/styles/`, `src/lib/`    | cores, fontes, regras gerais, classes comuns e funções comuns    |

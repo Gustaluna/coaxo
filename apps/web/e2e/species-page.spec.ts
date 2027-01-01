@@ -99,3 +99,13 @@ test('tells when the data did not open, and works on the next visit', async ({ p
   await openSpecies(page, 'Boana faber');
   await expect(page.locator(`${SCREEN} h2`).first()).toHaveText('Canto');
 });
+
+// The measures of the current app on a computer: the photos stand beside the page.
+test('has two columns at 1280 px, with a map 528 px wide', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await visit(page, 'Dendropsophus elegans');
+  const photos = await page.locator('#tela-especie [data-fotos]').boundingBox();
+  const map = await page.locator('#tela-especie [data-mapa]').boundingBox();
+  expect(map?.width).toBe(528);
+  expect((photos?.x ?? 0) + (photos?.width ?? 0)).toBeLessThanOrEqual(map?.x ?? 0);
+});

@@ -73,7 +73,8 @@ export function SpeciesSongsContent({ sci, songs, types, onExplain }: Props) {
                 // biome-ignore lint/suspicious/noArrayIndexKey: a fixed list of a file
                 <li key={i}>
                   <b>{type.nome}</b>
-                  {`: ${type.curto}. ${text}`.trim()}{' '}
+                  {/* One text node, as in the current app: two would be drawn a subpixel apart. */}
+                  {`${`: ${type.curto}. ${text}`.trim()} `}
                   <a
                     className={`${controls.source} fonte`}
                     target="_blank"

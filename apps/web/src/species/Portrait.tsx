@@ -3,10 +3,10 @@
 // retrato() and porFoto() of app.js: the eyes in the dark, then the photo when near the screen.
 
 import { type CSSProperties, useRef, useState } from 'react';
-import { useNearViewport } from '@/frame/use-near-viewport';
 import { Eyes } from '@/home/Eyes';
 import { loadThumbnail, type SpeciesPhoto } from '@/photos/species-photos';
 import styles from './portrait.module.css';
+import { useNearInOrder } from './use-near-in-order';
 
 type Props = { sci: string; group?: string; inat?: number };
 
@@ -19,7 +19,7 @@ function Frame({ sci, group, inat }: Props) {
   const box = useRef<HTMLSpanElement>(null);
   const [shown, setShown] = useState<{ src: string; focus: SpeciesPhoto['foco'] } | null>(null);
 
-  useNearViewport(box, () => {
+  useNearInOrder(box, () => {
     loadThumbnail({ sci, inat })
       .catch(() => null)
       .then((photo) => {
