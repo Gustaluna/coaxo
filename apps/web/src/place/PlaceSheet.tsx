@@ -7,6 +7,7 @@ import { useSheet } from '@/frame/sheet';
 import { useToast } from '@/frame/toast';
 import type { Place } from '@/lib/place';
 import { savePreference, usePreferences } from '@/preferences/preferences';
+import { isRegionReady, updateRegion } from '@/region/region';
 import controls from '@/styles/controls.module.css';
 import { placeName, searchCities } from './cities';
 import styles from './place.module.css';
@@ -36,6 +37,10 @@ export function PlaceSheet() {
   const choose = (place: Place | null) => {
     close();
     savePreference('lugar', place);
+    // Provisional (E5, P1): P4 replaces it by the wait for the count and the final message.
+    if (isRegionReady()) {
+      void updateRegion();
+    }
     toast(place ? `Lugar escolhido: ${place.nome}.` : 'Sem lugar escolhido.');
   };
 

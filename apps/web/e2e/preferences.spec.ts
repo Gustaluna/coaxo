@@ -35,8 +35,13 @@ async function openApp(page: Page, siteDir: string): Promise<void> {
   site.serveFrom(siteDir);
   await page.goto(address);
   // The current app is ready once app.js runs, before "load"; its models never answer. The new
-  // one answers taps once React runs, which has no mark: wait for the network to be quiet.
-  await page.waitForLoadState(siteDir === NEW_DIR ? 'networkidle' : 'load');
+  // one answers taps once React runs. Its network never gets quiet, with lugar.onnx held.
+  if (siteDir === NEW_DIR) {
+    await page.waitForFunction(() => {
+      const main = document.querySelector('main');
+      return main !== null && Object.keys(main).some((key) => key.startsWith('__reactFiber'));
+    });
+  }
 }
 
 const readStored = (page: Page) => page.evaluate(() => ({ ...localStorage }));

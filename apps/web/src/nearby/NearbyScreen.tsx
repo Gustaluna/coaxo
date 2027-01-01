@@ -1,20 +1,28 @@
 'use client';
 
-// "Por perto": the search and the list of every species (listarEspecies() in app.js). "Aqui" with
-// the list of the place and "Por país" arrive in E5.
+// "Por perto": the search and the three lists (listarEspecies() in app.js). What is on screen is
+// a picture of the moment the list was made: coming back from a species shows that same picture.
 
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { NOT_MIGRATED_MESSAGE } from '@/frame/NotMigrated';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useNavigation } from '@/frame/navigation';
 import { Screen } from '@/frame/Screen';
-import { useToast } from '@/frame/toast';
 import { loadAppSpecies } from '@/lib/app-species';
 import { GrowingList } from '@/lib/GrowingList';
 import { loadPhotoSpecies } from '@/lib/photo-species';
+import type { Place } from '@/lib/place';
 import { toSearchKey } from '@/lib/text';
 import { loadWorld } from '@/lib/world';
+import { usePlaceSheet } from '@/place/use-place-sheet';
+import { readPreferences, savePreference } from '@/preferences/preferences';
+import { onRegionChange, type Region, readRegion } from '@/region/region';
 import { OtherSpeciesRow, SpeciesRow } from '@/species/SpeciesRow';
 import controls from '@/styles/controls.module.css';
+import { CountryPicker } from './country/CountryPicker';
+import { countryOptions, firstCountry, listCountry } from './country/countries';
+import { HereCount } from './here/HereCount';
+import { HereList } from './here/HereList';
+import { KeepRegion } from './here/KeepRegion';
+import type { GroupFilter } from './here/types';
 import styles from './nearby.module.css';
 import { countText, listAll, type NearbyItem, type NearbyLists, searchSpecies } from './search';
 
@@ -30,11 +38,34 @@ const FILTERS = [
 type Filter = (typeof FILTERS)[number][0];
 
 /** What the list on screen was made from. A new object makes it again, from the top. */
-type Build = { key: string; filter: Filter };
+type Build = {
+  id: number;
+  key: string;
+  filter: Filter;
+  /** The place and its count at that moment. */
+  place: Place | null;
+  region: Region | null;
+};
+
+let lastBuild = 0;
+
+function makeBuild(typed: string, filter: Filter): Build {
+  lastBuild += 1;
+  return {
+    id: lastBuild,
+    key: toSearchKey(typed),
+    filter,
+    place: readPreferences().lugar,
+    region: readRegion(),
+  };
+}
+
+// The album arrives in E7.
+const ALBUM: ReadonlySet<string> = new Set();
 
 export function NearbyScreen() {
   const { current, visit, returned } = useNavigation();
-  const toast = useToast();
+  const openPlace = usePlaceSheet();
   const [typed, setTyped] = useState('');
   const [filter, setFilter] = useState<Filter>('aqui');
   const [build, setBuild] = useState<Build | null>(null);
@@ -42,15 +73,25 @@ export function NearbyScreen() {
   const [lists, setLists] = useState<NearbyLists | null>(null);
   // The list whose answer has already arrived.
   const [answered, setAnswered] = useState<Build | null>(null);
+  const [group, setGroup] = useState<GroupFilter>('todos');
+  // Decided once, at the first "Por país": changing the place later does not change it.
+  const [country, setCountry] = useState<string | null>(null);
   const typing = useRef<ReturnType<typeof setTimeout>>(undefined);
+  // What is in the search field and the screen shown, for who is called from outside React.
+  const field = useRef('');
+  const shownScreen = useRef(current.tela);
+  shownScreen.current = current.tela;
 
-  // Coming back from a species, the list stays as it was; coming in by the tab, it is made again.
-  if (current.tela === 'perto' && seenVisit !== visit) {
-    setSeenVisit(visit);
-    if (!returned || !build) {
-      setBuild({ key: toSearchKey(typed), filter });
-    }
-  }
+  // A count that is done makes the list again if "Por perto" is on screen, whatever it shows.
+  useLayoutEffect(
+    () =>
+      onRegionChange(() => {
+        if (shownScreen.current === 'perto') {
+          setBuild((old) => makeBuild(field.current, old?.filter ?? 'aqui'));
+        }
+      }),
+    [],
+  );
 
   // Asked at each new list, as listarEspecies() does: what arrived stays cached, and a file that
   // failed is downloaded again.
@@ -83,6 +124,20 @@ export function NearbyScreen() {
   const searching = Boolean(build?.key);
   const here = !searching && build?.filter === 'aqui';
   const byCountry = !searching && build?.filter === 'pais';
+  const world = known?.world;
+  const options = useMemo(() => (world ? countryOptions(world) : []), [world]);
+
+  useEffect(() => {
+    if (!byCountry || country || options.length === 0) {
+      return;
+    }
+    firstCountry(options).then(
+      // A choice made in the meantime wins.
+      (first) => setCountry((old) => old ?? first),
+      (error: unknown) => console.error(error),
+    );
+  }, [byCountry, country, options]);
+
   const { items, count } = useMemo((): { items: NearbyItem[] | null; count: string } => {
     if (known && build?.key) {
       const found = searchSpecies(build.key, known);
@@ -92,14 +147,34 @@ export function NearbyScreen() {
       const all = listAll(known);
       return { items: all.items, count: all.text };
     }
+    if (known && build?.filter === 'pais' && country) {
+      const listed = listCountry(country, known);
+      return { items: listed.items, count: listed.text };
+    }
     return { items: null, count: '' };
-  }, [known, build]);
+  }, [known, build, country]);
+
+  // With a place and no count yet, only the notice; with no place, the invitation.
+  const preparing = here && build?.place && !build.region;
+  const local =
+    here && build?.place && build.region ? { place: build.place, region: build.region } : null;
+  const invitation = here && !build?.place;
+
+  // Coming back from a species, the list stays as it was, unless there was none: the current app
+  // looks for anything in the two lists. Coming in by the tab, it is made again.
+  if (current.tela === 'perto' && seenVisit !== visit) {
+    setSeenVisit(visit);
+    if (!returned || !build || preparing || (!here && !items)) {
+      setBuild(makeBuild(typed, filter));
+    }
+  }
 
   const type = (text: string) => {
     setTyped(text);
+    field.current = text;
     clearTimeout(typing.current);
     typing.current = setTimeout(
-      () => setBuild((old) => ({ key: toSearchKey(text), filter: old?.filter ?? 'aqui' })),
+      () => setBuild((old) => makeBuild(text, old?.filter ?? 'aqui')),
       TYPING_MS,
     );
   };
@@ -108,8 +183,20 @@ export function NearbyScreen() {
     // A search still waiting would list the text that the filter has just cleared.
     clearTimeout(typing.current);
     setTyped('');
+    field.current = '';
     setFilter(next);
-    setBuild({ key: '', filter: next });
+    setBuild(makeBuild('', next));
+  };
+
+  const chooseGroup = (next: GroupFilter) => {
+    setGroup(next);
+    setBuild(makeBuild(field.current, filter));
+  };
+
+  const chooseCountry = (code: string) => {
+    savePreference('pais', code);
+    setCountry(code);
+    setBuild(makeBuild(field.current, filter));
   };
 
   const listProps = { id: 'especies', className: `${controls.list} lista` };
@@ -141,35 +228,55 @@ export function NearbyScreen() {
           </button>
         ))}
       </div>
-      {/* #por-pais and #guardar-fotos stay hidden until E5 fills them. */}
-      <label id="por-pais" className={styles.byCountry} hidden>
+      {/* biome-ignore lint/a11y/noLabelWithoutControl: CountryPicker is the <select> inside it */}
+      <label id="por-pais" className={styles.byCountry} hidden={!byCountry}>
         <span className={`${controls.soft} suave`}>País</span>
-        <select id="pais" className={controls.field} />
+        <CountryPicker
+          options={options}
+          value={country ?? options[0]?.code ?? ''}
+          onChange={chooseCountry}
+        />
       </label>
       <p id="conta" className={`${controls.soft} suave`}>
+        {preparing && 'Preparando a lista da sua região…'}
+        {local && <HereCount place={local.place} here={local.region.here} album={ALBUM} />}
         {count}
       </p>
-      <button
-        type="button"
-        id="guardar-fotos"
-        className={`${controls.quiet} ${styles.keepPhotos} quieto`}
-        hidden
-      />
+      {local ? (
+        <KeepRegion key={build?.id} place={local.place} here={local.region.here} />
+      ) : (
+        <button
+          type="button"
+          id="guardar-fotos"
+          className={`${controls.quiet} ${styles.keepPhotos} quieto`}
+          hidden
+        />
+      )}
       <div id="perto" className={styles.nearby}>
-        {here && (
+        {invitation && (
           <div className={`${controls.empty} ${styles.noPlace} vazio`}>
             Diga onde você está para ver os sapos, as rãs e as pererecas da sua região.
             <button
               type="button"
               className={`${controls.solid} cheio`}
               data-abrir-lugar=""
-              onClick={() => toast(NOT_MIGRATED_MESSAGE)}
+              onClick={openPlace}
             >
               Escolher lugar
             </button>
           </div>
         )}
-        {byCountry && <p>{NOT_MIGRATED_MESSAGE}</p>}
+        {local && (
+          // A list made again is a new one, as the current app writes it all again.
+          <HereList
+            key={build?.id}
+            place={local.place}
+            here={local.region.here}
+            album={ALBUM}
+            group={group}
+            onGroup={chooseGroup}
+          />
+        )}
       </div>
       {items?.length === 0 ? (
         <ul {...listProps}>

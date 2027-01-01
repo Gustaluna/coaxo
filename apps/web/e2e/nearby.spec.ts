@@ -22,22 +22,6 @@ async function showAll(page: Page): Promise<void> {
   await expect(count(page)).toHaveText(ALL);
 }
 
-test('opens on "Aqui", asking for the place; "Por país" is not ready yet', async ({ page }) => {
-  await expect(filter(page, 'aqui')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#perto .vazio')).toContainText(
-    'Diga onde você está para ver os sapos, as rãs e as pererecas da sua região.',
-  );
-  await expect(count(page)).toHaveText('');
-  await expect(page.locator('#por-pais')).toBeHidden();
-  await expect(page.locator('#guardar-fotos')).toBeHidden();
-  await page.getByRole('button', { name: 'Escolher lugar' }).last().click();
-  await expect(page.locator('#recado')).toHaveText('Esta parte ainda está sendo feita.');
-
-  await filter(page, 'pais').click();
-  await expect(page.locator('#perto')).toHaveText('Esta parte ainda está sendo feita.');
-  await expect(rows(page)).toHaveCount(0);
-});
-
 test('searches every species, and a filter clears the search', async ({ page }) => {
   await showAll(page);
   const search = page.locator('#busca');

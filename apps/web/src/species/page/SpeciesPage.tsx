@@ -7,6 +7,7 @@ import { groupOf } from '@/groups/group-of';
 import type { Place } from '@/lib/place';
 import { SpeciesMap } from '@/map/SpeciesMap';
 import { PhotoStrip } from '@/photos/PhotoStrip';
+import type { Situation } from '@/region/situations';
 import { SongTypeButtons } from '@/songs/SongTypeButtons';
 import controls from '@/styles/controls.module.css';
 import type { Dossier } from '../dossier';
@@ -26,8 +27,6 @@ import { Sources } from './Sources';
 import { STATUS_KEYS, Status } from './Status';
 import { sizes } from './sizes';
 import styles from './species-page.module.css';
-
-export type Situation = 'esperada' | 'rara' | 'longe' | 'fora';
 
 const SITUATIONS: Record<Situation, string> = {
   esperada: 'é esperada',
