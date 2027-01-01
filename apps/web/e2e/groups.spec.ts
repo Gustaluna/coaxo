@@ -218,3 +218,42 @@ test('starts at the top on a new visit and on a new part', async ({ page }) => {
   await expect(page.locator(`${SCREEN} h1`)).toBeVisible();
   await expect.poll(() => scrollTop(page)).toBe(0);
 });
+
+const chooseRecife = async (page: Page) => {
+  await page.locator('body[data-place-ready]').waitFor();
+  await page.locator('#abrir-lugar').click();
+  await page.locator('#busca-cidade').fill('Recife');
+  await page.locator('#cidades button', { hasText: 'Recife, PE' }).click();
+  await expect(page.locator('#recado')).toHaveText(/^Pronto: /);
+};
+
+test('shows the species of the group expected at the place, opening one', async ({ page }) => {
+  await page.goto(APP);
+  await chooseRecife(page);
+  await page.click('[data-grupos]');
+  await expect(page.locator(`${SCREEN} .regiao`)).toHaveCount(0);
+
+  for (const [group, title] of [
+    ['sapo', 'Sapos'],
+    ['ra', 'Rãs'],
+    ['perereca', 'Pererecas'],
+  ]) {
+    await page.click(`[data-aba-grupo=${group}]`);
+    const block = page.locator(`${SCREEN} .bloco:has(> .regiao)`);
+    await expect(block.locator('h2')).toHaveText(`${title} em Recife, PE`);
+    const found = await block.locator('li').count();
+    expect(found).toBeGreaterThan(0);
+    expect(found).toBeLessThanOrEqual(12);
+  }
+  // Between the story and the families.
+  const headings = await page.locator(`${SCREEN} h2`).allTextContents();
+  expect(headings.indexOf('As famílias')).toBe(headings.indexOf('Pererecas em Recife, PE') + 1);
+
+  const first = page.locator(`${SCREEN} .regiao button`).first();
+  await expect(first.locator('.mini')).toHaveCSS('width', '88px');
+  const sci = await first.getAttribute('data-sci');
+  await first.click();
+  await expect(page.locator('#tela-especie h1, #tela-especie .cientifico').last()).toContainText(
+    sci as string,
+  );
+});
