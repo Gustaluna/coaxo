@@ -1,0 +1,77 @@
+/* .mapa and .legenda of estilo.css. */
+.map {
+  position: relative;
+  margin: 0 calc(var(--lado) * -1);
+}
+
+.map canvas {
+  display: block;
+  width: 100%;
+  height: min(78vw, 420px);
+  mask-image: linear-gradient(transparent, black 9%, black 91%, transparent);
+}
+
+.map .world {
+  position: absolute;
+  right: 16px;
+  bottom: 22px;
+  min-height: 42px;
+  background: var(--map-button);
+}
+
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 16px;
+  color: var(--musgo);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.legend .country {
+  background: var(--map-country);
+}
+
+.legend .introduced {
+  background: var(--map-introduced);
+}
+
+.legend .area {
+  background: var(--map-area);
+}
+
+.legend .record {
+  background: var(--map-record);
+}
+
+.legend .you {
+  background: var(--map-you);
+}
+
+.legend .gbif {
+  background: var(--map-gbif);
+}
+
+@media (min-width: 900px) {
+  .map {
+    margin: 0;
+  }
+
+  .map canvas {
+    height: 380px;
+  }
+}
