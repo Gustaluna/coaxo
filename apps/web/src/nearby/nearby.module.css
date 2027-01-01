@@ -1,0 +1,46 @@
+/* "Por perto": the rules of #tela-perto, #perto, #por-pais and #guardar-fotos in estilo.css. */
+
+.screen {
+  --larga: 1080px;
+  /* Nothing changes height after it is ready; the browser's correction pulled the page back. */
+  overflow-anchor: none;
+}
+
+.byCountry {
+  display: grid;
+}
+
+.nearby {
+  display: grid;
+  gap: 34px;
+}
+
+.nearby:empty {
+  display: none;
+}
+
+.nearby section {
+  display: grid;
+  gap: 18px;
+}
+
+/* Wins over the padding of .empty, as the style attribute of the current app. */
+.nearby > .noPlace {
+  padding-inline: 0;
+}
+
+/* Wins over .quiet and its hover, as the id does in the current app. */
+.screen button.keepPhotos {
+  justify-self: start;
+  min-height: 40px;
+  margin-top: -10px;
+  padding: 0;
+  box-shadow: none;
+  font-size: 17.5px;
+  font-weight: 400;
+  color: var(--musgo);
+  text-decoration: underline;
+  text-decoration-color: var(--iris);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}

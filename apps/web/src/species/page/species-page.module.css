@@ -1,0 +1,109 @@
+/* The page of a species in estilo.css. */
+@import "./species-page.tokens.css";
+
+/* #tela-especie of estilo.css: the rules of the <section> itself. */
+section.screen {
+  gap: 0;
+  padding-top: 0;
+}
+
+.title {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding: 0 0 26px;
+  margin-top: -62px;
+}
+
+.title h1 {
+  font-size: clamp(38px, 10.5vw, 50px);
+}
+
+.scientific {
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--scientific);
+}
+
+.scientific i {
+  letter-spacing: 0.005em;
+}
+
+.here {
+  color: var(--broto);
+}
+
+.here[data-situacao="rara"] {
+  color: var(--iris);
+}
+
+.here[data-situacao="longe"],
+.here[data-situacao="fora"] {
+  color: var(--urucum);
+}
+
+.alert {
+  border-left: 3px solid var(--urucum);
+  padding: 4px 0 4px 16px;
+  color: var(--alert-text);
+}
+
+.inSentence {
+  color: var(--luar);
+  text-decoration: underline;
+  text-decoration-color: var(--iris);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.level {
+  font-family: var(--serifa);
+  font-size: 21px;
+}
+
+.level[data-nivel="1"] {
+  color: var(--iris);
+}
+
+.level[data-nivel="2"],
+.level[data-nivel="3"] {
+  color: var(--urucum);
+}
+
+.labels {
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 1.25;
+  color: var(--musgo);
+  text-align: center;
+}
+
+.labels b {
+  display: block;
+  color: var(--luar);
+  font-weight: 500;
+  font-size: 18px;
+}
+
+/* Two columns: the photos stand still on one side (their rules are of the photos), the text runs
+   on the other. */
+@media (min-width: 900px) {
+  section.screen {
+    --larga: 1120px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 64px;
+  }
+
+  /* Without weight, so that the photos can take the first column with a single class. */
+  :where(.screen) > * {
+    grid-column: 2;
+  }
+
+  .title {
+    margin-top: 0;
+    padding-top: calc(var(--alto) + 12px);
+  }
+}

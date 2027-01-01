@@ -42,6 +42,17 @@ Lista do que foi resolvido sem perguntar, porque a regra é fazer igual ao site 
 | E4 | Em que ordem saem as "Referências completas"? | Na ordem em que a página usa cada fonte (`pagina.js`) | Igual |
 | ET | O servidor de teste entrega áudio em pedaços? | O GitHub Pages entrega (conferido em 31/12/2026) | Igual, para o canto tocar no iPhone |
 
+## Como as cenas da E4 são medidas
+
+O navegador dos testes não desenha sempre igual, mesmo com o app atual dos dois lados. Em vez de aumentar a tolerância (continua 8) ou esconder um pedaço da tela, `apps/web/e2e/fidelity/e4.fidelity.ts` muda as condições, igualmente nos dois apps:
+
+| Medida | Por quê |
+| --- | --- |
+| Chrome com `--disable-partial-raster`, `--disable-checker-imaging` e `--num-raster-threads=1` | Miniaturas e a lupa do campo de busca saíam com outra suavização de uma vez para outra |
+| A janela que junta os pedidos ao iNaturalist vale 1 s, e não 80 ms | Perto dos 80 ms, as mesmas linhas ora saíam num pedido, ora em dois. Os 80 ms são conferidos nos testes de unidade das fotos |
+| `fotos.json` é carregado antes de abrir a espécie (por uma busca) | As fotos da página e as de "Cantos parecidos" disputavam esse arquivo, e a ordem dos números no pedido mudava |
+| Espera fixa de 3 s (`GATHERED_MS`) depois de abrir "Todas", de buscar, de abrir uma espécie e de rolar a lista | Dá tempo de o pedido juntado (1 s nos testes) sair antes de a tela ser lida. É uma espera por relógio, não por um sinal da tela: num computador muito carregado pode não bastar |
+
 ## Defeitos do site atual, copiados
 
 | Entrega | Defeito | Onde |
@@ -51,6 +62,7 @@ Lista do que foi resolvido sem perguntar, porque a regra é fazer igual ao site 
 | E2 | Em aparelho sem 3D (WebGL), a moeda de "O menor" fica enorme (761 px de largura numa tela de 1280) | "O menor e o maior", `montar3d`, em `bicho3d.js` |
 | E3 | Com a folha aberta, o recado "Não consegui sua localização..." fica por trás dela. Lido no código, ainda não visto no navegador | Folha do lugar, `app.js` e `estilo.css` |
 | E4 | Ao mudar o tamanho da janela, o mapa estica em vez de ser desenhado de novo. Lido no código, ainda não visto no navegador | "Onde ocorre", `mapa.js` |
+| E4 | Em tela larga, tocar num botão longe das fotos (como "Ver o mundo") deixa a foto cortada em parte de um círculo. Visto em 1280 × 800, com menos movimento, nos dois apps (cena `map-world-1280x800`) | Fotos da espécie, `.fotos` em `estilo.css` e o toque em `app.js` |
 
 ## Textos novos, sem modelo no site atual
 
