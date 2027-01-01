@@ -185,7 +185,8 @@ async function legacyFicha(): Promise<{ ficha: RecordData; counted: unknown[] }>
     { tela: 'ouvir' },
     () => undefined,
   );
-  await guardar({ decisor, quando: WHEN }, new Int16Array(6 * RATE), RATE, 'microfone');
+  // comecar() and analisarArquivo() default dito to null.
+  await guardar({ decisor, quando: WHEN, dito: null }, new Int16Array(6 * RATE), RATE, 'microfone');
   return { ficha, counted };
 }
 

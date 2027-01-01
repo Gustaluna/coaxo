@@ -156,7 +156,7 @@ export async function saveRecording(ended: Ended, joinTo?: OpenRecord): Promise<
     duvida,
     anuro,
     barulho,
-    conferir: undefined,
+    conferir: null,
     achados,
     fotos: [...(joinTo?.record.fotos ?? [])],
   };

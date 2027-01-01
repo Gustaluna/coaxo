@@ -31,7 +31,6 @@ vi.mock('@/listening/bridge', () => ({
 }));
 vi.mock('@/preferences/preferences', () => ({ readPreferences: () => ({ lugar: null }) }));
 
-const dialog = new EventTarget();
 let seconds = 10;
 
 beforeEach(() => {
@@ -41,7 +40,6 @@ beforeEach(() => {
   }
   fake.decode.mockImplementation(async () => new Float32Array(seconds * 32000));
   fake.listen.mockResolvedValue({ scores: new Float32Array(1), frog: 0.9 });
-  vi.stubGlobal('document', { getElementById: () => dialog });
   vi.stubGlobal(
     'Audio',
     class {
@@ -121,7 +119,8 @@ describe('analyzing it', () => {
   it('stores nothing when the sheet is closed in the middle', async () => {
     const { analyzeFile } = await load();
     fake.listen.mockImplementation(async () => {
-      dialog.dispatchEvent(new Event('close'));
+      // What FileSheet calls when its sheet closes.
+      fake.openSheet.mock.calls[0]?.[0].props.onCancel();
       return {};
     });
     const finish = vi.fn(async () => undefined);
@@ -138,5 +137,23 @@ describe('analyzing it', () => {
     await analyzeFile(file(), { finish });
     expect(finish).not.toHaveBeenCalled();
     expect(fake.closeSheet).not.toHaveBeenCalled();
+  });
+});
+
+describe('the "close" of the sheet', () => {
+  it('cancels only when the sheet is closed: the late one of another sheet is ignored', async () => {
+    const { watchCancel } =
+      await vi.importActual<typeof import('@/listening/FileSheets')>('@/listening/FileSheets');
+    const dialog = Object.assign(new EventTarget(), { open: true });
+    const cancel = vi.fn();
+    const stop = watchCancel(dialog as unknown as HTMLDialogElement, cancel);
+    dialog.dispatchEvent(new Event('close'));
+    expect(cancel).not.toHaveBeenCalled();
+    dialog.open = false;
+    dialog.dispatchEvent(new Event('close'));
+    expect(cancel).toHaveBeenCalledOnce();
+    stop();
+    dialog.dispatchEvent(new Event('close'));
+    expect(cancel).toHaveBeenCalledOnce();
   });
 });

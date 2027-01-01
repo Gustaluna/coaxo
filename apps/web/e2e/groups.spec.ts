@@ -220,7 +220,7 @@ test('starts at the top on a new visit and on a new part', async ({ page }) => {
 });
 
 const chooseRecife = async (page: Page) => {
-  await page.locator('body[data-place-ready]').waitFor();
+  await page.locator('body[data-pronto]').waitFor();
   await page.locator('#abrir-lugar').click();
   await page.locator('#busca-cidade').fill('Recife');
   await page.locator('#cidades button', { hasText: 'Recife, PE' }).click();

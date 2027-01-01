@@ -166,7 +166,7 @@ test.describe('with the model open', () => {
     // Week 48, that of the numbers below.
     await page.clock.setFixedTime(new Date('2026-12-31T21:00:00-03:00'));
     await openApp(page);
-    await page.locator('body[data-place-ready]').waitFor();
+    await page.locator('body[data-pronto]').waitFor();
   });
 
   test('choosing a place tells how many are expected there, after the count', async ({ page }) => {
@@ -181,7 +181,7 @@ test.describe('with the model open', () => {
     await expect(page.locator('#recado')).toHaveText(/^Pronto: /);
     // A new page: no message left on screen, and the place kept.
     await page.reload();
-    await page.locator('body[data-place-ready]').waitFor();
+    await page.locator('body[data-pronto]').waitFor();
     await page.locator('#abrir-lugar').click();
     await page.locator('[data-sem-lugar]').click();
     await expect(page.locator('#nome-lugar')).toHaveText('Escolher lugar');

@@ -38,7 +38,7 @@ test('walking through everything writes nothing but the scope', async ({ page })
   const database = await dumpStorage(page);
   const before = await preferences(page);
   await page.goto('/coaxo/', { waitUntil: 'networkidle' });
-  await page.locator('body[data-place-ready]').waitFor();
+  await page.locator('body[data-pronto]').waitFor();
   let tapped = 0;
 
   await tab(page, 'Registros').click();

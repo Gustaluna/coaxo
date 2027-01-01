@@ -96,9 +96,7 @@ export async function analyzeFile(
     cancelled = true;
   };
   setFileProgress(0);
-  openSheet(createElement(FileSheet, { name: file.name }));
-  const dialog = document.getElementById('folha');
-  dialog?.addEventListener('close', cancel, { once: true });
+  openSheet(createElement(FileSheet, { name: file.name, onCancel: cancel }));
   try {
     for (let i = 0; i === 0 || i + size <= sound.length; i += step) {
       if (cancelled) {
@@ -118,7 +116,6 @@ export async function analyzeFile(
     console.error(error);
     return;
   }
-  dialog?.removeEventListener('close', cancel);
   closeSheet();
   await finish({
     sound: to16Bit(sound),

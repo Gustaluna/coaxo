@@ -2,7 +2,7 @@
 
 // The sheets of the microphone and of a sound file, as app.js writes them.
 
-import { useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import controls from '@/styles/controls.module.css';
 
 const SOLID = `${controls.solid} cheio`;
@@ -71,12 +71,32 @@ function subscribe(listener: () => void) {
   };
 }
 
-export function FileSheet({ name }: { name: string }) {
+/**
+ * The sheet closing is the person giving up. The current app also takes the late "close" of the
+ * sheet shown before, which stops the analysis and leaves this one standing: here an event that
+ * arrives with the sheet open is not ours.
+ */
+export function watchCancel(dialog: HTMLDialogElement, onCancel: () => void): () => void {
+  const closed = () => {
+    if (!dialog.open) {
+      onCancel();
+    }
+  };
+  dialog.addEventListener('close', closed);
+  return () => dialog.removeEventListener('close', closed);
+}
+
+export function FileSheet({ name, onCancel }: { name: string; onCancel(): void }) {
   const value = useSyncExternalStore(
     subscribe,
     () => done,
     () => 0,
   );
+  // After the draw, when the dialog is already open with this content.
+  useEffect(() => {
+    const dialog = document.getElementById('folha') as HTMLDialogElement | null;
+    return dialog ? watchCancel(dialog, onCancel) : undefined;
+  }, [onCancel]);
   return (
     <>
       <h2>Ouvindo o arquivo</h2>
