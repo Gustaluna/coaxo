@@ -15,7 +15,8 @@ export type Finding = {
 };
 
 export type PhotoLook = {
-  versao?: number;
+  /** The current app writes the text of olho.json; nobody reads it. */
+  versao?: string | number;
   anuro: number;
   outros: Record<string, number>;
   especies: [sci: string, p: number][];
@@ -34,6 +35,8 @@ export type RecordData = {
   achados: Finding[];
   duvida?: string[];
   anuro?: boolean;
+  /** The verdict of "Conferir um nome" (E11); null on every other record. */
+  conferir?: unknown;
   barulho?: string | null;
   fotos?: RecordPhoto[];
   resumo?: string;
