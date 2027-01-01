@@ -3,6 +3,7 @@
 
 import { expect, type Page, test } from '@playwright/test';
 import { fakeAnswer } from './fake-internet';
+import { fillStorage, STORED_DATA } from './stored-data';
 
 const APP = '/coaxo/';
 const SCREEN = '#tela-especie';
@@ -169,4 +170,18 @@ test('keeps the place of when the page opened, until the next visit', async ({ p
   await page.goBack();
   await page.goForward();
   await expect(page.locator(here)).toContainText('Em Manaus, AM');
+});
+
+test('counts the encounters of the album and opens the sticker', async ({ page }) => {
+  await page.goto(APP);
+  await page.locator('[data-grupos]').waitFor();
+  await fillStorage(page, STORED_DATA);
+  // Boana faber has two encounters in the stored data; Boana atlantica none.
+  await visit(page, 'Boana faber');
+  await expect(page.locator(`${SCREEN} [data-fig]`)).toHaveText('No seu álbum: 2 encontros');
+  await page.click(`${SCREEN} [data-fig]`);
+  await expect(page.locator('#tela-figurinha')).toBeVisible();
+
+  await visit(page, 'Boana atlantica');
+  await expect(page.locator(`${SCREEN} [data-fig]`)).toHaveText('Ainda falta no seu álbum');
 });

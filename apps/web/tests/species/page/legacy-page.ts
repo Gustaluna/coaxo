@@ -13,6 +13,8 @@ export type LegacyInput = {
   ensinar: boolean;
   parecidas: string[];
   byPhoto: boolean;
+  /** album.vezes(). */
+  noAlbum?: number;
 };
 
 const source = readLegacy('pagina.js');

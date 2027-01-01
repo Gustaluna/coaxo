@@ -4,6 +4,7 @@
 // spectrogram and "Mais" come with E8 and E9.
 
 import { type CSSProperties, useRef } from 'react';
+import { useAlbum } from '@/album/album-store';
 import { useNavigation } from '@/frame/navigation';
 import { Screen } from '@/frame/Screen';
 import { useToast } from '@/frame/toast';
@@ -19,11 +20,12 @@ export function HomeScreen() {
   const { current, open } = useNavigation();
   const toast = useToast();
   const frog = useRef<HTMLButtonElement>(null);
+  const album = useAlbum();
   // The frog only looks around once there is a model, which marks the body (E8).
   useFrogGaze(frog, () => current.tela !== 'ouvir' || !document.body.dataset.pronto);
   return (
     <Screen name="ouvir" className={styles.home} data-estado="carregando">
-      <Forest albumCount={0}>
+      <Forest albumCount={album ? album.bySpecies.size : null}>
         <button
           ref={frog}
           type="button"

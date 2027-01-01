@@ -96,8 +96,17 @@ export function ForestFront({ scene }: { scene: ForestScene }) {
   );
 }
 
-/** The night forest around the frog button. albumCount lights one pair of eyes per species. */
-export function Forest({ albumCount, children }: { albumCount: number; children: ReactNode }) {
+/**
+ * The night forest around the frog button. albumCount lights one pair of eyes per species; null
+ * while the album is not read, and then nothing is drawn yet, as in the current app.
+ */
+export function Forest({
+  albumCount,
+  children,
+}: {
+  albumCount: number | null;
+  children: ReactNode;
+}) {
   const root = useRef<HTMLDivElement>(null);
   const [scene, setScene] = useState<ForestScene | null>(null);
   const onHome = useNavigation().current.tela === 'ouvir';
@@ -105,7 +114,7 @@ export function Forest({ albumCount, children }: { albumCount: number; children:
   const grow = useCallback(() => {
     const element = root.current;
     // A hidden screen has no size; it is drawn when it comes back.
-    if (!element?.clientWidth || !element.clientHeight) {
+    if (albumCount === null || !element?.clientWidth || !element.clientHeight) {
       return;
     }
     const { clientWidth, clientHeight } = element;

@@ -11,6 +11,7 @@ import type { Situation } from '@/region/situations';
 import { SongTypeButtons } from '@/songs/SongTypeButtons';
 import controls from '@/styles/controls.module.css';
 import type { Dossier } from '../dossier';
+import { usePageExtras } from '../page-extras';
 import { Block } from './Block';
 import { knownKeys } from './citations';
 import { Food } from './Food';
@@ -45,6 +46,7 @@ export function SpeciesPage({
   place: Place | null;
 }) {
   const { open, back } = useNavigation();
+  const { encounters } = usePageExtras();
   const { sci, pop, ap, en, fam, grupo, inat, poison, song, sources } = dossier;
   // The text at the top: about the species, or else about its family.
   const about = dossier.about || dossier.familyText;
@@ -112,7 +114,9 @@ export function SpeciesPage({
           data-fig={sci}
           onClick={() => open('figurinha', { sci })}
         >
-          Ainda falta no seu álbum
+          {encounters
+            ? `No seu álbum: ${encounters} ${encounters === 1 ? 'encontro' : 'encontros'}`
+            : 'Ainda falta no seu álbum'}
         </button>
         {poison?.level === 3 && (
           <p className={`${styles.alert} alerta`}>{`${POISON_LEVELS[3]}. ${poison.text}`}</p>
