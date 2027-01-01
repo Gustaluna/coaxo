@@ -2,9 +2,11 @@
 
 O app novo, em Next.js, exportado como site estático. **Ainda não é publicado:** quando fizer tudo o que o atual faz (`apps/legacy/`), vai ocupar o mesmo endereço, `/coaxo/`, de uma vez. Até lá, as entregas se juntam no ramo `por-ordem-na-casa`, e o app atual, que continua no ar, só recebe correção de defeito. Plano e regras: [spec do site novo](../../docs/specs/2026-12-31-site-novo/spec.md). Processo e estilo: [`PROCESSO.md`](../../docs/PROCESSO.md) e [`ESTILO.md`](../../docs/ESTILO.md).
 
-**Hoje (entregas E2, E3 e E4):** a moldura do app atual (faixa de cima, abas, voltar, folha e avisos), a primeira tela com a mata e a perereca, ainda sem modelo ("Preparando o ouvido do app…", botão "Ouvir" apagado), a página "Sapo, rã ou perereca?" inteira, com os modelos em 3D, os desenhos, as fontes e os cantos, a folha do lugar (GPS ou cidade) e os Ajustes, com as duas listas de créditos e a luz vermelha. Em "Por perto", a lista e a busca de todas as espécies ("Aqui" pede um lugar e "Por país" ainda não foi feito), e a página de cada uma: fotos, cantos, mapa, tamanho em 3D e fontes. Onde falta, aparece "Esta parte ainda está sendo feita.". "Quantas espécies o app reconhece" fica vazia até o modelo abrir, na E8, como no atual.
+**Hoje (entregas E2 a E5):** a moldura do app atual (faixa de cima, abas, voltar, folha e avisos), a primeira tela com a mata e a perereca, ainda sem modelo ("Preparando o ouvido do app…", botão "Ouvir" apagado), a página "Sapo, rã ou perereca?" inteira, com os modelos em 3D, os desenhos, as fontes e os cantos, a folha do lugar (GPS ou cidade) e os Ajustes, com as duas listas de créditos e a luz vermelha. Em "Por perto", "Aqui" (o que pode estar cantando no lugar escolhido, nesta época, com o modelo de lugar rodando no aparelho), "Por país", "Todas" e a busca, e a página de cada espécie: fotos, cantos, mapa, tamanho em 3D, fontes e, com um lugar, se é esperada ali. A página dos grupos mostra os "Sapos em (lugar)". Onde falta, aparece "Esta parte ainda está sendo feita.". "Quantas espécies o app reconhece" fica vazia até o modelo abrir, na E8, como no atual.
 
-Não pede microfone nem câmera, e só pede o lugar quando a pessoa toca em "Usar minha localização". No aparelho, só guarda o lugar, a sensibilidade, "espécies em teste" e a luz vermelha, nas mesmas chaves `coaxo-...` do `localStorage` que o atual usa. Não registra service worker.
+Ao abrir, baixa o modelo de lugar (`modelo/lugar.onnx`) e o programa que o roda (`vendor/ort/`); o lugar não sai do aparelho. "Guardar tudo daqui" ainda dá o aviso provisório (E6).
+
+Não pede microfone nem câmera, e só pede o lugar quando a pessoa toca em "Usar minha localização". No aparelho, só guarda o lugar, o país escolhido em "Por país", a sensibilidade, "espécies em teste" e a luz vermelha, nas mesmas chaves `coaxo-...` do `localStorage` que o atual usa. Não registra service worker.
 
 ## Como rodar
 
@@ -79,7 +81,8 @@ Para testar nos celulares, o app fica neste computador e um **túnel** (um ender
 | `src/frame/`                 | a moldura: faixa de cima, abas, voltar, folha e avisos           |
 | `src/home/`                  | a primeira tela: a mata, a perereca e os olhos                   |
 | `src/groups/`                | a página "Sapo, rã ou perereca?" e os desenhos dela (`figures/`) |
-| `src/nearby/`                | "Por perto": a lista e a busca de todas as espécies              |
+| `src/nearby/`                | "Por perto": "Aqui" (`here/`), "Por país" (`country/`) e a busca |
+| `src/model/`, `src/region/`  | o modelo de lugar (num Web Worker) e a conta do lugar            |
 | `src/species/`               | as linhas de espécie e a página de cada uma (`page/`)            |
 | `src/map/`, `src/photos/`    | o mapa da espécie; as fotos e o que se pede ao iNaturalist       |
 | `src/viewer3d/`              | os modelos em 3D (WebGL puro)                                    |

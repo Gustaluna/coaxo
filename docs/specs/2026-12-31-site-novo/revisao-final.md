@@ -47,6 +47,7 @@ Lista do que foi resolvido sem perguntar, porque a regra é fazer igual ao site 
 | E5 | O que faz "Guardar tudo daqui" antes da E6? | Guarda fotos e cantos da região (`perto.js`) | O botão aparece igual e dá o aviso provisório |
 | E5 | "Faltam no álbum" aparece antes de o app novo ler o álbum? | Aparece sempre; com o álbum vazio, mostra todas (`perto.js`) | Isso, até a E7 |
 | E5 | E se os contornos do mapa não abrirem em "Por país", com lugar e sem país guardado? | A lista fica vazia (`listarPais`, `app.js`) | Mostra o Brasil, que é o padrão do atual |
+| E5 | O código do Web Worker aparece como arquivo solto no site? | Não se aplica: o atual publica `ouvido.js` como está | O build do app novo publica, além do worker montado, uma cópia crua de `worker.ts` em `_next/static/media/` (vem da pré-renderização). Não é usada. O `tsconfig.json` passou a excluir `out/`, senão a conferência de tipos depois do build falhava. Rever antes da E13 |
 | ET | O servidor de teste entrega áudio em pedaços? | O GitHub Pages entrega (conferido em 31/12/2026) | Igual, para o canto tocar no iPhone |
 
 ## Como as cenas da E4 são medidas
@@ -59,6 +60,16 @@ O navegador dos testes não desenha sempre igual, mesmo com o app atual dos dois
 | A janela que junta os pedidos ao iNaturalist vale 1 s, e não 80 ms | Perto dos 80 ms, as mesmas linhas ora saíam num pedido, ora em dois. Os 80 ms são conferidos nos testes de unidade das fotos |
 | `fotos.json` é carregado antes de abrir a espécie (por uma busca) | As fotos da página e as de "Cantos parecidos" disputavam esse arquivo, e a ordem dos números no pedido mudava |
 | Espera fixa de 3 s (`GATHERED_MS`) depois de abrir "Todas", de buscar, de abrir uma espécie e de rolar a lista | Dá tempo de o pedido juntado (1 s nos testes) sair antes de a tela ser lida. É uma espera por relógio, não por um sinal da tela: num computador muito carregado pode não bastar |
+
+## Como as cenas da E5 são medidas
+
+`apps/web/e2e/fidelity/e5.fidelity.ts` usa as medidas da E4 (que passaram para `gathered.ts`, ao lado, sem mudar cena) e mais estas, iguais nos dois apps. A tolerância continua 8 e nada é escondido.
+
+| Medida | Por quê |
+| --- | --- |
+| A cidade é tocada sem mover o mouse, e o mouse sai de cima dos cartões antes de rolar | Em tela larga, o cartão que passa por baixo do mouse parado ganha o zoom de `:hover` num momento que muda de uma vez para outra |
+| Os cartões de "Aqui" são rolados em passos de 600 px, esperando 1,5 s em cada um | Rolando sem parar, os pedidos juntados ao iNaturalist se dividiam de um jeito a cada vez |
+| Na cena de animações de "Aqui", a contagem começa em "Por perto" | Com o modelo pronto, o atual abre os olhos da perereca na primeira tela, que é da E8 |
 
 ## Defeitos do site atual, copiados
 
