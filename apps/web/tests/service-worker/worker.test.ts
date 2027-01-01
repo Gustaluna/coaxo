@@ -78,6 +78,10 @@ let site: Record<string, string>;
 let offline: boolean;
 let redirects: Record<string, string>;
 let requests: { address: string; cache: string | undefined }[];
+/** Addresses whose connection drops in the middle of the answer. */
+let cut: Set<string>;
+/** Runs when an address is asked for, for what happens meanwhile. */
+let meanwhile: Record<string, () => Promise<void>>;
 let caches: FakeCaches;
 
 async function fakeFetch(asked: Asked, options?: { cache?: string }): Promise<Response> {
@@ -86,9 +90,15 @@ async function fakeFetch(asked: Asked, options?: { cache?: string }): Promise<Re
   if (offline) {
     throw new TypeError('Failed to fetch');
   }
+  await meanwhile[address]?.();
   const target = redirects[address];
   const body = site[target ?? address];
-  const response = new Response(body ?? 'not found', { status: body === undefined ? 404 : 200 });
+  // The headers arrive well; reading the body fails.
+  const halved = new ReadableStream({
+    pull: (controller) => controller.error(new TypeError('network error')),
+  });
+  const content = cut.has(address) ? halved : (body ?? 'not found');
+  const response = new Response(content, { status: body === undefined ? 404 : 200 });
   if (target) {
     Object.defineProperties(response, { redirected: { value: true }, url: { value: target } });
   }
@@ -182,6 +192,8 @@ beforeEach(() => {
   offline = false;
   redirects = {};
   requests = [];
+  cut = new Set();
+  meanwhile = {};
   site = Object.fromEntries(
     Object.entries({
       './': 'page',
@@ -222,6 +234,35 @@ describe('installing', () => {
     await expect(worker.install()).rejects.toThrow('dados/fotos.json');
     expect(worker.done.skipped).toBe(false);
     expect(caches.contents('coaxo-10-2')).toEqual({ 'modelo/ouvido.onnx?v=6': 'ear' });
+  });
+
+  it.each(['dados/fotos.json', 'bichos3d/ra.bin'])(
+    'is cancelled when the connection drops in the middle of %s',
+    async (address) => {
+      cut.add(url(address));
+      const worker = startWorker();
+
+      await expect(worker.install()).rejects.toThrow('network error');
+      expect(worker.done.skipped).toBe(false);
+    },
+  );
+
+  it('is cancelled when a heavy required file arrives with another content', async () => {
+    site[url('bichos3d/ra.bin')] = 'another version';
+    const worker = startWorker();
+
+    await expect(worker.install()).rejects.toThrow('bichos3d/ra.bin');
+    expect(worker.done.skipped).toBe(false);
+  });
+
+  it('keeps what the current app stored while the new one was installing', async () => {
+    await caches.seed('coaxo-10-2', { 'app.js': 'code' });
+    // A song played during the last download of the installation.
+    meanwhile[url('fotos/7m.webp')] = () =>
+      caches.seed('coaxo-10-2', { 'cantos/a-1.mp3': 'new song' });
+    await startWorker().install();
+
+    expect(caches.contents('coaxo-heavy')['cantos/a-1.mp3']).toBe('new song');
   });
 
   it('goes on when an optional file fails', async () => {

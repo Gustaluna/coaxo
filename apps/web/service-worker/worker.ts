@@ -111,13 +111,20 @@ async function storeRequired(url: string): Promise<void> {
     await store(url);
     return;
   }
-  const response = (await savedCopy(url)) ?? (await download(url));
-  await attempt(async () => (await caches.open(HEAVY_CACHE)).put(url, response));
+  // verified() reads the whole body before the attempt: a connection that drops halfway, or a
+  // file that is not of this version, must cancel the installation and not pass for lack of room.
+  const expected = HEAVY.get(url) as string;
+  const copy = (await savedCopy(url)) ?? (await verified(await download(url), expected));
+  if (!copy) {
+    throw new Error(`Not the file of this version: ${url}`);
+  }
+  await attempt(async () => (await caches.open(HEAVY_CACHE)).put(url, copy));
 }
 
 /**
- * Copies from the caches of the current app what is heavy and has not changed, one file at a time
- * so as not to need twice the room at once. Calls found() if the photo model was there.
+ * Copies from the caches of the current app what is heavy and has not changed, one file at a time,
+ * so that only one is held in memory; on disk both copies exist until the old caches are deleted.
+ * Calls found() if the photo model was there.
  */
 async function inherit(found: () => void): Promise<void> {
   const heavy = await caches.open(HEAVY_CACHE);
@@ -192,6 +199,8 @@ async function install(): Promise<void> {
       }),
     ),
   );
+  // Again: the current app goes on storing what it is asked for during the downloads above.
+  await attempt(() => inherit(found));
   await worker.skipWaiting();
 }
 
