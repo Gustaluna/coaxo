@@ -40,6 +40,13 @@ Lista do que foi resolvido sem perguntar, porque a regra é fazer igual ao site 
 | E4 | "Ensinar este canto" aparece antes da E12? | Aparece em quem está em teste ou não é reconhecida (`ensino.js`) | Aparece nas mesmas, com o aviso provisório |
 | E4 | As fotos da região guardadas no aparelho já são usadas? | Sim, do cache `coaxo-fotos` (`fotos.js`) | Só na E6, que cuida dos caches |
 | E4 | Em que ordem saem as "Referências completas"? | Na ordem em que a página usa cada fonte (`pagina.js`) | Igual |
+| E5 | Quando o app novo baixa o modelo de lugar? | Ao abrir, com ou sem lugar escolhido, junto com os outros dois (`app.js`) | Ao abrir também. Os outros dois ficam para a E8 e a E9 |
+| E5 | Que aviso aparece ao escolher o lugar, se só o modelo de lugar está aberto? | Com o modelo aberto, "Pronto: N anuros esperados em ..."; ao tirar o lugar, nenhum aviso (`app.js`) | Igual, contando a partir do modelo de lugar |
+| E5 | E se a pessoa mudar o lugar bem no fim da abertura? | Por uma fração de segundo, a conta pode se perder, e a lista fica em "Preparando..." (`verLugar`, `app.js`) | A conta é refeita para o lugar de agora. É o resultado que o atual dá em todos os outros momentos |
+| E5 | E se duas trocas de lugar se cruzarem? | A primeira ainda pode dar o aviso, com a conta antiga (`mudarLugar`, `app.js`) | Só a última avisa |
+| E5 | O que faz "Guardar tudo daqui" antes da E6? | Guarda fotos e cantos da região (`perto.js`) | O botão aparece igual e dá o aviso provisório |
+| E5 | "Faltam no álbum" aparece antes de o app novo ler o álbum? | Aparece sempre; com o álbum vazio, mostra todas (`perto.js`) | Isso, até a E7 |
+| E5 | E se os contornos do mapa não abrirem em "Por país", com lugar e sem país guardado? | A lista fica vazia (`listarPais`, `app.js`) | Mostra o Brasil, que é o padrão do atual |
 | ET | O servidor de teste entrega áudio em pedaços? | O GitHub Pages entrega (conferido em 31/12/2026) | Igual, para o canto tocar no iPhone |
 
 ## Como as cenas da E4 são medidas
@@ -63,6 +70,10 @@ O navegador dos testes não desenha sempre igual, mesmo com o app atual dos dois
 | E3 | Com a folha aberta, o recado "Não consegui sua localização..." fica por trás dela. Lido no código, ainda não visto no navegador | Folha do lugar, `app.js` e `estilo.css` |
 | E4 | Ao mudar o tamanho da janela, o mapa estica em vez de ser desenhado de novo. Lido no código, ainda não visto no navegador | "Onde ocorre", `mapa.js` |
 | E4 | Em tela larga, tocar num botão longe das fotos (como "Ver o mundo") deixa a foto cortada em parte de um círculo. Visto em 1280 × 800, com menos movimento, nos dois apps (cena `map-world-1280x800`) | Fotos da espécie, `.fotos` em `estilo.css` e o toque em `app.js` |
+| E5 | Em Por perto, "Sapos" não mostra quem é "Sapinho", nem "Rãs" quem é "Rãzinha", nem "Pererecas" quem é "Perereca-de-vidro". Em São Paulo, 19 sapinhos ficam de fora. Contado nos dados, com as regras do atual | Filtros de "Aqui", `perto.js` |
+| E5 | No meio do mar e na Antártida, o app diz que 13 espécies são esperadas: as ensinadas sem lugar anotado, quando o ponto não cai em nenhum país. Visto rodando as contas do atual | `situacoesEm`, `catalogo.js` |
+| E5 | Mudar o lugar com uma espécie aberta não muda a página dela e, ao voltar, a lista ainda é a do lugar antigo. Lido no código, ainda não visto no navegador | `verLugar` e `mostrar`, `app.js` |
+| E5 | Escolher o lugar em Por perto com o modelo ainda abrindo deixa na tela o convite para escolher o lugar, até o modelo abrir. Lido no código, ainda não visto no navegador | `mudarLugar`, `app.js` |
 
 ## Textos novos, sem modelo no site atual
 
