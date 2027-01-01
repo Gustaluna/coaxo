@@ -86,7 +86,17 @@ export function watchCancel(dialog: HTMLDialogElement, onCancel: () => void): ()
   return () => dialog.removeEventListener('close', closed);
 }
 
-export function FileSheet({ name, onCancel }: { name: string; onCancel(): void }) {
+type FileSheetProps = {
+  name: string;
+  onCancel(): void;
+  /**
+   * Gives the bar once it is drawn. Out of the page, this content gave way to another sheet, which
+   * is giving up too: a "close" may arrive only with the other one already open.
+   */
+  onShown(bar: Element): void;
+};
+
+export function FileSheet({ name, onCancel, onShown }: FileSheetProps) {
   const value = useSyncExternalStore(
     subscribe,
     () => done,
@@ -102,6 +112,11 @@ export function FileSheet({ name, onCancel }: { name: string; onCancel(): void }
       <h2>Ouvindo o arquivo</h2>
       <p>{name}</p>
       <progress
+        ref={(bar) => {
+          if (bar) {
+            onShown(bar);
+          }
+        }}
         id="andamento"
         className={controls.progress}
         max={1}

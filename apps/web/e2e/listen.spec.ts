@@ -303,30 +303,54 @@ test('with no space, the record stays in memory and cannot be deleted', async ({
   ]);
 });
 
-test('closing the sheet of a file gives up; a late "close" of another one does not', async ({
-  browser,
-}) => {
-  const page = await device(browser);
-  await openApp(page);
-  const file = {
-    name: 'brejo.mp3',
-    mimeType: 'audio/mpeg',
-    buffer: readFileSync(resolve(LEGACY_DIR, 'modelo/exemplo.mp3')),
-  };
-  const progress = page.locator('#andamento');
-  await page.locator('#arquivo').setInputFiles(file);
-  await page.locator('#folha [data-fechar]').click();
-  await expect(progress).toBeHidden();
-  await page.waitForTimeout(3000);
-  expect((await stored(page)).records).toEqual([]);
+// The cases of testes/testar_analise.mjs (10.4), and "Voltar". Each action is done as soon as
+// "Ouvindo o arquivo" shows up, in the middle of the analysis.
+const LATE_CLOSE = "sheet.dispatchEvent(new Event('close'));";
+const CANCEL = "sheet.querySelector('[data-fechar]').click();";
 
-  await page.locator('#arquivo').setInputFiles(file);
-  await expect(progress).toBeVisible();
-  // As the event of a sheet closed just before, which arrives with this one already open.
-  await page.locator('#folha').evaluate((dialog) => dialog.dispatchEvent(new Event('close')));
-  await expect(record(page)).toBeVisible({ timeout: 120_000 });
-  expect((await stored(page)).records).toHaveLength(1);
-});
+for (const [name, action, saved] of [
+  ['a late "close" of the sheet before does not stop it', LATE_CLOSE, true],
+  ['"Cancelar" stops it', CANCEL, false],
+  ['closing the sheet, as Esc does, stops it', 'sheet.close();', false],
+  ['"Voltar" stops it', 'history.back();', false],
+  [
+    'another sheet opened before the "close" arrives does not undo the cancel',
+    "sheet.close(); document.querySelector('#abrir-ajustes').click();",
+    false,
+  ],
+  ['a late "close" before "Cancelar" does not disarm it', `${LATE_CLOSE}${CANCEL}`, false],
+] as const) {
+  test(`analyzing a file: ${name}`, async ({ browser }) => {
+    const page = await device(browser);
+    await openApp(page);
+    // A screen to go back from.
+    await page.getByRole('button', { name: 'Sapo, rã ou perereca?' }).click();
+    await page.locator('nav [data-tela="ouvir"]').click();
+    await page.evaluate((source) => {
+      const sheet = document.querySelector('#folha') as HTMLDialogElement;
+      const observer = new MutationObserver(() => {
+        if (document.querySelector('#andamento') && sheet.open) {
+          observer.disconnect();
+          new Function('sheet', source)(sheet);
+        }
+      });
+      observer.observe(sheet, { subtree: true, childList: true, attributes: true });
+    }, action);
+    await page.locator('#arquivo').setInputFiles({
+      name: 'brejo.mp3',
+      mimeType: 'audio/mpeg',
+      buffer: readFileSync(resolve(LEGACY_DIR, 'modelo/exemplo.mp3')),
+    });
+    if (saved) {
+      await expect(record(page)).toBeVisible({ timeout: 120_000 });
+    } else {
+      // Longer than the 38 windows of the file take.
+      await page.waitForTimeout(20_000);
+      await expect(record(page)).toBeHidden();
+    }
+    expect((await stored(page)).records).toHaveLength(saved ? 1 : 0);
+  });
+}
 
 test('"Gravar o canto dele" gives the same records in both apps', async ({ browser }) => {
   const results = [];

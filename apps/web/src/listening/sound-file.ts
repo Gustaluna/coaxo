@@ -91,15 +91,20 @@ export async function analyzeFile(
   const decider = newDecider(data, withPlace ? situationsNow(data.species) : null);
   const size = WINDOW_SECONDS * SAMPLE_RATE;
   const step = sound.length > LONG_SECONDS * SAMPLE_RATE ? 2 * SAMPLE_RATE : SAMPLE_RATE;
-  let cancelled = false;
+  let gaveUp = false;
+  let bar: Element | null = null;
   const cancel = () => {
-    cancelled = true;
+    gaveUp = true;
   };
+  const shown = (element: Element) => {
+    bar = element;
+  };
+  const cancelled = () => gaveUp || (bar !== null && !bar.isConnected);
   setFileProgress(0);
-  openSheet(createElement(FileSheet, { name: file.name, onCancel: cancel }));
+  openSheet(createElement(FileSheet, { name: file.name, onCancel: cancel, onShown: shown }));
   try {
     for (let i = 0; i === 0 || i + size <= sound.length; i += step) {
-      if (cancelled) {
+      if (cancelled()) {
         return;
       }
       const window = new Float32Array(size);
@@ -108,7 +113,7 @@ export async function analyzeFile(
       decider.hear(Math.min(sound.length, i + size) / SAMPLE_RATE, scores, noise, frog);
       setFileProgress((i + size) / sound.length);
     }
-    if (cancelled) {
+    if (cancelled()) {
       return;
     }
   } catch (error) {

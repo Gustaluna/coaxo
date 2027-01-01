@@ -140,6 +140,25 @@ describe('analyzing it', () => {
   });
 });
 
+describe('another sheet in the place of the file one', () => {
+  it('stores nothing, even if it gave way after the last listening', async () => {
+    const { analyzeFile } = await load();
+    const bar = { isConnected: true };
+    let heard = 0;
+    fake.listen.mockImplementation(async () => {
+      fake.openSheet.mock.calls[0]?.[0].props.onShown(bar);
+      heard += 1;
+      bar.isConnected = heard < 8;
+      return {};
+    });
+    const finish = vi.fn(async () => undefined);
+    await analyzeFile(file(), { finish });
+    expect(heard).toBe(8);
+    expect(finish).not.toHaveBeenCalled();
+    expect(fake.closeSheet).not.toHaveBeenCalled();
+  });
+});
+
 describe('the "close" of the sheet', () => {
   it('cancels only when the sheet is closed: the late one of another sheet is ignored', async () => {
     const { watchCancel } =
