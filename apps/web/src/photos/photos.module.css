@@ -1,0 +1,143 @@
+/* .fotos, .semfoto and .inteira of estilo.css. */
+@import "./photos.tokens.css";
+
+.strip {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  margin: 0 calc(var(--lado) * -1);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  clip-path: circle(150% at var(--tx, 50%) var(--ty, 40%));
+  animation: lantern 0.75s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.strip::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes lantern {
+  from {
+    clip-path: circle(0 at var(--tx, 50%) var(--ty, 40%));
+  }
+}
+
+.strip figure {
+  position: relative;
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.strip figure button {
+  display: block;
+  width: 100%;
+  height: min(108vw, 64dvh);
+  mask-image: linear-gradient(var(--photo-shadow) 58%, transparent);
+}
+
+.strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus-x) var(--focus-y);
+  display: block;
+}
+
+.strip figcaption {
+  position: absolute;
+  left: var(--lado);
+  right: var(--lado);
+  bottom: 76px;
+  text-align: right;
+  font-size: 13.5px;
+  color: var(--photo-caption);
+  text-shadow:
+    0 0 8px var(--photo-shadow),
+    0 0 3px var(--photo-shadow);
+}
+
+.strip figcaption a {
+  text-decoration: none;
+}
+
+.strip .empty {
+  padding: calc(var(--alto) + 20px) 20px 60px;
+  text-align: center;
+}
+
+.empty :global(.olhos) {
+  width: 180px;
+  margin: auto;
+}
+
+.strip .empty figcaption {
+  position: static;
+  text-align: center;
+  font-size: 17px;
+  color: var(--musgo);
+  text-shadow: none;
+}
+
+.whole {
+  width: 100%;
+  max-height: 66dvh;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+/* The page of a species in two columns: the photos stay on one side. */
+@media (min-width: 900px) {
+  :global(#tela-especie) .strip {
+    grid-column: 1;
+    grid-row: 1 / span 40;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    margin: 0;
+    height: calc(100dvh - var(--alto) - var(--baixo) - 34px);
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr;
+    grid-auto-rows: 26%;
+    gap: 12px;
+    padding-top: var(--alto);
+    overflow: visible;
+  }
+
+  :global(#tela-especie) .strip figure {
+    min-height: 0;
+  }
+
+  :global(#tela-especie) .strip figure:first-child {
+    grid-column: 1 / -1;
+  }
+
+  :global(#tela-especie) .strip figure button {
+    height: 100%;
+    mask-image: none;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  /* After .empty on purpose: in the current app it also moves that caption to the left. */
+  .strip.strip figcaption {
+    bottom: 8px;
+    left: 12px;
+    right: 12px;
+    text-align: left;
+  }
+}
+
+/* Browsers from before 2023, without dvh. */
+@supports not (height: 1dvh) {
+  .strip figure button {
+    height: min(108vw, 64vh);
+  }
+
+  .whole {
+    max-height: 66vh;
+  }
+}
