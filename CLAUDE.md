@@ -63,7 +63,7 @@ O repositório é um monorepo (um só repositório para vários projetos). O app
 | `apps/fabrica/treino/olho/` | tudo da identificação por foto, na ordem, em `apps/fabrica/treino/olho/LEIA.txt` |
 | `apps/fabrica/dados/montar_fichas.py`, `apps/fabrica/dados/notas.json` | refaz `apps/legacy/dados/` (raro). Precisa de `pip install pandas pyreadr rdata shapely py7zz openpyxl`. Use `--mais`: traz do Zenodo os tamanhos de machos e fêmeas |
 | `apps/fabrica/treino/preparar_modelo.py` | refaz `apps/legacy/modelo/` a partir do modelo aberto (raro) |
-| `apps/web/` | o app novo (Next.js, site estático): por enquanto a moldura, a primeira tela (sem modelo) e "Sapo, rã ou perereca?", iguais às do atual e conferidas com `npm run fidelity`. Comandos e regras em `apps/web/README.md`. Usa os modelos, fotos e cantos de `apps/legacy/`, sem copiar |
+| `apps/web/` | o app novo (Next.js, site estático): por enquanto a moldura, a primeira tela (sem modelo), "Sapo, rã ou perereca?", o lugar e os Ajustes, iguais aos do atual e conferidas com `npm run fidelity`. Comandos e regras em `apps/web/README.md`. Usa os modelos, fotos e cantos de `apps/legacy/`, sem copiar |
 | `apps/web/scripts/` | montam o app novo em `_site/`, como site principal, ao lado só das pastas compartilhadas (`assemble-site.ts`), servem no computador o novo ou o atual (`serve-site.ts`) e, depois da troca, comparam o site no ar (`check-live-site.ts`) |
 | `apps/web/tests/`, `apps/web/e2e/` | testes do app novo: de unidade e no navegador, inclusive a troca do atual pelo novo, e a volta, sem perder os dados |
 | `.github/workflows/publicar.yml` | publica o app atual (`apps/legacy/`) no GitHub Pages |
