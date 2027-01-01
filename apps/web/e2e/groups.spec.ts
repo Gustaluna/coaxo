@@ -30,6 +30,8 @@ async function sources(page: Page): Promise<number> {
 }
 
 test('shows the four parts, each with its sources', async ({ page }) => {
+  // Four 3D scenes drawn by program: on a loaded computer they go past the default 30 s.
+  test.setTimeout(120_000);
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(String(error)));
   await openGroups(page);

@@ -1,11 +1,10 @@
-// The songs of the species page (part P6 of E4). The examples from the internet are checked by
-// the unit tests and, on screen, once the photos part (P5) brings loadInternetSongs.
+// The songs of the species page (parts P6 and P5 of E4).
 
 import { expect, type Page, test } from '@playwright/test';
 import { fakeAnswer } from './fake-internet';
 
 async function openSpecies(page: Page, sci: string): Promise<void> {
-  await page.route(/^https:/, fakeAnswer);
+  await page.context().route(/^https:/, fakeAnswer);
   await page.goto('/coaxo/', { waitUntil: 'networkidle' });
   await page.locator('nav [data-tela="perto"]').click();
   await page.locator('#busca').fill(sci.toLowerCase());
@@ -81,9 +80,44 @@ test('lists the other songs described and opens the sheet of song types', async 
   await expect(page.locator('#folha .tipo')).toHaveCount(8);
 });
 
-test('has nothing of the app for a species without songs', async ({ page }) => {
+// testes/testar_app.mjs, the song of the species page: the checked song, then an internet example.
+test('plays the checked song, an example from the internet and one of a song type', async ({
+  page,
+}) => {
+  await openSpecies(page, 'Dendropsophus elegans');
+  const checked = songs(page).locator('[data-canto-app]').first();
+  await checked.click();
+  await expect(checked).toHaveClass(/tocando/);
+  await checked.click();
+
+  const examples = page.locator('#tela-especie [data-cantos]');
+  await expect(examples.locator('summary')).toHaveText('Mais exemplos, da internet');
+  await examples.locator('summary').click();
+  const example = examples.locator('[data-canto]').first();
+  await example.click();
+  await expect(example).toHaveClass(/tocando/);
+  await example.click();
+
+  await songs(page).locator('[data-tipos-de-canto]').click();
+  await expect(page.locator('#folha .tipo').nth(6)).toBeVisible();
+  expect(await page.locator('#folha [data-exemplo]').count()).toBeGreaterThanOrEqual(4);
+  await page.locator('#folha [data-exemplo]').first().click();
+  await expect(page.locator('#folha .tocando')).toHaveCount(1);
+});
+
+test('has only the internet examples for a species without songs in the app', async ({ page }) => {
   await openSpecies(page, 'Hylodes pipilans');
-  await expect(page.locator('#tela-especie [data-cantos]')).toContainText('Não achei');
+  const examples = page.locator('#tela-especie [data-cantos]');
+  await expect(examples.locator('summary')).toHaveText('Exemplos da internet');
+  await expect(examples.locator('[data-canto]')).toBeVisible();
   await expect(songs(page)).toBeEmpty();
   await expect(page.locator('#tela-especie [data-ouvir]')).toBeHidden();
+});
+
+test('says that the other examples need internet', async ({ page }) => {
+  await page.route(/api\.inaturalist\.org/, (route) => route.abort('internetdisconnected'));
+  await openSpecies(page, 'Hylodes pipilans');
+  await expect(page.locator('#tela-especie [data-cantos]')).toHaveText(
+    'Os outros exemplos precisam de internet.',
+  );
 });
