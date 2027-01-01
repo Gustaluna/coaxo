@@ -33,6 +33,10 @@ Seção à parte porque as duas entregas correm juntas. Escrita com as specs; ca
 | E8 | E se a conta dos achados falhar ao parar? | A gravação se perde (`guardar`, `app.js`). Lido no código | O som é guardado, sem nomes: copiar isso seria copiar a perda de uma gravação |
 | E8 | O recado "Mais um encontro..." quando o encontro não coube no aparelho | Aparece mesmo assim (`contar`, `album.js`). Lido no código | Só anuncia o que foi gravado |
 | E8 | "Gravar o canto dele" falha no meio | São vários passos; pode sobrar encontro ligado ao registro antigo (`app.js`). Lido no código | Um passo só: ou troca tudo, ou nada muda |
+| E8 | E se nem a troca couber no aparelho? | Guarda o novo à parte; só então fica na memória (`guardar`, `app.js`) | Igual: o antigo fica como estava e o novo é guardado à parte |
+| E8 | "Conferir um nome" e "Ensinar um canto": a folha de "Mais" fica aberta? | O conteúdo dela é trocado pelo da função (`app.js`) | A folha fecha e vem o aviso provisório, que ficaria escondido atrás dela |
+| E8 | "Ensinar este canto", na página da espécie, durante a escuta | Pede para parar a escuta (`ensino.js`) | Igual. Mexeu em `src/species/`, fora das pastas da E8 |
+| E8 | Em que arquivo fica o programa que capta o som? | `captura.worklet.js` | Igual, em JavaScript puro: é publicado como está, sem os pacotes da página |
 
 ### Defeitos do site atual
 
@@ -42,6 +46,7 @@ Seção à parte porque as duas entregas correm juntas. Escrita com as specs; ca
 | E7b | Um item estragado em "o que o app aprendeu" impede o app de abrir (`montarEspecies`, `app.js`) | A importação não deixa um item assim entrar |
 | E8 | Durante a escuta, o som está só na memória. Fechar ou recarregar perde até 15 minutos, sem aviso (`app.js`) | Igual. Arthur decide antes da E13 se o app novo guarda um rascunho |
 | E8 | Sem espaço, só os 3 últimos registros ficam na memória; o mais velho some sem aviso (`app.js`) | Igual |
+| E8 | Na folha "Ouvindo o arquivo", o fechamento atrasado da folha anterior pode cancelar a análise e deixar a folha parada (`analisarArquivo`, `app.js`). Lido no código | Não copiado: um fechamento que chega com a folha aberta é ignorado (`watchCancel`, com teste) |
 
 ### Textos novos
 

@@ -34,6 +34,7 @@ vi.mock('@/model/model-client', () => ({ noiseNames: fake.noiseNames }));
 vi.mock('@/listening/bridge', () => ({ showRecord: fake.show, toast: fake.toast }));
 vi.mock('@/album/album-store', () => ({
   loadAlbum: async () => ({}),
+  reloadAlbum: async () => ({ encounters: await fake.listEncounters() }),
   changeAlbum: fake.changeAlbum,
 }));
 

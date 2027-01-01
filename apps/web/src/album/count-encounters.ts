@@ -2,10 +2,9 @@
 // hears them with certainty.
 
 import { toast } from '@/listening/bridge';
-import { listEncounters } from '@/storage/read.ts';
 import type { Encounter, EncounterData } from '@/storage/types.ts';
 import { addEncounter } from '@/storage/write.ts';
-import { changeAlbum, loadAlbum } from './album-store';
+import { changeAlbum, loadAlbum, reloadAlbum } from './album-store';
 
 /** Gives the encounters that the database confirmed. */
 export async function countEncounters(candidates: EncounterData[]): Promise<Encounter[]> {
@@ -14,12 +13,11 @@ export async function countEncounters(candidates: EncounterData[]): Promise<Enco
   // have written since.
   let stored: Encounter[];
   try {
-    stored = await listEncounters();
+    stored = (await reloadAlbum()).encounters;
   } catch {
     toast('Não consegui ler o álbum agora. Tente de novo.');
     return [];
   }
-  changeAlbum(() => stored);
   const wanted = candidates.filter(
     (one) =>
       stored.some((old) => old.sci === one.sci) &&

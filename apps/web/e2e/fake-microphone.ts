@@ -108,27 +108,31 @@ export async function installMicrophone(
   );
 }
 
-/** Feeds the first seconds of the example of the app into the microphone, at its rate. */
-export function feed(page: Page, seconds: number): Promise<void> {
-  return page.evaluate(async (seconds) => {
-    const fake = window.__fake;
-    const mic = fake.mic as NonNullable<typeof fake.mic>;
-    const rate = mic.context.sampleRate;
-    const file = await (await fetch('/coaxo/modelo/exemplo.mp3')).arrayBuffer();
-    const sound = (await new OfflineAudioContext(1, 1, rate).decodeAudioData(file)).getChannelData(
-      0,
-    );
-    const pause = () => new Promise((done) => setTimeout(done, 5));
-    const settle = async () => {
-      for (let quiet = 0; quiet < 3; quiet = fake.pending ? 0 : quiet + 1) {
-        await pause();
+/** Feeds the example of the app into the microphone, at its rate, between the two instants. */
+export function feed(page: Page, seconds: number, from = 0): Promise<void> {
+  return page.evaluate(
+    async ({ seconds, from }) => {
+      const fake = window.__fake;
+      const mic = fake.mic as NonNullable<typeof fake.mic>;
+      const rate = mic.context.sampleRate;
+      const file = await (await fetch('/coaxo/modelo/exemplo.mp3')).arrayBuffer();
+      const sound = (
+        await new OfflineAudioContext(1, 1, rate).decodeAudioData(file)
+      ).getChannelData(0);
+      const pause = () => new Promise((done) => setTimeout(done, 5));
+      const settle = async () => {
+        for (let quiet = 0; quiet < 3; quiet = fake.pending ? 0 : quiet + 1) {
+          await pause();
+        }
+      };
+      const first = Math.floor((from * rate) / 1024) * 1024;
+      for (let at = first; at + 1024 <= seconds * rate; at += 1024) {
+        mic.port.onmessage?.({ data: sound.slice(at, at + 1024) });
+        if (Math.floor((at + 1024) / rate) !== Math.floor(at / rate)) {
+          await settle();
+        }
       }
-    };
-    for (let at = 0; at + 1024 <= seconds * rate; at += 1024) {
-      mic.port.onmessage?.({ data: sound.slice(at, at + 1024) });
-      if (Math.floor((at + 1024) / rate) !== Math.floor(at / rate)) {
-        await settle();
-      }
-    }
-  }, seconds);
+    },
+    { seconds, from },
+  );
 }

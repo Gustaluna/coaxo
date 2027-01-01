@@ -33,6 +33,14 @@ function publish(encounters: Encounter[]): Album {
   return album;
 }
 
+/**
+ * Reads the database again, and publishes it. When the reading fails, rejects and leaves the album in
+ * memory as it was.
+ */
+export async function reloadAlbum(): Promise<Album> {
+  return publish(await listEncounters());
+}
+
 /** Reads once and gives the album as it is now; empty when the reading fails. */
 export function loadAlbum(): Promise<Album> {
   loading ??= listEncounters().then(publish, (error: unknown) => {
