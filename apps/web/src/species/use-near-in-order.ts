@@ -33,22 +33,26 @@ function observerOf(root: Element | null): IntersectionObserver {
   return observer;
 }
 
-/** Calls onNear once, when the element gets close to showing in its screen. */
+/** Calls onNear once, when the element gets close to showing; returns how to give up. */
+export function watchNear(element: Element, onNear: () => void): () => void {
+  // Each screen scrolls by itself: without its root the margin is worth nothing.
+  const observer = observerOf(element.closest('.creditos, main > section, dialog'));
+  callbacks.set(element, onNear);
+  observer.observe(element);
+  return () => {
+    callbacks.delete(element);
+    observer.unobserve(element);
+  };
+}
+
+/** watchNear() for the element of a component. */
 export function useNearInOrder(ref: RefObject<Element | null>, onNear: () => void): void {
   const callback = useRef(onNear);
   callback.current = onNear;
   useEffect(() => {
     const element = ref.current;
-    if (!element) {
-      return;
+    if (element) {
+      return watchNear(element, () => callback.current());
     }
-    // Each screen scrolls by itself: without its root the margin is worth nothing.
-    const observer = observerOf(element.closest('.creditos, main > section, dialog'));
-    callbacks.set(element, () => callback.current());
-    observer.observe(element);
-    return () => {
-      callbacks.delete(element);
-      observer.unobserve(element);
-    };
   }, [ref]);
 }

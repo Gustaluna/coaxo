@@ -69,7 +69,7 @@ async function gatherLonger(page: Page) {
 }
 
 /** Long enough for a gathered request to leave. */
-const GATHERED_MS = 1500;
+const GATHERED_MS = 3000;
 
 async function openNearby(page: Page) {
   await gatherLonger(page);

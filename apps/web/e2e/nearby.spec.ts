@@ -115,3 +115,38 @@ test('back from a species keeps list, search and scroll; the tab makes the list 
   await expect(count(page)).toHaveText(found as string);
   await expect(page.locator('[data-kept]')).toHaveCount(0);
 });
+
+// Typing and tapping a filter in the same task: the 160 ms of the search have not passed.
+for (const name of ['todas', 'aqui']) {
+  test(`a filter tapped right after typing wins over the search: ${name}`, async ({ page }) => {
+    await showAll(page);
+    await page.evaluate((tapped) => {
+      const field = document.querySelector('#busca') as HTMLInputElement;
+      // React only sees a value set through the setter of the element.
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set?.call(
+        field,
+        'boana',
+      );
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+      (document.querySelector(`[data-filtro="${tapped}"]`) as HTMLButtonElement).click();
+    }, name);
+    // Longer than the wait of the search.
+    await page.waitForTimeout(500);
+    await expect(filter(page, name)).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#busca')).toHaveValue('');
+    await expect(count(page)).toHaveText(name === 'todas' ? ALL : '');
+  });
+}
+
+test('asks again for the species known by photo after a failure', async ({ page }) => {
+  let failing = true;
+  await page.route('**/modelo/olho.json', (route) => (failing ? route.abort() : route.continue()));
+  await filter(page, 'todas').click();
+  await expect(count(page)).toContainText('e 0 pela foto.');
+
+  failing = false;
+  await filter(page, 'todas').click();
+  await expect(count(page)).toHaveText(
+    /anuros do mundo: [\d.]+ pelo canto e [1-9][\d.]* pela foto/,
+  );
+});

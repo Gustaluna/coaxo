@@ -40,6 +40,8 @@ export function NearbyScreen() {
   const [build, setBuild] = useState<Build | null>(null);
   const [seenVisit, setSeenVisit] = useState<number | null>(null);
   const [lists, setLists] = useState<NearbyLists | null>(null);
+  // The list whose answer has already arrived.
+  const [answered, setAnswered] = useState<Build | null>(null);
   const typing = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   // Coming back from a species, the list stays as it was; coming in by the tab, it is made again.
@@ -50,41 +52,48 @@ export function NearbyScreen() {
     }
   }
 
-  // Asked again at each new list while missing: a file that failed is downloaded again.
+  // Asked at each new list, as listarEspecies() does: what arrived stays cached, and a file that
+  // failed is downloaded again.
   useEffect(() => {
-    if (!build || lists) {
+    if (!build) {
       return;
     }
     let alive = true;
     Promise.all([loadAppSpecies(), loadWorld(), loadPhotoSpecies()]).then(
       ([species, world, byPhoto]) => {
-        if (alive) {
-          setLists({ species, world, byPhoto });
+        if (!alive) {
+          return;
         }
+        // The same object while nothing changed, so that the list is not made twice.
+        setLists((old) => (old && old.byPhoto === byPhoto ? old : { species, world, byPhoto }));
+        setAnswered(build);
       },
       (error: unknown) => console.error(error),
     );
     return () => {
       alive = false;
     };
-  }, [build, lists]);
+  }, [build]);
 
   useEffect(() => () => clearTimeout(typing.current), []);
+
+  // Without the species known by photo (their file failed), a new list waits for the new answer.
+  const known = lists && (lists.byPhoto.size > 0 || answered === build) ? lists : null;
 
   const searching = Boolean(build?.key);
   const here = !searching && build?.filter === 'aqui';
   const byCountry = !searching && build?.filter === 'pais';
   const { items, count } = useMemo((): { items: NearbyItem[] | null; count: string } => {
-    if (lists && build?.key) {
-      const found = searchSpecies(build.key, lists);
+    if (known && build?.key) {
+      const found = searchSpecies(build.key, known);
       return { items: found, count: countText(found.length) };
     }
-    if (lists && build?.filter === 'todas') {
-      const all = listAll(lists);
+    if (known && build?.filter === 'todas') {
+      const all = listAll(known);
       return { items: all.items, count: all.text };
     }
     return { items: null, count: '' };
-  }, [lists, build]);
+  }, [known, build]);
 
   const type = (text: string) => {
     setTyped(text);
@@ -96,6 +105,8 @@ export function NearbyScreen() {
   };
 
   const choose = (next: Filter) => {
+    // A search still waiting would list the text that the filter has just cleared.
+    clearTimeout(typing.current);
     setTyped('');
     setFilter(next);
     setBuild({ key: '', filter: next });
@@ -174,7 +185,7 @@ export function NearbyScreen() {
               <OtherSpeciesRow
                 sci={item.sci}
                 family={item.family}
-                byPhoto={lists?.byPhoto.has(item.sci) ?? false}
+                byPhoto={known?.byPhoto.has(item.sci) ?? false}
               />
             ) : (
               <SpeciesRow species={item} />
