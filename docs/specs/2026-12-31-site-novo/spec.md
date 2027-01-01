@@ -533,7 +533,7 @@ export function sharedUrl(path: string): string;
 
 - **O código do app novo não importa nada de `apps/legacy`** nem copia para `public/`: o build criaria cópias com outro nome.
 - **Mesmo endereço, mesma cópia:** modelos com `?v=<versao>`, como em `ouvido.js` e `olho.js`. É o que permite aproveitar, na troca, o que o aparelho já baixou.
-- **ONNX Runtime:** o Web Worker carrega `sharedUrl('vendor/ort/ort.mjs')` com `import(/* turbopackIgnore: true */ url)` e aponta `wasmPaths` para `vendor/ort/ort.wasm`. O pacote `onnxruntime-web` entra só para os tipos, na mesma versão do arquivo (hoje 1.31.1).
+- **ONNX Runtime:** o Web Worker carrega `sharedUrl('vendor/ort/ort.mjs')` com `import(/* turbopackIgnore: true */ url)` e aponta `wasmPaths` para `vendor/ort/ort.wasm`. Nenhum pacote entra: os tipos das poucas funções usadas são escritos à mão (decidido na [spec da E5](../2026-12-31-site-novo-e5/spec.md), a primeira que abre um modelo).
 - **Trava:** a montagem recusa, em `out/`, qualquer `.onnx`, `.wasm`, `.bin`, `.pac` ou `.mp3`, qualquer arquivo acima de 1 MB e total acima de 10 MB.
 - **O formato dos dados é um contrato.** Quem mudar `dados/` ou `modelo/` pela fábrica precisa rodar os testes dos dois apps.
 - As pastas não se movem na E13. Tirar o código antigo de `apps/legacy/` e dar outra casa aos arquivos é trabalho para depois, quando não for mais preciso voltar atrás.

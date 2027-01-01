@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Coaxo: E5 do site novo (resumo)</title>
+<style>
+:root{--bg:#f7f8f4;--card:#fff;--text:#16231b;--soft:#4f6156;--line:#cfd8cf;--accent:#8a6100;--accent-bg:#fdf1cf;--ok:#2f6b34;--ok-bg:#e5f2e1;--bad:#a32f20;--bad-bg:#fbe6e2}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1611;--card:#132019;--text:#e8efe6;--soft:#a3b5a8;--line:#2e4236;--accent:#e8b84a;--accent-bg:#2c2610;--ok:#9fd68f;--ok-bg:#17301d;--bad:#f09a88;--bad-bg:#341b17}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:break-word}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font:700 1.8rem/1.2 Georgia,serif;margin:.2em 0}
+h2{font:700 1.35rem/1.25 Georgia,serif;margin:2.2em 0 .6em;padding-top:.8em;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:1.4em 0 .4em}
+code{font-size:.88em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
+.soft{color:var(--soft);font-size:.93rem}
+.lead{font-size:1.15rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.hl{border:2px solid var(--accent);background:var(--accent-bg)}
+.ok{border-color:var(--ok);background:var(--ok-bg)}
+.bad{border-color:var(--bad);background:var(--bad-bg)}
+.box p{margin:.35em 0}.box ul{margin:.35em 0;padding-left:1.2em}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.arrow{text-align:center;color:var(--soft);padding:4px 0;font-size:.95rem}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;border:1px solid currentColor;border-radius:99px;padding:0 9px}
+.tag.rec{color:var(--ok)}.tag.w{color:var(--bad)}.tag.a{color:var(--accent)}
+.screen{max-width:340px;margin:12px auto;background:#0b1712;color:#e8efe6;border:1px solid #3a5244;border-radius:22px;padding:22px 18px;text-align:center}
+.screen .brand{font:700 1rem Georgia,serif;color:#a9bfae}
+.screen .t{font:700 1.3rem/1.25 Georgia,serif;margin:.7em 0}
+.screen .btn{display:inline-block;background:#e8b84a;color:#1b1503;font-weight:700;border-radius:99px;padding:9px 22px;margin:8px 0}
+.screen small{display:block;color:#a9bfae;margin-top:10px;font-size:.8rem}
+ol.flow{list-style:none;margin:0;padding:0}ol.flow li{margin:0}ol.flow li+li{margin-top:30px;position:relative}ol.flow li+li::before{content:"▼";position:absolute;top:-28px;left:50%;color:var(--soft)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.chain span{border:1px solid var(--line);border-radius:8px;padding:2px 10px;background:var(--card);font-weight:600}.chain i{font-style:normal;color:var(--soft)}
+ol.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--line)}
+ol.tl>li{position:relative;margin:0 0 10px}
+ol.tl>li::before{content:"";position:absolute;left:-26px;top:16px;width:13px;height:13px;border-radius:50%;background:var(--soft)}
+ol.tl>li.first::before{background:var(--accent)}
+.opt{margin:8px 0}
+ul.check li{margin:.3em 0}
+@media (max-width:620px){.row{grid-template-columns:1fr}h1{font-size:1.5rem}}
+a{color:var(--accent)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.93rem;margin:.6em 0;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere;hyphens:auto}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;font-size:.93rem}
+.branches .box{padding:8px 9px}
+.branches .wide{grid-column:1/-1}
+.branches .right{grid-column:2}
+.tag.done{color:var(--ok)}
+.out{opacity:.75;border-style:dashed}
+@media (max-width:620px){table.opts,.opts tbody,.opts tr,.opts td{display:block}.opts thead{display:none}.opts tr{margin-bottom:10px}.opts td[data-l]::before{content:attr(data-l) ": ";font-weight:700}}
+.par{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.screen .box{background:none;border-color:#3a5244;margin:6px 0}
+.screen .off{background:none;border:2px dashed #a9bfae;color:#a9bfae}
+.screen .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:14px;border-top:1px solid #3a5244;padding-top:8px;font-size:.75rem}
+</style>
+</head>
+<body>
+<main>
+
+<p class="soft">Coaxo · resumo · entrega E5 · 31/12/2026</p>
+<h1>E5: Por perto, com lugar, época e país</h1>
+<p><span class="tag done">Validada</span> <span class="tag a">Pronta para desenvolver</span></p>
+<p class="soft">Validada por Arthur em 31/12/2026, na autorização única das entregas E2 a E12 e da ET.</p>
+<p class="soft">Este é o resumo para pessoas, só para informar. A versão que vale é o <code>spec.md</code> (o documento que diz o que será feito), na mesma pasta. Se os dois discordarem, vale o <code>.md</code>.</p>
+
+<h2>1. Em uma frase</h2>
+<p class="lead">O app novo passa a usar o lugar que a pessoa escolheu: mostra o que pode estar cantando ali nesta época, a lista de cada país, se a espécie é esperada no lugar e quais sapos, rãs ou pererecas são de lá.</p>
+<p class="soft">"Entrega" é um pedaço de trabalho com começo e fim (E1, E2...). "App novo" é a nova versão do site, ainda em construção; "atual" é a que está no ar.</p>
+<div class="box hl"><p><b>Nada é publicado.</b> O site que as pessoas usam continua igual.</p></div>
+
+<h2>2. Por que</h2>
+<p>Hoje o app novo guarda o lugar escolhido, mas ainda não faz nada com ele. Para saber o que vive ali, ele usa o <b>modelo de lugar</b>: um programa já treinado que, dado o ponto no mapa e a semana do ano, calcula a chance de cada espécie. Ele junta essa conta com as listas que vêm no app.</p>
+<div class="box"><p><b>A regra que decide tudo:</b> o site atual é a especificação. Se o texto da spec discordar do site atual, vale o site atual, e a dúvida é anotada.</p></div>
+
+<h2>3. Como funciona</h2>
+
+<h3>Quando o app abre</h3>
+<p>O modelo de lugar é aberto sozinho, com ou sem lugar escolhido. Nada muda na primeira tela. Depois disso:</p>
+<ul>
+<li>Escolher um lugar, com o modelo já aberto, dá o aviso "Pronto: 53 anuros esperados em Recife, PE." ("Anuros" são os sapos, as rãs e as pererecas.)</li>
+<li>Com o modelo ainda abrindo, o aviso é "Lugar escolhido: Recife, PE." ou "Sem lugar escolhido."</li>
+<li>Tirar o lugar, com o modelo aberto, não dá aviso.</li>
+</ul>
+
+<h3>Por perto, em "Aqui"</h3>
+<div class="screen" role="img" aria-label="Desenho da tela Aqui: contagem de espécies em Recife em dezembro, botão de guardar, cinco filtros e cartões com foto em círculo">
+<div class="chain" style="justify-content:center;margin-bottom:14px"><span style="background:none;border-color:#e8b84a;color:#e8b84a">Aqui</span><span style="background:none;border-color:#3a5244">Por país</span><span style="background:none;border-color:#3a5244">Todas</span></div>
+<p>Em <b>Recife, PE</b>, em dezembro: 53 espécies esperadas e 13 incomuns.</p>
+<div style="margin:6px 0 14px"><span style="display:inline-block;max-width:100%;border:1px solid #e8b84a;color:#e8b84a;border-radius:18px;padding:7px 14px;font-size:.88rem">Guardar tudo daqui para usar sem internet</span></div>
+<div class="chain" style="justify-content:center;margin-bottom:16px;font-size:.85rem"><span style="background:none;border-color:#e8b84a;color:#e8b84a">Todos</span><span style="background:none;border-color:#3a5244">Pererecas</span><span style="background:none;border-color:#3a5244">Rãs</span><span style="background:none;border-color:#3a5244">Sapos</span><span style="background:none;border-color:#3a5244">Faltam no álbum</span></div>
+<div class="t" style="font-size:1.1rem">As mais prováveis agora</div>
+<div class="box" style="display:flex;align-items:center;gap:12px;text-align:left"><span style="flex:none;width:56px;height:56px;line-height:52px;border-radius:50%;border:2px solid #3a5244;font-size:.72rem">foto</span><span style="min-width:0">Nome popular<br><i>Nome científico</i></span></div>
+<div class="t" style="font-size:1.1rem">Também vivem por aqui</div>
+<div class="box" style="display:flex;align-items:center;gap:12px;text-align:left"><span style="flex:none;width:56px;height:56px;line-height:52px;border-radius:50%;border:2px solid #3a5244;font-size:.72rem">foto</span><span style="min-width:0">Nome popular<br><i>Nome científico</i></span></div>
+<div class="t" style="font-size:1.1rem">Incomuns por aqui</div>
+<small style="margin:0 0 8px">Podem aparecer, mas desconfie: confirme com mais cuidado.</small>
+<div class="box" style="display:flex;align-items:center;gap:12px;text-align:left"><span style="flex:none;width:56px;height:56px;line-height:52px;border-radius:50%;border:2px solid #3a5244;font-size:.72rem">foto</span><span style="min-width:0">Nome popular<br><i>Nome científico</i><br><span style="font-size:.85rem"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#f08c2e"></span> incomum aqui</span></span></div>
+<div class="tabs"><span>Descobrir</span><span style="color:#e8b84a">Por perto</span><span>Álbum</span><span>Registros</span></div>
+</div>
+<p class="soft">Desenho simplificado, não é uma captura da tela.</p>
+<ul>
+<li><b>Sem lugar:</b> a tela pede que se escolha um, como hoje, e "Escolher lugar" abre a folha do lugar (o painel de escolha).</li>
+<li><b>Ainda calculando:</b> "Preparando a lista da sua região…". Quem escolhe o lugar já nesta tela continua vendo o convite até a conta terminar.</li>
+<li><b>Três blocos</b>, e só aparecem os que têm alguém: as 12 primeiras esperadas, as outras esperadas e as incomuns.</li>
+<li><b>Cartão:</b> foto em círculo (ou um par de olhos), os nomes e, nas incomuns, a bolinha laranja. Tocar na foto ou no nome abre a espécie. O botão de ouvir só aparece quando há canto conferido e o cartão está chegando à tela.</li>
+<li><b>Filtro sem ninguém:</b> "Nenhuma espécie deste grupo por aqui." Em "Faltam no álbum": "Você já encontrou todas. Que coleção!". A contagem do alto fala sempre do total.</li>
+<li>Os filtros são exatos, como no atual: "Sapos" não mostra quem é "Sapinho", nem "Rãs" quem é "Rãzinha".</li>
+</ul>
+
+<h3>Alguns lugares medidos no site atual</h3>
+<p class="soft">Medidos em 01/01/2027, com a semana de fim de dezembro. O app novo tem de dar as mesmas espécies, na mesma ordem.</p>
+<table><thead><tr><th>Lugar</th><th>Esperadas</th><th>Incomuns</th><th>O que mostra</th></tr></thead><tbody>
+<tr><td>Recife</td><td>53</td><td>13</td><td>O caso comum. Em 15 de junho são 52 e 14: a época muda a lista</td></tr>
+<tr><td>São Paulo</td><td>98</td><td>60</td><td>Lugar bem estudado, com todos os blocos</td></tr>
+<tr><td>Lisboa</td><td>8</td><td>3</td><td>Lista curta</td></tr>
+<tr><td>Nuuk (Groenlândia)</td><td>0</td><td>0</td><td>Lista vazia: sem o botão de guardar</td></tr>
+</tbody></table>
+<p class="soft">No total são 15 casos de prova. Em dois deles há um defeito do atual que será copiado: no meio do Atlântico e na Antártida, a lista diz que há 13 espécies esperadas.</p>
+
+<h3>"Por país"</h3>
+<div class="screen" role="img" aria-label="Desenho da tela Por país: caixa de escolha com Brasil, contagem e linhas de espécies">
+<div class="chain" style="justify-content:center;margin-bottom:14px"><span style="background:none;border-color:#3a5244">Aqui</span><span style="background:none;border-color:#e8b84a;color:#e8b84a">Por país</span><span style="background:none;border-color:#3a5244">Todas</span></div>
+<div class="box">Brasil (1.217) ▾</div>
+<p>1.217 anuros registrados. O app reconhece 525 pelo canto e 589 pela foto.</p>
+<div class="box">◯ nome da espécie</div>
+<div class="tabs"><span>Descobrir</span><span style="color:#e8b84a">Por perto</span><span>Álbum</span><span>Registros</span></div>
+</div>
+<p class="soft">Desenho simplificado, não é uma captura da tela.</p>
+<ul>
+<li>A lista de países segue a ordem dos nomes, com quantos anuros há em cada um, nativos ou levados por pessoas.</li>
+<li>Começa no último país escolhido; senão, no do lugar; senão, no Brasil. É decidido na primeira abertura: mudar o lugar depois só muda o país ao recarregar.</li>
+<li>Primeiro vêm as espécies que o app reconhece pelo canto, depois as só pela foto, depois as outras.</li>
+<li>Só escolher um país guarda algo no aparelho. Buscar esconde a caixa de países.</li>
+</ul>
+
+<h3>Na página da espécie e na página dos grupos</h3>
+<div class="screen" role="img" aria-label="Desenho da frase na página da espécie, com o ponto você no mapa, e do bloco Sapos em Recife na página dos grupos">
+<small style="margin:0 0 6px">Página da espécie</small>
+<p>Em Recife, PE, é esperada.</p>
+<div class="box">mapa, com o ponto <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#e8b84a"></span> você</div>
+<small style="margin:18px 0 6px">Página "Sapo, rã ou perereca?"</small>
+<div class="t" style="font-size:1.1rem">Sapos em Recife, PE</div>
+<div style="display:flex;justify-content:center;gap:10px;font-size:.75rem"><span style="display:flex;flex-direction:column;align-items:center;gap:5px"><span style="flex:none;width:56px;height:56px;line-height:52px;border-radius:50%;border:2px solid #3a5244;font-size:.72rem">foto</span>nome</span><span style="display:flex;flex-direction:column;align-items:center;gap:5px"><span style="flex:none;width:56px;height:56px;line-height:52px;border-radius:50%;border:2px solid #3a5244;font-size:.72rem">foto</span>nome</span><span style="display:flex;flex-direction:column;align-items:center;gap:5px"><span style="flex:none;width:56px;height:56px;line-height:52px;border-radius:50%;border:2px solid #3a5244;font-size:.72rem">foto</span>nome</span></div>
+<small>rola de lado</small>
+</div>
+<ul>
+<li>A frase e o ponto "você" valem para o lugar de quando a página abriu. A frase muda conforme a situação (são quatro). Espécie que o app não reconhece pelo canto tem o ponto, mas não a frase.</li>
+<li>Se o lugar mudar ali e a pessoa voltar, a lista ainda é a do lugar antigo, como no atual.</li>
+<li>O bloco dos grupos fica entre a história e "As famílias", com até 12 esperadas do grupo. Aqui "Sapinho" conta como "Sapo". Sem lugar, sem ninguém do grupo ou antes da conta terminar, não aparece.</li>
+</ul>
+
+<h3>Se algo falhar</h3>
+<p>Se o modelo de lugar ou um dos arquivos da conta não abrir, "Aqui" fica em "Preparando a lista da sua região…", sem outro aviso, como no atual. O resto do app funciona. Em duas trocas rápidas de lugar, só vale a última. O lugar não sai do aparelho.</p>
+
+<h3>A ordem do trabalho</h3>
+<ol class="flow" aria-label="P1, depois P2, P3 e P4 ao mesmo tempo, depois P5">
+<li class="box hl"><b>P1, sozinha: modelo de lugar e montagem</b><br><span class="soft">Faz a conta do lugar e deixa as peças ligadas, cada uma numa versão simples que já funciona.</span></li>
+<li class="box"><b>P2, P3 e P4, ao mesmo tempo</b>
+<div class="par">
+<div class="box"><b>P2</b> "Aqui"</div>
+<div class="box"><b>P3</b> "Por país"</div>
+<div class="box"><b>P4</b> aviso do lugar, página da espécie e dos grupos</div>
+</div></li>
+<li class="box ok"><b>P5, no fim: juntar e provar</b><br><span class="soft">Compara as telas do atual e do novo, no celular e no computador.</span></li>
+</ol>
+
+<h2>4. O que fica de fora</h2>
+<table><thead><tr><th>Não entra na E5</th><th>Quando</th></tr></thead><tbody>
+<tr><td>Guardar de verdade as fotos e os cantos da região (o modelo da foto, na E9)</td><td>E6</td></tr>
+<tr><td>A marca de quem já foi encontrado e "Você já encontrou N"</td><td>E7</td></tr>
+<tr><td>Modelo do canto e primeira tela</td><td>E8</td></tr>
+<tr><td>Bolinha de raridade nos registros e no álbum</td><td>E7 e E8</td></tr>
+<tr><td>Lugar da foto; ordem por lugar em "Conferir um nome"; espécies ensinadas no aparelho</td><td>E9, E11 e E12</td></tr>
+</tbody></table>
+<p>A E5 também não corrige defeito do site atual nem muda texto sobre os bichos.</p>
+
+<h3>O que fica provisório</h3>
+<table><thead><tr><th>Na tela</th><th>Até quando</th></tr></thead><tbody>
+<tr><td>O botão "Guardar tudo daqui para usar sem internet" aparece, mas só avisa que a parte está sendo feita</td><td>E6</td></tr>
+<tr><td>O álbum conta como vazio: "Faltam no álbum" mostra todas</td><td>E7</td></tr>
+<tr><td>"Preparando o ouvido do app…" continua, e "Quantas espécies o app reconhece" segue vazia</td><td>E8</td></tr>
+</tbody></table>
+
+<h2>5. Riscos</h2>
+<table><thead><tr><th>O que pode dar errado</th><th>Cuidado</th></tr></thead><tbody>
+<tr><td>A lista dizer que um bicho vive onde não vive, ou o contrário</td><td>Contas copiadas e comparadas espécie por espécie, com o modelo de verdade</td></tr>
+<tr><td>O app novo baixar uns 20 MB (megabytes) ao abrir</td><td>O atual já baixa isso e mais o modelo do canto. Nada é publicado até a E13</td></tr>
+<tr><td>Testes antigos ficarem lentos ou falharem às vezes, porque agora há um modelo abrindo</td><td>Os testes esperam um sinal do app, nunca um tempo de relógio</td></tr>
+<tr><td>As partes feitas ao mesmo tempo mexerem no mesmo arquivo</td><td>A P1 liga tudo; mudar o combinado passa por quem coordena</td></tr>
+<tr><td>E6 e E7, que correm juntas depois, disputarem Por perto</td><td>Cada uma fica com peças separadas</td></tr>
+<tr><td>Muitas comparações de tela com os três modelos do atual abrindo</td><td>Só as que precisam abrem o modelo</td></tr>
+<tr><td>Mostrar o ponto exato de espécie ameaçada</td><td>Nada novo é mostrado: os lugares do modelo já vêm arredondados</td></tr>
+</tbody></table>
+
+<h2>6. O que decidir ou conferir</h2>
+<div class="box hl">
+<p><b>Nada a decidir.</b> Não há dúvida em aberto.</p>
+<p>No fim, ler a <a href="../2026-12-31-site-novo/revisao-final.md"><code>revisao-final.md</code></a>, nas linhas da E5: o que foi resolvido sem perguntar, fazendo igual ao site atual.</p>
+</div>
+
+</main>
+</body>
+</html>
