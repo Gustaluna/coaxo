@@ -176,7 +176,11 @@ async function openingAt40(page: Page) {
 }
 
 async function openingFails(page: Page) {
-  await page.route(MODEL, (route) => route.fulfill({ status: 404, body: '' }));
+  // Last to answer: a progress arriving after the failure would write over its message.
+  await page.route(MODEL, async (route) => {
+    await new Promise((done) => setTimeout(done, 3000));
+    await route.fulfill({ status: 404, body: '' });
+  });
   await page.route(PLACE_MODEL, (route) => route.continue());
   await page.route(/\/modelo\/cabeca\.bin/, (route) => route.continue());
   await fillStorage(page, HERE);
@@ -290,5 +294,20 @@ compareScenes('e8', [
     await page.evaluate(() => document.documentElement.setAttribute('data-vermelha', ''));
     await page.waitForTimeout(500);
   }),
-  scene('listening-motion', (page) => listen(page, FABER), { motion: true }),
+  // With the sound arriving, the throat and the eyes are retargeted at each block, and where each
+  // transition starts depends on the frame it was cut in, on both apps: only what runs once the
+  // screen is still is compared here.
+  scene(
+    'listening-motion',
+    async (page) => {
+      await listen(page, FABER);
+      await page.evaluate(() =>
+        (
+          window as unknown as { fidelityAnimations: Map<string, number> }
+        ).fidelityAnimations.clear(),
+      );
+      await page.waitForTimeout(1500);
+    },
+    { motion: true },
+  ),
 ]);

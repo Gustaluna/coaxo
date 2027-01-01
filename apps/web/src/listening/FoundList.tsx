@@ -65,7 +65,7 @@ const Row = memo(
       </>
     );
   },
-  // As app.js: the row is remade only when the percentage or the similar ones change.
+  // The same percentage and similar ones: nothing is drawn again.
   (before, next) =>
     before.species === next.species &&
     before.chance.pct === next.chance.pct &&
@@ -112,6 +112,10 @@ export function FoundList({
       const i = Number(doubt ? key.slice(1) : key);
       const finding = doubt ? undefined : found.list.find((one) => one.i === i);
       const one = species[i] as AppSpecies;
+      const chance = finding
+        ? chanceOf(finding, species, ruler)
+        : candidateChance(found.guesses?.indexOf(i) ?? 0, ruler);
+      const rivals = finding?.rivais.join(',') ?? '';
       return (
         <li
           key={key}
@@ -123,14 +127,12 @@ export function FoundList({
           }
         >
           <Row
+            // As app.js: a new percentage makes the row again, so its ring does not slide to it.
+            key={`${chance.pct},${rivals}`}
             species={one}
-            chance={
-              finding
-                ? chanceOf(finding, species, ruler)
-                : candidateChance(found.guesses?.indexOf(i) ?? 0, ruler)
-            }
+            chance={chance}
             situation={finding ? finding.situacao : (situations?.[i] ?? null)}
-            rivals={finding?.rivais.join(',') ?? ''}
+            rivals={rivals}
             all={species}
           />
         </li>

@@ -150,6 +150,12 @@ Provado no Chromium, com os dois service workers. Fica para o teste final em And
 
 Os botões que só dão o aviso provisório não são comparados; `e2e/e7.spec.ts` toca em todos e confere que o banco fica igual, byte por byte.
 
+## Como as cenas da E8 são medidas
+
+- O microfone é o falso de `e2e/fake-microphone.ts`, e o que o modelo responde é escrito na cena, para os dois apps mostrarem o mesmo estado.
+- Em "modelo não abriu", o arquivo que falha é o último a responder: no atual, um andamento que chega depois do erro escreve por cima da mensagem (`app.js`, lido no teste). O app novo mantém a mensagem.
+- Nas animações, só se compara o que roda com a tela já parada. Enquanto o som chega, a garganta e os olhos mudam de destino a cada bloco, e o ponto de partida de cada transição depende do quadro em que foi cortada, nos dois apps. **As transições do começo da escuta não são comparadas.**
+
 ## Defeitos do site atual, copiados
 
 | Entrega | Defeito | Onde |
