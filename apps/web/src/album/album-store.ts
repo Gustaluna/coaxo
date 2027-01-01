@@ -1,5 +1,7 @@
-// The album in memory (organizar() of album.js): read once, when the app opens. What another tab
-// writes shows only after reloading, as in the current app.
+// The album in memory (organizar() of album.js): read when the app opens and again when the album,
+// a sticker or a record is opened, because that first reading can fail and the database come back.
+// Whoever writes, counts or removes by what is in the album calls reloadAlbum() first, and does
+// nothing if it fails.
 
 import { useEffect, useSyncExternalStore } from 'react';
 import { listEncounters } from '@/storage/read.ts';
@@ -41,14 +43,29 @@ export async function reloadAlbum(): Promise<Album> {
   return publish(await listEncounters());
 }
 
-/** Reads once and gives the album as it is now; empty when the reading fails. */
+/**
+ * Gives the album in memory, reading it the first time. Empty when the reading fails; that reading
+ * is not kept, so the next call tries again.
+ */
 export function loadAlbum(): Promise<Album> {
-  loading ??= listEncounters().then(publish, (error: unknown) => {
+  loading ??= reloadAlbum().catch((error: unknown) => {
     console.error(error);
-    return publish([]);
+    loading = null;
+    return album ?? publish([]);
   });
   // publish() has filled it, and changeAlbum() may have replaced it since.
   return loading.then(() => album as Album);
+}
+
+/**
+ * For a screen that only shows the album (reler() of album.js on opening it): read again, or what is
+ * in memory when that fails.
+ */
+export function refreshAlbum(): Promise<Album> {
+  return reloadAlbum().catch((error: unknown) => {
+    console.error(error);
+    return loadAlbum();
+  });
 }
 
 function subscribe(listener: () => void): () => void {
@@ -70,9 +87,15 @@ export function useAlbum(): Album | null {
   );
 }
 
-/** For who writes encounters, after the database said yes. */
+/**
+ * For who writes encounters, after the database said yes. Of two with the same id, the last one
+ * stays: a reading may already have brought what was just written.
+ */
 export function changeAlbum(change: (encounters: Encounter[]) => Encounter[]): void {
-  const apply = (now: Album) => publish(change([...now.encounters]));
+  const apply = (now: Album) => {
+    const byId = new Map(change([...now.encounters]).map((one) => [one.id, one]));
+    return publish([...byId.values()]);
+  };
   if (album) {
     apply(album);
   } else if (loading) {

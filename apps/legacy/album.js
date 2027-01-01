@@ -34,23 +34,26 @@ const MEDALHAS = [
 export function criarAlbum(app) {
   const { $, folha, recado, especies, indice, prefs, lembrar, anotar } = app; let E = [], por = new Map(), escopo = lembrar('escopo', 'aqui'), mostrar = 'todas';
   const organizar = l => { E = l.sort((a, b) => a.quando - b.quando); por = new Map(); for (const e of E) por.set(e.sci, [...(por.get(e.sci) || []), e]); };
-  const pronto = cofre.encontros().then(organizar).catch(() => {});
+  // A leitura da abertura pode falhar e o banco voltar depois: antes de colar, mover ou apagar, lê de novo. Quem apaga não segue se ela falhar
+  const reler = () => cofre.encontros().then(organizar);
+  const pronto = reler().catch(() => {});
+  const relido = () => reler().then(() => true, () => { recado('Não consegui ler o álbum agora. Tente de novo.'); return false; });
   const ficha = sci => especies()[indice().get(sci)], capas = () => lembrar('capas', {});
   const nome = sci => { const e = ficha(sci); return e?.pop ? limpo(e.pop) : `<i>${limpo(sci)}</i>`; };
 
   /* ------------------------------------------------------------- colar */
 
   // encontro: { sci, quando, lugar, como, certeza, gravacao, foto, situacao }
-  async function guardar(encontro) { const id = await cofre.guardarEncontro(encontro); organizar([...E, { ...encontro, id }]); return id; }
+  async function guardar(encontro) { const id = await cofre.guardarEncontro(encontro); organizar([...E.filter(e => e.id !== id), { ...encontro, id }]); return id; }
   async function colar(encontro) {
-    await pronto; const primeira = !por.has(encontro.sci);
+    await pronto; if (!await relido()) return false; const primeira = !por.has(encontro.sci);
     if (encontro.gravacao && E.some(e => e.sci === encontro.sci && e.gravacao === encontro.gravacao)) return false;
     try { await guardar(encontro); } catch { recado('Sem espaço para guardar no álbum.'); return false; }
     if (primeira) festa(encontro.sci); else recado(`Encontro anotado: ${plural(por.get(encontro.sci).length, 'vez', 'vezes')} com ${ficha(encontro.sci)?.pop || encontro.sci}.`);
     return true;
   }
   // As que já estão no álbum contam sozinhas quando o app as ouve com segurança
-  async function contar(encontros) { await pronto; const l = encontros.filter(e => por.has(e.sci) && !E.some(x => x.sci === e.sci && x.gravacao && x.gravacao === e.gravacao)); for (const e of l) await guardar(e).catch(() => {}); return l.map(e => e.sci); }
+  async function contar(encontros) { await pronto; if (!await relido()) return []; const l = encontros.filter(e => por.has(e.sci) && !E.some(x => x.sci === e.sci && x.gravacao && x.gravacao === e.gravacao)); for (const e of l) await guardar(e).catch(() => {}); return l.map(e => e.sci); }
 
   async function festa(sci) {
     const l = await lista('aqui'), n = l.findIndex(x => x.sci === sci) + 1, g = sci.split(' ')[0], irmas = l.filter(x => x.sci.startsWith(g + ' ')), faltam = irmas.filter(x => !por.has(x.sci)).length, f = faseDe(por.size), subiu = f.de === por.size && por.size > 0;
@@ -107,7 +110,7 @@ export function criarAlbum(app) {
 
   let vez = 0, montado = '';
   async function abrir() {
-    const t = $('tela-album'), minha = ++vez; await pronto; const semLugar = !prefs.lugar, qual = semLugar && escopo !== 'minhas' ? 'minhas' : escopo, [l, a] = await Promise.all([lista(qual), conta()]); if (minha !== vez) return;
+    const t = $('tela-album'), minha = ++vez; await pronto; await reler().catch(() => {}); const semLugar = !prefs.lugar, qual = semLugar && escopo !== 'minhas' ? 'minhas' : escopo, [l, a] = await Promise.all([lista(qual), conta()]); if (minha !== vez) return;
     // nada mudou desde a última vez: a página fica como estava, no mesmo ponto da rolagem
     const como = JSON.stringify([qual, mostrar, prefs.lugar?.nome, app.pais(), l.length, l[0]?.sci, l.at(-1)?.sci, E.length, E.at(-1)?.id, capas()]); if (como === montado && t.querySelector('.folha-album')) return; montado = como;
     const tenho = l.filter(x => por.has(x.sci)).length, f = faseDe(por.size), parte = f.ate ? (por.size - f.de) / (f.ate - f.de) : 1, familias = new Map(); l.forEach((x, i) => { x.n = i + 1; if (mostrar === 'coladas' ? por.has(x.sci) : mostrar === 'faltam' ? !por.has(x.sci) : true) familias.set(x.fam, [...(familias.get(x.fam) || []), x]); });
@@ -146,7 +149,7 @@ export function criarAlbum(app) {
 
   // Uma figurinha: a foto, os números dos encontros e cada um deles
   async function abrirFigurinha(s, vivo) {
-    const t = $('tela-figurinha'); t.scrollTop = 0; t.innerHTML = '<button class="voltar" data-voltar>‹ Voltar</button>'; await pronto; if (!vivo()) return; const sci = s.sci, l = por.get(sci) || [], e = ficha(sci);
+    const t = $('tela-figurinha'); t.scrollTop = 0; t.innerHTML = '<button class="voltar" data-voltar>‹ Voltar</button>'; await pronto; await reler().catch(() => {}); if (!vivo()) return; const sci = s.sci, l = por.get(sci) || [], e = ficha(sci);
     if (!l.length) {
       t.innerHTML = `<button class="voltar" data-voltar>‹ Voltar</button><div class="festa">${figurinha({ sci, grupo: e?.grupo })}</div><div class="titulo"><h1>${nome(sci)}</h1>${e?.pop ? `<p class="cientifico"><i>${limpo(sci)}</i></p>` : ''}<p>Esta ainda falta no seu álbum. ${app.reconhece(sci) ? '' : 'O app ainda não reconhece o canto desta espécie, mas você pode anotar se a encontrar.'}</p></div>
         <div class="acoes"><button class="cheio" data-sci="${limpo(sci)}">Ver como ela é e ouvir o canto</button><button class="quieto" data-anotar="${limpo(sci)}">Eu já encontrei esta</button></div>`; retratos(t); return;
@@ -187,7 +190,12 @@ export function criarAlbum(app) {
     catch { recado('Não consegui usar esta foto. Tente uma em JPG ou PNG.'); }
   }
   // um registro só de foto que ganhou o canto vira outro registro: os encontros acompanham
-  async function mudarRegistro(de, para) { await pronto; for (const e of E) if (e.gravacao === de) { e.gravacao = para; await cofre.guardarEncontro(e).catch(() => {}); } }
+  // Devolve falso se algum encontro pode ter ficado no registro antigo: aí ele não pode ser apagado
+  async function mudarRegistro(de, para) {
+    await pronto; if (!await relido()) return false; let todos = true;
+    for (const e of E) if (e.gravacao === de) try { await cofre.guardarEncontro({ ...e, gravacao: para }); e.gravacao = para; } catch { todos = false; }
+    return todos;
+  }
 
   // o que os botões do álbum fazem; devolve verdadeiro quando o toque era daqui
   async function toque(d) {
@@ -198,10 +206,10 @@ export function criarAlbum(app) {
     if (d.trocarFoto) return trocarFoto(d.trocarFoto), true;
     if (d.doInat) { await usarDoInat(d.de, +d.doInat); return true; }
     if (d.capa) { definirCapa(d.de, d.capa === 'app' ? 'app' : +d.capa); $('folha').close(); app.renovar(); return true; }
-    if (d.tirar) { const x = E.find(e => e.id === +d.tirar); if (!x) return true; await cofre.apagarEncontro(x.id).catch(() => {}); organizar(E.filter(e => e !== x)); recado(por.has(x.sci) ? 'Encontro apagado.' : 'Encontro apagado. A figurinha saiu do álbum.'); app.renovar(); return true; }
+    if (d.tirar) { if (!await relido()) return true; const x = E.find(e => e.id === +d.tirar); if (!x) return true; try { await cofre.apagarEncontro(x.id); } catch { recado('Não consegui apagar agora. Tente de novo.'); return true; } organizar(E.filter(e => e !== x)); recado(por.has(x.sci) ? 'Encontro apagado.' : 'Encontro apagado. A figurinha saiu do álbum.'); app.renovar(); return true; }
     if (d.anotar) { await colar({ sci: d.anotar, quando: Date.now(), lugar: prefs.lugar, como: 'visto', situacao: app.situacaoDe(d.anotar) }); app.renovar(); return true; }
     return false;
   }
 
-  return { pronto, quantas: () => por.size, tem: sci => por.has(sci), vezes: sci => por.get(sci)?.length || 0, encontroDe: g => E.filter(e => e.gravacao === g), colar, contar, abrir, abrirFigurinha, toque, receberImagem, mudarRegistro };
+  return { pronto, quantas: () => por.size, tem: sci => por.has(sci), vezes: sci => por.get(sci)?.length || 0, encontroDe: g => E.filter(e => e.gravacao === g), usaFoto: id => E.some(e => e.foto === id), reler, colar, contar, abrir, abrirFigurinha, toque, receberImagem, mudarRegistro };
 }

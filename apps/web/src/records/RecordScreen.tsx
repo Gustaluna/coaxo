@@ -3,7 +3,7 @@
 // abrir() of registro.js. Nothing is written: looking at a photo waits for E9.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { loadAlbum, useAlbum } from '@/album/album-store';
+import { refreshAlbum, useAlbum } from '@/album/album-store';
 import { loadRuler, type Ruler } from '@/certainty/chance';
 import { type RecordReading, readWholeRecord } from '@/certainty/read-record';
 import { NOT_MIGRATED_MESSAGE } from '@/frame/NotMigrated';
@@ -67,7 +67,7 @@ async function open(id: number | string, looking: () => void): Promise<Data | nu
   const [reading, ruler] = await Promise.all([
     readWholeRecord({ ...record, achados, fotos: looked }),
     loadRuler().catch(() => null),
-    loadAlbum(),
+    refreshAlbum(),
   ]);
   return { record, sound, photos, reading, species, ruler };
 }
