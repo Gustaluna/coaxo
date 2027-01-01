@@ -141,7 +141,10 @@ test('asks nothing from another origin', async ({ page, baseURL }) => {
   expect(requested.filter((url) => new URL(url).origin !== origin)).toEqual([]);
 });
 
-test('on a clean device, leaves nothing stored', async ({ page, context }) => {
+test('on a clean device, stores only the empty database of the current app', async ({
+  page,
+  context,
+}) => {
   await openNewApp(page);
   // A late registration or write would show up in this window; the length was chosen.
   await page.waitForTimeout(1000);
@@ -154,7 +157,8 @@ test('on a clean device, leaves nothing stored', async ({ page, context }) => {
     serviceWorkers: (await navigator.serviceWorker.getRegistrations()).map((r) => r.scope),
   }));
   expect(stored).toEqual({
-    databases: [],
+    // Born when the app opens, as in the current app.
+    databases: ['coaxo'],
     localStorage: [],
     sessionStorage: [],
     caches: [],

@@ -12,6 +12,9 @@ const fakes = vi.hoisted(() => ({
 
 vi.mock('@/model/model-client', () => ({ openModel: fakes.open, placeChances: fakes.chances }));
 vi.mock('@/lib/app-species', () => ({ loadAppSpecies: async () => [{ sci: 'Boana faber' }] }));
+vi.mock('@/lib/regions', () => ({
+  findRegion: async (lat: number) => ({ country: lat < 0 ? 'BR' : null, state: null }),
+}));
 vi.mock('@/region/situations', () => ({ situationsAt: async () => ['esperada'] }));
 
 const body = { dataset: {} as Record<string, string> };
@@ -106,6 +109,14 @@ describe('the first count', () => {
 });
 
 describe('updateRegion', () => {
+  it('gives the country of the place, or none', async () => {
+    const app = await fresh();
+    app.choose(RECIFE);
+    await expect(app.updateRegion()).resolves.toMatchObject({ country: 'BR' });
+    app.choose({ nome: 'Atlântico', lat: 30, lon: -40 });
+    await expect(app.updateRegion()).resolves.toMatchObject({ country: null });
+  });
+
   it('keeps the count of the second of two changes, whatever answers first', async () => {
     const app = await fresh();
     const heard = vi.fn();

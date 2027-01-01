@@ -3,6 +3,7 @@
 
 import { type AppSpecies, loadAppSpecies } from '@/lib/app-species';
 import type { Place } from '@/lib/place';
+import { findRegion } from '@/lib/regions';
 import { openModel, placeChances } from '@/model/model-client';
 import { readPreferences } from '@/preferences/preferences';
 import { type Situation, situationsAt } from './situations';
@@ -12,6 +13,8 @@ export type Here = { species: AppSpecies; situation: 'esperada' | 'rara' };
 
 export type Region = {
   place: Place;
+  /** Of the place (paisDaqui); null in no country. */
+  country: string | null;
   /** The most likely first. */
   here: Here[];
   /** By scientific name, of every species of the app. */
@@ -24,6 +27,7 @@ export function toRegion(
   species: AppSpecies[],
   situations: Situation[],
   chances: (number | null)[] | null,
+  country: string | null = null,
 ): Region {
   // What was taught on this device goes first; then the expected ones, by chance.
   const score = (i: number) =>
@@ -40,6 +44,7 @@ export function toRegion(
     );
   return {
     place,
+    country,
     here,
     situations: new Map(species.map((one, i) => [one.sci, situations[i] as Situation])),
   };
@@ -50,7 +55,11 @@ async function countAt(place: Place): Promise<Region> {
     loadAppSpecies(),
     placeChances({ lat: place.lat, lon: place.lon, week: weekOfYear() }),
   ]);
-  return toRegion(place, species, await situationsAt(species, place, chances), chances);
+  const [situations, { country }] = await Promise.all([
+    situationsAt(species, place, chances),
+    findRegion(place.lat, place.lon),
+  ]);
+  return toRegion(place, species, situations, chances, country);
 }
 
 let current: Region | null = null;
