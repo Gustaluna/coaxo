@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Coaxo: E7 do site novo (resumo)</title>
+<style>
+:root{--bg:#f7f8f4;--card:#fff;--text:#16231b;--soft:#4f6156;--line:#cfd8cf;--accent:#8a6100;--accent-bg:#fdf1cf;--ok:#2f6b34;--ok-bg:#e5f2e1;--bad:#a32f20;--bad-bg:#fbe6e2}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1611;--card:#132019;--text:#e8efe6;--soft:#a3b5a8;--line:#2e4236;--accent:#e8b84a;--accent-bg:#2c2610;--ok:#9fd68f;--ok-bg:#17301d;--bad:#f09a88;--bad-bg:#341b17}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:break-word}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font:700 1.8rem/1.2 Georgia,serif;margin:.2em 0}
+h2{font:700 1.35rem/1.25 Georgia,serif;margin:2.2em 0 .6em;padding-top:.8em;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:1.4em 0 .4em}
+code{font-size:.88em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
+.soft{color:var(--soft);font-size:.93rem}
+.lead{font-size:1.15rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.hl{border:2px solid var(--accent);background:var(--accent-bg)}
+.ok{border-color:var(--ok);background:var(--ok-bg)}
+.bad{border-color:var(--bad);background:var(--bad-bg)}
+.box p{margin:.35em 0}.box ul{margin:.35em 0;padding-left:1.2em}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.arrow{text-align:center;color:var(--soft);padding:4px 0;font-size:.95rem}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;border:1px solid currentColor;border-radius:99px;padding:0 9px}
+.tag.rec{color:var(--ok)}.tag.w{color:var(--bad)}.tag.a{color:var(--accent)}
+.screen{max-width:340px;margin:12px auto;background:#0b1712;color:#e8efe6;border:1px solid #3a5244;border-radius:22px;padding:22px 18px;text-align:center}
+.screen .brand{font:700 1rem Georgia,serif;color:#a9bfae}
+.screen .t{font:700 1.3rem/1.25 Georgia,serif;margin:.7em 0}
+.screen .btn{display:inline-block;background:#e8b84a;color:#1b1503;font-weight:700;border-radius:99px;padding:9px 22px;margin:8px 0}
+.screen small{display:block;color:#a9bfae;margin-top:10px;font-size:.8rem}
+ol.flow{list-style:none;margin:0;padding:0}ol.flow li{margin:0}ol.flow li+li{margin-top:30px;position:relative}ol.flow li+li::before{content:"▼";position:absolute;top:-28px;left:50%;color:var(--soft)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.chain span{border:1px solid var(--line);border-radius:8px;padding:2px 10px;background:var(--card);font-weight:600}.chain i{font-style:normal;color:var(--soft)}
+ol.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--line)}
+ol.tl>li{position:relative;margin:0 0 10px}
+ol.tl>li::before{content:"";position:absolute;left:-26px;top:16px;width:13px;height:13px;border-radius:50%;background:var(--soft)}
+ol.tl>li.first::before{background:var(--accent)}
+.opt{margin:8px 0}
+ul.check li{margin:.3em 0}
+@media (max-width:620px){.row{grid-template-columns:1fr}h1{font-size:1.5rem}}
+a{color:var(--accent)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.93rem;margin:.6em 0;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere;hyphens:auto}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;font-size:.93rem}
+.branches .box{padding:8px 9px}
+.branches .wide{grid-column:1/-1}
+.branches .right{grid-column:2}
+.tag.done{color:var(--ok)}
+.out{opacity:.75;border-style:dashed}
+@media (max-width:620px){table.opts,.opts tbody,.opts tr,.opts td{display:block}.opts thead{display:none}.opts tr{margin-bottom:10px}.opts td[data-l]::before{content:attr(data-l) ": ";font-weight:700}}
+.par{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.screen .box{background:none;border-color:#3a5244;margin:6px 0}
+.screen .off{background:none;border:2px dashed #a9bfae;color:#a9bfae}
+.screen .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:14px;border-top:1px solid #3a5244;padding-top:8px;font-size:.75rem}
+</style>
+</head>
+<body>
+<main>
+
+<p class="soft">Coaxo · resumo · entrega E7 · 01/01/2027</p>
+<h1>E7: Álbum e Registros, só para ver</h1>
+<p><span class="tag done">Validada</span> <span class="tag a">Pronta para desenvolver depois da E5</span></p>
+<p class="soft">Validada por Arthur em 31/12/2026, na autorização única das entregas E2 a E12 e da ET.</p>
+<p class="soft">Este é o resumo para pessoas, só para informar. A versão que vale é o <code>spec.md</code> (o documento que diz o que será feito), na mesma pasta. Se os dois discordarem, vale o <code>.md</code>.</p>
+
+<h2>1. Em uma frase</h2>
+<p class="lead">O app novo passa a mostrar o que a pessoa já guardou: o álbum de figurinhas, as gravações e as fotos. Ainda não deixa mudar nada.</p>
+<p class="soft">"Entrega" é um pedaço de trabalho com começo e fim (E1, E2...). "App novo" é a nova versão do site, ainda em construção; "atual" é a que está no ar. "Troca" é o dia em que o novo ocupa o endereço do atual (entrega E13).</p>
+<div class="box hl"><p><b>Nada é publicado.</b> O site que as pessoas usam continua igual.</p></div>
+
+<h2>2. Por que</h2>
+<p>Na troca, o app novo vai abrir <b>o mesmo banco</b> do atual (o lugar do navegador onde ficam álbum, gravações e fotos). Por isso começamos só lendo: primeiro provamos que o novo entende tudo o que o atual guardou, sem tocar em nada.</p>
+<div class="box ok"><p><b>A regra dos dados:</b> nenhuma tela desta entrega grava, muda ou apaga álbum, gravação ou foto. O teste compara o banco antes e depois, byte por byte (pedaço por pedaço).</p></div>
+
+<h2>3. Como funciona</h2>
+<h3>Álbum</h3>
+<div class="screen" role="img" aria-label="Desenho do Álbum: escolha da região, contagem, filtros e três figurinhas, uma delas só com olhos">
+<div class="chain" style="justify-content:center;margin-bottom:14px"><span style="background:none;border-color:#e8b84a;color:#e8b84a">Da região</span><span style="background:none;border-color:#3a5244">Do país</span><span style="background:none;border-color:#3a5244">As minhas</span></div>
+<div class="chain" style="justify-content:center;margin-bottom:16px;font-size:.85rem"><span style="background:none;border-color:#e8b84a;color:#e8b84a">Todas</span><span style="background:none;border-color:#3a5244">Coladas</span><span style="background:none;border-color:#3a5244">Faltam</span></div>
+<div class="t" style="font-size:1.1rem">Nome da família</div>
+<div style="display:flex;justify-content:center;gap:12px;margin:10px 0"><span style="flex:none;width:56px;height:56px;line-height:52px;border-radius:50%;border:2px solid #e8b84a;font-size:.72rem;text-align:center">foto</span><span style="flex:none;width:56px;height:56px;line-height:52px;border-radius:50%;border:2px dashed #3a5244;font-size:.72rem;text-align:center">olhos</span><span style="flex:none;width:56px;height:56px;line-height:52px;border-radius:50%;border:2px dashed #3a5244;font-size:.72rem;text-align:center">olhos</span></div><div class="tabs"><span>Descobrir</span><span>Por perto</span><span style="color:#e8b84a">Álbum</span><span>Registros</span></div>
+</div>
+<p class="soft">Desenho simplificado, não é uma captura da tela.</p>
+<ul>
+<li>Quem já foi encontrado aparece com foto; quem falta, só com os olhos no escuro.</li>
+<li>Tocar numa figurinha mostra quantos encontros houve, a que horas, em que meses e onde, com um mapa.</li>
+<li>Fases, conquistas e o convite para exportar continuam iguais.</li></ul>
+
+<h3>Registros</h3>
+<div class="screen" role="img" aria-label="Desenho de um registro: desenho do som, botão tocar e uma espécie com a chance">
+<div class="box">desenho do som</div><div style="margin:8px 0"><span style="display:inline-block;max-width:100%;border:1px solid #e8b84a;color:#e8b84a;border-radius:18px;padding:7px 14px;font-size:.88rem">Tocar</span></div><div class="box" style="display:flex;align-items:center;gap:12px;text-align:left"><span style="flex:none;width:56px;height:56px;line-height:52px;border-radius:50%;border:2px solid #7fc46b;font-size:.72rem;text-align:center">foto</span><span style="min-width:0">Nome popular<br><i>Nome científico</i><br><span style="font-size:.85rem">muito provável</span></span></div><div class="tabs"><span>Descobrir</span><span>Por perto</span><span>Álbum</span><span style="color:#e8b84a">Registros</span></div>
+</div>
+<p class="soft">Desenho simplificado, não é uma captura da tela.</p>
+<ul>
+<li>A lista vai do registro mais novo para o mais velho. Tocar num deles abre o som, a foto, as espécies e a chance de cada uma.</li>
+<li>A chance é calculada na hora de mostrar, com as mesmas contas do atual. As duas versões têm de dar os mesmos números.</li></ul>
+
+<h3>Marcas no resto do app</h3>
+<ul><li><b>Primeira tela:</b> um par de olhos aceso por espécie encontrada, até doze.</li>
+<li><b>Por perto:</b> a marca em quem já foi encontrado, "Você já encontrou N." e o filtro "Faltam no álbum".</li>
+<li><b>Página da espécie:</b> "No seu álbum: 3 encontros" ou "Ainda falta no seu álbum".</li></ul>
+
+<h3>A parte que não aparece</h3>
+<p>A E7 cria a única porta de entrada do banco. Ela já traz as funções de <b>gravar</b> que as próximas entregas vão usar (importar, ouvir, foto, mexer no álbum e ensinar), provadas por testes, mas sem nenhuma tela ligada a elas. Cada uma é testada nos dois sentidos: o atual grava e o novo lê; o novo grava e o atual lê.</p>
+
+<h3>A ordem do trabalho</h3>
+<ol class="flow" aria-label="P1, depois P2 a P5 ao mesmo tempo, depois P6">
+<li class="box hl"><b>P1, sozinha: o banco e a montagem</b></li>
+<li class="box"><b>P2 a P5, ao mesmo tempo</b>
+<div class="par"><div class="box"><b>P2</b> as contas da chance</div><div class="box"><b>P3</b> Registros</div><div class="box"><b>P4</b> Álbum e figurinha</div><div class="box"><b>P5</b> as marcas</div></div></li>
+<li class="box ok"><b>P6, no fim: juntar e provar</b><br><span class="soft">Compara as telas do atual e do novo e confere que o banco não mudou.</span></li>
+</ol>
+<p>Corre junto com a <a href="../2026-12-31-site-novo-e6/spec.html">E6</a> (sem internet). Em Por perto, a E6 fica só com o botão de guardar.</p>
+
+<h2>4. O que fica de fora</h2>
+<p>Estes botões <b>aparecem no lugar de sempre</b>, mas só avisam que a parte está sendo feita:</p>
+<table><thead><tr><th>Botão</th><th>Quando funciona</th></tr></thead><tbody>
+<tr><td>"Gravar o canto dele"</td><td>E8</td></tr>
+<tr><td>Juntar uma foto, ajustar o quadro, "É um anuro adulto, sim"</td><td>E9</td></tr>
+<tr><td>Colar, tirar, anotar outro encontro, trocar a foto, comparar, baixar, apagar e exportar</td><td>E10</td></tr>
+<tr><td>"Ensinar com esta gravação"</td><td>E12</td></tr>
+</tbody></table>
+
+<p><b>Espécie que só foi ensinada no aparelho:</b> até a E12, aparece no álbum só com o nome científico e não aparece nos registros. Ela continua guardada.</p>
+
+<h2>5. Riscos</h2>
+<table><thead><tr><th>O que pode dar errado</th><th>Cuidado</th></tr></thead><tbody>
+<tr><td>Estragar o que a pessoa guardou</td><td>Nenhuma tela grava; o banco é comparado antes e depois</td></tr>
+<tr><td>Uma função de gravar com defeito só aparecer mais tarde</td><td>Todas são provadas agora, com o app atual lendo o resultado</td></tr>
+<tr><td>Mostrar uma chance diferente da do atual</td><td>As mesmas entradas nas duas versões, com a mesma saída</td></tr>
+<tr><td>Expor o lugar, a voz ou a foto de alguém</td><td>Nada sai do aparelho, e os testes usam dados inventados</td></tr>
+</tbody></table>
+
+<h2>6. O que decidir ou conferir</h2>
+<div class="box hl"><p><b>Nada trava a E7.</b> Dois pontos para Arthur, achados lendo o app que está no ar:</p></div>
+<div class="box opt"><p><b>1. Uma gravação pode não ser guardada.</b> Se o navegador fechar a ligação do app com o banco, o app no ar não a abre de novo. Ele avisa "Esta gravação vai sumir ao fechar", e isso se repete até recarregar. Foi lido no código, ainda não visto num celular. O app novo abre de novo sozinho. <b>A decidir:</b> corrigir também no app que está no ar, antes da troca?</p></div>
+<div class="box opt"><p><b>2. Apagar um registro pode levar a foto da figurinha.</b> Acontece se a pessoa escolheu aquela foto para a figurinha e depois tirou o encontro do álbum. O app diz "O que está no álbum continua lá", mas a foto some. <b>A decidir antes da E10:</b> manter a foto <span class="tag rec">proposto</span> ou fazer igual ao atual?</p></div>
+<p>O que foi resolvido sem perguntar está na <a href="../2026-12-31-site-novo/revisao-final.md"><code>revisao-final.md</code></a>, nas linhas da E7.</p>
+
+</main>
+</body>
+</html>

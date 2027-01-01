@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Coaxo: E6 do site novo (resumo)</title>
+<style>
+:root{--bg:#f7f8f4;--card:#fff;--text:#16231b;--soft:#4f6156;--line:#cfd8cf;--accent:#8a6100;--accent-bg:#fdf1cf;--ok:#2f6b34;--ok-bg:#e5f2e1;--bad:#a32f20;--bad-bg:#fbe6e2}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1611;--card:#132019;--text:#e8efe6;--soft:#a3b5a8;--line:#2e4236;--accent:#e8b84a;--accent-bg:#2c2610;--ok:#9fd68f;--ok-bg:#17301d;--bad:#f09a88;--bad-bg:#341b17}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:break-word}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font:700 1.8rem/1.2 Georgia,serif;margin:.2em 0}
+h2{font:700 1.35rem/1.25 Georgia,serif;margin:2.2em 0 .6em;padding-top:.8em;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:1.4em 0 .4em}
+code{font-size:.88em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
+.soft{color:var(--soft);font-size:.93rem}
+.lead{font-size:1.15rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.hl{border:2px solid var(--accent);background:var(--accent-bg)}
+.ok{border-color:var(--ok);background:var(--ok-bg)}
+.bad{border-color:var(--bad);background:var(--bad-bg)}
+.box p{margin:.35em 0}.box ul{margin:.35em 0;padding-left:1.2em}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.arrow{text-align:center;color:var(--soft);padding:4px 0;font-size:.95rem}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;border:1px solid currentColor;border-radius:99px;padding:0 9px}
+.tag.rec{color:var(--ok)}.tag.w{color:var(--bad)}.tag.a{color:var(--accent)}
+.screen{max-width:340px;margin:12px auto;background:#0b1712;color:#e8efe6;border:1px solid #3a5244;border-radius:22px;padding:22px 18px;text-align:center}
+.screen .brand{font:700 1rem Georgia,serif;color:#a9bfae}
+.screen .t{font:700 1.3rem/1.25 Georgia,serif;margin:.7em 0}
+.screen .btn{display:inline-block;background:#e8b84a;color:#1b1503;font-weight:700;border-radius:99px;padding:9px 22px;margin:8px 0}
+.screen small{display:block;color:#a9bfae;margin-top:10px;font-size:.8rem}
+ol.flow{list-style:none;margin:0;padding:0}ol.flow li{margin:0}ol.flow li+li{margin-top:30px;position:relative}ol.flow li+li::before{content:"▼";position:absolute;top:-28px;left:50%;color:var(--soft)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.chain span{border:1px solid var(--line);border-radius:8px;padding:2px 10px;background:var(--card);font-weight:600}.chain i{font-style:normal;color:var(--soft)}
+ol.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--line)}
+ol.tl>li{position:relative;margin:0 0 10px}
+ol.tl>li::before{content:"";position:absolute;left:-26px;top:16px;width:13px;height:13px;border-radius:50%;background:var(--soft)}
+ol.tl>li.first::before{background:var(--accent)}
+.opt{margin:8px 0}
+ul.check li{margin:.3em 0}
+@media (max-width:620px){.row{grid-template-columns:1fr}h1{font-size:1.5rem}}
+a{color:var(--accent)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.93rem;margin:.6em 0;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere;hyphens:auto}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;font-size:.93rem}
+.branches .box{padding:8px 9px}
+.branches .wide{grid-column:1/-1}
+.branches .right{grid-column:2}
+.tag.done{color:var(--ok)}
+.out{opacity:.75;border-style:dashed}
+@media (max-width:620px){table.opts,.opts tbody,.opts tr,.opts td{display:block}.opts thead{display:none}.opts tr{margin-bottom:10px}.opts td[data-l]::before{content:attr(data-l) ": ";font-weight:700}}
+.par{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.screen .box{background:none;border-color:#3a5244;margin:6px 0}
+.screen .off{background:none;border:2px dashed #a9bfae;color:#a9bfae}
+.screen .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:14px;border-top:1px solid #3a5244;padding-top:8px;font-size:.75rem}
+</style>
+</head>
+<body>
+<main>
+
+<p class="soft">Coaxo · resumo · entrega E6 · 01/01/2027</p>
+<h1>E6: sem internet</h1>
+<p><span class="tag done">Validada</span> <span class="tag a">Pronta para desenvolver depois da E5</span></p>
+<p class="soft">Validada por Arthur em 31/12/2026, na autorização única das entregas E2 a E12 e da ET.</p>
+<p class="soft">Este é o resumo para pessoas, só para informar. A versão que vale é o <code>spec.md</code> (o documento que diz o que será feito), na mesma pasta. Se os dois discordarem, vale o <code>.md</code>.</p>
+
+<h2>1. Em uma frase</h2>
+<p class="lead">O app novo passa a abrir e funcionar sem internet, e o botão "Guardar tudo daqui" passa a guardar de verdade.</p>
+<p class="soft">"Entrega" é um pedaço de trabalho com começo e fim (E1, E2...). "App novo" é a nova versão do site, ainda em construção; "atual" é a que está no ar. "Troca" é o dia em que o novo ocupa o endereço do atual (entrega E13).</p>
+<div class="box hl"><p><b>Nada é publicado.</b> O site que as pessoas usam continua igual.</p></div>
+
+<h2>2. Por que</h2>
+<p>Quem procura sapo costuma estar longe do sinal. O app atual já funciona sem internet, e o novo precisa fazer o mesmo.</p>
+<p>E há a troca: quem já usa o Coaxo vai abrir o mesmo endereço e receber o app novo como uma atualização. Não pode perder a região que guardou nem baixar tudo de novo.</p>
+<div class="box"><p><b>Dois termos.</b> <b>Service worker</b> é um programa pequeno que o navegador mantém entre o app e a internet, e que responde com o que está guardado. <b>Cache</b> é a gaveta onde ele guarda os arquivos.</p></div>
+
+<h2>3. Como funciona</h2>
+<h3>O que funciona sem internet</h3>
+<table><thead><tr><th>O quê</th><th>Sem internet</th></tr></thead><tbody>
+<tr><td>Todas as telas, textos, listas, mapa e desenhos em 3D</td><td>Sim, depois de abrir o app uma vez com internet</td></tr>
+<tr><td>O programa que calcula quem vive no lugar</td><td>Sim, depois da segunda vez, como no atual</td></tr>
+<tr><td>Fotos e cantos da região</td><td>Sim, depois de tocar em "Guardar tudo daqui"</td></tr>
+<tr><td>Outras fotos e cantos da internet</td><td>Não, como no atual</td></tr>
+</tbody></table>
+
+<h3>O botão, em Por perto</h3>
+<div class="screen" role="img" aria-label="Desenho do botão de guardar em quatro momentos: antes, durante, no fim e com falha">
+<small style="margin:0">antes</small><div style="margin:8px 0"><span style="display:inline-block;max-width:100%;border:1px solid #e8b84a;color:#e8b84a;border-radius:18px;padding:7px 14px;font-size:.88rem">Guardar tudo daqui para usar sem internet</span></div>
+<small>durante: primeiro os cantos, depois as fotos</small><div style="margin:8px 0"><span style="display:inline-block;max-width:100%;border:1px solid #e8b84a;color:#e8b84a;border-radius:18px;padding:7px 14px;font-size:.88rem">Guardando: 40%</span></div>
+<small>no fim</small><div style="margin:8px 0"><span style="display:inline-block;max-width:100%;border:1px solid #e8b84a;color:#e8b84a;border-radius:18px;padding:7px 14px;font-size:.88rem">Guardado para usar sem internet</span></div>
+<small>se falhar</small><div style="margin:8px 0"><span style="display:inline-block;max-width:100%;border:1px solid #e8b84a;color:#e8b84a;border-radius:18px;padding:7px 14px;font-size:.88rem">Não consegui guardar agora</span></div><div class="tabs"><span>Descobrir</span><span style="color:#e8b84a">Por perto</span><span>Álbum</span><span>Registros</span></div>
+</div>
+<p class="soft">Desenho simplificado, não é uma captura da tela.</p>
+<p>Ele guarda a região inteira, seja qual for o filtro escolhido, e continua trabalhando se a pessoa for para outra tela.</p>
+
+<h3>Na troca, para quem já usa o Coaxo</h3>
+<ol class="flow" aria-label="Abre o mesmo endereço, copia o que é pesado, apaga os caches antigos, app novo pronto">
+<li class="box"><b>A pessoa abre o mesmo endereço</b><br><span class="soft">Nada muda na tela enquanto o novo se prepara. A página nunca recarrega sozinha: isso apagaria uma gravação em andamento.</span></li>
+<li class="box"><b>O novo copia o que é pesado</b><br><span class="soft">Modelos e cantos guardados, conferindo se cada arquivo ainda é o certo.</span></li>
+<li class="box"><b>Só então apaga as cópias antigas</b><br><span class="soft">As fotos da região ficam onde estão.</span></li>
+<li class="box ok"><b>Pronto</b><br><span class="soft">Álbum, registros e fotos da pessoa ficam em outro lugar do aparelho, que este programa nunca abre.</span></li>
+</ol>
+
+<h3>A ordem do trabalho</h3>
+<ol class="flow" aria-label="P1 e P2 ao mesmo tempo, depois P3">
+<li class="box"><b>P1 e P2, ao mesmo tempo</b>
+<div class="par"><div class="box"><b>P1</b> o service worker e a lista do que guardar</div><div class="box"><b>P2</b> o botão e o que ele guarda</div></div></li>
+<li class="box ok"><b>P3, no fim: juntar e provar</b><br><span class="soft">Corta a internet, faz a troca e a volta, e confere que nada se perdeu.</span></li>
+</ol>
+<p>A E6 corre junto com a <a href="../2026-12-31-site-novo-e7/spec.html">E7</a> (Álbum e Registros). As duas mexem em Por perto: a E6 só no botão, a E7 nas marcas do álbum. Nenhum arquivo de código tem dois donos, e quem juntar por último confere as duas coisas lado a lado.</p>
+
+<h2>4. O que fica de fora</h2>
+<table><thead><tr><th>Não entra na E6</th><th>Quando</th></tr></thead><tbody>
+<tr><td>Ler ou gravar o álbum e os registros</td><td>E7 em diante</td></tr>
+<tr><td>Identificar fotos. O botão só deixa guardado o modelo que faz isso</td><td>E9</td></tr>
+<tr><td>Publicar, e o ícone do app instalado</td><td>E13</td></tr>
+<tr><td>Corrigir defeito do site atual</td><td>Fora da migração</td></tr>
+</tbody></table>
+
+<p><b>Uma mudança no plano geral:</b> baixar o modelo da foto por este botão estava marcado para a E9. Passa para a E6, porque são poucas linhas e, sem ele, o botão diria "Guardado" sem ter guardado tudo.</p>
+
+<h2>5. Riscos</h2>
+<table><thead><tr><th>O que pode dar errado</th><th>Cuidado</th></tr></thead><tbody>
+<tr><td>Perder algo que a pessoa criou</td><td>O service worker só mexe em cópias do que está na internet</td></tr>
+<tr><td>Apagar a gaveta errada</td><td>Só dois padrões de nome podem ser apagados, com teste</td></tr>
+<tr><td>O aparelho ficar preso ao app antigo</td><td>Mesmo endereço e mesmo tipo de programa do atual; a troca é testada</td></tr>
+<tr><td>Pouco espaço no celular</td><td>O app novo entra assim mesmo e baixa os modelos de novo quando precisar</td></tr>
+<tr><td>Internet muito lenta bem na troca</td><td>A tela pode ficar parada até a pessoa recarregar. Nada se perde. Vem do app que já está no ar; só a E13 pode aliviar</td></tr>
+</tbody></table>
+
+<h2>6. O que decidir ou conferir</h2>
+<div class="box hl"><p><b>Nada a decidir.</b></p>
+<p>No teste final, conferir em celulares de verdade o que não dá para provar no computador:</p>
+<ul class="check"><li>um canto guardado toca sem internet no iPhone;</li><li>o ícone já instalado recebe o app novo;</li><li>a troca num celular quase sem espaço.</li></ul>
+<p>O que foi resolvido sem perguntar está na <a href="../2026-12-31-site-novo/revisao-final.md"><code>revisao-final.md</code></a>, nas linhas da E6.</p></div>
+
+</main>
+</body>
+</html>

@@ -48,6 +48,15 @@ Lista do que foi resolvido sem perguntar, porque a regra é fazer igual ao site 
 | E5 | "Faltam no álbum" aparece antes de o app novo ler o álbum? | Aparece sempre; com o álbum vazio, mostra todas (`perto.js`) | Isso, até a E7 |
 | E5 | E se os contornos do mapa não abrirem em "Por país", com lugar e sem país guardado? | A lista fica vazia (`listarPais`, `app.js`) | Mostra o Brasil, que é o padrão do atual |
 | ET | O servidor de teste entrega áudio em pedaços? | O GitHub Pages entrega (conferido em 31/12/2026) | Igual, para o canto tocar no iPhone |
+| E6 | O botão diz "Guardado" mesmo se o navegador já apagou os arquivos? | Sim: ele só olha o nome do lugar anotado (`perto.js`) | Igual |
+| E6 | Se a pessoa muda o lugar enquanto guarda, que nome fica anotado? | O do lugar do fim, não o do começo (`perto.js`) | Igual |
+| E6 | O modelo da foto é baixado pelo botão antes de a E9 existir? | O botão o baixa primeiro; se falhar, diz "Não consegui guardar agora" (`perto.js`) | Baixa já na E6. A spec geral dizia E9 |
+| E6 | Os cantos guardados passam de uma versão para outra? | Não: são jogados fora, e o botão continua dizendo "Guardado" (`sw.js`) | Passam, conferidos um a um, como a spec geral pede |
+| E7 | O que aparece se o banco não abrir? | O álbum vazio e "Suas gravações e fotos aparecem aqui...", sem dizer que falhou (`album.js`, `registro.js`) | Igual. Só ganha aviso o banco de uma versão mais nova (veja "Textos novos") |
+| E7 | E uma foto que ainda não foi olhada pelo modelo? | O app a olha ao abrir o registro; se não consegue, avisa e a deixa guardada (`registro.js`) | O aviso da falha, sem gravar nada, até a E9 |
+| E7 | E os botões que mudam o álbum ou o registro? | Funcionam (`album.js`, `registro.js`) | Aparecem iguais e dão o aviso provisório, até a E8, a E9, a E10 e a E12 |
+| E7 | Espécies ensinadas no aparelho aparecem? | Entram na lista do app (`montarEspecies`, `app.js`) | Só na E12. Até lá, no álbum fica o nome científico, e o achado não aparece no registro. O dado continua guardado |
+| E7 | Se o navegador fechar a ligação com o banco, o app abre outra? | Não, e nada mais é guardado até recarregar (`gravacoes.js`). Lido no código, ainda não visto num aparelho | Abre de novo: copiar isso seria copiar a perda de uma gravação |
 
 ## Como as cenas da E4 são medidas
 
@@ -74,9 +83,16 @@ O navegador dos testes não desenha sempre igual, mesmo com o app atual dos dois
 | E5 | No meio do mar e na Antártida, o app diz que 13 espécies são esperadas: as ensinadas sem lugar anotado, quando o ponto não cai em nenhum país. Visto rodando as contas do atual | `situacoesEm`, `catalogo.js` |
 | E5 | Mudar o lugar com uma espécie aberta não muda a página dela e, ao voltar, a lista ainda é a do lugar antigo. Lido no código, ainda não visto no navegador | `verLugar` e `mostrar`, `app.js` |
 | E5 | Escolher o lugar em Por perto com o modelo ainda abrindo deixa na tela o convite para escolher o lugar, até o modelo abrir. Lido no código, ainda não visto no navegador | `mudarLugar`, `app.js` |
+| E6 | Na primeira visita, o modelo de lugar não fica guardado: só na segunda abertura com internet. Lido no código, ainda não visto no navegador | `sw.js` |
+| E6 | Um canto guardado é entregue inteiro mesmo quando o navegador pede um pedaço; no iPhone, talvez não toque sem internet. Não conferido: fica para o teste final | `sw.js` |
+| E6 | Com internet muito lenta, a página pode vir da cópia guardada depois de 5 s, mesmo com o site no ar. Lido no código | `sw.js` |
+| E7 | O que outra aba guarda no álbum só aparece ao recarregar. Lido no código, ainda não visto no navegador | `album.js` |
+| E7 | Um registro com foto e lugar fica em branco, sem "Voltar", enquanto o modelo de lugar abre; se o modelo não abrir, fica assim. Lido no código | `registro.js`, `foto.js` |
+| E7 | Um encontro de gravação que não coube no aparelho tem o botão de abrir, mas diz "Este registro não está mais no aparelho." Lido no código | `album.js`, `registro.js` |
 
 ## Textos novos, sem modelo no site atual
 
 | Entrega | Tela | Texto |
 | --- | --- | --- |
 | E3 | Ajustes, última linha | "Versão 11.0, em construção". É o primeiro número acima do 10.2; a E13 confirma o número e põe a data |
+| E7 | Qualquer uma, uma vez, se o banco do aparelho for de uma versão mais nova | "Este álbum foi guardado por uma versão mais nova do Coaxo. Nada foi apagado." |
