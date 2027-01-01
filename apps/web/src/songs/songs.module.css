@@ -1,4 +1,4 @@
-/* The sheet of song types: .tipo, .canto-app and .fonte of estilo.css. */
+/* The songs of the species page and the sheet of song types, with the values of estilo.css. */
 
 .intro {
   margin-top: 8px;
@@ -15,9 +15,66 @@
   display: block;
 }
 
-.example {
+.appSongs:not(:empty) {
+  display: grid;
+  gap: 14px;
+}
+
+.card {
+  display: grid;
+  gap: 8px;
+}
+
+.card + .card {
+  margin-top: 20px;
+}
+
+/* A play button beside what goes with it (.canto-app). */
+.withDrawing {
   display: grid;
   grid-template-columns: 52px 1fr;
   gap: 15px;
   align-items: center;
+}
+
+.drawing {
+  display: block;
+  width: 100%;
+  height: 84px;
+  mix-blend-mode: lighten;
+  /* A mask only reads the opacity: any solid color does. */
+  mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent);
+}
+
+.drawing.empty {
+  opacity: 0.4;
+}
+
+.missing {
+  display: grid;
+  gap: 10px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.internetSongs {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.internetSongs li {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 15px;
+  align-items: center;
+  line-height: 1.3;
+}
+
+.internetSongs li .author {
+  margin-top: 1px;
+  font-size: 15px;
 }
