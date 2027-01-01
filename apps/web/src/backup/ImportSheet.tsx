@@ -4,10 +4,9 @@
 // only when asked for, as the export of the current app.
 
 import { Fragment, type ReactNode, useEffect, useRef, useState } from 'react';
-import { changeAlbum } from '@/album/album-store';
+import { reloadAlbum } from '@/album/album-store';
 import { useNavigation } from '@/frame/navigation';
 import { useToast } from '@/frame/toast';
-import { listEncounters } from '@/storage/read.ts';
 import controls from '@/styles/controls.module.css';
 import { applyBackup, readCurrent } from './apply';
 import './import.tokens.css';
@@ -201,8 +200,7 @@ export function ImportSheet(): ReactNode {
 
   /** What is on the screen and on the memory follows what is now in the database. */
   const refresh = async (before: string) => {
-    const encounters = await listEncounters();
-    changeAlbum(() => encounters);
+    await reloadAlbum();
     const now = screen.current;
     if (now.tela === before && READ_AT_EACH_VISIT.has(now.tela)) {
       open(now.tela, { ...now }, true);
