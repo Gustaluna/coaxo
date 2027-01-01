@@ -265,13 +265,14 @@ async function analisarArquivo(arquivo, dito = null, aula = null) {
   const decisor = novoDecisor(dito ? null : situacoes), n = JANELA * TAXA, passo = som.length > 90 * TAXA ? 2 * TAXA : TAXA; let parou = false;
   folha(`<h2>Ouvindo o arquivo</h2><p>${limpo(arquivo.name)}</p><progress id="andamento" max="1" value="0" style="width:100%"></progress><button class="quieto" data-fechar>Cancelar</button>`);
   const cancelar = () => { if (!$('folha').open) parou = true; }; $('folha').addEventListener('close', cancelar);      // aberta: é o close atrasado da folha anterior
+  const barra = $('andamento'), cancelado = () => parou || !barra.isConnected;      // outra folha aberta antes do close também é desistência
   for (let i = 0; i === 0 || i + n <= som.length; i += passo) {
-    if (parou) break;
+    if (cancelado()) break;
     const j = new Float32Array(n); j.set(som.subarray(i, i + n)); const { notas, barulho, anuro } = await pedir('ouvir', { som: j }, [j.buffer]);
     decisor.ouvir(Math.min(som.length, i + n) / TAXA, notas, barulho, anuro);
     if ($('andamento')) $('andamento').value = (i + n) / som.length;
   }
-  $('folha').removeEventListener('close', cancelar); if (parou) return;
+  $('folha').removeEventListener('close', cancelar); if (cancelado()) return;
   $('folha').close(); await guardar({ decisor, quando: arquivo.lastModified || Date.now(), dito }, para16bits(som), TAXA, 'arquivo', arquivo.name);
 }
 

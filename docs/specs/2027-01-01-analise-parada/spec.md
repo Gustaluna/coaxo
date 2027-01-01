@@ -29,10 +29,15 @@ Em `analisarArquivo` (`app/app.js`), o ouvinte de `close` ignora o evento quando
 aberta. Por isso deixa de ser de uma vez só (`once`) e é retirado quando a análise termina,
 também quando é cancelada.
 
+Se a pessoa cancela e outra folha abre antes de o `close` chegar, o evento é ignorado (há uma
+folha aberta). Por isso a análise também desiste quando a barra de andamento dela já não está na
+página.
+
 Versão 10.4, com o `CACHE` `coaxo-10-4`.
 
 ## Testes e critérios de aceite
 
 `node testes/testar_analise.mjs`, no app inteiro, com o som de exemplo. O primeiro caso
-(evento atrasado) falhava antes da correção. Os outros três garantem que Cancelar e fechar a
-folha continuam parando a análise.
+(evento atrasado) falhava antes da correção. Os outros garantem que Cancelar e fechar a folha
+continuam parando a análise, inclusive quando outra folha abre antes de o `close` chegar (esse
+caso falhava na primeira versão da correção).

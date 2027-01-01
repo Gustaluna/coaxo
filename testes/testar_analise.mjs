@@ -57,6 +57,7 @@ const cases = [
   ['a late close event from the previous sheet does not stop the analysis', "sheet.dispatchEvent(new Event('close'));", { saved: true, open: false }],
   ['the Cancelar button stops the analysis', "sheet.querySelector('[data-fechar]').click();", { saved: false, open: false }],
   ['closing the sheet (Esc, back) stops the analysis', 'sheet.close();', { saved: false, open: false }],
+  ['another sheet opened before the close event arrives does not undo the cancel', "sheet.close(); document.querySelector('#abrir-ajustes').click();", { saved: false, open: true }],
   ['a late close event before Cancelar does not disarm it', "sheet.dispatchEvent(new Event('close')); sheet.querySelector('[data-fechar]').click();", { saved: false, open: false }],
 ];
 
