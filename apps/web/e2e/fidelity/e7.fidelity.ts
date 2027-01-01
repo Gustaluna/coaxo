@@ -446,15 +446,16 @@ const conditions: Scene[] = [
     'album-motion',
     async (page) => {
       await start(page, THIRTY);
-      // The frog of the first screen opens its eyes when the current app is ready: that screen
-      // with the model ready is of E8. Only what moves from "Álbum" on is counted.
+      // The frog of the first screen opens its eyes and blinks when the current app is ready: that
+      // screen with the model ready is of E8. Only what moves from "Álbum" on is counted, so the
+      // count starts in the same instant as the tap, which takes the frog off the screen.
       await page.waitForTimeout(1000);
       await page.evaluate(() => {
         (
           window as unknown as { fidelityAnimations: Map<string, number> }
         ).fidelityAnimations.clear();
+        document.querySelector<HTMLElement>('nav [data-tela=album]')?.click();
       });
-      await tab(page, 'album');
       await albumShown(page);
       await page.waitForTimeout(GATHERED_MS);
       await park(page);

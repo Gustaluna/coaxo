@@ -57,6 +57,8 @@ Lista do que foi resolvido sem perguntar, porque a regra é fazer igual ao site 
 | E7 | E uma foto que ainda não foi olhada pelo modelo? | O app a olha ao abrir o registro; se não consegue, avisa e a deixa guardada (`registro.js`) | O aviso da falha, sem gravar nada, até a E9 |
 | E7 | E os botões que mudam o álbum ou o registro? | Funcionam (`album.js`, `registro.js`) | Aparecem iguais e dão o aviso provisório, até a E8, a E9, a E10 e a E12 |
 | E7 | Espécies ensinadas no aparelho aparecem? | Entram na lista do app (`montarEspecies`, `app.js`) | Só na E12. Até lá, no álbum fica o nome científico, e o achado não aparece no registro. O dado continua guardado |
+| E7 | A página da espécie diz "Você já deu 1 gravação..." quando ela foi ensinada no aparelho. O app novo mostra? | Sim (`pagina.js`, com `licoes.js`) | Não até a E12, como o resto do que foi ensinado |
+| E7 | Sair do Álbum enquanto as famílias ainda entram | A montagem segue, escondida (`album.js`) | Pausa e continua na volta, como a spec da E7 pede |
 | E7 | Se o navegador fechar a ligação com o banco, o app abre outra? | Não, e nada mais é guardado até recarregar (`gravacoes.js`). Lido no código, ainda não visto num aparelho | Abre de novo: copiar isso seria copiar a perda de uma gravação |
 
 ## Como as cenas da E4 são medidas
@@ -79,6 +81,21 @@ O navegador dos testes não desenha sempre igual, mesmo com o app atual dos dois
 | A cidade é tocada sem mover o mouse, e o mouse sai de cima dos cartões antes de rolar | Em tela larga, o cartão que passa por baixo do mouse parado ganha o zoom de `:hover` num momento que muda de uma vez para outra |
 | Os cartões de "Aqui" são rolados em passos de 600 px, esperando 1,5 s em cada um | Rolando sem parar, os pedidos juntados ao iNaturalist se dividiam de um jeito a cada vez |
 | Na cena de animações de "Aqui", a contagem começa em "Por perto" | Com o modelo pronto, o atual abre os olhos da perereca na primeira tela, que é da E8 |
+
+## Como as cenas da E7 são medidas
+
+`apps/web/e2e/fidelity/e7.fidelity.ts` enche o banco dos dois apps com os mesmos dados (`e2e/stored-data.ts`: som inventado e fotos do próprio app) e usa as medidas da E4. A tolerância continua 8 e nada é escondido. Estas condições valem igualmente nos dois apps:
+
+| Medida | Por quê |
+| --- | --- |
+| O modelo da foto (`olho.onnx`) não abre | Há um registro com foto ainda não olhada. O atual a olharia e gravaria; o novo só na E9. Sem o modelo, os dois mostram o mesmo aviso |
+| O recado de um registro não some | Ele dura 4,2 s e a foto da tela podia sair antes num app e depois no outro |
+| "Tocando" é uma gravação parada no segundo 2 que diz que está tocando | Tocando de verdade, a agulha sai num ponto diferente a cada vez |
+| O relógio anda um minuto depois de rolar o Álbum, na cena de animações | Os testes param o relógio, e nenhum par de olhos piscaria depois de uma rolagem |
+| Na mesma cena, a contagem começa no toque em "Álbum" | Com o modelo pronto, o atual abre os olhos da perereca na primeira tela, que é da E8 |
+| A página da espécie é aberta sem lições guardadas | A frase sobre o que foi ensinado no aparelho é da E12 |
+
+Os botões que só dão o aviso provisório não são comparados; `e2e/e7.spec.ts` toca em todos e confere que o banco fica igual, byte por byte.
 
 ## Defeitos do site atual, copiados
 
