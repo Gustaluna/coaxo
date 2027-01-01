@@ -19,9 +19,11 @@ export type Song = {
 /** dados/tipos.json, only the fields that the songs use. */
 export type SongTypes = {
   ordem: string[];
-  tipos: Record<string, { nome: string; texto: string; fontes: string[] }>;
+  tipos: Record<string, { nome: string; curto: string; texto: string; fontes: string[] }>;
   fontes: Record<string, [citation: string, link: string]>;
   exemplos?: Record<string, string>;
+  /** For each species, the song types that science described. */
+  especies?: Record<string, [type: string, text: string, source: string][]>;
 };
 
 /** A row of dados/cantos.json. */

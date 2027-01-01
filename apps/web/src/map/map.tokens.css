@@ -1,0 +1,11 @@
+/* The map of a species: the dots of the legend, in the colors draw-map.ts paints with, and the
+   button over the map. */
+:root {
+  --map-country: #2f6a4b;
+  --map-introduced: #6e5526;
+  --map-area: #aed37e;
+  --map-record: #e9ecdb;
+  --map-you: #7cc7ff;
+  --map-gbif: #f59e2c;
+  --map-button: #0a1a12d9;
+}
