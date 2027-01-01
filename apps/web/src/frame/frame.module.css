@@ -252,7 +252,9 @@
 
 /* Computer and tablet. */
 @media (min-width: 620px) {
-  .sheet {
+  /* With the element too, as "dialog:not(.camera)" in the current app: these corners beat the ones
+     of ":focus-visible" whatever the order of the files. */
+  dialog.sheet {
     margin: auto;
     border-radius: 26px;
   }

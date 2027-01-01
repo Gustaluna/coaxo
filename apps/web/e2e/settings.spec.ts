@@ -142,6 +142,59 @@ for (const [list, button, file] of [
   });
 }
 
+/** Counts the frames that were painted with the sheet showing a list with no rows. */
+async function watchEmptyList(page: Page): Promise<() => Promise<number>> {
+  await page.evaluate(() => {
+    let empty = 0;
+    // A message posted by a frame callback arrives right after that frame is painted.
+    const painted = new MessageChannel();
+    painted.port1.onmessage = () => {
+      const list = document.querySelector('#folha[open] .creditos');
+      if (list && !list.firstElementChild) {
+        empty++;
+      }
+    };
+    const watch = () => {
+      painted.port2.postMessage(0);
+      requestAnimationFrame(watch);
+    };
+    watch();
+    Object.assign(window, { emptyListFrames: () => empty });
+  });
+  return () =>
+    page.evaluate(() => (window as unknown as { emptyListFrames(): number }).emptyListFrames());
+}
+
+// The current app fills the list before the screen is painted: the sheet does not shrink and grow.
+for (const closed of [false, true]) {
+  const from = closed ? 'after the sheet was closed' : 'from the settings';
+  test(`no frame shows an empty list of credits, ${from}`, async ({ page }) => {
+    const file = '**/modelo/CREDITOS-cantos.txt';
+    await openApp(page);
+    const emptyFrames = await watchEmptyList(page);
+    // Several times: whether a frame fits between the two draws depends on the moment.
+    for (let i = 0; i < 10; i++) {
+      const held = Promise.withResolvers<void>();
+      await page.route(file, async (route) => {
+        await held.promise;
+        await route.continue();
+      });
+      await openSettings(page);
+      await page.locator('summary', { hasText: 'De onde vem' }).click();
+      await page.locator('[data-quem-gravou]').click();
+      if (closed) {
+        await page.keyboard.press('Escape');
+        await expect(sheet(page)).toBeHidden();
+      }
+      held.resolve();
+      await expect(page.locator('.creditos li').first()).toBeVisible();
+      await page.keyboard.press('Escape');
+      await page.unroute(file);
+    }
+    expect(await emptyFrames()).toBe(0);
+  });
+}
+
 // On a phone "dialog" of the current app loses to its ":focus-visible"; on a wide screen it wins.
 for (const [width, radius] of [
   [390, '6px'],

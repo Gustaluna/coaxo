@@ -1,6 +1,6 @@
 // folhaDeCreditos() of app.js: a sheet with thousands of credits, which come in on scroll.
 
-import { type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useLayoutEffect, useState } from 'react';
 import { GrowingList } from '@/lib/GrowingList';
 import controls from '@/styles/controls.module.css';
 import type { Credit } from './credits';
@@ -20,7 +20,8 @@ export function CreditsSheet({
   // As the current app, the sheet opens with the list empty and fills it after: with the rows
   // already there, the browser would focus the list, which scrolls, instead of "Fechar".
   const [filled, setFilled] = useState(false);
-  useEffect(() => setFilled(true), []);
+  // Before the paint: the sheet is never seen with the empty list.
+  useLayoutEffect(() => setFilled(true), []);
   return (
     <>
       <h2>{title}</h2>
