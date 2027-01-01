@@ -106,7 +106,7 @@ export function StickerCard({ sticker, inGenus, changesPhoto, onClick }: Props) 
       <Portrait sticker={sticker} />
       {!!number && <span className={`${styles.number} numero`}>{number}</span>}
       {rarity && <span className={`${controls.dot} ${rarity.dot}`} title={rarity.text} />}
-      {times > 1 && <span className={`${styles.times} vezes`}>{times}×</span>}
+      {times > 1 && <span className={`${styles.times} vezes`}>{`${times}×`}</span>}
       <span className={`${styles.caption} legenda-fig`}>
         {name ? syllables(name) : <i>{syllables(short)}</i>}
       </span>

@@ -1,6 +1,8 @@
 /* #tela-gravacao and what only a record has, of estilo.css. */
-.screen {
-  --larga: 760px;
+@media (min-width: 900px) {
+  .screen {
+    --larga: 760px;
+  }
 }
 
 .screen :global(.linha) {

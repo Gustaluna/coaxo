@@ -54,9 +54,7 @@ function FamilySection({
   const title = (
     <>
       <h2>{name}</h2>
-      <span className={`${styles.amount} tanto`}>
-        {have} de {total}
-      </span>
+      <span className={`${styles.amount} tanto`}>{`${have} de ${total}`}</span>
     </>
   );
   return (

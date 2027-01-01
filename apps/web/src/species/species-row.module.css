@@ -8,6 +8,10 @@
   text-align: left;
 }
 
+.row :global(.sub .raro) {
+  margin-left: 9px;
+}
+
 .unknown :global(.olhos) {
   opacity: 0.45;
 }
