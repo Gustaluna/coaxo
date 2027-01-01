@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "check": "next typegen && biome check . && tsc --noEmit",
+    "check": "next typegen && biome check . && tsc --noEmit && tsc --project service-worker",
     "test": "vitest run",
     "build": "next build",
     "assemble": "node scripts/assemble-site.ts",
