@@ -184,6 +184,50 @@ test('draws the forest again only once after the window changes size', async ({ 
   await expect(page.locator('#mata .longe')).toHaveAttribute('width', '700');
 });
 
+test('waits 140 ms after the last change of size to draw the forest again', async ({ page }) => {
+  await page.clock.install();
+  await open(page, NEW_APP);
+  // From here on time only passes when the test says so.
+  await page.clock.pauseAt(new Date(Date.now() + 60_000));
+  await page.evaluate(() => {
+    const counter = { drawn: 0, resized: 0 };
+    Object.assign(window, { counter });
+    addEventListener('resize', () => {
+      counter.resized += 1;
+    });
+    new MutationObserver((records) => {
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          if (node instanceof Element && node.matches('.fundo-da-mata')) {
+            counter.drawn += 1;
+          }
+        }
+      }
+    }).observe(document.querySelector('#mata') as Element, { childList: true });
+  });
+  const counter = () =>
+    page.evaluate(
+      () => (window as unknown as { counter: { drawn: number; resized: number } }).counter,
+    );
+  /** Changes the width and waits for the page to hear of it. */
+  const resize = async (width: number) => {
+    const { resized } = await counter();
+    await page.setViewportSize({ width, height: 844 });
+    await expect.poll(async () => (await counter()).resized).toBeGreaterThan(resized);
+  };
+
+  await resize(500);
+  await page.clock.runFor(100);
+  await resize(600);
+  await page.clock.runFor(139);
+  expect((await counter()).drawn).toBe(0);
+  await page.clock.runFor(1);
+  await expect.poll(async () => (await counter()).drawn).toBe(1);
+  await page.clock.runFor(1000);
+  expect((await counter()).drawn).toBe(1);
+  await expect(page.locator('#mata .longe')).toHaveAttribute('width', '600');
+});
+
 test('"Mais" says the app is still opening', async ({ page }) => {
   await open(page, NEW_APP);
   await expect(page.locator('#botao')).toBeDisabled();

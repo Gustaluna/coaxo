@@ -1,4 +1,4 @@
-// The frame: history, sheet, messages, tabs and header (P2 of the E2 spec).
+// The frame: history, sheet, messages and tabs (P2 of the E2 spec). The header is in header.spec.ts.
 
 import { expect, type Page, test } from '@playwright/test';
 
@@ -143,8 +143,7 @@ test('a message leaves after 4.2 s, and a second one restarts the count', async 
   await page.locator('#mais').click();
   await expect(toast(page)).toHaveText('Espere um instante: o app ainda está abrindo.');
   await page.clock.runFor(3000);
-  await page.locator('#abrir-ajustes').click();
-  await expect(toast(page)).toHaveText(NOT_MIGRATED);
+  await page.locator('#mais').click();
   // Real time also runs under the installed clock: the margins were chosen.
   await page.clock.runFor(3500);
   await expect.poll(opacity).toBe('1');
@@ -181,15 +180,8 @@ test('the sheet closes on [data-fechar], outside it and with Escape', async ({ p
   await expect(sheet(page)).toBeVisible();
 });
 
-test('tabs, sheet and header buttons work with the keyboard alone', async ({ page }) => {
+test('tabs and sheet work with the keyboard alone', async ({ page }) => {
   await openApp(page);
-  await page.locator('#abrir-lugar').focus();
-  await page.keyboard.press('Enter');
-  await expect(toast(page)).toHaveText(NOT_MIGRATED);
-  await page.keyboard.press('Tab');
-  await expect(page.getByRole('button', { name: 'Ajustes' })).toBeFocused();
-  await page.keyboard.press('Space');
-
   await tab(page, 'Por perto').focus();
   await page.keyboard.press('Enter');
   await expect(tab(page, 'Por perto')).toHaveAttribute('aria-current', 'page');

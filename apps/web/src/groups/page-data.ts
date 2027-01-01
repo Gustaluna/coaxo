@@ -1,15 +1,10 @@
 import type { AppSpecies } from '@/lib/app-species';
+import type { World } from '@/lib/world';
 import { type Group, groupOf } from './group-of';
 
 /** One entry of dados/grupos.json. */
 export type Reference = { curta: string; texto: string; link: string };
 export type References = Record<string, Reference>;
-
-/** dados/mundo.json: each species is [name, family index, ?, countries separated by commas]. */
-export type World = {
-  familias: string[];
-  especies: [sci: string, family: number, unused: unknown, countries: string][];
-};
 
 export function brazilians(world: World): World['especies'] {
   return world.especies.filter((one) => one[3].split(',').includes('BR'));
@@ -59,10 +54,6 @@ export function brazilFamilies(
     counts[name] = (counts[name] || 0) + 1;
   }
   return { total: own.length, families: Object.entries(counts).sort((a, b) => b[1] - a[1]) };
-}
-
-export function formatCount(count: number): string {
-  return count.toLocaleString('pt-BR');
 }
 
 /** The address of a reference as it is shown: without "https://", "www." and the last slash. */

@@ -1,9 +1,5 @@
 /* Colors written by value in the first screen of estilo.css and in the drawings of mata.js. */
 :root {
-  /* The three groups, used by the dots of "Sapo, rã ou perereca?". */
-  --sapo: #be6438;
-  --ra: #3a9ec8;
-  --perereca: #83a730;
   --dot-ring: #0c2417;
   --invite-text: #b7cdb3;
 

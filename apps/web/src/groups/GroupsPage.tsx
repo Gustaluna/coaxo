@@ -1,6 +1,7 @@
 'use client';
 
 import type { AppSpecies } from '@/lib/app-species';
+import type { World } from '@/lib/world';
 import controls from '@/styles/controls.module.css';
 import { AllGroups } from './AllGroups';
 import { Block } from './Block';
@@ -11,7 +12,7 @@ import * as texts from './group-texts';
 import styles from './groups.module.css';
 import { numberReferences } from './number-references';
 import { OneGroup } from './OneGroup';
-import { type References, shortLink, type World } from './page-data';
+import { type References, shortLink } from './page-data';
 
 export type PageData = { references: References; world: World; species: AppSpecies[] };
 
