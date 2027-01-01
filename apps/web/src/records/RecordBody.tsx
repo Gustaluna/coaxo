@@ -9,8 +9,9 @@ import type { AppSpecies } from '@/lib/app-species';
 import { isRare } from '@/region/RarityMark';
 import { RarityLegend } from '@/settings/RarityLegend';
 import { PhotoOnlyRow, SpeciesRow } from '@/species/SpeciesRow';
-import type { Encounter, StoredRecord } from '@/storage/types.ts';
+import type { Encounter } from '@/storage/types.ts';
 import controls from '@/styles/controls.module.css';
+import type { OpenRecord } from './loose-records';
 import styles from './record.module.css';
 import { clock, dateText, isOwn, namelessPhotoTitle, placeText, quietText } from './record-text';
 import type { Song } from './use-song';
@@ -23,10 +24,12 @@ export type RecordActions = {
   notYet(): void;
   showPhoto(index: number): void;
   toggle(): void;
+  /** "Gravar o canto dele". */
+  recordSong(): void;
 };
 
 export type RecordBodyProps = {
-  record: StoredRecord;
+  record: OpenRecord['record'];
   reading: RecordReading;
   species: Map<string, AppSpecies>;
   ruler: Ruler | null;
@@ -338,7 +341,11 @@ function SongPart(props: RecordBodyProps) {
 }
 
 /** todas: how many species the record names, by song and by photo. */
-function titleOf(record: StoredRecord, reading: RecordReading, species: Map<string, AppSpecies>) {
+function titleOf(
+  record: OpenRecord['record'],
+  reading: RecordReading,
+  species: Map<string, AppSpecies>,
+) {
   const first = reading.fotos[0]?.r.lista[0];
   if (!record.duracao) {
     if (first && first.p >= 0.4) {
@@ -406,7 +413,7 @@ export function RecordBody(props: RecordBodyProps): ReactNode {
           </button>
         )}
         {onlyPhoto && guess && (
-          <button type="button" className={QUIET} data-gravar-junto="" onClick={actions.notYet}>
+          <button type="button" className={QUIET} data-gravar-junto="" onClick={actions.recordSong}>
             Gravar o canto dele
           </button>
         )}
@@ -418,14 +425,17 @@ export function RecordBody(props: RecordBodyProps): ReactNode {
         <button type="button" className={QUIET} data-baixar="" onClick={actions.notYet}>
           {onlyPhoto ? 'Baixar a foto' : 'Baixar o som'}
         </button>
-        <button
-          type="button"
-          className={`${QUIET} ${controls.danger} perigo`}
-          data-apagar=""
-          onClick={actions.notYet}
-        >
-          {onlyPhoto ? 'Apagar a foto' : 'Apagar a gravação'}
-        </button>
+        {/* A record that never reached the device has nothing to delete. */}
+        {typeof record.id === 'number' && (
+          <button
+            type="button"
+            className={`${QUIET} ${controls.danger} perigo`}
+            data-apagar=""
+            onClick={actions.notYet}
+          >
+            {onlyPhoto ? 'Apagar a foto' : 'Apagar a gravação'}
+          </button>
+        )}
       </div>
     </>
   );

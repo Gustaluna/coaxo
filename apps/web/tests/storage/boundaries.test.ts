@@ -18,12 +18,15 @@ test('only src/storage/ uses indexedDB', () => {
   );
 });
 
+// What stores a recording and counts its encounters (E8).
+const WRITERS = ['album/count-encounters.ts', 'listening/save-recording.ts'];
+
 test('no screen imports the writing of the database', () => {
   expect(
     outside
       .filter(({ text }) => /storage\/(write|import)(\.ts)?['"]/.test(text))
       .map(({ name }) => name),
-  ).toEqual([]);
+  ).toEqual(WRITERS);
 });
 
 // So that the browser tests can load these files as they are, without the types.

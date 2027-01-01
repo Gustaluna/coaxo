@@ -72,7 +72,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
       previous.rolagem = leaving.scrollTop;
     }
     current.current = next;
-    announceScreenChange();
+    announceScreenChange(next);
     const lit = litTab(next, previous);
     next.aba = TABS.includes(next.tela) ? undefined : lit;
     const returned = previous.n > next.n;

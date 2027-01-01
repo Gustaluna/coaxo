@@ -18,6 +18,11 @@ function setPlaying(button: HTMLElement | null): void {
   }
 }
 
+/** True while a reference song is sounding: the listening does not analyze then. */
+export function isSongPlaying(): boolean {
+  return !!audio && !audio.paused;
+}
+
 function stop(): void {
   audio?.pause();
   setPlaying(null);

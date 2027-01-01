@@ -1,0 +1,96 @@
+'use client';
+
+// The sheets of the microphone and of a sound file, as app.js writes them.
+
+import { useSyncExternalStore } from 'react';
+import controls from '@/styles/controls.module.css';
+
+const SOLID = `${controls.solid} cheio`;
+const SOFT = `${controls.soft} suave`;
+
+const ok = (
+  <button type="button" className={SOLID} data-fechar="">
+    Entendi
+  </button>
+);
+
+const MICROPHONE_ERRORS: Record<string, string> = {
+  NotAllowedError:
+    'O navegador não deu permissão. Toque no cadeado ao lado do endereço, libere o microfone e tente de novo.',
+  NotFoundError: 'Não encontrei um microfone neste aparelho.',
+  NotReadableError: 'Outro app está usando o microfone. Feche esse app e tente de novo.',
+};
+
+/** semMicrofone() of app.js. */
+export function MicrophoneSheet({ error }: { error: unknown }) {
+  const { name, message } = (error ?? {}) as Partial<Error>;
+  return (
+    <>
+      <h2>O microfone não abriu</h2>
+      <p>
+        {MICROPHONE_ERRORS[name as string] || `Algo falhou ao abrir o som (${message || name}).`}
+      </p>
+      <p className={SOFT}>
+        Se você abriu este endereço por dentro de outro app, abra no Chrome: lá o microfone
+        funciona. Você também pode usar “Abrir uma gravação”.
+      </p>
+      {ok}
+    </>
+  );
+}
+
+/** minutes: null when the browser cannot tell how long the file is. */
+export function TooLongSheet({ minutes }: { minutes: number | null }) {
+  const size = minutes === null ? 'O arquivo é muito grande' : `Ele tem ${minutes} minutos`;
+  return (
+    <>
+      <h2>Esse som é longo demais</h2>
+      <p>
+        {`${size}, e o celular não aguenta abrir tudo de uma vez. Corte o trecho com o canto, com até 15 minutos, e abra de novo.`}
+      </p>
+      {ok}
+    </>
+  );
+}
+
+let done = 0;
+const listeners = new Set<() => void>();
+
+/** From 0 to 1: how much of the file was heard. */
+export function setFileProgress(value: number): void {
+  done = value;
+  for (const listener of listeners) {
+    listener();
+  }
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+export function FileSheet({ name }: { name: string }) {
+  const value = useSyncExternalStore(
+    subscribe,
+    () => done,
+    () => 0,
+  );
+  return (
+    <>
+      <h2>Ouvindo o arquivo</h2>
+      <p>{name}</p>
+      <progress
+        id="andamento"
+        className={controls.progress}
+        max={1}
+        value={value}
+        style={{ width: '100%' }}
+      />
+      <button type="button" className={`${controls.quiet} quieto`} data-fechar="">
+        Cancelar
+      </button>
+    </>
+  );
+}

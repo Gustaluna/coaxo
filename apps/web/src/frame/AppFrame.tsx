@@ -3,6 +3,7 @@
 // The body of index.html: header, screens, tabs, sheet and messages.
 
 import { useEffect, useRef, useState } from 'react';
+import { ListeningBridge } from '@/listening/ListeningBridge';
 import styles from './frame.module.css';
 import { HeaderActions } from './HeaderActions';
 import { NAV_ITEMS } from './nav-items';
@@ -109,6 +110,7 @@ export function AppFrame() {
       <SheetProvider>
         <NavigationProvider>
           <Frame />
+          <ListeningBridge />
           <SheetDialog />
         </NavigationProvider>
       </SheetProvider>

@@ -1,8 +1,8 @@
 // The drawing of a sound, as in espectrograma.js: time runs from left to right and the high sounds
 // are at the top. Tables, transform and sums are copied without changing any number.
 
-const SIZE = 1024;
-const STEP = 512;
+export const SIZE = 1024;
+export const STEP = 512;
 const TOP_HZ = 8000;
 
 type Stop = [at: number, red: number, green: number, blue: number];
@@ -18,7 +18,7 @@ const STOPS: Stop[] = [
 ];
 
 /** One pixel for each of the 256 strengths, in the byte order of ImageData. */
-const COLORS = new Uint32Array(256).map((_, i) => {
+export const COLORS = new Uint32Array(256).map((_, i) => {
   const v = i / 255;
   const k = STOPS.findIndex((stop) => stop[0] >= v);
   const b = STOPS[Math.max(1, k)] as Stop;
@@ -46,7 +46,7 @@ const re = new Float32Array(SIZE);
 const im = new Float32Array(SIZE);
 
 /** Strength (in dB) of each frequency band in SIZE samples, by the Fourier transform. */
-function strengths(x: Float32Array, start: number, bands: number, out: Float32Array): void {
+export function strengths(x: Float32Array, start: number, bands: number, out: Float32Array): void {
   // The indexes below are always inside their arrays.
   const at = (array: Float32Array, i: number) => array[i] as number;
   for (let i = 0; i < SIZE; i++) {
@@ -76,7 +76,7 @@ function strengths(x: Float32Array, start: number, bands: number, out: Float32Ar
   }
 }
 
-const bandsUpTo = (rate: number) => Math.min(SIZE / 2, Math.round((TOP_HZ / rate) * SIZE));
+export const bandsUpTo = (rate: number) => Math.min(SIZE / 2, Math.round((TOP_HZ / rate) * SIZE));
 
 /** desenharParado(): draws a whole recording, 16 bit samples at `rate`, in the canvas. */
 export function drawStillSpectrogram(

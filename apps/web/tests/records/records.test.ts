@@ -180,6 +180,7 @@ const quiet = {
   notYet: () => undefined,
   showPhoto: () => undefined,
   toggle: () => undefined,
+  recordSong: () => undefined,
 };
 
 async function compare(
