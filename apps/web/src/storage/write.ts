@@ -13,12 +13,7 @@ import type {
   StoreName,
   TaughtSpecies,
 } from './types.ts';
-
-/** Without a number of its own, so that the store gives a new one. */
-function withoutId<T extends object>(value: T): T {
-  const { id: _, ...rest } = value as T & { id?: unknown };
-  return rest as T;
-}
+import { without } from './without.ts';
 
 /** Adds to a store and returns the number it got. */
 async function add(current: IDBTransaction, store: StoreName, value: unknown): Promise<number> {
@@ -34,14 +29,14 @@ function write<T>(store: StoreName, request: (store: IDBObjectStore) => IDBReque
 const remove = (store: StoreName, key: IDBValidKey) => write<void>(store, (one) => one.delete(key));
 
 async function insert<T extends object>(store: StoreName, value: T): Promise<T & { id: number }> {
-  const data = withoutId(value);
+  const data = without(value, 'id');
   const id = await write<number>(store, (one) => one.add(data));
   return { ...data, id };
 }
 
 export function addRecord(record: RecordData, sound?: Blob): Promise<StoredRecord> {
   return transaction(['fichas', 'sons'], 'readwrite', async (current) => {
-    const data = withoutId(record);
+    const data = without(record, 'id');
     const id = await add(current, 'fichas', data);
     if (sound) {
       await answer(current.objectStore('sons').put(sound, id));
@@ -77,7 +72,7 @@ export function replaceRecord(
   sound: Blob,
 ): Promise<StoredRecord> {
   return transaction(['fichas', 'sons', 'encontros'], 'readwrite', async (current) => {
-    const data = withoutId(record);
+    const data = without(record, 'id');
     const id = await add(current, 'fichas', data);
     await answer(current.objectStore('sons').put(sound, id));
     const encounters = current.objectStore('encontros');

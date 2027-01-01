@@ -7,7 +7,6 @@ import type { Chance } from '@/certainty/chance';
 import { useNavigation } from '@/frame/navigation';
 import { type AppSpecies, isInTesting } from '@/lib/app-species';
 import { RarityMark } from '@/region/RarityMark';
-import type { Situation } from '@/region/situations';
 import controls from '@/styles/controls.module.css';
 import { Portrait } from './Portrait';
 import styles from './species-row.module.css';
@@ -70,7 +69,7 @@ function ring(chance: Chance | null | undefined): ReactNode {
 const NAME = `${controls.name} nome`;
 const SUBTITLE = `${controls.subtitle} sub`;
 
-type Guess = { chance?: Chance | null; situation?: Situation | null };
+type Guess = { chance?: Chance | null; situation?: string | null };
 
 export function SpeciesRow({
   species,

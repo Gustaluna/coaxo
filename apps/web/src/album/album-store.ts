@@ -67,8 +67,11 @@ export function changeAlbum(change: (encounters: Encounter[]) => Encounter[]): v
   const apply = (now: Album) => publish(change([...now.encounters]));
   if (album) {
     apply(album);
-  } else {
+  } else if (loading) {
     // The reading began before the write, so it does not have what was just written.
     loadAlbum().then(apply);
+  } else {
+    // A reading that begins now already has it.
+    loadAlbum();
   }
 }

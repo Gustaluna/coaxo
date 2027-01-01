@@ -6,7 +6,7 @@ import { Fragment, type ReactNode } from 'react';
 import { type Chance, candidateChance, type Ruler } from '@/certainty/chance';
 import type { RecordReading } from '@/certainty/read-record';
 import type { AppSpecies } from '@/lib/app-species';
-import type { Situation } from '@/region/situations';
+import { isRare } from '@/region/RarityMark';
 import { RarityLegend } from '@/settings/RarityLegend';
 import { PhotoOnlyRow, SpeciesRow } from '@/species/SpeciesRow';
 import type { Encounter, StoredRecord } from '@/storage/types.ts';
@@ -53,7 +53,7 @@ function Row({
   sci: string;
   species: Map<string, AppSpecies>;
   chance: Chance;
-  situation: Situation | null;
+  situation: string | null;
 }) {
   const known = species.get(sci);
   return known ? (
@@ -280,12 +280,7 @@ function SongPart(props: RecordBodyProps) {
           const rivals = (one.rivais ?? []).filter((sci) => species.has(sci)).slice(0, 3);
           return (
             <li key={one.sci}>
-              <Row
-                sci={one.sci}
-                species={species}
-                chance={one.c}
-                situation={one.situacao as Situation}
-              />
+              <Row sci={one.sci} species={species} chance={one.c} situation={one.situacao} />
               {one.comFoto && (
                 <p className={`${styles.match} ${styles.inset} combina recuo`}>
                   Confirmada também pela foto.
@@ -368,7 +363,7 @@ function hasRare(reading: RecordReading): boolean {
   const shown = reading.fotos.flatMap((photo) =>
     photo.r.lista.slice(0, 5).filter((one) => one.p >= 0.05),
   );
-  return [...reading.cantos, ...shown].some((one) => one.situacao && one.situacao !== 'esperada');
+  return [...reading.cantos, ...shown].some((one) => isRare(one.situacao));
 }
 
 export function BackButton({ back }: { back(): void }) {

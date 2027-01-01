@@ -42,8 +42,8 @@ test('walking through everything writes nothing but the scope', async ({ page })
   let tapped = 0;
 
   await tab(page, 'Registros').click();
-  await expect(page.locator('#tela-gravacoes [data-gravacao]')).toHaveCount(9);
-  for (let id = 1; id <= 9; id++) {
+  await expect(page.locator('#tela-gravacoes [data-gravacao]')).toHaveCount(10);
+  for (let id = 1; id <= 10; id++) {
     await page.locator(`#tela-gravacoes [data-gravacao="${id}"]`).click();
     await expect(page.locator('#tela-gravacao [data-baixar]')).toBeVisible();
     tapped += await tapEach(page, 'gravacao', [

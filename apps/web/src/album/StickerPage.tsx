@@ -20,6 +20,7 @@ export type StickerModel = {
 };
 
 export type StickerActions = {
+  openSticker(): void;
   openSpecies(): void;
   openRecord(id: number): void;
   changePhoto(): void;
@@ -46,7 +47,7 @@ function Missing({ model, actions }: { model: StickerModel; actions: StickerActi
   return (
     <>
       <div className={`${styles.party} festa`}>
-        <StickerCard sticker={model.sticker} onClick={() => undefined} />
+        <StickerCard sticker={model.sticker} onClick={actions.openSticker} />
       </div>
       <div className={`${styles.title} titulo`}>
         <Title model={model} />

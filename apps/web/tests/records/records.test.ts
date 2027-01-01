@@ -239,6 +239,13 @@ describe('one record, as abrir() writes it', () => {
     expect(html).toContain('Confirmada também pela foto.');
   });
 
+  it('found with no place chosen: no mark of rarity and no legend', async () => {
+    for (const id of [3, 10]) {
+      const html = await compare(stored(id));
+      expect(html).not.toContain('bolinha');
+    }
+  });
+
   it('no finding, only candidates with 30, 15 and 10%', async () => {
     const html = await compare(stored(2));
     expect(html).toContain('Tem anuro, mas qual?');

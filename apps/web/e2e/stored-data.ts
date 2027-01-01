@@ -23,12 +23,12 @@ export const RECIFE = { nome: 'Recife, PE', lat: -8.05, lon: -34.9 };
 const DAY = new Date(2026, 11, 20, 19, 30).getTime();
 const day = (n: number) => DAY + n * 86_400_000;
 
-const finding = (sci: string, melhor: number, vezes: number) => ({
+const finding = (sci: string, melhor: number, vezes: number, situacao = 'esperada') => ({
   sci,
   melhor,
   vezes,
   momentos: [[0, 3]],
-  situacao: 'esperada',
+  situacao,
   treinada: true,
   uma: false,
   rivais: [] as string[],
@@ -75,7 +75,8 @@ const RECORDS = [
     quando: day(2),
     origem: 'exemplo',
     lugar: null,
-    achados: [finding('Boana boans', 0.97, 5)],
+    // Without a place, decisao.js writes "semLugar".
+    achados: [finding('Boana boans', 0.97, 5, 'semLugar')],
   },
   // 4: only a photo.
   {
@@ -113,6 +114,14 @@ const RECORDS = [
     quando: day(8),
     fotos: [{ id: 3, olhar: { versao: 1, anuro: 0.05, outros: { girino: 0.9 }, especies: [] } }],
     parece: 'Um girino',
+  },
+  // 10: from the microphone, with no place chosen.
+  {
+    ...sound,
+    id: 10,
+    quando: day(9),
+    lugar: null,
+    achados: [finding('Boana faber', 0.93, 4, 'semLugar')],
   },
 ];
 

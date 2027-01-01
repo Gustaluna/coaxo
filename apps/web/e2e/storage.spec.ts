@@ -165,6 +165,16 @@ test('a failure in the middle leaves the database as it was', async ({ page }) =
       { ...full, sounds: [{ record: 500, sound: new Blob() }] }));
     await attempt('a link to nothing', () => importing.importBatch(
       { ...full, encounters: [{ ...full.encounters[0], record: { added: 3 } }] }));
+    for (const [name, change] of [
+      ['a record that is not there', { encounters: [{ ...full.encounters[0],
+        record: { existing: 999 } }] }],
+      ['a photo that is not there', { encounters: [{ ...full.encounters[0],
+        photo: { existing: 999 } }] }],
+      ['a record photo that is not there', { records: [{ value: record,
+        photos: [{ link: { existing: 999 } }] }] }],
+    ]) {
+      await attempt(name, () => importing.importBatch({ ...full, ...change }));
+    }
     return failed;`,
   );
   expect(failures).toEqual([
@@ -175,6 +185,9 @@ test('a failure in the middle leaves the database as it was', async ({ page }) =
     'sound of a record that has one',
     'sound of no record',
     'a link to nothing',
+    'a record that is not there',
+    'a photo that is not there',
+    'a record photo that is not there',
   ]);
   expect(await dumpStorage(page)).toEqual(before);
 });
@@ -243,26 +256,31 @@ test('importBatch gives new numbers and follows the links', async ({ page }) => 
     const ids = await importing.importBatch({
       photos: [{ corte: new Blob(), inteira: new Blob(), quadro: {} }],
       records: [{ value, photos: [{ link: { added: 0 } }, { link: null },
-        { link: { existing: 2 } }] }],
+        { link: { existing: 2 } }] },
+        { value: { ...value, fotos: [{ id: 1 }] }, photos: [] }],
       sounds: [],
       encounters: [
         { value: { ...seen, id: 1 }, record: { added: 0 }, photo: { added: 0 } },
-        { value: seen, record: null, photo: null },
+        // The numbers of the other device, left in the value by mistake, do not come in.
+        { value: { ...seen, gravacao: 1, foto: 1 }, record: null, photo: null },
       ],
       lessons: [], taught: [],
     });
     const encounters = await read.listEncounters();
     return { ids, record: await read.readRecord(ids.records[0]),
+      bare: await read.readRecord(ids.records[1]),
       encounters: ids.encounters.map((id) => encounters.find((one) => one.id === id)) };`,
   );
-  const { ids, record, encounters } = result as unknown as {
+  const { ids, record, bare, encounters } = result as unknown as {
     ids: { photos: number[]; records: number[]; encounters: number[] };
     record: { fotos: { id: unknown }[] };
+    bare: object;
     encounters: Record<string, unknown>[];
   };
-  expect(ids).toEqual({ photos: [5], records: [10], encounters: [7, 8] });
+  expect(ids).toEqual({ photos: [5], records: [11, 12], encounters: [7, 8] });
   expect(record.fotos).toEqual([{ id: 5 }, { id: expect.stringMatching(/^solta\d+$/) }, { id: 2 }]);
-  expect(encounters[0]).toMatchObject({ gravacao: 10, foto: 5 });
+  expect(bare).not.toHaveProperty('fotos');
+  expect(encounters[0]).toMatchObject({ gravacao: 11, foto: 5 });
   expect(Object.keys(encounters[1] ?? {}).sort()).toEqual(['como', 'id', 'lugar', 'quando', 'sci']);
 });
 
@@ -315,6 +333,19 @@ test('a blocked opening fails, and the next call opens again', async ({ page }) 
     return { refused, after: await read.listRecords() };`,
   );
   expect(result).toEqual({ refused: 'feche as outras abas do Coaxo', after: [] });
+});
+
+test('an opening that throws is forgotten, and the next call opens again', async ({ page }) => {
+  await openBlank(page);
+  const result = await withStorage<unknown>(
+    page,
+    `const open = IDBFactory.prototype.open;
+    IDBFactory.prototype.open = () => { throw new DOMException('no', 'SecurityError'); };
+    const refused = await read.listRecords().then(() => null, (error) => error.name);
+    IDBFactory.prototype.open = open;
+    return { refused, after: await read.listRecords() };`,
+  );
+  expect(result).toEqual({ refused: 'SecurityError', after: [] });
 });
 
 test('a database of a newer version is left alone, with one notice', async ({ page }) => {

@@ -61,6 +61,8 @@ Lista do que foi resolvido sem perguntar, porque a regra é fazer igual ao site 
 | E7 | Espécies ensinadas no aparelho aparecem? | Entram na lista do app (`montarEspecies`, `app.js`) | Só na E12. Até lá, no álbum fica o nome científico, e o achado não aparece no registro. O dado continua guardado |
 | E7 | A página da espécie diz "Você já deu 1 gravação..." quando ela foi ensinada no aparelho. O app novo mostra? | Sim (`pagina.js`, com `licoes.js`) | Não até a E12, como o resto do que foi ensinado |
 | E7 | Sair do Álbum enquanto as famílias ainda entram | A montagem segue, escondida (`album.js`) | Pausa e continua na volta, como a spec da E7 pede |
+| E7 | Um registro com 2 fotos em que a primeira ainda não foi olhada: qual imagem aparece em cada resultado? | A errada: usa a posição na lista filtrada como posição na lista de todas (`registro.js`). Lido no código, não reproduzido | A imagem certa: copiar seria mostrar a foto de um bicho ao lado do resultado de outro |
+| E7 | Apagar um registro apaga a foto que está na figurinha? | Apaga, se nenhum encontro daquele registro a usa (`registro.js`) | Mantém a foto da figurinha. Decisão do Arthur em 01/01/2027 |
 | E7 | Se o navegador fechar a ligação com o banco, o app abre outra? | Não, e nada mais é guardado até recarregar (`gravacoes.js`). Lido no código, ainda não visto num aparelho | Abre de novo: copiar isso seria copiar a perda de uma gravação |
 
 ## Como as cenas da E4 são medidas

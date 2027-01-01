@@ -14,6 +14,7 @@ vi.mock('@/frame/navigation', () => ({ useNavigation: () => ({}) }));
 
 const nothing = () => undefined;
 const actions: StickerActions = {
+  openSticker: nothing,
   openSpecies: nothing,
   openRecord: nothing,
   changePhoto: nothing,

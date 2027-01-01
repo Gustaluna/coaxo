@@ -69,11 +69,9 @@ function open(): Promise<IDBDatabase> {
     request.onupgradeneeded = ({ oldVersion }) => upgrade(request.result, oldVersion);
     request.onblocked = () => {
       blocked = true;
-      forget(opening);
       fail(new Error('feche as outras abas do Coaxo'));
     };
     request.onerror = () => {
-      forget(opening);
       if (request.error?.name === 'VersionError') {
         newer = true;
         tell();
@@ -96,6 +94,8 @@ function open(): Promise<IDBDatabase> {
     };
   });
   connection = opening;
+  // Any failure, indexedDB.open() throwing included: the next call tries again.
+  opening.catch(() => forget(opening));
   return opening;
 }
 

@@ -68,6 +68,14 @@ describe('changeAlbum', () => {
     expect(ids(before.encounters)).toEqual([3, 2, 1]);
   });
 
+  it('called before any reading does not apply twice what the reading already has', async () => {
+    const { loadAlbum, changeAlbum } = await fresh();
+    // The database already said yes: what is read has the new encounter.
+    changeAlbum((list) => [...list, at(1, 'Boana faber', 1)]);
+    await new Promise((done) => setTimeout(done));
+    expect(ids((await loadAlbum()).encounters)).toEqual([3, 2, 1]);
+  });
+
   it('called before the reading ends applies over what was read', async () => {
     const { loadAlbum, changeAlbum } = await fresh();
     const seen: number[][] = [];

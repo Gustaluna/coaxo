@@ -11,6 +11,7 @@ import type {
   StoreName,
   TaughtSpecies,
 } from './types.ts';
+import { without } from './without.ts';
 
 /** What a link points to: something already on the device, or the n-th item added by this call. */
 export type Link = { existing: number } | { added: number };
@@ -48,11 +49,6 @@ function resolve(link: Link | null, added: number[]): number | null {
   return id;
 }
 
-function withoutId<T extends object>(value: T): T {
-  const { id: _, ...rest } = value as T & { id?: unknown };
-  return rest as T;
-}
-
 /** All or nothing. Gives the new numbers, in the order of the lists, for the covers. */
 export function importBatch(
   batch: ImportBatch,
@@ -60,6 +56,15 @@ export function importBatch(
   return transaction(STORES, 'readwrite', async (current) => {
     const add = async (name: StoreName, value: unknown, key?: IDBValidKey) =>
       (await answer(current.objectStore(name).add(value, key))) as number;
+    /** A link to something already here has to find it. */
+    const checked = async (name: StoreName, link: Link | null, added: number[]) => {
+      if (link && 'existing' in link) {
+        if (!(await answer(current.objectStore(name).count(link.existing)))) {
+          throw new Error(`no item ${link.existing} in ${name} to link to`);
+        }
+      }
+      return resolve(link, added);
+    };
     const photos: number[] = [];
     const records: number[] = [];
     const encounters: number[] = [];
@@ -70,12 +75,14 @@ export function importBatch(
     // A text id is a photo that is not on the device: the current app already deals with it.
     let lost = Date.now();
     for (const record of batch.records) {
-      const fotos = record.photos.map(({ link, ...photo }): RecordPhoto => {
-        const id = resolve(link, photos);
+      const fotos: RecordPhoto[] = [];
+      for (const { link, ...photo } of record.photos) {
+        const id = await checked('fotos', link, photos);
         lost += 1;
-        return { ...photo, id: id ?? `solta${lost}` };
-      });
-      const value = withoutId(record.value);
+        fotos.push({ ...photo, id: id ?? `solta${lost}` });
+      }
+      // The type leaves "fotos" out, but a variable with more fields still gets here.
+      const value = without(record.value, 'id', 'fotos');
       const id = await add('fichas', fotos.length ? { ...value, fotos } : value);
       records.push(id);
       if (record.sound) {
@@ -90,18 +97,18 @@ export function importBatch(
       await add('sons', sound, record);
     }
     for (const encounter of batch.encounters) {
-      const gravacao = resolve(encounter.record, records);
-      const foto = resolve(encounter.photo, photos);
+      const gravacao = await checked('fichas', encounter.record, records);
+      const foto = await checked('fotos', encounter.photo, photos);
       encounters.push(
         await add('encontros', {
-          ...withoutId(encounter.value),
+          ...without(encounter.value, 'id', 'gravacao', 'foto'),
           ...(gravacao === null ? {} : { gravacao }),
           ...(foto === null ? {} : { foto }),
         }),
       );
     }
     for (const lesson of batch.lessons) {
-      await add('licoes', withoutId(lesson));
+      await add('licoes', without(lesson, 'id'));
     }
     // add() refuses a species that is already there.
     for (const species of batch.taught) {

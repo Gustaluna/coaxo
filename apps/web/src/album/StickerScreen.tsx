@@ -126,6 +126,7 @@ export function StickerScreen() {
           credit={ready.credit}
           map={canvas}
           actions={{
+            openSticker: () => open('figurinha', { sci: ready.model.sticker.sci }),
             openSpecies: () => open('especie', { sci: ready.model.sticker.sci }),
             openRecord: (id) => open('gravacao', { id }),
             changePhoto: later,

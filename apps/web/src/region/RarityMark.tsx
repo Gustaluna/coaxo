@@ -3,7 +3,6 @@
 import type { ReactNode } from 'react';
 import controls from '@/styles/controls.module.css';
 import styles from './RarityMark.module.css';
-import type { Situation } from './situations';
 
 const RARITY = {
   rara: { dot: `${controls.orange} bolinha laranja`, text: 'incomum aqui' },
@@ -11,15 +10,20 @@ const RARITY = {
   fora: { dot: `${controls.red} bolinha vermelha`, text: 'fora da área conhecida' },
 };
 
+/** rara, longe and fora; "semLugar", of a record made with no place, is not one of them. */
+export function isRare(situation: string | null | undefined): situation is keyof typeof RARITY {
+  return !!situation && Object.hasOwn(RARITY, situation);
+}
+
 /** The dot and the words of a species that is not expected; nothing for the expected ones. */
 export function RarityMark({
   situation,
   as: Tag = 'em',
 }: {
-  situation: Situation | null;
+  situation: string | null;
   as?: 'em' | 'span';
 }): ReactNode {
-  if (!situation || situation === 'esperada') {
+  if (!isRare(situation)) {
     return null;
   }
   const { dot, text } = RARITY[situation];

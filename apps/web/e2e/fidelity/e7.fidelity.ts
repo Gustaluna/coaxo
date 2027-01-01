@@ -122,6 +122,12 @@ async function start(page: Page, data: StoredData, model: 'ready' | 'loading' = 
   await gatherLonger(page);
 }
 
+/** After start(): its reload takes away what the condition redLight of the harness puts. */
+async function turnRedLight(page: Page) {
+  await page.evaluate(() => document.documentElement.setAttribute('data-vermelha', ''));
+  await page.waitForTimeout(500);
+}
+
 const screen = (name: string) => `#tela-${name}:not([hidden])`;
 const tab = (page: Page, name: string) => page.click(`nav [data-tela=${name}]`);
 
@@ -229,7 +235,7 @@ const whole = { wholeScreen: true };
 const records: Scene[] = [
   scene('records-empty', (page) => openRecords(page, EMPTY)),
   scene('records-full', (page) => openRecords(page), whole),
-  ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((id) =>
+  ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((id) =>
     scene(`record-${id}`, (page) => openRecord(page, id), whole),
   ),
   scene('record-gone-deleted', async (page) => {
@@ -437,11 +443,26 @@ const marks: Scene[] = [
 ];
 
 const conditions: Scene[] = [
+  // The card of a missing sticker opens the same screen again: one "back" stays on it.
+  scene('sticker-missing-tapped', async (page) => {
+    await openSticker(page, 'Boana crepitans');
+    await page.click('#tela-figurinha .figurinha');
+    await page.waitForTimeout(GATHERED_MS);
+    await page.click('#tela-figurinha [data-voltar]');
+    await park(page);
+    await page.waitForTimeout(GATHERED_MS);
+  }),
   scene('album-other-sizes', (page) => openAlbum(page), { sizes: OTHER_SIZES }),
   scene('record-other-sizes', (page) => openRecord(page, 5), { sizes: OTHER_SIZES }),
   scene('sticker-other-sizes', (page) => openSticker(page, 'Boana faber'), { sizes: OTHER_SIZES }),
-  scene('album-red', (page) => openAlbum(page), { redLight: true }),
-  scene('record-red', (page) => openRecord(page, 5), { redLight: true }),
+  scene('album-red', async (page) => {
+    await openAlbum(page);
+    await turnRedLight(page);
+  }),
+  scene('record-red', async (page) => {
+    await openRecord(page, 5);
+    await turnRedLight(page);
+  }),
   scene(
     'album-motion',
     async (page) => {
