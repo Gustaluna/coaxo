@@ -23,11 +23,16 @@ test('the sensitivity is saved, and choosing it draws the sheet again', async ({
   const percentage = page.locator('details', { hasText: 'A porcentagem e as bolinhas' });
   await percentage.locator('summary').click();
   await expect(percentage).toHaveAttribute('open', '');
+  // A little down, with the buttons still in sight, so that the tap does not scroll by itself.
+  const scrolled = () => sheet(page).evaluate((element) => element.scrollTop);
+  await sheet(page).evaluate((element) => element.scrollTo({ top: 40, behavior: 'instant' }));
+  expect(await scrolled()).toBe(40);
 
   await page.locator('[data-sens="alta"]').click();
   await expect(page.locator('[data-sens="alta"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('[data-sens="normal"]')).toHaveAttribute('aria-pressed', 'false');
   await expect(percentage).not.toHaveAttribute('open');
+  expect(await scrolled()).toBe(0);
   await expect(sheet(page)).toBeVisible();
 
   await page.reload({ waitUntil: 'networkidle' });
@@ -108,6 +113,52 @@ for (const [list, button, title] of [
     }).toPass();
     await page.locator('#folha [data-fechar]').click();
     await expect(sheet(page)).toBeHidden();
+  });
+}
+
+for (const [list, button, file] of [
+  ['songs', 'data-quem-gravou', '**/modelo/CREDITOS-cantos.txt'],
+  ['photos', 'data-quem-fotografou', '**/dados/miniaturas.json'],
+] as const) {
+  // The current app opens the list empty and fills it after: the focus goes to "Fechar".
+  test(`the late list of the ${list} opens with the focus on "Fechar"`, async ({ page }) => {
+    const held = Promise.withResolvers<void>();
+    await page.route(file, async (route) => {
+      await held.promise;
+      await route.continue();
+    });
+    await openApp(page);
+    await openSettings(page);
+    await page.locator('summary', { hasText: 'De onde vem' }).click();
+    await page.locator(`[${button}]`).click();
+    await page.keyboard.press('Escape');
+    await expect(sheet(page)).toBeHidden();
+    held.resolve();
+
+    await expect(page.locator('.creditos li').first()).toBeVisible();
+    await expect(page.locator('#folha [data-fechar]')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(sheet(page)).toBeHidden();
+  });
+}
+
+// On a phone "dialog" of the current app loses to its ":focus-visible"; on a wide screen it wins.
+for (const [width, radius] of [
+  [390, '6px'],
+  [1280, '26px'],
+] as const) {
+  test(`the sheet with the keyboard focus has corners of ${radius} at ${width} px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await openApp(page);
+    await openSettings(page);
+    await page.locator('summary', { hasText: 'De onde vem' }).click();
+    await expect(async () => {
+      await page.keyboard.press('Tab');
+      await expect(sheet(page)).toBeFocused({ timeout: 100 });
+    }).toPass();
+    await expect(sheet(page)).toHaveCSS('border-radius', radius);
   });
 }
 

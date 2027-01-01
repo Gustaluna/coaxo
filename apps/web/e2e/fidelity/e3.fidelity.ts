@@ -1,4 +1,5 @@
-// E3: the place at the top, its sheet, "Ajustes" and the two lists of credits, beside the current app.
+// E3: the place at the top, its sheet, "Ajustes" and the two lists of credits, beside the current
+// app.
 
 import { type Browser, expect, type Page, test } from '@playwright/test';
 import { APP_VERSION } from '../../src/lib/app-version.ts';
@@ -155,12 +156,21 @@ const settingsScene = (name: string, prepare: (page: Page) => Promise<unknown>):
     await openSettings(page);
     await prepare(page);
     await hideVersion(page);
-    // How far a tap scrolls to reach its target varies with the load: every scene starts at the top.
+    // How far a tap scrolls to reach its target varies with the load: every scene starts at the
+    // top.
     await page
       .locator('#folha')
       .evaluate((sheet) => sheet.scrollTo({ top: 0, behavior: 'instant' }));
   },
 });
+
+/** The ring only shows on a focus from the keyboard: goes away with Tab and comes back. */
+async function focusByKeyboard(page: Page, selector: string) {
+  await page.focus(selector);
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Shift+Tab');
+  await expect(page.locator(`${selector}:focus-visible`)).toHaveCount(1);
+}
 
 const headerStates = (
   name: string,
@@ -172,7 +182,7 @@ const headerStates = (
       name: `${name}-focus-${button}`,
       steps: async (page: Page) => {
         await prepare(page);
-        await page.focus(selector);
+        await focusByKeyboard(page, selector);
       },
     },
     {
@@ -271,10 +281,41 @@ const settingsScenes: Scene[] = [
     }
   }),
   { name: 'settings-install', wholeScreen: true, steps: openInstall },
+  {
+    // The sheet scrolls, so Tab also stops on it: on a phone its corners change with the ring.
+    name: 'settings-focus-sheet',
+    steps: async (page) => {
+      await openSettings(page);
+      await openFold(page, FOLDS.sources);
+      await expect(async () => {
+        await page.keyboard.press('Tab');
+        await expect(page.locator('#folha')).toBeFocused({ timeout: 100 });
+      }).toPass();
+      await hideVersion(page);
+    },
+  },
 ];
 
 const listScenes: Scene[] = LISTS.flatMap(({ name, button, file }) => [
   { name: `credits-${name}`, steps: (page: Page) => openList(page, button) },
+  {
+    // The sheet is closed before the file arrives: the list opens it again.
+    name: `credits-${name}-late`,
+    steps: async (page: Page) => {
+      const held = Promise.withResolvers<void>();
+      await page.route(file, async (route) => {
+        await held.promise;
+        await route.fallback();
+      });
+      await openSettings(page);
+      await openFold(page, FOLDS.sources);
+      await page.click(button);
+      await page.keyboard.press('Escape');
+      await sheetClosed(page);
+      held.resolve();
+      await listGrown(page);
+    },
+  },
   {
     name: `credits-${name}-scrolled`,
     steps: async (page: Page) => {

@@ -1,10 +1,12 @@
 // folhaDeCreditos() of app.js: a sheet with thousands of credits, which come in on scroll.
 
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { GrowingList } from '@/lib/GrowingList';
 import controls from '@/styles/controls.module.css';
 import type { Credit } from './credits';
 import styles from './settings.module.css';
+
+const NONE: Credit[] = [];
 
 export function CreditsSheet({
   title,
@@ -15,6 +17,10 @@ export function CreditsSheet({
   intro: string;
   credits: Credit[];
 }): ReactNode {
+  // As the current app, the sheet opens with the list empty and fills it after: with the rows
+  // already there, the browser would focus the list, which scrolls, instead of "Fechar".
+  const [filled, setFilled] = useState(false);
+  useEffect(() => setFilled(true), []);
   return (
     <>
       <h2>{title}</h2>
@@ -22,7 +28,7 @@ export function CreditsSheet({
       {/* "creditos" is also what the list is watched by: it is the one that scrolls. */}
       <GrowingList
         className={`${styles.credits} creditos`}
-        items={credits}
+        items={filled ? credits : NONE}
         itemKey={(credit) => `${credit.url} ${credit.sci ?? ''} ${credit.text}`}
         renderItem={({ url, sci, text }) => (
           <a href={url} target="_blank" rel="noopener">
