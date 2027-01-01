@@ -55,7 +55,7 @@ App de celular que diz que sapo, rã ou perereca está cantando (pelo microfone)
 | `treino/olho/` | tudo da identificação por foto, na ordem, em `treino/olho/LEIA.txt` |
 | `dados/montar_fichas.py`, `dados/notas.json` | refaz `app/dados/` (raro). Precisa de `pip install pandas pyreadr rdata shapely py7zz openpyxl`. Use `--mais`: traz do Zenodo os tamanhos de machos e fêmeas |
 | `treino/preparar_modelo.py` | refaz `app/modelo/` a partir do modelo aberto (raro) |
-| `testes/` | `testar_app.mjs` abre o app num navegador; `testar_regras.mjs` testa `decisao.js`; `testar_conferencia.py` prova que título errado não passa; `testar_zip.mjs`, `testar_exportar.mjs` e `testar_exportar_tela.mjs` testam a exportação (o último num navegador, com internet cortada e vindo da 10.1); `testar_exemplo.mjs` confere `exemplos/backup-v1.zip`, que `gerar_exemplo.mjs` cria |
+| `testes/` | `testar_app.mjs` abre o app num navegador; `testar_regras.mjs` testa `decisao.js`; `testar_conexao.mjs` prova que o app volta a gravar se o navegador fechar o banco; `testar_conferencia.py` prova que título errado não passa; `testar_zip.mjs`, `testar_exportar.mjs` e `testar_exportar_tela.mjs` testam a exportação (o último num navegador, com internet cortada e vindo da 10.1); `testar_exemplo.mjs` confere `exemplos/backup-v1.zip`, que `gerar_exemplo.mjs` cria |
 
 ## A cara do app
 
