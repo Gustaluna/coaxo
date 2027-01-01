@@ -11,7 +11,7 @@ import { loadAppSpecies } from '@/lib/app-species';
 import { loadWorld } from '@/lib/world';
 import { cancelMap, drawMap } from '@/map/draw-map';
 import controls from '@/styles/controls.module.css';
-import { loadAlbum } from './album-store';
+import { refreshAlbum } from './album-store';
 import { historyOf, toSticker } from './collection';
 import { type StickerModel, StickerPage } from './StickerPage';
 import { loadStickerPhoto, type PhotoSource } from './sticker-photo';
@@ -20,7 +20,7 @@ type Visit = { visit: number; sci: string };
 type Loaded = { visit: number; model: StickerModel; credit: PhotoSource | null };
 
 async function loadModel(sci: string): Promise<[StickerModel, Promise<PhotoSource | null>]> {
-  const [album, species] = await Promise.all([loadAlbum(), loadAppSpecies()]);
+  const [album, species] = await Promise.all([refreshAlbum(), loadAppSpecies()]);
   const card = species.find((one) => one.sci === sci);
   const sources = { album, species: new Map(card ? [[sci, card]] : []) };
   const list = album.bySpecies.get(sci);
