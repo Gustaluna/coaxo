@@ -1,0 +1,12 @@
+/* Literal colors of estilo.css used only by the album. */
+:root {
+  --album-track: #e9ecdb24;
+  --album-ring: #e9ecdb30;
+  --album-axis: #e9ecdb40;
+  --album-link-line: #a0ba9e66;
+  --album-glow: #e3ae4c3b;
+  --album-header: #0b1d14;
+  --album-header-clear: #0b1d1400;
+  --album-tip-text: #10271b;
+  --scientific: #cfdcc4;
+}
