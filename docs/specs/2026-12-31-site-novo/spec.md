@@ -187,7 +187,7 @@ O que o app novo precisa fazer antes da troca. Caminhos em `apps/legacy/`; os n�
 | F16 | Álbum: figurinhas, fases, família, figurinha com horas, meses, mapa e troca de foto | `album.js`, `olhos.js`, `mapa.js` | banco, `localStorage` |
 | F17 | Registros: lista, detalhe, tocar, comparar cantos, juntar foto, apagar, baixar | `registro.js`, `gravacoes.js` | banco |
 | F18 | Guardar tudo no aparelho | `gravacoes.js` | IndexedDB `coaxo`, versão 3 |
-| F19 | Abrir sem internet, atualizar e reaproveitar o que é pesado | `sw.js` | caches `coaxo-<versão>` (no ar, `coaxo-10-2`) e `coaxo-fotos` |
+| F19 | Abrir sem internet, atualizar e reaproveitar o que é pesado | `sw.js` | caches `coaxo-<versão>` (no ar, `coaxo-10-3`) e `coaxo-fotos` |
 | F20 | Instalar no celular | `manifest.webmanifest`, `icones/`, `app.js` (`beforeinstallprompt`) | — |
 
 A versão 10.2, no ar desde 31/12/2026, tem "Exportar meu álbum", em Ajustes e no fim do Álbum, sempre com tudo. O app novo também precisa exportar antes da troca (E10), no mesmo formato e nos dois lugares. O site atual **não importa**.
@@ -211,7 +211,7 @@ por-ordem-na-casa ── E1, 10.2 ── E1c ── E2 ── E3 ... E12 ── 
 
 ### Trazer o que mudar no site atual
 
-A 10.2 já veio (PR #9): em `962d054`, `origin/main:app` e `HEAD:apps/legacy` são iguais. Para cada correção futura:
+A 10.2 já veio (PR #9): em `962d054`, `origin/main:app` e `HEAD:apps/legacy` são iguais. A 10.3 (conexão com o banco e álbum) também veio; o que falta portar para o site novo está na [spec da junção](../2027-01-01-juntar-10.3/spec.md). Para cada correção futura:
 
 1. Num ramo criado de `por-ordem-na-casa`: `git merge origin/main`. Não copiar à mão nem usar `cherry-pick`.
 2. O que a `main` tem em `app/` vai para `apps/legacy/`. O git para nos arquivos novos (confirmar em `apps/legacy/`) e pode parar no `CLAUDE.md` (juntar os dois textos).
