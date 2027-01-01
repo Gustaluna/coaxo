@@ -240,4 +240,19 @@ describe('the same requests, order and photos as fotos.js', () => {
     await app.miniatura(onlyInat);
     expect(open).not.toHaveBeenCalled();
   });
+
+  it('takes the photos kept on the device, without asking iNaturalist', async () => {
+    const kept = [{ id: 7, autor: 'Pessoa 7', lic: 'cc0', mini: 'm', media: 'd', grande: 'g' }];
+    const match = vi.fn(async () => Response.json(kept));
+    vi.stubGlobal('caches', { match });
+    vi.stubGlobal('location', { origin: 'https://app.test' });
+    serve({ covers: { [onlyInat.inat]: OPEN_COVER } });
+    const app = await newPhotos();
+
+    expect(await app.miniatura(onlyInat)).toEqual(kept[0]);
+    expect(match).toHaveBeenCalledWith(`https://app.test/coaxo/fotos-guardadas/${onlyInat.inat}`, {
+      cacheName: 'coaxo-fotos',
+    });
+    expect(requests.filter((one) => one.includes('taxa/'))).toEqual([]);
+  });
 });
