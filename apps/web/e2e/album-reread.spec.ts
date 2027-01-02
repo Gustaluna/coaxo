@@ -40,7 +40,7 @@ async function openWithUnreadAlbum(page: Page): Promise<void> {
   await fillStorage(page);
   await page.evaluate(() => sessionStorage.setItem('failAlbum', '1'));
   await page.goto('/coaxo/');
-  await page.locator('body[data-place-ready]').waitFor();
+  await page.locator('body[data-pronto]').waitFor();
   await page.locator('html[data-album-failed]').waitFor();
 }
 

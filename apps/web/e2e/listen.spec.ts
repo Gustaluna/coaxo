@@ -323,9 +323,10 @@ for (const [name, action, saved] of [
   test(`analyzing a file: ${name}`, async ({ browser }) => {
     const page = await device(browser);
     await openApp(page);
-    // A screen to go back from.
-    await page.getByRole('button', { name: 'Sapo, rã ou perereca?' }).click();
-    await page.locator('nav [data-tela="ouvir"]').click();
+    // "Voltar" needs a screen to go back from.
+    if (action === 'history.back();') {
+      await page.getByRole('button', { name: 'Sapo, rã ou perereca?' }).click();
+    }
     await page.evaluate((source) => {
       const sheet = document.querySelector('#folha') as HTMLDialogElement;
       const observer = new MutationObserver(() => {
