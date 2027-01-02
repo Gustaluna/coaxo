@@ -2,7 +2,8 @@
 // the app and over silence made here: no recording is added to the repository.
 // "Ainda não dá" is only reached from the teaching (E12), so its scene comes with it.
 
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, utimesSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { type Page, test } from '@playwright/test';
 import { fillStorage, RECIFE, STORED_DATA, type StoredData } from '../stored-data.ts';
@@ -24,14 +25,25 @@ const HERE = {
   preferences: { lugar: RECIFE },
 } as StoredData;
 
-const EXAMPLE = {
-  name: 'video.mp3',
-  mimeType: 'audio/mpeg',
-  buffer: readFileSync(resolve(import.meta.dirname, '../../../legacy/modelo/exemplo.mp3')),
-};
+// The date of the record is that of the file: written here with a fixed one, so that the two apps,
+// which run at different moments, show the same minute.
+const FOLDER = mkdtempSync(resolve(tmpdir(), 'coaxo-e11-'));
+const WHEN = new Date('2026-12-31T18:00:00-03:00');
+
+function dated(name: string, content: Buffer): string {
+  const path = resolve(FOLDER, name);
+  writeFileSync(path, content);
+  utimesSync(path, WHEN, WHEN);
+  return path;
+}
+
+const EXAMPLE = dated(
+  'video.mp3',
+  readFileSync(resolve(import.meta.dirname, '../../../legacy/modelo/exemplo.mp3')),
+);
 
 /** A WAV of silence, 16 bits at 32 kHz. */
-function silence(seconds: number) {
+function silence(seconds: number): string {
   const rate = 32000;
   const size = seconds * rate * 2;
   const wav = Buffer.alloc(44 + size);
@@ -47,7 +59,7 @@ function silence(seconds: number) {
   wav.writeUInt16LE(16, 34);
   wav.write('data', 36);
   wav.writeUInt32LE(size, 40);
-  return { name: 'video.wav', mimeType: 'audio/wav', buffer: wav };
+  return dated('video.wav', wav);
 }
 
 async function hydrated(page: Page) {
@@ -82,7 +94,7 @@ async function said(page: Page, typed: string, pick: string) {
 }
 
 /** The result of a file checked against the name. */
-async function result(page: Page, typed: string, pick: string, sound: typeof EXAMPLE) {
+async function result(page: Page, typed: string, pick: string, sound: string) {
   await said(page, typed, pick);
   const chooser = page.waitForEvent('filechooser');
   await page.click('[data-conferir-arquivo]');
