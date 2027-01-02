@@ -72,9 +72,8 @@ function subscribe(listener: () => void) {
 }
 
 /**
- * The sheet closing is the person giving up. The current app also takes the late "close" of the
- * sheet shown before, which stops the analysis and leaves this one standing: here an event that
- * arrives with the sheet open is not ours.
+ * The sheet closing is the person giving up. As in the current app (10.4), an event that arrives
+ * with the sheet open is the late "close" of the sheet shown before, not ours.
  */
 export function watchCancel(dialog: HTMLDialogElement, onCancel: () => void): () => void {
   const closed = () => {

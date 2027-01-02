@@ -369,3 +369,30 @@ describe('countEncounters', () => {
     expect(grades[1]?.grau).toBeGreaterThanOrEqual(3);
   });
 });
+
+describe('the two halves of saveRecording, for E11 and E12', () => {
+  it('describes a recording and stores nothing', async () => {
+    const { describeRecording } = await load();
+    const { record, wav } = await describeRecording(ended());
+    expect(record).toMatchObject({ quando: WHEN, origem: 'microfone', duracao: 6, fotos: [] });
+    expect(record.achados.length).toBeGreaterThan(0);
+    expect(wav.size).toBe(44 + 6 * RATE * 2);
+    expect(fake.addRecord).not.toHaveBeenCalled();
+    expect(fake.show).not.toHaveBeenCalled();
+  });
+
+  it('stores it without counting nor opening, and gives null when it does not fit', async () => {
+    const { describeRecording, storeRecording } = await load();
+    const made = await describeRecording(ended());
+    expect(await storeRecording(made)).toBe(1);
+    fake.addRecord.mockRejectedValueOnce(new Error('full'));
+    expect(await storeRecording(made)).toBeNull();
+    expect(fake.toast).toHaveBeenCalledExactlyOnceWith(
+      'Sem espaço para guardar. Esta gravação vai sumir ao fechar.',
+    );
+    expect(fake.addEncounter).not.toHaveBeenCalled();
+    expect(fake.show).not.toHaveBeenCalled();
+    const { readLoose } = await import('@/records/loose-records');
+    expect(readLoose(1)).toBeUndefined();
+  });
+});

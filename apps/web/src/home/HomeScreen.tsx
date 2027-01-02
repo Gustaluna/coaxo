@@ -1,11 +1,9 @@
 'use client';
 
 // The first screen: #tela-ouvir of index.html, with estado(), exemplo() and the "Mais" of app.js.
-// The camera comes with E9.
 
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { useAlbum } from '@/album/album-store';
-import { NOT_MIGRATED_MESSAGE } from '@/frame/NotMigrated';
 import { useNavigation } from '@/frame/navigation';
 import { Screen } from '@/frame/Screen';
 import { useSheet } from '@/frame/sheet';
@@ -16,6 +14,7 @@ import { FoundList } from '@/listening/FoundList';
 import { doubtOf } from '@/listening/found-rows';
 import { LiveSpectrogram } from '@/listening/live-spectrogram';
 import { type MoreChoice, MoreSheet } from '@/listening/MoreSheet';
+import { pickSoundFile, receiveSoundFile } from '@/listening/pick-sound-file';
 import {
   type Found,
   type ListeningState,
@@ -25,12 +24,14 @@ import {
   stopListening,
   useListening,
 } from '@/listening/session';
-import { analyzeFile } from '@/listening/sound-file';
 import { volume } from '@/listening/wav';
 import { onOpening } from '@/model/model-client';
+import { openNameCheck } from '@/name-check/open-name-check';
+import { photographSession } from '@/photo/photograph-session';
 import { usePreferences } from '@/preferences/preferences';
 import { clock, NOISE } from '@/records/record-text';
 import { SAMPLE_RATE } from '@/songs/decode-sound';
+import { openTeaching } from '@/teaching/open-teaching';
 import { Forest } from './Forest';
 import styles from './home.module.css';
 import { TreeFrog } from './TreeFrog';
@@ -104,7 +105,6 @@ export function HomeScreen() {
   const { state, seconds, found, withPhoto, session, photos, reason } = useListening();
   const frog = useRef<HTMLButtonElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const file = useRef<HTMLInputElement>(null);
   const album = useAlbum();
   const [percent, setPercent] = useState<number | null>(null);
   const ready = state !== 'loading' && state !== 'failed';
@@ -141,16 +141,22 @@ export function HomeScreen() {
   };
 
   const choose = (choice: MoreChoice) => {
+    // As the current app, these two leave the sheet open: who answers replaces what is in it.
+    if (choice === 'conferir') {
+      openNameCheck();
+      return;
+    }
+    if (choice === 'ensinar') {
+      openTeaching();
+      return;
+    }
     closeSheet();
     if (choice === 'abrir-arquivo') {
-      file.current?.click();
+      pickSoundFile();
     } else if (choice === 'ouvir-exemplo') {
       example();
-    } else if (choice === 'ver-grupos') {
-      open('grupos');
     } else {
-      // "Conferir um nome" is E11 and "Ensinar um canto", E12.
-      toast(NOT_MIGRATED_MESSAGE);
+      open('grupos');
     }
   };
 
@@ -240,8 +246,8 @@ export function HomeScreen() {
         className={`${styles.corner} ${styles.left} ponta esquerda`}
         id="fotografar"
         hidden={!withPhoto}
-        // Photographing while listening is E9: nothing stops meanwhile.
-        onClick={() => (isListening() ? toast(NOT_MIGRATED_MESSAGE) : open('foto'))}
+        // Photographing while listening stops nothing.
+        onClick={() => (isListening() ? photographSession() : open('foto'))}
       >
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4 8h3.2l1.8-2.6h6L16.8 8H20v10.5H4z" />
@@ -272,7 +278,6 @@ export function HomeScreen() {
         ))}
       </div>
       <input
-        ref={file}
         type="file"
         id="arquivo"
         accept="audio/*,video/mp4,.m4a,.wav,.mp3,.ogg,.opus,.flac"
@@ -281,7 +286,7 @@ export function HomeScreen() {
           const chosen = event.target.files?.[0];
           event.target.value = '';
           if (chosen) {
-            analyzeFile(chosen).catch((error: unknown) => console.error(error));
+            receiveSoundFile(chosen);
           }
         }}
       />

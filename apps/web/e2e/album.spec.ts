@@ -150,7 +150,8 @@ test('passes the album stretch of testar_app.mjs', async ({ page }) => {
   await page.locator('body[data-pronto]').waitFor();
   await tab(page, 'Álbum').click();
   await expect(screen(page).locator('.figurinha.colada')).toHaveCount(1);
-  expect(await screen(page).locator('.folha-album').count()).toBeGreaterThanOrEqual(3);
+  // The pages of the album arrive one after the other: wait for the third.
+  await expect(screen(page).locator('.folha-album').nth(2)).toBeAttached();
   await screen(page).locator('.figurinha.colada').click();
   await expect(page2(page).locator('.numeros')).toContainText('2encontros');
   await expect(page2(page).locator('.lugares')).toContainText('Manaus, AM2 vezes');

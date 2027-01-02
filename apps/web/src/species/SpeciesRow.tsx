@@ -11,14 +11,22 @@ import controls from '@/styles/controls.module.css';
 import { Portrait } from './Portrait';
 import styles from './species-row.module.css';
 
+/**
+ * A line that is chosen instead of opening the page of its species. marks: attributes that take the
+ * place of data-sci, as data-dito and data-era in the list of "Conferir um nome".
+ */
+export type RowPick = { marks: Record<string, string>; onPick(): void };
+
 function Row({
   sci,
+  pick,
   portrait,
   known = true,
   chance,
   children,
 }: {
   sci: string;
+  pick?: RowPick;
   portrait: ReactNode;
   known?: boolean;
   /** How much to trust a guess: the row then ends with the percentage and its words. */
@@ -30,9 +38,9 @@ function Row({
     <button
       type="button"
       className={`${styles.row} linha ${known ? '' : `${styles.unknown} sem-canto`}`}
-      data-sci={sci}
+      {...(pick ? pick.marks : { 'data-sci': sci })}
       data-grau={chance?.grau}
-      onClick={() => open('especie', { sci })}
+      onClick={pick ? pick.onPick : () => open('especie', { sci })}
     >
       {portrait}
       <span>{children}</span>
@@ -75,7 +83,8 @@ export function SpeciesRow({
   species,
   chance,
   situation = null,
-}: { species: AppSpecies } & Guess): ReactNode {
+  pick,
+}: { species: AppSpecies; pick?: RowPick } & Guess): ReactNode {
   const { sci, pop, grupo, inat } = species;
   const marks = (
     <>
@@ -89,7 +98,7 @@ export function SpeciesRow({
     </Portrait>
   );
   return (
-    <Row sci={sci} portrait={portrait} chance={chance}>
+    <Row sci={sci} portrait={portrait} chance={chance} pick={pick}>
       {pop ? (
         <>
           <span className={NAME}>{pop}</span>

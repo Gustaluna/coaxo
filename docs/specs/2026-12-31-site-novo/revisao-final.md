@@ -46,7 +46,7 @@ Seção à parte porque as duas entregas correm juntas. Escrita com as specs; ca
 | E7b | Um item estragado em "o que o app aprendeu" impede o app de abrir (`montarEspecies`, `app.js`) | A importação não deixa um item assim entrar |
 | E8 | Durante a escuta, o som está só na memória. Fechar ou recarregar perde até 15 minutos, sem aviso (`app.js`) | Igual. Arthur decide antes da E13 se o app novo guarda um rascunho |
 | E8 | Sem espaço, só os 3 últimos registros ficam na memória; o mais velho some sem aviso (`app.js`) | Igual |
-| E8 | Na folha "Ouvindo o arquivo", o fechamento atrasado da folha anterior pode cancelar a análise e deixar a folha parada (`analisarArquivo`, `app.js`). Lido no código | Não copiado: um fechamento que chega com a folha aberta é ignorado (`watchCancel`, com teste) |
+| E8 | Na folha "Ouvindo o arquivo", o fechamento atrasado da folha anterior pode cancelar a análise e deixar a folha parada (`analisarArquivo`, `app.js`). Lido no código | Não copiado: um fechamento que chega com a folha aberta é ignorado (`watchCancel`, com teste). O atual passou a fazer o mesmo na 10.4 |
 
 ### Textos novos
 
