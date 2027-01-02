@@ -1,0 +1,23 @@
+/* The rows of #conteudo-folha, one level down. */
+.sheet {
+  display: grid;
+  gap: 17px;
+}
+
+.sheet > :global(.quieto) {
+  justify-self: start;
+}
+
+.sheet > :global(.cheio) {
+  justify-self: stretch;
+}
+
+.bar {
+  width: 100%;
+}
+
+.alert {
+  border-left: 3px solid var(--urucum);
+  padding: 4px 0 4px 16px;
+  color: var(--alert-text);
+}

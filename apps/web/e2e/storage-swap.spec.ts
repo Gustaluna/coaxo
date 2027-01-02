@@ -185,6 +185,7 @@ test('the current app reads, shows and exports what the new one wrote', async ({
         photo: { added: 0 } }],
       lessons: [lesson('Rhinella marina', 3)],
       taught: [taught('Boana boans')],
+      links: { recordPhotos: [], encounters: [] },
     });
     return { first, song: song.id, old: old.id, grown: grown.id, seen: seen.id,
       imported: imported.records[0], importedPhoto: imported.photos[0] };`,

@@ -1,0 +1,4 @@
+/* The color of .alerta of estilo.css. */
+:root {
+  --alert-text: #ffc7ad;
+}

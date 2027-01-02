@@ -35,7 +35,12 @@ function legacySheet(): string {
     version,
     async () => undefined,
   );
-  return html.replace(version, APP_VERSION);
+  // The only thing the current app does not have: the import, right below the export.
+  const exported = /<button[^>]*data-exportar[^>]*>Exportar meu álbum<\/button>/;
+  expect(html).toMatch(exported);
+  return html
+    .replace(exported, '$&<button class="quieto" data-importar>Importar um álbum</button>')
+    .replace(version, APP_VERSION);
 }
 
 /** What is read on the screen: the text between the tags, one piece per line. */

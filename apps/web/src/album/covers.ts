@@ -9,3 +9,20 @@ export function readCovers(): Record<string, number | 'app'> {
     return {};
   }
 }
+
+/** Adds the ones of species without a cover here. */
+export function addCovers(covers: Record<string, number | 'app'>): void {
+  const here = readCovers();
+  const missing = Object.entries(covers).filter(([sci]) => !Object.hasOwn(here, sci));
+  if (!missing.length) {
+    return;
+  }
+  try {
+    localStorage.setItem(
+      'coaxo-capas',
+      JSON.stringify({ ...here, ...Object.fromEntries(missing) }),
+    );
+  } catch {
+    // The album is saved; importing again completes the covers.
+  }
+}

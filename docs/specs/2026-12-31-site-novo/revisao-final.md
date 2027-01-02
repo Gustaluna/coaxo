@@ -27,6 +27,12 @@ Seção à parte porque as duas entregas correm juntas. Escrita com as specs; ca
 | E7b | Partes importadas em dias diferentes | Não se aplica: o atual não importa | A segunda completa os sons e as fotos que faltavam. Só preenche vazio |
 | E7b | Um dado estragado recusa o arquivo todo? | Não se aplica | Não: fica de fora só o item ou o campo, e a tela conta. Arquivo cortado ou mudado é recusado inteiro |
 | E7b | Registro apagado aqui, mas presente no arquivo | Não se aplica | Volta, como novo |
+| E7b | Uma foto, ou o que o app aprendeu de uma espécie, pode vir dividido entre duas partes | Não se aplica: o atual não importa | Só entra quando essas partes são escolhidas juntas, e a tela avisa. Entrar pela metade pediria trocar depois o que já foi gravado |
+| E7b | Foto com autor de número inválido, quadro estragado, resposta do modelo sem nenhuma espécie, ou arquivo guardado num campo desconhecido | Só o app os escreve, sempre certos | A foto com autor inválido fica de fora (o número entra num link e o crédito é obrigatório); o quadro vira o do meio; a resposta vazia sai e o modelo olha de novo; o arquivo desconhecido é aceito ou retirado |
+| E7b | Como a tela aberta mostra o que acabou de entrar? | Não se aplica | Em "Registros" e no "Álbum", a tela é reaberta no mesmo lugar, sem mexer em arquivo da E8 |
+| E7b | "Pare a escuta antes de importar." | O atual, ao exportar, só avisa e segue ouvindo (`album-export-ui.js`) | Ligado na junção com a E8: a folha fecha, o aviso aparece e a escuta continua |
+| E7b | **Para Arthur:** um registro daqui aponta para uma foto que não existe mais no aparelho, e o arquivo tem essa foto | Não se aplica: o atual não importa | A foto **não volta**, e a folha diz "Tudo o que está neste arquivo já está aqui.". Só se completa um lugar de foto vazio; este não está vazio, guarda o número de uma foto que sumiu. Consertar seria trocar o que está gravado |
+| E7b | Nome de espécie do arquivo que não começa com maiúscula, como "constructor" | O atual só escreve nomes científicos; um destes o impede de abrir (`app.js`, `album.js`) | O item ou o campo fica de fora e é contado |
 | E8 | O que fazem "Conferir um nome", "Ensinar um canto" e a foto durante a escuta? | Funcionam (`app.js`) | Aparecem iguais e dão o aviso provisório, até a E11, a E12 e a E9 |
 | E8 | A lista de Por perto espera o modelo do canto? | Sim: os três arquivos abrem juntos (`ouvido.js`) | Igual. Da E5 à E7 esperava só o de lugar |
 | E8 | Um som aberto de arquivo conta no álbum sozinho? | Não, nem o exemplo (`app.js`) | Igual |
@@ -53,6 +59,9 @@ Seção à parte porque as duas entregas correm juntas. Escrita com as specs; ca
 | Entrega | Tela | Texto |
 | --- | --- | --- |
 | E7b | Ajustes e as folhas de importar | Todos os de "As folhas", "Avisos do que não entrou" e "Erros", da [spec da E7b](../2026-12-31-site-novo-e7b/spec.md) |
+| E7b | Resumo antes de importar | "nenhum novo" e "nenhuma nova"; "Entram também as fotos de figurinha e os ajustes que faltam aqui."; "Não há nada novo para importar agora." (quando algo do arquivo ficou de fora) |
+| E7b | Fim da importação e cabeçalho | "Entrou:", "Já estava aqui:" e "Cópia feita em <data>." |
+| E7b | Partes que faltam | "Uma foto está dividida entre duas partes e ainda não entrou. Escolha todas as partes juntas.", o mesmo para o que foi aprendido, e as formas no plural |
 
 ## Dúvidas resolvidas pelo site atual
 
