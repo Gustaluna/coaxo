@@ -117,7 +117,7 @@ async function start(page: Page, data: StoredData, model: 'ready' | 'loading' = 
     return main !== null && Object.keys(main).some((key) => key.startsWith('__reactFiber'));
   });
   if (model === 'ready') {
-    await page.locator('body[data-pronto], body[data-place-ready]').waitFor({ timeout: 60_000 });
+    await page.locator('body[data-pronto]').waitFor({ timeout: 60_000 });
   }
   await gatherLonger(page);
 }

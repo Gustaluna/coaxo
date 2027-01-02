@@ -1,4 +1,4 @@
-// The model is open when the body has data-pronto, the mark of the current app. E8 puts it.
+// The model is open when the body has data-pronto, the mark of the current app (region.ts).
 
 let ready: Promise<void> | undefined;
 

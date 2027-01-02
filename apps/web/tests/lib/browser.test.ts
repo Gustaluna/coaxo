@@ -21,9 +21,9 @@ describe('screen change', () => {
     const second = vi.fn();
     const stopFirst = onScreenChange(first);
     const stopSecond = onScreenChange(second);
-    announceScreenChange();
+    announceScreenChange({ tela: 'ouvir', n: 0 });
     stopFirst();
-    announceScreenChange();
+    announceScreenChange({ tela: 'ouvir', n: 0 });
     stopSecond();
 
     expect(first).toHaveBeenCalledTimes(1);

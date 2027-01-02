@@ -206,7 +206,7 @@ export async function openApp(
   });
   if (conditions.model === 'ready') {
     // The new app has no data-pronto before E8: its model of the place is what is open.
-    await page.locator('body[data-pronto], body[data-place-ready]').waitFor({ timeout: 60_000 });
+    await page.locator('body[data-pronto]').waitFor({ timeout: 60_000 });
   }
   await settle();
   if (conditions.redLight) {

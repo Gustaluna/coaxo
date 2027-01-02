@@ -24,7 +24,7 @@ test.beforeEach(async ({ page }) => {
     );
   });
   await page.goto('/coaxo/');
-  await page.locator('body[data-place-ready]').waitFor();
+  await page.locator('body[data-pronto]').waitFor();
   await tab(page, 'Por perto').click();
   await expect(page.locator('#conta')).toHaveText(COUNT);
 });
@@ -47,7 +47,7 @@ async function withAlbum(page: Page, species: string[]): Promise<void> {
   };
   await fillStorage(page, data);
   await page.reload();
-  await page.locator('body[data-place-ready]').waitFor();
+  await page.locator('body[data-pronto]').waitFor();
   await tab(page, 'Por perto').click();
   await expect(page.locator('#conta')).toHaveText(COUNT);
 }
@@ -84,7 +84,7 @@ test('with a database that does not open, is as with an empty album', async ({ p
     };
   });
   await page.reload();
-  await page.locator('body[data-place-ready]').waitFor();
+  await page.locator('body[data-pronto]').waitFor();
   await tab(page, 'Por perto').click();
   await expect(page.locator('#conta')).toHaveText(COUNT);
   await expect(page.locator('#conta')).not.toContainText('Você já encontrou');

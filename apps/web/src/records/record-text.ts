@@ -52,7 +52,7 @@ export function namelessText(record: StoredRecord): string {
 }
 
 /** BARULHO of app.js. */
-const NOISE: Record<string, string> = {
+export const NOISE: Record<string, string> = {
   voz: 'Tem gente falando ou música tocando, e isso atrapalha.',
   música: 'Tem gente falando ou música tocando, e isso atrapalha.',
   chuva: 'A chuva está cobrindo os cantos.',

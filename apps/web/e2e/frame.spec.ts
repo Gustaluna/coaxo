@@ -138,6 +138,8 @@ test('a tap leaves its position for the species photo', async ({ page }) => {
 
 test('a message leaves after 4.2 s, and a second one restarts the count', async ({ page }) => {
   await page.clock.install();
+  // A model that never opens: "Mais" only warns.
+  await page.context().route(/\/modelo\/ouvido\.onnx/, (route) => route.abort());
   await openApp(page);
   const opacity = () => toast(page).evaluate((element) => getComputedStyle(element).opacity);
   await page.locator('#mais').click();

@@ -146,7 +146,7 @@ const choosePlace = async (page: Page) => {
 };
 
 test('with a place, each filter brings its own list', async ({ page }) => {
-  await page.locator('body[data-place-ready]').waitFor();
+  await page.locator('body[data-pronto]').waitFor();
   await choosePlace(page);
   await expect(count(page)).toHaveText(/^Em Recife, PE, em \S+: \d+ espécies esperadas/);
   await expect(page.locator('#perto .bicho').first()).toBeVisible();

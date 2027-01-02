@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { NOT_MIGRATED_MESSAGE } from '@/frame/NotMigrated';
 import { useToast } from '@/frame/toast';
 import { isInTesting } from '@/lib/app-species';
+import { isListening } from '@/lib/listening';
 import { InternetSongs } from '@/songs/InternetSongs';
 import { SpeciesSongs } from '@/songs/SpeciesSongs';
 import controls from '@/styles/controls.module.css';
@@ -59,7 +60,9 @@ export function SongBlock({ dossier }: { dossier: Dossier }) {
         type="button"
         className={`${controls.quiet} quieto`}
         data-ensinar={sci}
-        onClick={() => toast(NOT_MIGRATED_MESSAGE)}
+        onClick={() =>
+          toast(isListening() ? 'Pare a escuta antes de ensinar.' : NOT_MIGRATED_MESSAGE)
+        }
       >
         Ensinar este canto
       </button>

@@ -13,7 +13,7 @@ const PREPARING = 'Preparando a lista da sua região…';
 const count = (page: Page) => page.locator('#conta');
 const tab = (page: Page, name: string) =>
   page.getByRole('navigation', { name: 'Partes do app' }).getByRole('button', { name });
-const ready = (page: Page) => page.locator('body[data-place-ready]').waitFor();
+const ready = (page: Page) => page.locator('body[data-pronto]').waitFor();
 
 async function choosePlace(page: Page, city: string): Promise<void> {
   await page.locator('#abrir-lugar').click();

@@ -47,7 +47,7 @@ async function openApp(page: Page, dir: string): Promise<void> {
   await page.goto(address, { waitUntil: 'load' });
   // Leaving the new app while its place model still opens raises an error of the worker.
   if (dir === NEW_DIR) {
-    await page.locator('body[data-place-ready]').waitFor({ timeout: 60_000 });
+    await page.locator('body[data-pronto]').waitFor({ timeout: 60_000 });
   }
 }
 

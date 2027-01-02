@@ -113,7 +113,7 @@ test('has two columns at 1280 px, with a map 528 px wide', async ({ page }) => {
 
 /** Waits for the count of the model, then chooses a city in the sheet. */
 async function choosePlace(page: Page, city: string): Promise<void> {
-  await page.locator('body[data-place-ready]').waitFor();
+  await page.locator('body[data-pronto]').waitFor();
   await page.locator('#abrir-lugar').click();
   await page.locator('#busca-cidade').fill(city.split(',')[0] as string);
   await page.locator('#cidades button', { hasText: city }).first().click();
