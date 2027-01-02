@@ -1,4 +1,4 @@
-// What "Conferir um nome" said of a record (ficha.conferir). E11 reads it; until then there is none.
+// What "Conferir um nome" said of a record (ficha.conferir).
 
 import type { RecordData } from '@/storage/types.ts';
 
@@ -12,6 +12,6 @@ export type Verdict = {
   outra: string | null;
 };
 
-export function verdictOf(_record: RecordData): Verdict | null {
-  return null;
+export function verdictOf(record: RecordData): Verdict | null {
+  return (record.conferir as Verdict | null | undefined) || null;
 }

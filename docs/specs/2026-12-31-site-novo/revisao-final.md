@@ -186,6 +186,14 @@ Os botões que só dão o aviso provisório não são comparados; `e2e/e7.spec.t
 | E7 | O que outra aba guarda no álbum só aparece ao recarregar. Lido no código, ainda não visto no navegador | `album.js` |
 | E7 | Um registro com foto e lugar fica em branco, sem "Voltar", enquanto o modelo de lugar abre; se o modelo não abrir, fica assim. Lido no código | `registro.js`, `foto.js` |
 | E7 | Um encontro de gravação que não coube no aparelho tem o botão de abrir, mas diz "Este registro não está mais no aparelho." Lido no código | `album.js`, `registro.js` |
+| E11 | Uma conferência que termina com a pessoa numa tela de dentro avisa "A escuta terminou. Está em Registros.", mas nada foi guardado. Lido no código | `guardar`, `app.js` |
+| E11 | Só os 3 últimos registros ficam na memória: depois de mais três, voltar a uma conferência diz "Este registro não está mais no aparelho." Lido no código | `soltas`, `app.js` e `registro.js` |
+| E11 | Se o arquivo escolhido para conferir é curto demais ou não abre, a folha "Conferir …" continua aberta, e o aviso aparece por trás do fundo escurecido dela. Lido no código | `analisarArquivo`, `app.js` |
+
+## Como as cenas da E11 são medidas
+
+- Os dois apps rodam o modelo de verdade sobre `modelo/exemplo.mp3` e sobre silêncio criado na hora: nenhuma gravação entrou no repositório.
+- A folha "Ainda não dá" só se alcança por "Só conferir o nome", que é da E12: por enquanto só o teste de unidade a confere. A cena fica para quem juntar a E12.
 
 ## Textos novos, sem modelo no site atual
 
