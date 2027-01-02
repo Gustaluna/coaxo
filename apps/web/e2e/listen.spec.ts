@@ -231,6 +231,14 @@ test('each app opens and counts what the other stored, on the same address', asy
     const { encounters } = await stored(page);
     expect(encounters).toHaveLength(total);
   }
+
+  // The current app reads all of it to export the album, what the new one stored included.
+  await openApp(page, LEGACY_DIR);
+  await page.locator('#abrir-ajustes').click();
+  await page.locator('#folha [data-exportar]').click();
+  for (const line of ['3 encontros no álbum', '3 registros', '3 gravações']) {
+    await expect(page.locator('#folha')).toContainText(line);
+  }
 });
 
 test('tabs and the place wait for the listening to end; "back" ends it', async ({ browser }) => {
