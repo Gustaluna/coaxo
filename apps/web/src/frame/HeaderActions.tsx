@@ -6,15 +6,18 @@
 
 import { useEffect, useLayoutEffect } from 'react';
 import '@/preferences/install-offer';
+import { isListening } from '@/lib/listening';
 import { usePlaceSheet } from '@/place/use-place-sheet';
 import { usePreferences } from '@/preferences/preferences';
 import { startRegion } from '@/region/region';
 import { useSettingsSheet } from '@/settings/use-settings-sheet';
 import styles from './frame.module.css';
+import { useToast } from './toast';
 
 export function HeaderActions() {
   const { lugar, vermelha } = usePreferences();
   const openPlace = usePlaceSheet();
+  const toast = useToast();
   const openSettings = useSettingsSheet();
   useLayoutEffect(() => {
     document.documentElement.toggleAttribute('data-vermelha', vermelha);
@@ -29,7 +32,9 @@ export function HeaderActions() {
         id="abrir-lugar"
         // With no place, the button is lit (mostrarLugar in app.js).
         data-falta={lugar ? undefined : ''}
-        onClick={openPlace}
+        onClick={() =>
+          isListening() ? toast('Pare a escuta antes de trocar de lugar.') : openPlace()
+        }
       >
         <svg viewBox="0 0 20 20" aria-hidden="true">
           <path d="M10 18s6-5.6 6-10A6 6 0 0 0 4 8c0 4.4 6 10 6 10Z" />

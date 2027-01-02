@@ -233,13 +233,14 @@ for (const [list, button, file] of [
 }
 
 test('the count of species waits for the model', async ({ page }) => {
+  // A model that never opens: the mark of "ready" is put by hand, to see what it changes.
+  await page.context().route(/\/modelo\/ouvido\.onnx/, (route) => route.abort());
   await openApp(page);
   await openSettings(page);
   await page.locator('#quantas summary').click();
   const fold = page.locator('#quantas .explica');
   await expect(fold).toBeEmpty();
 
-  // E8 puts this mark; here it is put by hand.
   await page.evaluate(() => {
     document.body.dataset.pronto = '1';
   });

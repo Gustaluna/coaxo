@@ -15,6 +15,7 @@ import {
   zip,
 } from '../tests/backup/make-zip.ts';
 import { fakeAnswer } from './fake-internet';
+import { feed, installMicrophone } from './fake-microphone';
 import { dumpStorage, fillStorage, STORED_DATA, type StoredData } from './stored-data';
 
 // The data of the other tests, with the two things the app always writes and they leave out: how
@@ -70,7 +71,7 @@ test.afterEach(() => {
 async function openNew(page: Page): Promise<void> {
   site.serveFrom(NEW_DIR);
   await page.goto(address, { waitUntil: 'load' });
-  await page.locator('body[data-pronto], body[data-place-ready]').waitFor({ timeout: 60_000 });
+  await page.locator('body[data-pronto]').waitFor({ timeout: 60_000 });
 }
 
 async function openLegacy(page: Page): Promise<void> {
@@ -550,6 +551,116 @@ test('code hidden in the texts of a file never runs, in either app', async ({ pa
   await page.click('[data-ensinadas]');
   await expect(heading(page, 'O que eu ensinei')).toBeVisible();
   expect(await page.evaluate(() => 'ran' in window)).toBe(false);
+});
+
+// Where the import and the listening meet.
+
+/** The new app, ready to hear the fake microphone. */
+async function openToListen(page: Page): Promise<void> {
+  await openNew(page);
+  await expect(page.locator('#botao')).toBeEnabled();
+}
+
+async function listen(page: Page): Promise<void> {
+  await page.locator('#botao').click();
+  await expect(page.locator('#tela-ouvir[data-estado="ouvindo"]')).toBeVisible();
+  await feed(page, 12);
+}
+
+async function stopAndSave(page: Page): Promise<void> {
+  await page.locator('#botao').click();
+  await expect(page.locator('#tela-gravacao [data-baixar]')).toBeVisible();
+}
+
+/** The values of one store. */
+async function rows(page: Page, store: string): Promise<unknown[]> {
+  const [, values] = JSON.parse((await dumpStorage(page))[store] as string);
+  return values;
+}
+
+const speciesMet = async (page: Page) =>
+  (await rows(page, 'encontros')).map((one) => (one as { sci: string }).sci).sort();
+
+/** An export with one sighting of each of three species; the example of the app is the first. */
+async function threeSpecies(): Promise<Blob> {
+  const data = snapshot();
+  Object.assign(data, { fichas: [], sons: [], fotos: [] });
+  data.encontros = ['Boana boans', 'Boana faber', 'Scinax x-signatus'].map((sci, i) => ({
+    key: i + 1,
+    value: { id: i + 1, sci, quando: i + 1, lugar: null, como: 'visto' },
+  }));
+  const [file] = await exportParts(data);
+  return file as Blob;
+}
+
+test('while listening, the button only warns, and the recording is kept', async ({ page }) => {
+  await installMicrophone(page);
+  await emptyDevice(page);
+  await openToListen(page);
+  await listen(page);
+  await page.click('#abrir-ajustes');
+  await page.click('[data-importar]');
+  await expect(page.locator('#recado')).toHaveText('Pare a escuta antes de importar.');
+  await expect(sheet(page)).toBeHidden();
+  await expect(page.locator('#tela-ouvir[data-estado="ouvindo"]')).toBeVisible();
+  await stopAndSave(page);
+  expect(await rows(page, 'fichas')).toHaveLength(1);
+});
+
+test('a species that came in counts one more meeting when it is heard', async ({ page }) => {
+  await installMicrophone(page);
+  await emptyDevice(page);
+  await openToListen(page);
+  await bring(page, [await threeSpecies()]);
+  await listen(page);
+  await stopAndSave(page);
+  await tab(page, 'Álbum').click();
+  await expect(page.locator('#tela-album .fase b')).toHaveText('3');
+  expect(await speciesMet(page)).toEqual([
+    'Boana boans',
+    'Boana boans',
+    'Boana faber',
+    'Scinax x-signatus',
+  ]);
+});
+
+test('a recording made here, exported by the current app, is already here', async ({ page }) => {
+  await installMicrophone(page);
+  await emptyDevice(page);
+  await openToListen(page);
+  await listen(page);
+  await stopAndSave(page);
+  const files = await legacyExport(page);
+  await openNew(page);
+  const before = await everything(page);
+  await expectNothingNew(page, files);
+  expect(await everything(page)).toEqual(before);
+});
+
+test('recording in one tab while another imports keeps both', async ({ page }) => {
+  await installMicrophone(page);
+  await emptyDevice(page);
+  await openToListen(page);
+  await listen(page);
+  const other = await page.context().newPage();
+  other.on('pageerror', (error) => errors.push(String(error)));
+  await other.route(/^https?:\/\/(?!127\.0\.0\.1)/, fakeAnswer);
+  await openNew(other);
+  await choose(other, [await threeSpecies()]);
+  await expect(heading(other, 'O que há no arquivo')).toBeVisible();
+  // Both writings wait on the same lock, and go one after the other.
+  await holdWriting(other);
+  await other.click('[data-confirmar]');
+  await expect(heading(other, 'Importando')).toBeVisible();
+  await page.locator('#botao').click();
+  await releaseWriting(other);
+  await expect(heading(other, 'Pronto')).toBeVisible();
+  await expect(page.locator('#tela-gravacao [data-baixar]')).toBeVisible();
+  expect(await rows(page, 'fichas')).toHaveLength(1);
+  // Whether the recording also counts a meeting depends on which writing went first.
+  expect(await speciesMet(page)).toEqual(
+    expect.arrayContaining(['Boana boans', 'Boana faber', 'Scinax x-signatus']),
+  );
 });
 
 for (const size of [

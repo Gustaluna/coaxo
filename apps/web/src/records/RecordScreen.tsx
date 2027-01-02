@@ -12,9 +12,11 @@ import { Screen } from '@/frame/Screen';
 import { useSheet } from '@/frame/sheet';
 import { useToast } from '@/frame/toast';
 import { type AppSpecies, loadAppSpecies } from '@/lib/app-species';
+import { saveRecording } from '@/listening/save-recording';
+import { startListening } from '@/listening/session';
 import { readPhoto, readRecord, readSound } from '@/storage/read.ts';
-import type { StoredRecord } from '@/storage/types.ts';
 import controls from '@/styles/controls.module.css';
+import { type OpenRecord, readLoose } from './loose-records';
 import { BackButton, RecordBody } from './RecordBody';
 import styles from './record.module.css';
 import { useSong } from './use-song';
@@ -24,21 +26,36 @@ const LOOKING = 'Olhando a foto…';
 const NOT_LOOKED = 'Não consegui olhar a foto agora. Ela ficou guardada com a gravação.';
 
 type Data = {
-  record: StoredRecord;
+  record: OpenRecord['record'];
   sound: Blob | null;
+  photos?: OpenRecord['photos'];
   reading: RecordReading;
   species: Map<string, AppSpecies>;
   ruler: Ruler | null;
 };
 type State = { step: 'opening' | 'gone' | 'looking' } | ({ step: 'ready' } & Data);
 
-/** The record, what it says and what is needed to show it; null when it is not there. */
-async function open(id: number, looking: () => void): Promise<Data | null> {
-  const record = await readRecord(id).catch(() => undefined);
-  const sound = record?.duracao ? await readSound(id).catch(() => undefined) : undefined;
-  if (!record || (record.duracao && !sound)) {
+/** pegar(): the last ones from memory, the others from the database. */
+async function take(id: number | string): Promise<OpenRecord | null> {
+  const loose = readLoose(id);
+  if (loose) {
+    return loose;
+  }
+  if (typeof id !== 'number') {
     return null;
   }
+  const record = await readRecord(id).catch(() => undefined);
+  const sound = record?.duracao ? await readSound(id).catch(() => undefined) : undefined;
+  return record ? { record, sound: sound ?? null } : null;
+}
+
+/** The record, what it says and what is needed to show it; null when it is not there. */
+async function open(id: number | string, looking: () => void): Promise<Data | null> {
+  const taken = await take(id);
+  if (!taken || (taken.record.duracao && !taken.sound)) {
+    return null;
+  }
+  const { record, sound, photos } = taken;
   // Without the model of the photos (E9), one not looked at yet is left out, as when it fails.
   const looked = record.fotos?.filter((photo) => photo.olhar) ?? [];
   if (looked.length < (record.fotos?.length ?? 0)) {
@@ -52,7 +69,7 @@ async function open(id: number, looking: () => void): Promise<Data | null> {
     loadRuler().catch(() => null),
     refreshAlbum(),
   ]);
-  return { record, sound: sound ?? null, reading, species, ruler };
+  return { record, sound, photos, reading, species, ruler };
 }
 
 /** The addresses of the framed photos; all given back on leaving. */
@@ -100,7 +117,7 @@ function usePhotos(reading: RecordReading | null) {
 }
 
 /** One visit to one record: it is taken apart on leaving, which stops the sound. */
-function Visit({ id }: { id: number }) {
+function Visit({ id }: { id: number | string }) {
   const { back, open: go } = useNavigation();
   const { open: openSheet } = useSheet();
   const toast = useToast();
@@ -174,6 +191,16 @@ function Visit({ id }: { id: number }) {
             openSpecies: (sci) => go('especie', { sci }),
             openSticker: (sci) => go('figurinha', { sci }),
             notYet: () => toast(NOT_MIGRATED_MESSAGE),
+            // gravarCom(): back to the first screen, already listening.
+            recordSong: () => {
+              const { record, sound, photos: kept } = ready;
+              go('ouvir', {}, true);
+              startListening({
+                finish: async (ended) => {
+                  await saveRecording(ended, { record, sound, photos: kept });
+                },
+              });
+            },
             toggle: () => {
               song.toggle().catch(() => toast('Não consegui tocar o som.'));
             },
@@ -219,7 +246,7 @@ export function RecordScreen() {
   const { current, visit } = useNavigation();
   return (
     <Screen name="gravacao" className={styles.screen}>
-      {current.tela === 'gravacao' && <Visit key={visit} id={Number(current.id)} />}
+      {current.tela === 'gravacao' && <Visit key={visit} id={current.id as number | string} />}
     </Screen>
   );
 }

@@ -1,0 +1,47 @@
+/* .linha, .canta, .duvida and .rivais inside #achados, of estilo.css. */
+
+.row :global(.linha) {
+  grid-template-columns: 76px 1fr auto;
+  padding-block: 14px;
+}
+
+.row :global(.linha .mini) {
+  width: 76px;
+  height: 76px;
+}
+
+.singing :global(.mini)::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid var(--iris);
+  animation: ripple 1.5s ease-out infinite;
+}
+
+@keyframes ripple {
+  to {
+    inset: -20px;
+    opacity: 0;
+  }
+}
+
+.doubt :global(.linha),
+.doubt :global(.grau b) {
+  color: var(--musgo);
+}
+
+.rivals {
+  padding: 0 var(--lado) 10px calc(var(--lado) + 91px);
+  margin-top: -6px;
+  color: var(--musgo);
+  font-size: 17px;
+}
+
+.rivals button {
+  min-height: 32px;
+  color: var(--luar);
+  text-decoration: underline;
+  text-decoration-color: var(--iris);
+  text-underline-offset: 4px;
+}

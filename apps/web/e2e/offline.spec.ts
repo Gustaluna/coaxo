@@ -22,6 +22,17 @@ import {
   WEB_DIR,
 } from './switchable-site';
 
+// The microphone of Chrome that plays a beep, for the test that records with the real AudioWorklet.
+test.use({
+  launchOptions: {
+    args: [
+      '--autoplay-policy=no-user-gesture-required',
+      '--use-fake-device-for-media-stream',
+      '--use-fake-ui-for-media-stream',
+    ],
+  },
+});
+
 // The models and every song of a region are downloaded.
 test.describe.configure({ timeout: 180_000 });
 
@@ -63,7 +74,7 @@ async function visit(page: Page): Promise<void> {
 /** Loads the page again and opens "Por perto", which needs the model of the place. */
 async function reopen(page: Page): Promise<void> {
   await page.reload();
-  await page.locator('body[data-place-ready]').waitFor({ timeout: 60_000 });
+  await page.locator('body[data-pronto]').waitFor({ timeout: 60_000 });
   await tab(page, 'perto').click();
   await expect(page.locator('#conta')).toHaveText(COUNT);
 }
@@ -219,4 +230,30 @@ test('a new version keeps what is heavy, changes a changed song and reloads no t
   expect(length).toBe((await readFile(join(next, song))).length);
   expect(site.requests()).toContain(song);
   expect(await page.evaluate(() => 'stillTheSamePage' in window)).toBe(true);
+});
+
+/** Records a few seconds with the microphone and waits for the record on the screen. */
+async function record(page: Page): Promise<void> {
+  await tab(page, 'ouvir').click();
+  await page.locator('#botao').click();
+  await expect(page.locator('#relogio')).toHaveText('0:05', { timeout: 30_000 });
+  await page.locator('#botao').click();
+  await expect(page.locator('#tela-gravacao [data-baixar]')).toBeVisible();
+}
+
+test('records with the real microphone program, with and then without internet', async ({
+  context,
+  page,
+}) => {
+  await visit(page);
+  await reopen(page);
+  await record(page);
+  await reopen(page);
+
+  await site.cut(context, true);
+  await reopen(page);
+  await record(page);
+  await tab(page, 'gravacoes').click();
+  await expect(page.locator('#tela-gravacoes [data-gravacao]')).toHaveCount(2);
+  expect(outside).toEqual([]);
 });

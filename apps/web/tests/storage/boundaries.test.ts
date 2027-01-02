@@ -18,13 +18,22 @@ test('only src/storage/ uses indexedDB', () => {
   );
 });
 
+// What stores a recording and counts its encounters (E8), and the importing of an export file
+// (E7b), which is not a screen; merge-plan.ts takes only types.
+const WRITERS = [
+  'album/count-encounters.ts',
+  'backup/apply.ts',
+  'backup/merge-plan.ts',
+  'listening/save-recording.ts',
+];
+
 test('no screen imports the writing of the database', () => {
   expect(
     outside
       .filter(({ text }) => /storage\/(write|import)(\.ts)?['"]/.test(text))
-      .map(({ name }) => name),
-    // The importing of an export file, which is not a screen; merge-plan.ts takes only types.
-  ).toEqual(['backup/apply.ts', 'backup/merge-plan.ts']);
+      .map(({ name }) => name)
+      .sort(),
+  ).toEqual(WRITERS);
 });
 
 // So that the browser tests can load these files as they are, without the types.

@@ -2,7 +2,7 @@
 
 O app novo, em Next.js, exportado como site estático. **Ainda não é publicado:** quando fizer tudo o que o atual faz (`apps/legacy/`), vai ocupar o mesmo endereço, `/coaxo/`, de uma vez. Até lá, as entregas se juntam no ramo `por-ordem-na-casa`, e o app atual, que continua no ar, só recebe correção de defeito. Plano e regras: [spec do site novo](../../docs/specs/2026-12-31-site-novo/spec.md). Processo e estilo: [`PROCESSO.md`](../../docs/PROCESSO.md) e [`ESTILO.md`](../../docs/ESTILO.md).
 
-**Hoje (entregas E2 a E7 e E7b):** a moldura do app atual (faixa de cima, abas, voltar, folha e avisos), a primeira tela com a mata e a perereca, ainda sem modelo ("Preparando o ouvido do app…", botão "Ouvir" apagado), a página "Sapo, rã ou perereca?" inteira, com os modelos em 3D, os desenhos, as fontes e os cantos, a folha do lugar (GPS ou cidade) e os Ajustes, com as duas listas de créditos e a luz vermelha. Em "Por perto", "Aqui" (o que pode estar cantando no lugar escolhido, nesta época, com o modelo de lugar rodando no aparelho), "Por país", "Todas" e a busca, e a página de cada espécie: fotos, cantos, mapa, tamanho em 3D, fontes e, com um lugar, se é esperada ali. A página dos grupos mostra os "Sapos em (lugar)". "Registros" e cada registro (som com o desenho e os momentos, foto, porcentagens), o "Álbum" com as conquistas e cada figurinha, e as marcas do álbum na primeira tela, em "Aqui" e na página da espécie. Em Ajustes, "Importar um álbum" traz o que está num arquivo de "Exportar meu álbum", sem apagar nem trocar nada do aparelho. Essas telas só mostram o que já está guardado: colar, apagar, trocar a foto, anotar, comparar, baixar e exportar chegam depois, e uma foto que o modelo ainda não olhou espera a E9. Onde falta, aparece "Esta parte ainda está sendo feita.". "Quantas espécies o app reconhece" fica vazia até o modelo abrir, na E8, como no atual.
+**Hoje (entregas E2 a E8, com a E7b):** a moldura do app atual (faixa de cima, abas, voltar, folha e avisos), a primeira tela com a mata e a perereca: "Ouvir" pelo microfone (com o desenho do som e o que foi ouvido), "Abrir uma gravação" e o exemplo, que guardam o registro e contam o encontro no álbum, a página "Sapo, rã ou perereca?" inteira, com os modelos em 3D, os desenhos, as fontes e os cantos, a folha do lugar (GPS ou cidade) e os Ajustes, com as duas listas de créditos e a luz vermelha. Em "Por perto", "Aqui" (o que pode estar cantando no lugar escolhido, nesta época, com o modelo de lugar rodando no aparelho), "Por país", "Todas" e a busca, e a página de cada espécie: fotos, cantos, mapa, tamanho em 3D, fontes e, com um lugar, se é esperada ali. A página dos grupos mostra os "Sapos em (lugar)". "Registros" e cada registro (som com o desenho e os momentos, foto, porcentagens), o "Álbum" com as conquistas e cada figurinha, e as marcas do álbum na primeira tela, em "Aqui" e na página da espécie. Em Ajustes, "Importar um álbum" traz o que está num arquivo de "Exportar meu álbum", sem apagar nem trocar nada do aparelho; durante a escuta, pede para parar antes. Nessas telas, fora "Gravar o canto dele", só se vê o que já está guardado: colar, apagar, trocar a foto, anotar, comparar, baixar e exportar chegam depois, e uma foto que o modelo ainda não olhou espera a E9. Onde falta, aparece "Esta parte ainda está sendo feita.". "Conferir um nome", "Ensinar um canto" e a foto durante a escuta dão o mesmo aviso.
 
 Ao abrir, baixa o modelo de lugar (`modelo/lugar.onnx`) e o programa que o roda (`vendor/ort/`); o lugar não sai do aparelho.
 
@@ -79,32 +79,33 @@ Para testar nos celulares, o app fica neste computador e um **túnel** (um ender
 
 ## O que há aqui
 
-| Onde                         | O quê                                                            |
-| ---------------------------- | ---------------------------------------------------------------- |
-| `src/app/`                   | a página, a 404 e o esqueleto (`layout.tsx`)                     |
-| `src/frame/`                 | a moldura: faixa de cima, abas, voltar, folha e avisos           |
-| `src/home/`                  | a primeira tela: a mata, a perereca e os olhos                   |
-| `src/groups/`                | a página "Sapo, rã ou perereca?" e os desenhos dela (`figures/`) |
-| `src/nearby/`                | "Por perto": "Aqui" (`here/`), "Por país" (`country/`) e a busca |
-| `src/model/`, `src/region/`  | o modelo de lugar (num Web Worker) e a conta do lugar            |
-| `src/species/`               | as linhas de espécie e a página de cada uma (`page/`)            |
-| `src/map/`, `src/photos/`    | o mapa da espécie; as fotos e o que se pede ao iNaturalist       |
-| `src/storage/`               | o banco do aparelho (o mesmo do app atual)                       |
-| `src/records/`, `src/album/` | "Registros" e cada registro; o "Álbum" e cada figurinha          |
-| `src/backup/`                | "Importar um álbum": ler, conferir e gravar o arquivo exportado  |
-| `src/certainty/`             | as porcentagens e as frases (`juntar.js` e `decisao.js`)         |
-| `src/viewer3d/`              | os modelos em 3D (WebGL puro)                                    |
-| `src/songs/`                 | os cantos e a folha dos tipos de canto                           |
-| `service-worker/`            | o programa que faz abrir sem internet; vira o `sw.js`            |
-| `src/offline/`               | registra o service worker; o botão que guarda a região           |
-| `src/place/`                 | a folha do lugar: busca de cidade e GPS                          |
-| `src/settings/`              | os Ajustes, a contagem de espécies e as listas de créditos       |
-| `src/preferences/`           | o que a pessoa escolheu e a oferta de instalar                   |
-| `src/styles/`, `src/lib/`    | cores, fontes, regras gerais, classes comuns e funções comuns    |
-| `e2e/fidelity/`              | o comando que compara com o app atual                            |
-| `scripts/assemble-site.ts`   | monta `_site/`, com o `sw.js` e a lista do que ele guarda        |
-| `scripts/serve-site.ts`      | o servidor local, que imita os endereços do GitHub Pages         |
-| `scripts/check-live-site.ts` | compara o site no ar com `_site/` (só a partir da troca)         |
+| Onde                         | O quê                                                               |
+| ---------------------------- | ------------------------------------------------------------------- |
+| `src/app/`                   | a página, a 404 e o esqueleto (`layout.tsx`)                        |
+| `src/frame/`                 | a moldura: faixa de cima, abas, voltar, folha e avisos              |
+| `src/home/`                  | a primeira tela: a mata, a perereca e os olhos                      |
+| `src/groups/`                | a página "Sapo, rã ou perereca?" e os desenhos dela (`figures/`)    |
+| `src/nearby/`                | "Por perto": "Aqui" (`here/`), "Por país" (`country/`) e a busca    |
+| `src/model/`, `src/region/`  | os modelos de canto e de lugar (num Web Worker) e a conta do lugar  |
+| `src/listening/`             | o microfone, a sessão de escuta, o arquivo de som e o que se guarda |
+| `src/species/`               | as linhas de espécie e a página de cada uma (`page/`)               |
+| `src/map/`, `src/photos/`    | o mapa da espécie; as fotos e o que se pede ao iNaturalist          |
+| `src/storage/`               | o banco do aparelho (o mesmo do app atual)                          |
+| `src/records/`, `src/album/` | "Registros" e cada registro; o "Álbum" e cada figurinha             |
+| `src/backup/`                | "Importar um álbum": ler, conferir e gravar o arquivo exportado     |
+| `src/certainty/`             | as porcentagens e as frases (`juntar.js` e `decisao.js`)            |
+| `src/viewer3d/`              | os modelos em 3D (WebGL puro)                                       |
+| `src/songs/`                 | os cantos e a folha dos tipos de canto                              |
+| `service-worker/`            | o programa que faz abrir sem internet; vira o `sw.js`               |
+| `src/offline/`               | registra o service worker; o botão que guarda a região              |
+| `src/place/`                 | a folha do lugar: busca de cidade e GPS                             |
+| `src/settings/`              | os Ajustes, a contagem de espécies e as listas de créditos          |
+| `src/preferences/`           | o que a pessoa escolheu e a oferta de instalar                      |
+| `src/styles/`, `src/lib/`    | cores, fontes, regras gerais, classes comuns e funções comuns       |
+| `e2e/fidelity/`              | o comando que compara com o app atual                               |
+| `scripts/assemble-site.ts`   | monta `_site/`, com o `sw.js` e a lista do que ele guarda           |
+| `scripts/serve-site.ts`      | o servidor local, que imita os endereços do GitHub Pages            |
+| `scripts/check-live-site.ts` | compara o site no ar com `_site/` (só a partir da troca)            |
 
 ## Regras
 

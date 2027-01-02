@@ -52,7 +52,7 @@ async function open(page: Page, dir = NEW_DIR, data: StoredData = STORED_DATA): 
   await fillStorage(page, data);
   await page.goto(address, { waitUntil: 'networkidle' });
   if (dir === NEW_DIR) {
-    await page.locator('body[data-place-ready]').waitFor();
+    await page.locator('body[data-pronto]').waitFor();
   }
   // The current app answers the tab only after its scripts run.
   await expect(async () => {
@@ -147,7 +147,7 @@ test('passes the album stretch of testar_app.mjs', async ({ page }) => {
     preferences: { lugar: manaus },
   });
   await page.goto(address, { waitUntil: 'networkidle' });
-  await page.locator('body[data-place-ready]').waitFor();
+  await page.locator('body[data-pronto]').waitFor();
   await tab(page, 'Álbum').click();
   await expect(screen(page).locator('.figurinha.colada')).toHaveCount(1);
   expect(await screen(page).locator('.folha-album').count()).toBeGreaterThanOrEqual(3);

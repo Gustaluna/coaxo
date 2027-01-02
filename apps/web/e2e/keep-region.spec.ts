@@ -62,7 +62,7 @@ const tab = (page: Page, name: string) => page.locator(`nav [data-tela="${name}"
 async function openNearby(page: Page, folder: string): Promise<void> {
   site.serveFrom(folder);
   await page.goto(address);
-  const ready = folder === NEW_DIR ? 'body[data-place-ready]' : 'body[data-pronto]';
+  const ready = folder === NEW_DIR ? 'body[data-pronto]' : 'body[data-pronto]';
   await page.locator(ready).waitFor({ timeout: 90_000 });
   await tab(page, 'perto').click();
   await expect(keep(page)).toBeVisible();

@@ -1,4 +1,4 @@
-import { loadJson } from './app-data';
+import { loadData, loadJson } from './app-data';
 import { sharedUrl } from './site-paths';
 
 // decisao.js (poucasAmostras): below this a species is shown as "em teste".
@@ -56,7 +56,7 @@ type TaughtEntry = Card & {
 };
 
 type ExtraFile = {
-  especies: TaughtEntry[];
+  especies: (TaughtEntry & { parecidas?: string[]; gemeas?: string[] })[];
   teto?: Record<string, number>;
   lugares?: Record<string, Point[]>;
 };
@@ -117,6 +117,54 @@ export function loadAppSpecies(): Promise<AppSpecies[]> {
     throw error;
   });
   return merged;
+}
+
+/** Who sounds like whom, by number of the species of loadAppSpecies(). */
+export type Neighbours = {
+  /** parecidas of app.js: dados/parecidas.json with those of extra.json. */
+  similar: Record<number, number[]>;
+  /** gemeas: calls that not even the training could tell apart. */
+  twins: Record<number, number[]>;
+  /** quaseIguais: dados/iguais.json. */
+  alike: Record<number, number[]>;
+};
+
+async function mergeNeighbours(): Promise<Neighbours> {
+  const optional = (name: string) =>
+    loadData<Record<string, number[]>>(name).catch((): Record<string, number[]> => ({}));
+  const [species, extra, similar, alike] = await Promise.all([
+    loadAppSpecies(),
+    loadJson<ExtraFile>(sharedUrl('modelo/extra.json')).catch((): ExtraFile => ({ especies: [] })),
+    optional('parecidas'),
+    optional('iguais'),
+  ]);
+  const index = new Map(species.map((one, i) => [one.sci, i]));
+  const numbers = (names: string[]) =>
+    names.map((sci) => index.get(sci)).filter((j): j is number => j !== undefined);
+  const merged: Record<number, number[]> = { ...similar };
+  const twins: Record<number, number[]> = {};
+  for (const entry of extra.especies) {
+    const i = index.get(entry.sci) as number;
+    if (entry.parecidas) {
+      merged[i] = [
+        ...new Set([...(merged[i] ?? []), ...numbers(entry.parecidas).filter((j) => j !== i)]),
+      ];
+    }
+    if (entry.gemeas) {
+      twins[i] = numbers(entry.gemeas);
+    }
+  }
+  return { similar: merged, twins, alike };
+}
+
+let neighbours: Promise<Neighbours> | undefined;
+
+export function loadNeighbours(): Promise<Neighbours> {
+  neighbours ??= mergeNeighbours().catch((error: unknown) => {
+    neighbours = undefined;
+    throw error;
+  });
+  return neighbours;
 }
 
 /** emTeste() of app.js. */

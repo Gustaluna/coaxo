@@ -7,6 +7,7 @@ import type { BackupReason } from './backup-error';
 import type { Count, PlanCounts } from './merge-plan';
 import type { ValidBackup } from './validate';
 
+export const LISTENING = 'Pare a escuta antes de importar.';
 export const TITLE = 'Importar um álbum';
 export const INTRO =
   'Traz o que está num arquivo feito em “Exportar meu álbum”. Nada do que já está aqui é apagado.';

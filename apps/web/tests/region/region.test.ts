@@ -11,7 +11,11 @@ const fakes = vi.hoisted(() => ({
 }));
 
 vi.mock('@/model/model-client', () => ({ openModel: fakes.open, placeChances: fakes.chances }));
-vi.mock('@/lib/app-species', () => ({ loadAppSpecies: async () => [{ sci: 'Boana faber' }] }));
+vi.mock('@/lib/app-species', () => ({
+  loadAppSpecies: async () => [{ sci: 'Boana faber' }],
+  loadNeighbours: async () => ({ similar: {}, twins: {}, alike: {} }),
+}));
+vi.mock('@/certainty/chance', () => ({ loadRuler: async () => ({}) }));
 vi.mock('@/lib/regions', () => ({
   findRegion: async (lat: number) => ({ country: lat < 0 ? 'BR' : null, state: null }),
 }));
@@ -51,6 +55,22 @@ afterEach(() => {
 });
 
 describe('the first count', () => {
+  it('says why the model did not open, and never marks the body', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    fakes.open.mockRejectedValue(new Error('não consegui baixar modelo/ouvido.onnx?v=6 (404)'));
+    const app = await fresh();
+    const heard = vi.fn();
+    app.onModelState(heard);
+    app.startRegion();
+    await settle();
+    expect(app.readModelState()).toEqual({
+      step: 'failed',
+      reason: 'não consegui baixar modelo/ouvido.onnx?v=6 (404)',
+    });
+    expect(heard).toHaveBeenCalledTimes(1);
+    expect(body.dataset.pronto).toBeUndefined();
+  });
+
   it('without a place is ready with no region, and says so', async () => {
     const app = await fresh();
     const heard = vi.fn();
@@ -60,7 +80,8 @@ describe('the first count', () => {
     expect(app.isRegionReady()).toBe(false);
     await settle();
     expect(app.isRegionReady()).toBe(true);
-    expect(body.dataset.placeReady).toBe('');
+    expect(body.dataset.pronto).toBe('1');
+    expect(app.readModelState()).toEqual({ step: 'ready' });
     expect(app.readRegion()).toBeNull();
     expect(heard).toHaveBeenCalledTimes(1);
     expect(fakes.open).toHaveBeenCalledTimes(1);

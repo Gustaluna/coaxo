@@ -1,7 +1,8 @@
 // verLugar(), daqui() and situacoes[i] of app.js: which species are expected at the chosen place
 // at this time of the year. No request leaves the device with the place.
 
-import { type AppSpecies, loadAppSpecies } from '@/lib/app-species';
+import { loadRuler } from '@/certainty/chance';
+import { type AppSpecies, loadAppSpecies, loadNeighbours } from '@/lib/app-species';
 import type { Place } from '@/lib/place';
 import { findRegion } from '@/lib/regions';
 import { openModel, placeChances } from '@/model/model-client';
@@ -76,8 +77,35 @@ function publish(region: Region | null): void {
   }
 }
 
+/** iniciar() of app.js: still opening, open, or why it did not open. */
+export type ModelState =
+  { step: 'loading' } | { step: 'ready' } | { step: 'failed'; reason: string };
+
+let model: ModelState = { step: 'loading' };
+const modelListeners = new Set<() => void>();
+
+function setModel(next: ModelState): void {
+  model = next;
+  for (const listener of [...modelListeners]) {
+    listener();
+  }
+}
+
+export function readModelState(): ModelState {
+  return model;
+}
+
+export function onModelState(listener: () => void): () => void {
+  modelListeners.add(listener);
+  return () => {
+    modelListeners.delete(listener);
+  };
+}
+
 async function firstCount(): Promise<void> {
-  await openModel();
+  // The species, the ruler and extra.json are read before "Ouvir" lights up: nothing is left to
+  // download when a recording has to be named and stored.
+  await Promise.all([openModel(), loadRuler(), loadNeighbours()]);
   let place: Place | null;
   let region: Region | null;
   // The place may be chosen while the count runs: it is made again, for the place of now.
@@ -86,9 +114,10 @@ async function firstCount(): Promise<void> {
     region = place ? await countAt(place) : null;
   } while (readPreferences().lugar !== place);
   ready = true;
-  // For the browser tests, until E8 puts the data-pronto of the current app.
-  document.body.dataset.placeReady = '';
+  // The mark of the current app: the model is open and the place is counted.
+  document.body.dataset.pronto = '1';
   publish(region);
+  setModel({ step: 'ready' });
 }
 
 /** Opens the model, then makes the first count. Once: a failure lasts until reload. */
@@ -97,7 +126,10 @@ export function startRegion(): void {
     return;
   }
   started = true;
-  firstCount().catch((error: unknown) => console.error(error));
+  firstCount().catch((error: unknown) => {
+    console.error(error);
+    setModel({ step: 'failed', reason: String((error as Error)?.message || error) });
+  });
 }
 
 /** True once the model is open and the first count is done: the "pronto" of the current app. */

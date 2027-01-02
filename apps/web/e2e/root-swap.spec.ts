@@ -162,7 +162,7 @@ test('the new app takes over the address and gives it back with the data intact'
   // Proof that this is the case under test: the worker of the current app answers for the new one.
   expect(response?.fromServiceWorker()).toBe(true);
   await expect(heading(page)).toBeVisible();
-  await page.locator('body[data-place-ready]').waitFor({ timeout: 60_000 });
+  await page.locator('body[data-pronto]').waitFor({ timeout: 60_000 });
 
   expect(site.requests().filter((address) => kept.includes(address))).toEqual([]);
   const now = await cacheContents(page);
@@ -182,7 +182,7 @@ test('the new app takes over the address and gives it back with the data intact'
 
   await site.cut(context, true);
   await page.reload();
-  await page.locator('body[data-place-ready]').waitFor({ timeout: 60_000 });
+  await page.locator('body[data-pronto]').waitFor({ timeout: 60_000 });
   await regionWorks(page);
   await site.cut(context, false);
 
@@ -282,6 +282,6 @@ test('an old page from the cache, with the new site up, gives way on reload', as
   await expect.poll(() => takenOver(page), { timeout: 120_000 }).toBe(true);
   await page.reload();
   await expect(heading(page)).toBeVisible();
-  await page.locator('body[data-place-ready]').waitFor({ timeout: 60_000 });
+  await page.locator('body[data-pronto]').waitFor({ timeout: 60_000 });
   expect(await readStored(page)).toEqual(before);
 });
