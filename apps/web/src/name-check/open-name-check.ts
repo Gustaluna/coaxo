@@ -1,11 +1,27 @@
-// The entry of "Conferir um nome". E11 writes it; until then it closes the sheet, which would hide
-// the message, and warns.
+// The entries of "Conferir um nome": the search, from "Mais", and "Só conferir o nome", which
+// already knows the species.
 
-import { NOT_MIGRATED_MESSAGE } from '@/frame/NotMigrated';
-import { closeSheet, toast } from '@/listening/bridge';
+import { createElement } from 'react';
+import { loadAppSpecies } from '@/lib/app-species';
+import { openSheet } from '@/listening/bridge';
+import { NameSearchSheet } from './NameSearchSheet';
+import { NotYetSheet, SaidSheet, saidOf } from './SaidSheet';
 
 /** sci: straight to that species ("Só conferir o nome"). */
-export function openNameCheck(_sci?: string): void {
-  closeSheet();
-  toast(NOT_MIGRATED_MESSAGE);
+export function openNameCheck(sci?: string): void {
+  if (!sci) {
+    openSheet(createElement(NameSearchSheet));
+    return;
+  }
+  loadAppSpecies().then(
+    (species) => {
+      const i = species.findIndex((one) => one.sci === sci);
+      openSheet(
+        i < 0
+          ? createElement(NotYetSheet, { sci })
+          : createElement(SaidSheet, { said: saidOf([i], sci, species), species }),
+      );
+    },
+    (error: unknown) => console.error(error),
+  );
 }

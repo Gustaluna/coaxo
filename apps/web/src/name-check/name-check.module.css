@@ -1,0 +1,19 @@
+/* The sheets of "Conferir um nome" and .veredito of estilo.css. */
+.intro {
+  margin-top: 8px;
+}
+
+.verdict {
+  display: grid;
+  gap: 6px;
+  padding: 2px 0 2px 16px;
+  border-left: 3px solid var(--iris);
+}
+
+.verdict[data-bate="sim"] {
+  border-color: var(--broto);
+}
+
+.verdict[data-bate="nao"] {
+  border-color: var(--urucum);
+}
