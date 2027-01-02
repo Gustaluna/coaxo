@@ -280,6 +280,18 @@ test('the example comes into a clean browser once, and the current app reads it'
   expect((await everything(page)).stores).toEqual(after.stores);
 });
 
+test('the place that comes in counts the region again, without reloading', async ({ page }) => {
+  await emptyDevice(page);
+  await openNew(page);
+  const place = { nome: 'Recife, PE', lat: -8.05, lon: -34.9 };
+  await bring(page, [await closeArchive(await openArchive(snapshot(), { lugar: place }))]);
+  await tab(page, 'Por perto').click();
+  await expect(page.locator('#conta')).toContainText('Em Recife, PE');
+  await tab(page, 'Álbum').click();
+  await expect(page.locator('#tela-album .figurinha').first()).toBeVisible();
+  await expect(page.locator('#tela-album')).not.toContainText('0 de 0');
+});
+
 test('an export of this same browser brings nothing new', async ({ page }) => {
   await emptyDevice(page);
   await fillStorage(page, REAL_DATA);
@@ -451,7 +463,8 @@ test('code hidden in the texts of a file never runs, in either app', async ({ pa
     lugar: { nome: code, lat: 1, lon: 1 },
   });
   Object.assign(meeting?.value as object, {
-    sci: code,
+    // A name has to begin with a capital letter to come in at all.
+    sci: `Boana ${code}`,
     lugar: { nome: code, lat: 1, lon: 1 },
     situacao: code,
     certeza: { pct: 50, texto: code },

@@ -3,6 +3,7 @@
 
 import { addCovers, readCovers } from '@/album/covers';
 import { type Preferences, savePreference } from '@/preferences/preferences';
+import { isRegionReady, updateRegion } from '@/region/region';
 import { importBatch, type Link } from '@/storage/import.ts';
 import { readEverything } from '@/storage/read.ts';
 import type { Photo } from '@/storage/types.ts';
@@ -62,6 +63,11 @@ async function apply(backup: ValidBackup): Promise<ImportSummary> {
     if (!chosenHere(name)) {
       savePreference(name as keyof Preferences, value as never);
     }
+  }
+  // A place that came in: count the region again, as when it is chosen. Before the model is open,
+  // the first count reads it in its turn. Not waited for: the album is already saved.
+  if (plan.preferences.lugar !== undefined && isRegionReady()) {
+    void updateRegion();
   }
   const { counts, lessonsLeftOut, waiting } = plan;
   return { counts, lessonsLeftOut, waiting };

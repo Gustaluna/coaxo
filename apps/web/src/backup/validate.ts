@@ -23,6 +23,7 @@ import {
   isKey,
   isNumber,
   isObject,
+  isSpecies,
   isTime,
   LESSON_NUMBERS,
   type Media,
@@ -60,7 +61,7 @@ export type ValidBackup = {
   heldSpecies: string[];
   preferences: Partial<Preferences>;
   covers: Record<string, number | 'app'>;
-  missing: { store: StoreName; key: IDBValidKey }[];
+  missing: { store: StoreName; key: IDBValidKey; path?: string }[];
   /** Damaged items. */
   leftOut: Partial<Record<StoreName, number>>;
   /** Items that came in without a field. */
@@ -312,6 +313,12 @@ function mediaReader(files: Map<string, Listed>, parts: ReadonlyMap<number, Part
 
 type Reader = ReturnType<typeof mediaReader>;
 
+/** Whether the export itself said it could not read this; what it did not say is damage. */
+const unreadAtExport = (contents: Contents, store: StoreName, key: unknown, field = '') =>
+  contents.missing.some(
+    (one) => one.store === store && one.key === key && (!one.path || one.path === field),
+  );
+
 /** The rows of a store that have a good key and an object, once for each key. */
 function rowsOf(
   contents: Contents,
@@ -340,7 +347,7 @@ function readSounds(contents: Contents, media: Reader, leaveOut: (store: StoreNa
   const sounds = new Map<unknown, Media>();
   for (const { key, value } of contents.stores.sons) {
     const sound = value === null ? 'missing' : media.blob(value);
-    if (sound === null) {
+    if (sound === null || (value === null && !unreadAtExport(contents, 'sons', key))) {
       leaveOut('sons');
     }
     sounds.set(key, sound ?? 'missing');
@@ -369,6 +376,15 @@ function readPhotos(
     }
     let corte = media.blob(value.corte);
     let inteira = media.blob(value.inteira);
+    const broken = (image: Media | null, field: string) =>
+      image === null && !unreadAtExport(contents, 'fotos', key, field);
+    if (broken(corte, 'corte') || broken(inteira, 'inteira')) {
+      if (corte === null && inteira === null) {
+        leaveOut('fotos');
+        continue;
+      }
+      noted();
+    }
     // One that could not be read is replaced by the other.
     const prints = [media.print(value.corte), media.print(value.inteira)];
     corte ??= inteira;
@@ -411,9 +427,9 @@ async function readTeaching(
 ) {
   const held = new Set<string>();
   const lessons: LessonData[] = [];
-  for (const { value } of rowsOf(contents, 'licoes', isKey, leaveOut)) {
+  for (const { key, value } of rowsOf(contents, 'licoes', isKey, leaveOut)) {
     const { x, ...rest } = value;
-    if (x === null) {
+    if (x === null && unreadAtExport(contents, 'licoes', key, 'x')) {
       continue;
     }
     const numbers = await media.floats(x);
@@ -427,12 +443,12 @@ async function readTeaching(
   }
   const taught: TaughtSpecies[] = [];
   const names = new Set<string>();
-  const isSpecies = (key: unknown) => typeof key === 'string' && key !== '';
-  for (const { value } of rowsOf(contents, 'ensinadas', isSpecies, leaveOut)) {
+  const isName = (key: unknown) => typeof key === 'string' && key !== '';
+  for (const { key, value } of rowsOf(contents, 'ensinadas', isName, leaveOut)) {
     const { pesos, ...rest } = value;
     const learned = rest.estado === 'sabe';
     // The export could not read the weights: without them the app could not open.
-    if (learned && pesos === null) {
+    if (learned && pesos === null && unreadAtExport(contents, 'ensinadas', key, 'pesos')) {
       continue;
     }
     const numbers = learned ? await media.floats(pesos) : null;
@@ -508,7 +524,8 @@ async function readItems(
   const chosen = contents.preferences.capas;
   const covers = Object.fromEntries(
     Object.entries(isObject(chosen) ? chosen : {}).filter(
-      (one): one is [string, number | 'app'] => one[1] === 'app' || isKey(one[1]),
+      (one): one is [string, number | 'app'] =>
+        isSpecies(one[0]) && (one[1] === 'app' || isKey(one[1])),
     ),
   );
   const byKey = (a: { key: number }, b: { key: number }) => a.key - b.key;

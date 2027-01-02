@@ -288,6 +288,140 @@ describe('a field that can be spared leaves alone', () => {
   });
 });
 
+describe('a species name that does not begin with a capital letter', () => {
+  // The current app looks these up in plain objects: "constructor" or "toString" stop it from
+  // opening, or a record from opening.
+  const BAD = ['constructor', 'constructor x', 'toString', 'boana boans', ''];
+  const first = (a: Archive, field: string) =>
+    (value(a, 'fichas')[field] as Record<string, unknown>[])[0] as Record<string, unknown>;
+
+  it.each(BAD)('leaves the taught species out: %j', async (bad) => {
+    const backup = await changed((a) => {
+      value(a, 'ensinadas').sci = bad;
+    });
+    expect(backup.taught).toEqual([]);
+    expect(backup.leftOut).toEqual({ ensinadas: 1 });
+  });
+
+  it.each(BAD)('leaves the encounter out: %j', async (bad) => {
+    const backup = await changed((a) => {
+      value(a, 'encontros').sci = bad;
+    });
+    expect(backup.encounters).toEqual([]);
+    expect(backup.leftOut).toEqual({ encontros: 1 });
+  });
+
+  it.each(BAD)('leaves the lesson out: %j', async (bad) => {
+    const backup = await changed((a) => {
+      value(a, 'licoes').sci = bad;
+    });
+    expect(backup.lessons).toEqual([]);
+    expect(backup.leftOut).toEqual({ licoes: 1 });
+  });
+
+  it.each(BAD)('takes the finding out of the record: %j', async (bad) => {
+    const backup = await changed((a) => {
+      first(a, 'achados').sci = bad;
+    });
+    expect(backup.records[0]?.value.achados).toEqual([]);
+    expect(backup.trimmed).toEqual({ fichas: 1 });
+  });
+
+  it.each(BAD)('drops what the model saw in the photo: %j', async (bad) => {
+    const backup = await changed((a) => {
+      const look = first(a, 'fotos').olhar as { especies: unknown[] };
+      look.especies = [[bad, 0.8]];
+    });
+    expect(backup.records[0]?.photos).toEqual([{ id: 1 }]);
+    expect(backup.trimmed).toEqual({ fichas: 1 });
+  });
+
+  it.each<[string, string, unknown]>([
+    ['fichas', 'duvida', ['constructor']],
+    ['fichas', 'resumo', 'toString'],
+    ['licoes', 'soa', ['constructor x']],
+  ])('is spared in %s.%s too', async (store, field, bad) => {
+    const backup = await changed((a) => {
+      value(a, store)[field] = bad;
+    });
+    expect(backup.leftOut).toEqual({});
+    expect(backup.trimmed).toEqual({ [store]: 1 });
+  });
+
+  it.each<[string, unknown]>([
+    ['parecidas', ['constructor']],
+    ['gemeas', ['toString']],
+    ['ficha', { grupo: 'constructor' }],
+  ])('leaves out a taught species with it in %s', async (field, bad) => {
+    const backup = await changed((a) => {
+      value(a, 'ensinadas')[field] = bad;
+    });
+    expect(backup.leftOut).toEqual({ ensinadas: 1 });
+  });
+
+  it('is not taken as the species of a cover', async () => {
+    const archive = await openArchive(snapshot(), { capas: { toString: 1, 'Boana boans': 1 } });
+    const backup = await check([await closeArchive(archive)]);
+    expect(backup.covers).toEqual({ 'Boana boans': 1 });
+  });
+});
+
+describe('media that is damaged and not listed as missing is counted', () => {
+  const gone = (a: Archive, store: string) => {
+    (a.backup.stores[store]?.[0] as { value: unknown }).value = null;
+  };
+
+  it('a sound', async () => {
+    const backup = await changed((a) => gone(a, 'sons'));
+    expect(backup.records[0]?.sound).toBe('missing');
+    expect(backup.leftOut).toEqual({ sons: 1 });
+  });
+
+  it('both images of a photo', async () => {
+    const backup = await changed((a) => {
+      value(a, 'fotos').corte = null;
+      value(a, 'fotos').inteira = 'x';
+    });
+    expect(backup.photos).toEqual([]);
+    expect(backup.leftOut).toEqual({ fotos: 1 });
+  });
+
+  it('one image of a photo, replaced by the other', async () => {
+    const backup = await changed((a) => {
+      value(a, 'fotos').inteira = null;
+    });
+    expect(backup.leftOut).toEqual({});
+    expect(backup.trimmed).toEqual({ fotos: 1 });
+  });
+
+  it('the numbers of a lesson and of a species', async () => {
+    const backup = await changed((a) => {
+      value(a, 'licoes').x = null;
+      value(a, 'ensinadas').pesos = null;
+    });
+    expect(backup.leftOut).toEqual({ licoes: 1, ensinadas: 1 });
+  });
+
+  it('but not what the export itself could not read', async () => {
+    const backup = await changed((a) => {
+      gone(a, 'sons');
+      value(a, 'fotos').corte = null;
+      value(a, 'fotos').inteira = null;
+      value(a, 'licoes').x = null;
+      value(a, 'ensinadas').pesos = null;
+      a.backup.missing = [
+        { store: 'sons', key: 1, path: '' },
+        { store: 'fotos', key: 1, path: 'corte' },
+        { store: 'fotos', key: 1, path: 'inteira' },
+        { store: 'licoes', key: 1, path: 'x' },
+        { store: 'ensinadas', key: 'Boana faber', path: 'pesos' },
+      ];
+    });
+    expect(backup.leftOut).toEqual({});
+    expect(backup.trimmed).toEqual({});
+  });
+});
+
 describe('the rest', () => {
   it('uses one image for both when only one could be read', async () => {
     const backup = await changed((archive) => {

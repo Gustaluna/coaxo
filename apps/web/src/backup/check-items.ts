@@ -23,11 +23,14 @@ export const isObject = (value: unknown): value is Fields =>
 export const isNumber = (value: unknown): value is number => Number.isFinite(value);
 const isText = (value: unknown): value is string => typeof value === 'string';
 const isName = (value: unknown): value is string => isText(value) && value !== '';
+// Names of species are keys of plain objects in the current app: one such as
+// "constructor" or "toString" stops it from opening. The real ones begin with a capital letter.
+export const isSpecies = (value: unknown): value is string => isText(value) && /^[A-Z]/.test(value);
+const isSpeciesList = (value: unknown): boolean => Array.isArray(value) && value.every(isSpecies);
 const isFlag = (value: unknown): value is boolean => typeof value === 'boolean';
 export const isTime = (value: unknown): value is number => isNumber(value) && value >= 0;
 export const isKey = (value: unknown): value is number =>
   Number.isSafeInteger(value) && (value as number) > 0;
-const isTexts = (value: unknown): boolean => Array.isArray(value) && value.every(isText);
 const isPair = (value: unknown): boolean =>
   Array.isArray(value) && value.length === 2 && value.every(isNumber);
 const isRate = (value: unknown): boolean => isNumber(value) && value >= 8000 && value <= 192000;
@@ -70,7 +73,7 @@ function cleanList<T>(value: unknown, good: (item: unknown) => item is T, trim: 
 
 function checkFinding(trim: Trim) {
   return (value: unknown): value is Fields => {
-    if (!isObject(value) || !isName(value.sci) || !isNumber(value.melhor)) {
+    if (!isObject(value) || !isSpecies(value.sci) || !isNumber(value.melhor)) {
       return false;
     }
     if (!isNumber(value.vezes)) {
@@ -78,7 +81,7 @@ function checkFinding(trim: Trim) {
     }
     value.momentos = cleanList(value.momentos, (one): one is unknown => isPair(one), trim);
     spareOrNull(value, 'situacao', isText, trim);
-    spare(value, 'rivais', isTexts, trim);
+    spare(value, 'rivais', isSpeciesList, trim);
     spare(value, 'uma', isFlag, trim);
     spare(value, 'treinada', isFlag, trim);
     return true;
@@ -95,7 +98,7 @@ function isLook(value: unknown): boolean {
     Array.isArray(value.especies) &&
     value.especies.length > 0 &&
     value.especies.every(
-      (one) => Array.isArray(one) && one.length === 2 && isText(one[0]) && isNumber(one[1]),
+      (one) => Array.isArray(one) && one.length === 2 && isSpecies(one[0]) && isNumber(one[1]),
     )
   );
 }
@@ -141,9 +144,9 @@ export function checkRecord(
   }
   // The list of records of the current app does not open without it.
   value.achados = cleanList(value.achados, checkFinding(trim), trim);
-  spare(value, 'duvida', isTexts, trim);
+  spare(value, 'duvida', isSpeciesList, trim);
   spareOrNull(value, 'barulho', isText, trim);
-  spare(value, 'resumo', isText, trim);
+  spare(value, 'resumo', isSpecies, trim);
   spare(value, 'parece', isText, trim);
   spare(value, 'anuro', isFlag, trim);
   spare(value, 'conferir', isVerdict, trim);
@@ -155,7 +158,7 @@ export function checkRecord(
 }
 
 export function checkEncounter(value: Fields, trim: Trim): EncounterData | null {
-  if (!isName(value.sci) || !isTime(value.quando) || !HOW.has(value.como as string)) {
+  if (!isSpecies(value.sci) || !isTime(value.quando) || !HOW.has(value.como as string)) {
     return null;
   }
   if (value.lugar !== null && !isPlace(value.lugar)) {
@@ -188,7 +191,7 @@ export function checkEncounter(value: Fields, trim: Trim): EncounterData | null 
 
 /** The fields of a lesson but `x`, which is read apart. */
 export function checkLesson(value: Fields, trim: Trim): boolean {
-  if (!isName(value.sci) || !isTime(value.quando)) {
+  if (!isSpecies(value.sci) || !isTime(value.quando)) {
     return false;
   }
   spare(value, 'origem', isText, trim);
@@ -196,7 +199,7 @@ export function checkLesson(value: Fields, trim: Trim): boolean {
   spare(value, 'credito', isText, trim);
   spareOrNull(value, 'lugar', isPlace, trim);
   // montarEspecies() maps over them.
-  spare(value, 'soa', isTexts, trim);
+  spare(value, 'soa', isSpeciesList, trim);
   delete value.id;
   return true;
 }
@@ -207,6 +210,8 @@ function isCard(value: unknown): boolean {
   return (
     isObject(value) &&
     texts.every((name) => value[name] === undefined || isText(value[name])) &&
+    // The eyes of a species are looked up by its group, in a plain object.
+    !(typeof value.grupo === 'string' && value.grupo in {}) &&
     ['inat', 'gbif'].every((name) => value[name] === undefined || isNumber(value[name]))
   );
 }
@@ -217,13 +222,13 @@ export function checkTaught(value: Fields, trim: Trim): TaughtSpecies | null {
     one === undefined || (Array.isArray(one) && one.every(good));
   // montarEspecies() of app.js reads all of these when the current app opens.
   if (
-    !isName(value.sci) ||
+    !isSpecies(value.sci) ||
     !isName(value.estado) ||
     !isNumber(value.am) ||
-    !list(isText)(value.parecidas) ||
+    !list(isSpecies)(value.parecidas) ||
     !list(isPair)(value.pontos) ||
     !list(isText)(value.creditos) ||
-    !list(isText)(value.gemeas) ||
+    !list(isSpecies)(value.gemeas) ||
     !(value.ficha === undefined || isCard(value.ficha)) ||
     (value.estado === 'sabe' && !isNumber(value.vies))
   ) {
