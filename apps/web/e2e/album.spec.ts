@@ -123,6 +123,8 @@ for (const [name, viewport] of [
   ['a computer', { width: 1280, height: 800 }],
 ] as const) {
   test(`draws both screens as the current app does, on ${name}`, async ({ page }) => {
+    // Both apps are opened and measured: close to the 30 s of a test on a busy computer.
+    test.slow();
     await page.setViewportSize(viewport);
     await open(page, LEGACY_DIR);
     const legacy = await drawings(page);
@@ -151,7 +153,7 @@ test('passes the album stretch of testar_app.mjs', async ({ page }) => {
   await tab(page, 'Álbum').click();
   await expect(screen(page).locator('.figurinha.colada')).toHaveCount(1);
   // The pages of the album arrive one after the other: wait for the third.
-  await expect(screen(page).locator('.folha-album').nth(2)).toBeAttached();
+  await expect.poll(() => screen(page).locator('.folha-album').count()).toBeGreaterThanOrEqual(3);
   await screen(page).locator('.figurinha.colada').click();
   await expect(page2(page).locator('.numeros')).toContainText('2encontros');
   await expect(page2(page).locator('.lugares')).toContainText('Manaus, AM2 vezes');

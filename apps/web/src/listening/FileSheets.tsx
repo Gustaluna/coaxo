@@ -2,7 +2,7 @@
 
 // The sheets of the microphone and of a sound file, as app.js writes them.
 
-import { useEffect, useSyncExternalStore } from 'react';
+import { useLayoutEffect, useSyncExternalStore } from 'react';
 import controls from '@/styles/controls.module.css';
 
 const SOLID = `${controls.solid} cheio`;
@@ -101,8 +101,9 @@ export function FileSheet({ name, onCancel, onShown }: FileSheetProps) {
     () => done,
     () => 0,
   );
-  // After the draw, when the dialog is already open with this content.
-  useEffect(() => {
+  // Within the drawing itself: a passive effect runs a task later, and the sheet, already on the
+  // screen, may be closed before anyone is listening.
+  useLayoutEffect(() => {
     const dialog = document.getElementById('folha') as HTMLDialogElement | null;
     return dialog ? watchCancel(dialog, onCancel) : undefined;
   }, [onCancel]);
