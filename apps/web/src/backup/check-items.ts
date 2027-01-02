@@ -210,8 +210,9 @@ function isCard(value: unknown): boolean {
   return (
     isObject(value) &&
     texts.every((name) => value[name] === undefined || isText(value[name])) &&
-    // The eyes of a species are looked up by its group, in a plain object.
-    !(typeof value.grupo === 'string' && value.grupo in {}) &&
+    // The current app looks both up in plain objects: the eyes by the group, the count of the
+    // album by the family.
+    ![value.grupo, value.fam].some((name) => typeof name === 'string' && name in {}) &&
     ['inat', 'gbif'].every((name) => value[name] === undefined || isNumber(value[name]))
   );
 }

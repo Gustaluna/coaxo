@@ -405,6 +405,27 @@ test('each file that is refused says why, and changes nothing', async ({ page })
   expect(await everything(page)).toEqual(before);
 });
 
+/** Keeps a writing transaction open, so that the one of the import waits behind it. */
+const holdWriting = (page: Page) =>
+  page.evaluate(async () => {
+    const database = await new Promise<IDBDatabase>((done) => {
+      const request = indexedDB.open('coaxo', 3);
+      request.onsuccess = () => done(request.result);
+    });
+    const store = database.transaction('fichas', 'readwrite').objectStore('fichas');
+    let held = true;
+    window.addEventListener('go', () => {
+      held = false;
+    });
+    // A transaction lives while it has a request on the way.
+    const again = () => {
+      store.count().onsuccess = () => (held ? again() : database.close());
+    };
+    again();
+  });
+
+const releaseWriting = (page: Page) => page.evaluate(() => window.dispatchEvent(new Event('go')));
+
 test('closing stops the reading; during the writing it only hides', async ({ page }) => {
   await emptyDevice(page);
   await openNew(page);
@@ -437,17 +458,53 @@ test('closing stops the reading; during the writing it only hides', async ({ pag
   await sheet(page).getByRole('button', { name: 'Fechar' }).click();
   expect(await everything(page)).toEqual(before);
 
-  // Two taps import once, and closing at once still finishes it.
+  // Two taps import once, and closing during the writing still finishes it.
   await choose(page, [example()]);
+  await expect(heading(page, 'O que há no arquivo')).toBeVisible();
+  await holdWriting(page);
   await page.locator('[data-confirmar]').evaluate((button: HTMLElement) => {
     button.click();
     button.click();
   });
+  await expect(heading(page, 'Importando')).toBeVisible();
   await page.keyboard.press('Escape');
+  await expect(sheet(page)).toBeHidden();
+  await releaseWriting(page);
   await expect(page.locator('#recado')).toHaveText('Álbum importado.');
   await expect(sheet(page)).toBeHidden();
   await expectNothingNew(page, [example()]);
 });
+
+// The dialog closes before its close event arrives: the writing may end in between.
+for (const { name, fails, message } of [
+  { name: 'the notice', fails: false, message: 'Álbum importado.' },
+  { name: 'the error', fails: true, message: 'Não consegui importar.' },
+]) {
+  test(`${name} of a writing that ends before the close event is not lost`, async ({ page }) => {
+    await emptyDevice(page);
+    await openNew(page);
+    await choose(page, [example()]);
+    await expect(heading(page, 'O que há no arquivo')).toBeVisible();
+    await holdWriting(page);
+    await page.evaluate((fails) => {
+      // The event that has not arrived yet.
+      document
+        .querySelector('#folha')
+        ?.addEventListener('close', (event) => event.stopImmediatePropagation(), true);
+      if (fails) {
+        IDBObjectStore.prototype.add = () => {
+          throw new Error('invented failure');
+        };
+      }
+    }, fails);
+    await page.click('[data-confirmar]');
+    await expect(heading(page, 'Importando')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(sheet(page)).toBeHidden();
+    await releaseWriting(page);
+    await expect(page.locator('#recado')).toContainText(message);
+  });
+}
 
 test('code hidden in the texts of a file never runs, in either app', async ({ page }) => {
   const code = '"><img src=x onerror="window.ran=1">';

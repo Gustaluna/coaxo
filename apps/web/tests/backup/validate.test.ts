@@ -352,6 +352,8 @@ describe('a species name that does not begin with a capital letter', () => {
     ['parecidas', ['constructor']],
     ['gemeas', ['toString']],
     ['ficha', { grupo: 'constructor' }],
+    ['ficha', { fam: 'constructor' }],
+    ['ficha', { fam: '__proto__' }],
   ])('leaves out a taught species with it in %s', async (field, bad) => {
     const backup = await changed((a) => {
       value(a, 'ensinadas')[field] = bad;

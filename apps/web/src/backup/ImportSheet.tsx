@@ -159,6 +159,9 @@ export function ImportSheet(): ReactNode {
     };
   }, []);
 
+  // `gone` follows the close event, which comes after the dialog has closed: ask the dialog too.
+  const hidden = () => gone.current || !root.current?.closest('dialog')?.open;
+
   const show = (next: Step) => {
     setStep(next);
     root.current?.closest('dialog')?.scrollTo({ top: 0 });
@@ -217,14 +220,14 @@ export function ImportSheet(): ReactNode {
       const summary = await applyBackup(backup);
       // The album is saved: failing to draw it again is not a failure of the import.
       await refresh(screen.current.tela).catch(console.error);
-      if (gone.current) {
+      if (hidden()) {
         toast(texts.IMPORTED);
       } else {
         show({ name: 'done', backup, summary });
       }
     } catch (error) {
       const message = failure(error, backup.parts.present.length);
-      if (gone.current) {
+      if (hidden()) {
         toast(message);
       } else {
         show({ name: 'failed', message });
