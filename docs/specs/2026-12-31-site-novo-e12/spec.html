@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Coaxo: E12 do site novo (resumo)</title>
+<style>
+:root{--bg:#f7f8f4;--card:#fff;--text:#16231b;--soft:#4f6156;--line:#cfd8cf;--accent:#8a6100;--accent-bg:#fdf1cf;--ok:#2f6b34;--ok-bg:#e5f2e1;--bad:#a32f20;--bad-bg:#fbe6e2}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1611;--card:#132019;--text:#e8efe6;--soft:#a3b5a8;--line:#2e4236;--accent:#e8b84a;--accent-bg:#2c2610;--ok:#9fd68f;--ok-bg:#17301d;--bad:#f09a88;--bad-bg:#341b17}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:break-word}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font:700 1.8rem/1.2 Georgia,serif;margin:.2em 0}
+h2{font:700 1.35rem/1.25 Georgia,serif;margin:2.2em 0 .6em;padding-top:.8em;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:1.4em 0 .4em}
+code{font-size:.88em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
+.soft{color:var(--soft);font-size:.93rem}
+.lead{font-size:1.15rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.hl{border:2px solid var(--accent);background:var(--accent-bg)}
+.ok{border-color:var(--ok);background:var(--ok-bg)}
+.bad{border-color:var(--bad);background:var(--bad-bg)}
+.box p{margin:.35em 0}.box ul{margin:.35em 0;padding-left:1.2em}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.arrow{text-align:center;color:var(--soft);padding:4px 0;font-size:.95rem}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;border:1px solid currentColor;border-radius:99px;padding:0 9px}
+.tag.rec{color:var(--ok)}.tag.w{color:var(--bad)}.tag.a{color:var(--accent)}
+.screen{max-width:340px;margin:12px auto;background:#0b1712;color:#e8efe6;border:1px solid #3a5244;border-radius:22px;padding:22px 18px;text-align:center}
+.screen .brand{font:700 1rem Georgia,serif;color:#a9bfae}
+.screen .t{font:700 1.3rem/1.25 Georgia,serif;margin:.7em 0}
+.screen .btn{display:inline-block;background:#e8b84a;color:#1b1503;font-weight:700;border-radius:99px;padding:9px 22px;margin:8px 0}
+.screen small{display:block;color:#a9bfae;margin-top:10px;font-size:.8rem}
+ol.flow{list-style:none;margin:0;padding:0}ol.flow li{margin:0}ol.flow li+li{margin-top:30px;position:relative}ol.flow li+li::before{content:"▼";position:absolute;top:-28px;left:50%;color:var(--soft)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.chain span{border:1px solid var(--line);border-radius:8px;padding:2px 10px;background:var(--card);font-weight:600}.chain i{font-style:normal;color:var(--soft)}
+ol.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--line)}
+ol.tl>li{position:relative;margin:0 0 10px}
+ol.tl>li::before{content:"";position:absolute;left:-26px;top:16px;width:13px;height:13px;border-radius:50%;background:var(--soft)}
+ol.tl>li.first::before{background:var(--accent)}
+.opt{margin:8px 0}
+ul.check li{margin:.3em 0}
+@media (max-width:620px){.row{grid-template-columns:1fr}h1{font-size:1.5rem}}
+a{color:var(--accent)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.93rem;margin:.6em 0;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere;hyphens:auto}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;font-size:.93rem}
+.branches .box{padding:8px 9px}
+.branches .wide{grid-column:1/-1}
+.branches .right{grid-column:2}
+.tag.done{color:var(--ok)}
+.out{opacity:.75;border-style:dashed}
+@media (max-width:620px){table.opts,.opts tbody,.opts tr,.opts td{display:block}.opts thead{display:none}.opts tr{margin-bottom:10px}.opts td[data-l]::before{content:attr(data-l) ": ";font-weight:700}}
+.par{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.screen .box{background:none;border-color:#3a5244;margin:6px 0}
+.screen .off{background:none;border:2px dashed #a9bfae;color:#a9bfae}
+.screen .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:14px;border-top:1px solid #3a5244;padding-top:8px;font-size:.75rem}
+</style>
+</head>
+<body>
+<main>
+
+<p class="soft">Coaxo · resumo · entrega E12 · 01/01/2027</p>
+<h1>E12: Ensinar um canto</h1>
+<p><span class="tag done">Validada</span> <span class="tag a">Pronta para desenvolver depois da E8 e da base comum</span></p>
+<p class="soft">Validada por Arthur em 31/12/2026, na autorização única das entregas E2 a E12 e da ET.</p>
+<p class="soft">Este é o resumo para pessoas, só para informar. A versão que vale é o <code>spec.md</code> (o documento que diz o que será feito), na mesma pasta. Se os dois discordarem, vale o <code>.md</code>.</p>
+<h2>1. Em uma frase</h2>
+<p class="lead">A pessoa ensina um canto no próprio aparelho: escolhe a espécie, diz de quem é o som, o app confere, aprende e passa a reconhecer. Também vê, apaga e baixa o que ensinou.</p>
+<p class="soft">"Entrega" é um pedaço de trabalho com começo e fim (E1, E2...). "App novo" é a nova versão do site, ainda em construção; "atual" é a que está no ar.</p>
+<div class="box hl"><p><b>Nada é publicado.</b> O site que as pessoas usam continua igual.</p></div>
+
+<h2>2. Por que</h2>
+<p>O app atual já ensina cantos. O novo precisa fazer o mesmo, e <b>usar o que já foi ensinado no atual</b>, sem perder nada. A regra que decide tudo: o site atual é a especificação.</p>
+<div class="box ok"><p><b>A regra do som:</b> a lição guarda só números tirados de cada trecho, nunca o áudio. Som de outra pessoa não é gravado no aparelho de jeito nenhum.</p></div>
+
+<h2>3. Como funciona</h2>
+<p>Entra-se por "Mais" › "Ensinar um canto", pela página da espécie, por um registro ("Ensinar com esta gravação") ou por Ajustes › "O que eu ensinei".</p>
+<ol class="flow" aria-label="Escolher a espécie, dizer de quem é o som, dar o som, conferir e aprender">
+<li class="box"><b>Escolher a espécie.</b> Se o app já sabe bem esse canto, para por aí.</li>
+<li class="box hl"><b>"De onde vem o som?"</b> "Eu ouvi ou gravei", "com autorização" (pede o nome de quem gravou) ou "sem autorização" (o app ajuda a pedir e não aprende nada).</li>
+<li class="box"><b>Dar o canto:</b> ouvir ou abrir um arquivo.</li>
+<li class="box"><b>O app confere.</b> Só fala ou música: não aprende. Parece outra espécie, ou não parece anuro: pergunta se a pessoa tem certeza.</li>
+<li class="box ok"><b>Aprende.</b> Com 3 gravações diferentes, treina e testa. Só se passar no teste ele começa a reconhecer.</li></ol>
+<div class="screen" role="img" aria-label="Desenho da folha em que o app fica em dúvida">
+<div class="t">Fiquei em dúvida</div><small>O som parece outra espécie, ou não parece um anuro.</small><div class="box">Não usar este som</div><div class="box">Tenho certeza, pode aprender</div></div>
+<p class="soft">Desenho simplificado, não é uma captura da tela.</p>
+
+<h3>O que fica guardado do som</h3>
+<table><thead><tr><th>Origem do som</th><th>No aparelho</th><th>Lugar</th></tr></thead><tbody>
+<tr><td>Seu, pelo microfone</td><td>vira um registro comum (sem contar no álbum)</td><td>vai na lição</td></tr>
+<tr><td>Seu, por arquivo</td><td>nada</td><td>nenhum</td></tr>
+<tr><td>De outra pessoa, com autorização</td><td>nada</td><td>não é usado</td></tr>
+<tr><td>De um registro já guardado</td><td>nada novo</td><td>o do registro, se foi seu e pelo microfone</td></tr></tbody></table>
+
+<h3>Depois de aprender</h3>
+<p>A espécie passa a valer em todo o app, sem recarregar: escuta, arquivo, "Por perto", busca, página da espécie, álbum, registros, foto, conferir um nome e a contagem em Ajustes. Se o som novo confundir com outra espécie ensinada ali, a outra reaprende; se não der mais para separar, o app avisa.</p>
+<p>Em <b>"O que eu ensinei"</b> há a lista, "Apagar" (com confirmação) e "Baixar o que ensinei", um arquivo com os números das lições e o lugar arredondado.</p>
+
+<h3>A ordem do trabalho</h3>
+<p>Começa depois da E8 e da base comum (descrita na <a href="../2026-12-31-site-novo-e9/spec.html">E9</a>), e corre junto com a E9 e a <a href="../2026-12-31-site-novo-e11/spec.html">E11</a>.</p>
+<ol class="flow" aria-label="P1, depois P2 e P3 ao mesmo tempo, depois P4">
+<li class="box hl"><b>P1: as contas</b> do aprendizado</li>
+<li class="box"><div class="par"><div class="box"><b>P2</b> o app passa a saber o que foi ensinado</div><div class="box"><b>P3</b> a conversa, aprender e a lista</div></div></li>
+<li class="box ok"><b>P4: juntar e provar.</b><br><span class="soft">Os mesmos sons, nos dois apps, têm de dar o mesmo aprendizado; o ensinado num é reconhecido no outro.</span></li></ol>
+<p>Quem juntar por último também prova os encontros com a E9, a E11 e a <a href="../2026-12-31-site-novo-e7b/spec.html">E7b</a> (importar): lições novas de uma espécie já ensinada passam a entrar na importação, e o app aprende de novo sem duplicar.</p>
+
+<h2>4. O que fica de fora</h2>
+<table><thead><tr><th>O quê</th><th>Quando</th></tr></thead><tbody>
+<tr><td>Exportar o álbum, com as lições (até lá, só avisa)</td><td>E10</td></tr>
+<tr><td>Juntar no computador o que foi ensinado</td><td>o programa da fábrica já lê o arquivo</td></tr>
+<tr><td>Mudar cortes, contas ou os contraexemplos</td><td>fora da mudança para o app novo</td></tr>
+<tr><td>Cancelar um treino no meio</td><td>o atual não tem</td></tr></tbody></table>
+
+<h2>5. Riscos</h2>
+<table><thead><tr><th>O que pode dar errado</th><th>Cuidado</th></tr></thead><tbody>
+<tr><td>Gravar o som de outra pessoa</td><td>Som autorizado nunca é gravado, e um teste olha o que ficou no aparelho</td></tr>
+<tr><td>Aprender errado e estragar o que o app sabia</td><td>Contas iguais às do atual; só as partes ensinadas são trocadas</td></tr>
+<tr><td>Uma tela com a lista velha e nomes trocados</td><td>Espécies novas entram só no fim da lista; todos os usos são revistos</td></tr>
+<tr><td>O treino travar a tela</td><td>Roda separado da tela, que mostra o andamento</td></tr>
+<tr><td>Mostrar o ponto exato de espécie ameaçada no arquivo baixado</td><td>O lugar é arredondado, como no atual, com teste</td></tr></tbody></table>
+<p>O tempo do treino e a memória num celular simples só se provam num aparelho: ficam para o teste final.</p>
+
+<h2>6. O que decidir ou conferir</h2>
+<div class="box hl"><p><b>Nada trava a E12.</b> Um ponto para Arthur decidir <b>antes da troca</b> do app antigo pelo novo (E13):</p></div>
+<div class="box opt"><p><b>1. Um item estragado no que foi ensinado impede o app atual de abrir.</b> <b>A decidir:</b> o app novo deve ignorar o item estragado e abrir? Na E12 o defeito é copiado (a importação da E7b já recusa esses itens). <span class="tag rec">igual ao atual</span></p></div>
+<p>Também iguais ao atual:</p>
+<div class="box opt"><p><b>2. Fechar a folha durante a conferência ou o treino não cancela:</b> ela abre de novo com o resultado. <span class="tag rec">igual ao atual</span></p></div>
+<div class="box opt"><p><b>3. A lição fica mesmo quando o treino falha.</b> A próxima lição da espécie, ou apagar outra, refaz a conta. <span class="tag rec">igual ao atual</span></p></div>
+<div class="box opt"><p><b>4. O aviso de falta de espaço pode ficar escondido</b> atrás da folha da lição. <span class="tag rec">igual ao atual</span></p></div>
+<p>Os pontos passam para a <a href="../2026-12-31-site-novo/revisao-final.md"><code>revisao-final.md</code></a> no fim do trabalho.</p>
+
+</main>
+</body>
+</html>
