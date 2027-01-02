@@ -154,7 +154,7 @@ Os botões que só dão o aviso provisório não são comparados; `e2e/e7.spec.t
 
 - O microfone é o falso de `e2e/fake-microphone.ts`, e o que o modelo responde é escrito na cena, para os dois apps mostrarem o mesmo estado.
 - Em "modelo não abriu", o arquivo que falha é o último a responder: no atual, um andamento que chega depois do erro escreve por cima da mensagem (`app.js`, lido no teste). O app novo mantém a mensagem.
-- Nas animações, só se compara o que roda com a tela já parada. Enquanto o som chega, a garganta e os olhos mudam de destino a cada bloco, e o ponto de partida de cada transição depende do quadro em que foi cortada, nos dois apps. **As transições do começo da escuta não são comparadas.**
+- Nas animações da escuta, só se comparam as que rodam com a tela já parada (o anel de quem está cantando). As transições (a garganta e os olhos a cada bloco de som, o piscar sorteado da perereca e as do começo da escuta) dependem do quadro em que foram cortadas, nos dois apps, e **não são comparadas nestas cenas**.
 
 ## Defeitos do site atual, copiados
 
