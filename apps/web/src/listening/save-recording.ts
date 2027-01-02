@@ -85,15 +85,30 @@ async function refreshAlbum(): Promise<void> {
   }
 }
 
+/** null: no room, and the person was told. Does not count, keep loose nor open. */
+export async function storeRecording({
+  record,
+  wav,
+}: {
+  record: RecordData;
+  wav: Blob;
+}): Promise<number | null> {
+  try {
+    return (await addRecord(record, wav)).id;
+  } catch {
+    toast(NO_ROOM);
+    return null;
+  }
+}
+
 /** Saves, or gives null: the record then lives only in memory. */
 async function store(
-  ficha: RecordData,
-  wav: Blob,
+  made: { record: RecordData; wav: Blob },
   joinTo: OpenRecord | undefined,
 ): Promise<number | null> {
   if (joinTo) {
     try {
-      const { id } = await replaceRecord(joinTo.record.id, ficha, wav);
+      const { id } = await replaceRecord(joinTo.record.id, made.record, made.wav);
       await refreshAlbum();
       return id;
     } catch (error) {
@@ -101,12 +116,7 @@ async function store(
       console.error(error);
     }
   }
-  try {
-    return (await addRecord(ficha, wav)).id;
-  } catch {
-    toast(NO_ROOM);
-    return null;
-  }
+  return storeRecording(made);
 }
 
 async function count(id: number | string, ficha: RecordData, species: AppSpecies[]) {
@@ -138,15 +148,12 @@ async function count(id: number | string, ficha: RecordData, species: AppSpecies
   }
 }
 
-/**
- * Stores what was heard, counts the encounters and shows the record. joinTo: a record that only
- * has a photo and gains its song. Gives the id: a number, or a text ("solta...") when it did not fit.
- */
-export async function saveRecording(ended: Ended, joinTo?: OpenRecord): Promise<number | string> {
-  const { sound, rate, when, place, origin, title, photos } = ended;
+/** The record and the sound of what was heard, with no photos. Stores nothing. */
+export async function describeRecording(ended: Ended): Promise<{ record: RecordData; wav: Blob }> {
+  const { sound, rate, when, place, origin, title } = ended;
   const species = await loadAppSpecies().catch((): AppSpecies[] => []);
   const { achados, duvida, anuro, barulho } = await name(ended, species);
-  const ficha: RecordData = {
+  const record: RecordData = {
     quando: when,
     origem: origin,
     titulo: title,
@@ -158,15 +165,25 @@ export async function saveRecording(ended: Ended, joinTo?: OpenRecord): Promise<
     barulho,
     conferir: null,
     achados,
-    fotos: [...(joinTo?.record.fotos ?? [])],
+    fotos: [],
   };
-  const wav = makeWav(sound, rate);
-  const saved = await store(ficha, wav, joinTo);
+  return { record, wav: makeWav(sound, rate) };
+}
+
+/**
+ * Stores what was heard, counts the encounters and shows the record. joinTo: a record that only
+ * has a photo and gains its song. Gives the id: a number, or a text ("solta...") when it did not fit.
+ */
+export async function saveRecording(ended: Ended, joinTo?: OpenRecord): Promise<number | string> {
+  const { origin, photos } = ended;
+  const { record: ficha, wav } = await describeRecording(ended);
+  ficha.fotos = [...(joinTo?.record.fotos ?? [])];
+  const saved = await store({ record: ficha, wav }, joinTo);
   const id = saved ?? `solta${Date.now()}`;
 
   if (photos.length) {
     const added = await storePhotos(photos);
-    ficha.fotos = [...(ficha.fotos ?? []), ...added];
+    ficha.fotos = [...ficha.fotos, ...added];
     if (saved !== null && added.length) {
       await changeRecord(saved, (now) => ({ ...now, fotos: ficha.fotos })).catch(() =>
         toast(NO_ROOM_FOR_PHOTO),
@@ -176,6 +193,7 @@ export async function saveRecording(ended: Ended, joinTo?: OpenRecord): Promise<
 
   keepLoose({ record: { ...ficha, id }, sound: wav, photos: joinTo?.photos });
   if (origin === 'microfone') {
+    const species = await loadAppSpecies().catch((): AppSpecies[] => []);
     await count(id, ficha, species).catch((error: unknown) => console.error(error));
   }
   showRecord(id);

@@ -14,6 +14,7 @@ import { formatCount } from '@/lib/text';
 import { useInstallOffer } from '@/preferences/install-offer';
 import { type Preferences, savePreference, usePreferences } from '@/preferences/preferences';
 import controls from '@/styles/controls.module.css';
+import { openTaughtList } from '@/teaching/open-teaching';
 import { CreditsSheet } from './CreditsSheet';
 import { type Credit, loadPhotoCredits, loadSongCredits } from './credits';
 import { RarityLegend } from './RarityLegend';
@@ -126,7 +127,7 @@ export function SettingsSheet(): ReactNode {
         />
         <span>{RED_LIGHT_OPTION}</span>
       </label>
-      <button type="button" className={quiet} data-ensinadas="" onClick={notMigrated}>
+      <button type="button" className={quiet} data-ensinadas="" onClick={openTaughtList}>
         O que eu ensinei
       </button>
       <button type="button" className={quiet} data-exportar="" onClick={notMigrated}>

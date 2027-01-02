@@ -85,6 +85,9 @@ function answerListenings() {
         return;
       }
       script.__left -= 1;
+      // The fake microphone never sees this listening: count it here, so feed() waits for it.
+      const { __fake: fake } = window;
+      fake.pending += 1;
       lists ??= load();
       lists.then(({ names, noises, similar }) => {
         const asked = script.__answer as
@@ -101,6 +104,9 @@ function answerListenings() {
           ? { tipo: 'feito', id: message.id, valor: { notas: scores, barulho: noise, anuro: frog } }
           : { id: message.id, value: { scores, noise, frog } };
         this.dispatchEvent(new MessageEvent('message', { data }));
+        setTimeout(() => {
+          fake.pending -= 1;
+        });
       });
     }
   };

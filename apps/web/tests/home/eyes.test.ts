@@ -19,7 +19,10 @@ const draw = (sci?: string, group?: string) =>
   renderToStaticMarkup(createElement(Eyes, { sci, group }));
 
 describe('Eyes against olhos()', () => {
-  it('gives the same drawing for every species of especies.json, with and without group', async () => {
+  // Thousands of drawings: under load they pass the 5 s of a test.
+  it('gives the same drawing for every species of especies.json, with and without group', {
+    timeout: 60_000,
+  }, async () => {
     const { olhos } = (await import(resolve(LEGACY_DIR, 'olhos.js'))) as Olhos;
     expect(species.length).toBeGreaterThan(1000);
     for (const { sci, grupo } of species) {

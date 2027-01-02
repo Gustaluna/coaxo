@@ -5,7 +5,7 @@ import { drawStillSpectrogram } from '@/songs/spectrogram';
 import { clock } from './record-text';
 
 // The header of the WAV the app writes; the sound comes after it, in 16 bits.
-const WAV_HEADER = 44;
+export const WAV_HEADER = 44;
 // A seek never goes to the very end.
 const END_GAP_S = 0.05;
 
@@ -16,6 +16,7 @@ export type Song = {
   playing: boolean;
   /** Plays or pauses; rejects when the sound cannot be played. */
   toggle(): Promise<void>;
+  pause(): void;
   /** Plays from this second. */
   seek(second: number): void;
 };
@@ -84,6 +85,8 @@ export function useSong(sound: Blob | null, rate: number, duration: number): Son
     }
   }, []);
 
+  const pause = useCallback(() => audio.current?.pause(), []);
+
   const seek = useCallback(
     (second: number) => {
       const player = audio.current;
@@ -95,5 +98,5 @@ export function useSong(sound: Blob | null, rate: number, duration: number): Son
     [duration],
   );
 
-  return { canvas, needle, now, playing, toggle, seek };
+  return { canvas, needle, now, playing, toggle, pause, seek };
 }

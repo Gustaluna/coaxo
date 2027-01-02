@@ -16,9 +16,11 @@ import { saveRecording } from '@/listening/save-recording';
 import { startListening } from '@/listening/session';
 import { readPhoto, readRecord, readSound } from '@/storage/read.ts';
 import controls from '@/styles/controls.module.css';
+import { openTeaching } from '@/teaching/open-teaching';
 import { type OpenRecord, readLoose } from './loose-records';
 import { BackButton, RecordBody } from './RecordBody';
 import styles from './record.module.css';
+import { teachingOf } from './teaching-sound';
 import { useSong } from './use-song';
 
 const GONE = 'Este registro não está mais no aparelho.';
@@ -132,6 +134,7 @@ function Visit({ id }: { id: number | string }) {
   );
   const { photos, address } = usePhotos(ready?.reading ?? null);
   const alive = useRef(true);
+  const later = () => toast(NOT_MIGRATED_MESSAGE);
 
   useEffect(() => {
     let current = true;
@@ -190,7 +193,28 @@ function Visit({ id }: { id: number | string }) {
             back,
             openSpecies: (sci) => go('especie', { sci }),
             openSticker: (sci) => go('figurinha', { sci }),
-            notYet: () => toast(NOT_MIGRATED_MESSAGE),
+            paste: later,
+            compare: later,
+            download: later,
+            remove: later,
+            adjustPhoto: later,
+            confirmFrog: later,
+            addPhoto: later,
+            teach: () => {
+              const { record, sound } = ready;
+              if (!sound) {
+                return;
+              }
+              song.pause();
+              teachingOf(record, sound).then(
+                ([sci, heard]) => {
+                  if (alive.current) {
+                    openTeaching(sci, heard);
+                  }
+                },
+                (error: unknown) => console.error(error),
+              );
+            },
             // gravarCom(): back to the first screen, already listening.
             recordSong: () => {
               const { record, sound, photos: kept } = ready;

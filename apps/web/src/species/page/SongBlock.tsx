@@ -3,13 +3,13 @@
 // "Canto": the songs of the app, what to know before trusting, other examples and how it learned.
 
 import { useState } from 'react';
-import { NOT_MIGRATED_MESSAGE } from '@/frame/NotMigrated';
 import { useToast } from '@/frame/toast';
 import { isInTesting } from '@/lib/app-species';
 import { isListening } from '@/lib/listening';
 import { InternetSongs } from '@/songs/InternetSongs';
 import { SpeciesSongs } from '@/songs/SpeciesSongs';
 import controls from '@/styles/controls.module.css';
+import { openTeaching } from '@/teaching/open-teaching';
 import type { Dossier } from '../dossier';
 import { usePageExtras } from '../page-extras';
 import { SpeciesRow } from '../SpeciesRow';
@@ -61,7 +61,7 @@ export function SongBlock({ dossier }: { dossier: Dossier }) {
         className={`${controls.quiet} quieto`}
         data-ensinar={sci}
         onClick={() =>
-          toast(isListening() ? 'Pare a escuta antes de ensinar.' : NOT_MIGRATED_MESSAGE)
+          isListening() ? toast('Pare a escuta antes de ensinar.') : openTeaching(sci)
         }
       >
         Ensinar este canto

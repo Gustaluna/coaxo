@@ -23,9 +23,9 @@ export function placeText(record: RecordData): string {
     : record.titulo || record.lugar?.nome || '';
 }
 
-/** minha(): made by the person of this device, so it may go to the album. */
+/** minha(): made by the person of this device, and not a check, so it may go to the album. */
 export function isOwn(record: RecordData): boolean {
-  return ['microfone', 'arquivo', 'foto'].includes(record.origem);
+  return ['microfone', 'arquivo', 'foto'].includes(record.origem) && !record.conferir;
 }
 
 /** The line under the names, in the list. */

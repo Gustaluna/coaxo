@@ -99,3 +99,14 @@ describe('species rows', () => {
     }
   });
 });
+
+describe('a row to choose from', () => {
+  it('has the marks of the list of names in place of data-sci', async () => {
+    const { species } = await legacyModel();
+    const one = species[0] as unknown as AppSpecies;
+    const pick = { marks: { 'data-dito': '0', 'data-era': one.sci }, onPick: () => undefined };
+    const html = render(createElement(SpeciesRow, { species: one, pick }));
+    expect(html).toContain(`data-dito="0" data-era="${one.sci}"`);
+    expect(html).not.toContain('data-sci=');
+  });
+});
