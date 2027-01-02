@@ -3,10 +3,12 @@
 // folhaAjustes() of app.js.
 
 import { type ReactNode, useState } from 'react';
+import { LISTENING, NOT_LOADED } from '@/backup/import-texts';
 import { NOT_MIGRATED_MESSAGE } from '@/frame/NotMigrated';
 import { useSheet } from '@/frame/sheet';
 import { useToast } from '@/frame/toast';
 import { APP_VERSION } from '@/lib/app-version';
+import { isListening } from '@/lib/listening';
 import { RichText } from '@/lib/RichText';
 import { formatCount } from '@/lib/text';
 import { useInstallOffer } from '@/preferences/install-offer';
@@ -68,6 +70,23 @@ export function SettingsSheet(): ReactNode {
     close();
     toast(NOT_MIGRATED_MESSAGE);
   };
+  // Loaded only at the tap, as the export of the current app.
+  const openImport = () => {
+    // As the export of the current app: the listening goes on, and the sheet leaves its way.
+    if (isListening()) {
+      close();
+      toast(LISTENING);
+      return;
+    }
+    import('@/backup/ImportSheet').then(
+      ({ ImportSheet }) => open(<ImportSheet />),
+      () => {
+        // The toast would stay hidden behind an open sheet.
+        close();
+        toast(NOT_LOADED);
+      },
+    );
+  };
 
   return (
     <>
@@ -113,6 +132,9 @@ export function SettingsSheet(): ReactNode {
       </button>
       <button type="button" className={quiet} data-exportar="" onClick={notMigrated}>
         Exportar meu álbum
+      </button>
+      <button type="button" className={quiet} data-importar="" onClick={openImport}>
+        Importar um álbum
       </button>
       <details>
         <summary className={controls.summary}>A porcentagem e as bolinhas</summary>
