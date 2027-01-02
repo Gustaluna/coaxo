@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Coaxo: E9 do site novo (resumo)</title>
+<style>
+:root{--bg:#f7f8f4;--card:#fff;--text:#16231b;--soft:#4f6156;--line:#cfd8cf;--accent:#8a6100;--accent-bg:#fdf1cf;--ok:#2f6b34;--ok-bg:#e5f2e1;--bad:#a32f20;--bad-bg:#fbe6e2}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1611;--card:#132019;--text:#e8efe6;--soft:#a3b5a8;--line:#2e4236;--accent:#e8b84a;--accent-bg:#2c2610;--ok:#9fd68f;--ok-bg:#17301d;--bad:#f09a88;--bad-bg:#341b17}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:break-word}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font:700 1.8rem/1.2 Georgia,serif;margin:.2em 0}
+h2{font:700 1.35rem/1.25 Georgia,serif;margin:2.2em 0 .6em;padding-top:.8em;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:1.4em 0 .4em}
+code{font-size:.88em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
+.soft{color:var(--soft);font-size:.93rem}
+.lead{font-size:1.15rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.hl{border:2px solid var(--accent);background:var(--accent-bg)}
+.ok{border-color:var(--ok);background:var(--ok-bg)}
+.bad{border-color:var(--bad);background:var(--bad-bg)}
+.box p{margin:.35em 0}.box ul{margin:.35em 0;padding-left:1.2em}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.arrow{text-align:center;color:var(--soft);padding:4px 0;font-size:.95rem}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;border:1px solid currentColor;border-radius:99px;padding:0 9px}
+.tag.rec{color:var(--ok)}.tag.w{color:var(--bad)}.tag.a{color:var(--accent)}
+.screen{max-width:340px;margin:12px auto;background:#0b1712;color:#e8efe6;border:1px solid #3a5244;border-radius:22px;padding:22px 18px;text-align:center}
+.screen .brand{font:700 1rem Georgia,serif;color:#a9bfae}
+.screen .t{font:700 1.3rem/1.25 Georgia,serif;margin:.7em 0}
+.screen .btn{display:inline-block;background:#e8b84a;color:#1b1503;font-weight:700;border-radius:99px;padding:9px 22px;margin:8px 0}
+.screen small{display:block;color:#a9bfae;margin-top:10px;font-size:.8rem}
+ol.flow{list-style:none;margin:0;padding:0}ol.flow li{margin:0}ol.flow li+li{margin-top:30px;position:relative}ol.flow li+li::before{content:"▼";position:absolute;top:-28px;left:50%;color:var(--soft)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.chain span{border:1px solid var(--line);border-radius:8px;padding:2px 10px;background:var(--card);font-weight:600}.chain i{font-style:normal;color:var(--soft)}
+ol.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--line)}
+ol.tl>li{position:relative;margin:0 0 10px}
+ol.tl>li::before{content:"";position:absolute;left:-26px;top:16px;width:13px;height:13px;border-radius:50%;background:var(--soft)}
+ol.tl>li.first::before{background:var(--accent)}
+.opt{margin:8px 0}
+ul.check li{margin:.3em 0}
+@media (max-width:620px){.row{grid-template-columns:1fr}h1{font-size:1.5rem}}
+a{color:var(--accent)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.93rem;margin:.6em 0;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere;hyphens:auto}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;font-size:.93rem}
+.branches .box{padding:8px 9px}
+.branches .wide{grid-column:1/-1}
+.branches .right{grid-column:2}
+.tag.done{color:var(--ok)}
+.out{opacity:.75;border-style:dashed}
+@media (max-width:620px){table.opts,.opts tbody,.opts tr,.opts td{display:block}.opts thead{display:none}.opts tr{margin-bottom:10px}.opts td[data-l]::before{content:attr(data-l) ": ";font-weight:700}}
+.par{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.screen .box{background:none;border-color:#3a5244;margin:6px 0}
+.screen .off{background:none;border:2px dashed #a9bfae;color:#a9bfae}
+.screen .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:14px;border-top:1px solid #3a5244;padding-top:8px;font-size:.75rem}
+</style>
+</head>
+<body>
+<main>
+
+<p class="soft">Coaxo · resumo · entrega E9 · 01/01/2027</p>
+<h1>E9: Foto, e foto junto com o canto</h1>
+<p><span class="tag done">Validada</span> <span class="tag a">Pronta para desenvolver depois da E8</span></p>
+<p class="soft">Validada por Arthur em 31/12/2026, na autorização única das entregas E2 a E12 e da ET.</p>
+<p class="soft">Este é o resumo para pessoas, só para informar. A versão que vale é o <code>spec.md</code> (o documento que diz o que será feito), na mesma pasta. Se os dois discordarem, vale o <code>.md</code>.</p>
+<h2>1. Em uma frase</h2>
+<p class="lead">O app novo passa a identificar por foto: a pessoa tira ou escolhe uma foto, enquadra o bicho, o app olha e guarda o registro. Também fotografa sem parar a gravação e junta uma foto a um registro que já existe.</p>
+<p class="soft">"Entrega" é um pedaço de trabalho com começo e fim (E1, E2...). "App novo" é a nova versão do site, ainda em construção; "atual" é a que está no ar.</p>
+<div class="box hl"><p><b>Nada é publicado.</b> O site que as pessoas usam continua igual.</p></div>
+
+<h2>2. Por que</h2>
+<p>Sem a foto, o app novo não faz tudo o que o atual faz, e não pode ocupar o lugar dele. A regra que decide tudo: <b>o site atual é a especificação</b>.</p>
+<div class="box ok"><p><b>A regra da foto:</b> a foto não sai do aparelho, e uma foto que falha nunca impede de guardar o som.</p></div>
+
+<h2>3. Como funciona</h2>
+<ol class="flow" aria-label="Escolher a foto, enquadrar, identificar e abrir o registro">
+<li class="box"><b>"Foto":</b> tirar uma foto (câmera do aparelho) ou escolher da galeria, com dicas para acertar mais.</li>
+<li class="box hl"><b>"Enquadre o bicho".</b> O app procura o bicho e aproxima. Quem mexe no quadro continua mandando.</li>
+<li class="box"><b>"Identificar".</b> O app olha, guarda e abre o registro.</li>
+<li class="box ok"><b>No registro:</b> as espécies mais parecidas, "Ajustar o quadro", "É um anuro adulto, sim" e "Juntar uma foto". Se combinar com o canto, avisa.</li></ol>
+<div class="screen" role="img" aria-label="Desenho da tela de foto: enquadrar o bicho e identificar">
+<div class="t">Enquadre o bicho</div><div class="box" style="width:200px;height:200px;margin:8px auto;border-radius:50%;display:flex;align-items:center;justify-content:center">sua foto</div><small>Aproximar: de 1 a 8 vezes</small><span class="btn">Identificar</span><small>Data e lugar da foto · "Foi em outro lugar?"</small></div>
+<p class="soft">Desenho simplificado, não é uma captura da tela.</p>
+
+<h3>Foto durante a escuta</h3>
+<p>"Foto", enquanto o app ouve, abre a câmera por cima da tela. <b>A gravação continua.</b> Há uma mira em círculo, "Voltar", o disparo e "Lanterna" (só se o aparelho tiver). A foto fica junto da gravação e só é olhada quando o registro abre. Toda saída desliga a câmera.</p>
+
+<h3>Quando algo dá errado</h3>
+<table><thead><tr><th>O que acontece</th><th>O que a pessoa vê</th></tr></thead><tbody>
+<tr><td>A foto não abre</td><td>Volta ao começo: "Não consegui abrir esta foto. Tente uma em JPG ou PNG."</td></tr>
+<tr><td>Não acha o bicho sozinho</td><td>A foto fica, e a pessoa arrasta e aproxima</td></tr>
+<tr><td>Não conseguiu olhar</td><td>"Na primeira vez, o app precisa de internet para baixar o modelo." O botão volta</td></tr>
+<tr><td>Saiu da tela antes do fim</td><td>Guarda assim mesmo: "A foto está em Registros."</td></tr>
+<tr><td>Sem espaço</td><td>Avisa que a foto vai sumir ao fechar, e mostra o resultado</td></tr>
+<tr><td>Câmera negada ou com falha</td><td>Diz como liberar, ou que dá para juntar a foto depois</td></tr></tbody></table>
+
+<h3>A ordem do trabalho</h3>
+<p>Antes vem a <b>base comum (BC)</b>: uma preparação pequena, num pedido de junção próprio, que não muda nada na tela. Ela abre o lugar onde a E9, a <a href="../2026-12-31-site-novo-e11/spec.html">E11</a> e a <a href="../2026-12-31-site-novo-e12/spec.html">E12</a> vão trabalhar ao mesmo tempo, sem que duas mexam no mesmo arquivo de código.</p>
+<ol class="flow" aria-label="E8, depois a base comum, depois E9, E11 e E12 ao mesmo tempo, depois E10">
+<li class="box"><b>E8</b> (ouvir e guardar)</li>
+<li class="box hl"><b>BC,</b> sozinha, com as duas aprovações da revisão</li>
+<li class="box"><div class="par"><div class="box"><b>E9</b> foto</div><div class="box"><b>E11</b> conferir um nome</div><div class="box"><b>E12</b> ensinar um canto</div></div></li>
+<li class="box"><b>E10,</b> que espera só a E9</li></ol>
+<p>Dentro da E9:</p>
+<ol class="flow" aria-label="P1, depois P2 e P3 ao mesmo tempo, depois P4">
+<li class="box hl"><b>P1: o "olho"</b>, o modelo que reconhece a foto</li>
+<li class="box"><div class="par"><div class="box"><b>P2</b> tela de foto, câmera e lugar</div><div class="box"><b>P3</b> guardar e o registro</div></div></li>
+<li class="box ok"><b>P4: juntar e provar.</b><br><span class="soft">A mesma foto, nos dois apps, tem de dar o mesmo registro.</span></li></ol>
+
+<h2>4. O que fica de fora</h2>
+<table><thead><tr><th>O quê</th><th>Quando</th></tr></thead><tbody>
+<tr><td>"Colar no álbum", "Comparar os cantos", "Baixar a foto", "Apagar a foto" (até lá, só avisam)</td><td>E10</td></tr>
+<tr><td>Trocar a foto da figurinha (até lá, só avisa)</td><td>E10</td></tr>
+<tr><td>Encontro no álbum por foto: nunca entra sozinho, a pessoa cola</td><td>E10</td></tr>
+<tr><td>Mudar o modelo, os cortes ou as contas da foto</td><td>fora da mudança para o app novo</td></tr></tbody></table>
+
+<h2>5. Riscos</h2>
+<table><thead><tr><th>O que pode dar errado</th><th>Cuidado</th></tr></thead><tbody>
+<tr><td>Câmera ligada depois de sair</td><td>Teste em cada saída, e a luz do aparelho conferida à mão</td></tr>
+<tr><td>Abrir a câmera parar o microfone</td><td>Teste com a escuta correndo; no iPhone, no teste final</td></tr>
+<tr><td>Perder uma foto</td><td>Primeiro a foto, depois a ficha; a da escuta, depois do som (ver o ponto 1 abaixo)</td></tr>
+<tr><td>Falta de memória em celular simples</td><td>As imagens são liberadas depois do uso</td></tr>
+<tr><td>Mostrar o ponto exato de um bicho ameaçado</td><td>O lugar da foto fica só no aparelho, arredondado, como no atual</td></tr></tbody></table>
+<p>Câmera e lanterna de verdade junto com o microfone, foto no formato do iPhone (HEIC) e o que o celular apaga dos dados da foto só se provam num aparelho: ficam para o teste final.</p>
+
+<h2>6. O que decidir ou conferir</h2>
+<div class="box hl"><p><b>Nada trava a E9.</b> Estes pontos foram resolvidos olhando o app atual. Em dois deles (1 e 5) o app novo <b>não copia</b> o atual.</p></div>
+<div class="box opt"><p><b>1. A escuta termina com a câmera aberta.</b> No atual, o app diz que guardou a foto, mas ela se perde. No novo, ela vira um registro só de foto, com o aviso "A foto está em Registros." <span class="tag rec">não copiado</span></p></div>
+<div class="box opt"><p><b>2. Foto juntada a um registro que não pôde ser gravado.</b> A foto fica no aparelho sem nenhum registro apontando para ela. <span class="tag rec">igual ao atual</span></p></div>
+<div class="box opt"><p><b>3. "Ajustar o quadro" não atualiza o texto da lista.</b> Registros pode continuar dizendo "Não parece um anuro". É um defeito, copiado. <span class="tag rec">igual ao atual</span></p></div>
+<div class="box opt"><p><b>4. Abrir um registro com fotos ainda não olhadas apaga o resumo.</b> No atual isso só acontece em registro com canto, que não usa o resumo. Copiado, menos no registro só de foto do ponto 1, em que o resumo é preenchido. <span class="tag rec">igual ao atual</span></p></div>
+<div class="box opt"><p><b>5. Uma foto não olhada antes de outra.</b> No atual, os botões contam as fotos pela lista que aparece e mexem na foto errada. No novo, cada foto é achada pelo seu número próprio. <span class="tag rec">não copiado</span></p></div>
+<p>Os pontos passam para a <a href="../2026-12-31-site-novo/revisao-final.md"><code>revisao-final.md</code></a> no fim do trabalho.</p>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Coaxo: E11 do site novo (resumo)</title>
+<style>
+:root{--bg:#f7f8f4;--card:#fff;--text:#16231b;--soft:#4f6156;--line:#cfd8cf;--accent:#8a6100;--accent-bg:#fdf1cf;--ok:#2f6b34;--ok-bg:#e5f2e1;--bad:#a32f20;--bad-bg:#fbe6e2}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1611;--card:#132019;--text:#e8efe6;--soft:#a3b5a8;--line:#2e4236;--accent:#e8b84a;--accent-bg:#2c2610;--ok:#9fd68f;--ok-bg:#17301d;--bad:#f09a88;--bad-bg:#341b17}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:break-word}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font:700 1.8rem/1.2 Georgia,serif;margin:.2em 0}
+h2{font:700 1.35rem/1.25 Georgia,serif;margin:2.2em 0 .6em;padding-top:.8em;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:1.4em 0 .4em}
+code{font-size:.88em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
+.soft{color:var(--soft);font-size:.93rem}
+.lead{font-size:1.15rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.hl{border:2px solid var(--accent);background:var(--accent-bg)}
+.ok{border-color:var(--ok);background:var(--ok-bg)}
+.bad{border-color:var(--bad);background:var(--bad-bg)}
+.box p{margin:.35em 0}.box ul{margin:.35em 0;padding-left:1.2em}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.arrow{text-align:center;color:var(--soft);padding:4px 0;font-size:.95rem}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;border:1px solid currentColor;border-radius:99px;padding:0 9px}
+.tag.rec{color:var(--ok)}.tag.w{color:var(--bad)}.tag.a{color:var(--accent)}
+.screen{max-width:340px;margin:12px auto;background:#0b1712;color:#e8efe6;border:1px solid #3a5244;border-radius:22px;padding:22px 18px;text-align:center}
+.screen .brand{font:700 1rem Georgia,serif;color:#a9bfae}
+.screen .t{font:700 1.3rem/1.25 Georgia,serif;margin:.7em 0}
+.screen .btn{display:inline-block;background:#e8b84a;color:#1b1503;font-weight:700;border-radius:99px;padding:9px 22px;margin:8px 0}
+.screen small{display:block;color:#a9bfae;margin-top:10px;font-size:.8rem}
+ol.flow{list-style:none;margin:0;padding:0}ol.flow li{margin:0}ol.flow li+li{margin-top:30px;position:relative}ol.flow li+li::before{content:"▼";position:absolute;top:-28px;left:50%;color:var(--soft)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.chain span{border:1px solid var(--line);border-radius:8px;padding:2px 10px;background:var(--card);font-weight:600}.chain i{font-style:normal;color:var(--soft)}
+ol.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--line)}
+ol.tl>li{position:relative;margin:0 0 10px}
+ol.tl>li::before{content:"";position:absolute;left:-26px;top:16px;width:13px;height:13px;border-radius:50%;background:var(--soft)}
+ol.tl>li.first::before{background:var(--accent)}
+.opt{margin:8px 0}
+ul.check li{margin:.3em 0}
+@media (max-width:620px){.row{grid-template-columns:1fr}h1{font-size:1.5rem}}
+a{color:var(--accent)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.93rem;margin:.6em 0;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere;hyphens:auto}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;font-size:.93rem}
+.branches .box{padding:8px 9px}
+.branches .wide{grid-column:1/-1}
+.branches .right{grid-column:2}
+.tag.done{color:var(--ok)}
+.out{opacity:.75;border-style:dashed}
+@media (max-width:620px){table.opts,.opts tbody,.opts tr,.opts td{display:block}.opts thead{display:none}.opts tr{margin-bottom:10px}.opts td[data-l]::before{content:attr(data-l) ": ";font-weight:700}}
+.par{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.screen .box{background:none;border-color:#3a5244;margin:6px 0}
+.screen .off{background:none;border:2px dashed #a9bfae;color:#a9bfae}
+.screen .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:14px;border-top:1px solid #3a5244;padding-top:8px;font-size:.75rem}
+</style>
+</head>
+<body>
+<main>
+
+<p class="soft">Coaxo · resumo · entrega E11 · 01/01/2027</p>
+<h1>E11: Conferir um nome</h1>
+<p><span class="tag done">Validada</span> <span class="tag a">Pronta para desenvolver depois da E8 e da base comum</span></p>
+<p class="soft">Validada por Arthur em 31/12/2026, na autorização única das entregas E2 a E12 e da ET.</p>
+<p class="soft">Este é o resumo para pessoas, só para informar. A versão que vale é o <code>spec.md</code> (o documento que diz o que será feito), na mesma pasta. Se os dois discordarem, vale o <code>.md</code>.</p>
+<h2>1. Em uma frase</h2>
+<p class="lead">A pessoa diz o nome que está no título de um vídeo, o app ouve o som e conta se bate, se pode ser ou se não bate.</p>
+<p class="soft">"Entrega" é um pedaço de trabalho com começo e fim (E1, E2...). "App novo" é a nova versão do site, ainda em construção; "atual" é a que está no ar.</p>
+<div class="box hl"><p><b>Nada é publicado.</b> O site que as pessoas usam continua igual.</p></div>
+
+<h2>2. Por que</h2>
+<p>É o "Mais" › "Conferir um nome" do app atual, que o novo precisa ter para ocupar o lugar dele. A regra que decide tudo: <b>o site atual é a especificação</b>.</p>
+<div class="box ok"><p><b>A regra do som dos outros:</b> o som de uma conferência <b>nunca é gravado no aparelho</b> e nunca conta no álbum. Nem quando a conferência falha.</p></div>
+
+<h2>3. Como funciona</h2>
+<ol class="flow" aria-label="Dizer o nome, dar o som, ver o resultado">
+<li class="box"><b>Dizer o nome:</b> com 3 letras ou mais, aparecem até 20 espécies (nome popular, outros nomes ou científico, sem ligar para acento e hífen). As esperadas no lugar vêm primeiro.</li>
+<li class="box"><b>Nome de várias espécies:</b> o primeiro cartão é "Qualquer …", que vale para todas.</li>
+<li class="box hl"><b>Dar o som:</b> "Ouvir agora" (não usa o lugar) ou "Abrir um arquivo de som".</li>
+<li class="box ok"><b>Resultado:</b> "Bate", "Pode ser" ou "Não bate", com o motivo. Quando cabe, diz qual foi o mais parecido e o que ouviu com mais força.</li></ol>
+<div class="screen" role="img" aria-label="Desenho do resultado de uma conferência">
+<div class="t">Pode ser</div><div class="box" style="text-align:left"><b>O nome dito: …</b><br><span style="font-size:.85rem">o motivo · "O mais parecido foi …"</span></div><div class="box">desenho do som · "Tocar" · o que foi ouvido</div><small>O som desta conferência não fica guardado.</small></div>
+<p class="soft">Desenho simplificado, não é uma captura da tela.</p>
+<p>O resultado vive só na memória, entre os 3 últimos registros; recarregar a página o perde, como no atual. "Só conferir o nome", chamado pela tela de ensinar (<a href="../2026-12-31-site-novo-e12/spec.html">E12</a>), vai direto à espécie; se o app não conhece o canto dela, diz "Ainda não dá".</p>
+
+<h3>A ordem do trabalho</h3>
+<p>Começa depois da E8 e da base comum (descrita na <a href="../2026-12-31-site-novo-e9/spec.html">E9</a>), e corre junto com a E9 e a E12. É pequena: um implementador basta.</p>
+<ol class="flow" aria-label="P1, depois P2">
+<li class="box hl"><b>P1:</b> busca, folhas, julgamento e resultado</li>
+<li class="box ok"><b>P2: juntar e provar.</b><br><span class="soft">O mesmo som e o mesmo nome dão o mesmo veredito nos dois apps, e o que está guardado no aparelho não muda.</span></li></ol>
+
+<h2>4. O que fica de fora</h2>
+<table><thead><tr><th>O quê</th><th>Quando</th></tr></thead><tbody>
+<tr><td>"Baixar o som" do resultado (até lá, só avisa)</td><td>E10</td></tr>
+<tr><td>"Ensinar com esta gravação", no resultado (até lá, só avisa)</td><td>E12</td></tr>
+<tr><td>Mudar os cortes que decidem o "bate"</td><td>fora da mudança para o app novo</td></tr>
+<tr><td>Guardar o resultado de uma conferência</td><td>o atual também não guarda</td></tr></tbody></table>
+<p>No resultado não aparecem "Colar no álbum", "No álbum", "Juntar uma foto" nem "Apagar".</p>
+
+<h2>5. Riscos</h2>
+<table><thead><tr><th>O que pode dar errado</th><th>Cuidado</th></tr></thead><tbody>
+<tr><td>Guardar o som de outra pessoa</td><td>O que está no aparelho é comparado byte por byte antes e depois; o código da conferência não sabe gravar</td></tr>
+<tr><td>A conferência "vazar" para a escuta seguinte</td><td>O destino vale só para aquela sessão; há um teste com uma escuta comum logo depois</td></tr>
+<tr><td>O resultado parecer uma certeza</td><td>Os textos são os do atual, sem mudar nada</td></tr></tbody></table>
+
+<h2>6. O que decidir ou conferir</h2>
+<div class="box hl"><p><b>Nada trava a E11.</b> Dois pontos resolvidos copiando o app atual:</p></div>
+<div class="box opt"><p><b>1. "A escuta terminou. Está em Registros."</b> Se a pessoa estiver em outra tela quando a conferência termina, o app diz isso, mas nada foi guardado. É um defeito, copiado. <span class="tag rec">igual ao atual</span></p></div>
+<div class="box opt"><p><b>2. O quarto registro empurra o mais antigo para fora.</b> Ao voltar a um resultado antigo, aparece "Este registro não está mais no aparelho." <span class="tag rec">igual ao atual</span></p></div>
+<p>Os pontos passam para a <a href="../2026-12-31-site-novo/revisao-final.md"><code>revisao-final.md</code></a> no fim do trabalho.</p>
+
+</main>
+</body>
+</html>
